@@ -11,12 +11,13 @@
 --      with such an exercise
 --   5. rule_low is not the rule_081 value or rule_high is not the rule_034
 --      value
---   6. flag is not, joined by "; ": "no exercise available" when no exercise
---      the gym's equipment allows has its top prime mover in the group;
+--   6. flag is not, joined by "; ": "no exercise available" when the gym has
+--      no candidate in the group (int_session_candidates);
 --      "below weekly minimum" when prime_mover_sets is under rule_081;
 --      "under 2 sessions" when sessions_with_group is under the low value of
---      rule_055; "no sourced split for this many days" when the split and the
---      schedule differ in days per week
+--      rule_055; when the split and the schedule differ in days per week, "split
+--      does not match the schedule" if dim_split_template has a split with
+--      the schedule's days, else "no sourced split for this many days"
 with
 plan as (
     select distinct gym_id, plan_id from mart_plan_session
@@ -55,11 +56,9 @@ expected as (
                        join dim_muscle m on m.muscle_id = f.muscle_id
                        where f.exercise_id = s.exercise_id and f.role = 'prime mover'
                          and m.muscle_group_id = w.muscle_group_id)) as want_sessions,
-        not exists (select 1 from int_gym_exercise_available a
-                    join top_group t on t.exercise_id = a.exercise_id
-                    join dim_exercise e on e.exercise_id = a.exercise_id
-                    where a.gym_id = w.gym_id and t.muscle_group_id = w.muscle_group_id
-                      and e.tier <> 'cardio') as is_gap
+        not exists (select 1 from int_session_candidates c
+                    where c.gym_id = w.gym_id and c.kind = 'strength'
+                      and c.muscle_group_id = w.muscle_group_id) as is_gap
     from mart_plan_muscle_week w
 )
 select p.plan_id, g.muscle_group_id, 'plan has no row for the muscle group' as problem
@@ -95,6 +94,11 @@ where coalesce(flag, '') <> concat_ws('; ',
              then 'below weekly minimum' end,
         case when sessions_with_group < (select min(value_low) from ref_program_rule where rule_id = 'rule_055')
              then 'under 2 sessions' end,
-        case when (select min(c.days_per_week) from dim_schedule c where c.schedule_id = expected.schedule_id)
-                  <> (select count(*) from dim_split_template x where x.split_id = expected.split_id)
-             then 'no sourced split for this many days' end);
+        case
+            when (select min(c.days_per_week) from dim_schedule c where c.schedule_id = expected.schedule_id)
+                 = (select count(*) from dim_split_template x where x.split_id = expected.split_id) then null
+            when exists (select 1 from dim_split_template x
+                         join dim_schedule c on c.days_per_week = x.days_per_week
+                         where c.schedule_id = expected.schedule_id)
+                then 'split does not match the schedule'
+            else 'no sourced split for this many days' end);

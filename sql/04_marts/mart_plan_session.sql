@@ -2,37 +2,49 @@
 -- plan, day and slot; exported to marts/mart_plan_session.csv. A plan is one
 -- input_plan_request row whose split is full body on every day.
 -- plan_id = gym_id__schedule_id__split_id. The plan has the schedule's days
--- per week, each a full body day. dim_split_template holds full body splits
--- of 2 and 3 days only; when the split's days differ from the schedule's (a
--- schedule of 1, 4, 5, 6 or 7 days), every row of the plan carries the flag
--- "no sourced split for this many days".
+-- per week, each a full body day. When the split's days differ from the
+-- schedule's, every row of the plan carries a flag: "split does not match the
+-- schedule" when dim_split_template has a split with the schedule's days (2,
+-- 3 or 4), else "no sourced split for this many days" (1, 5, 6 or 7).
 --   Values from ref_program_rule: sets (default_sets), repetition range
 --   (repetitions_per_set for novices), rest (default_rest_seconds), and the
---   minutes of one exercise:
+--   time of one exercise:
 --     sets x (default_reps x seconds_per_rep + rest) + changeover_seconds
---   A day holds floor(strength minutes / minutes of one exercise) exercises.
---   Strength, per day:
---     1. one exercise per muscle group that has a candidate at the gym, in
---        dim_muscle_group display order. When the day holds fewer exercises
---        than there are such groups, day 1 starts at the first group and each
---        later day starts at the group after the last one of the day before,
---        so the groups left out change from day to day; such a day carries the
---        flag "groups left out by strength minutes".
---     2. when exercises still fit, a second exercise for the groups with two
---        or more candidates, in display order.
---     Day d takes a group's candidate at rank ((d - 1) mod candidates) + 1,
---     and as second exercise the next rank after it.
---     3. order within the day: guided equipment first, then first exercises
---        before second ones, then group display order. An exercise whose top
---        prime mover is the one of the exercise before it trades places with
---        the exercise after it; when the last two exercises still share
---        theirs, the two before the last trade places. A day of two exercises
---        with one top prime mover keeps the flag "same prime mover in a row".
+--   minutes is that time in minutes, rounded down to 0.1. A day holds
+--   floor(strength seconds / seconds of one exercise) exercises.
+--   Strength, per day (group order and tiers are in int_session_candidates;
+--   large groups before small ones is rule_014, multi-joint before
+--   single-joint rule_015):
+--     1. one exercise per major group that has a candidate at the gym, in
+--        group order.
+--     2. one exercise per minor group in the slots left. When they do not
+--        hold every minor group with a candidate, day 1 starts at the first
+--        one and each later day starts at the minor group after the last one
+--        of the day before.
+--        A day that leaves out a group with a candidate carries the flag
+--        "groups left out by strength minutes".
+--     3. when exercises still fit, a second exercise for the groups with a
+--        rotation pool of two or more, in group order.
+--     Day d takes a group's candidate at rank
+--       ((d - 1 + group_position - 1) mod rotation_pool) + 1
+--     so the groups do not all change exercise on the same day. The second
+--     exercise is days_per_week ranks further on when the pool is larger than
+--     days_per_week, else the next rank.
+--     4. order within the day: guided equipment first, then first exercises
+--        before second ones, then group order. An exercise whose top prime
+--        mover is the one of the exercise before it trades places with the
+--        exercise after it; when the last two exercises still share theirs,
+--        the two before the last trade places. This rule wins over the
+--        guided-first order. A day of two exercises with one top prime mover
+--        keeps the flag "same prime mover in a row".
 --   Cardio: when the schedule has cardio minutes, one cardio row closes each
---   day; day d takes the gym's cardio type at rank ((d - 1) mod types) + 1.
---   met comes from int_session_candidates; a type with none has the flag
---   "no MET". A gym with no cardio type gets no cardio row and the day flag
---   "no cardio machine".
+--   day. Day d takes the gym's cardio family at position
+--   ((d - 1) mod families) + 1, and within the family the type at rank
+--   (floor((d - 1) / families) mod types of the family) + 1, so every family
+--   has its turn before one comes back. met comes from
+--   int_session_candidates; a type with none has the flag "no moderate MET
+--   row". A gym with no cardio type gets no cardio row and the day flag "no
+--   cardio machine".
 --   Day flags sit on the day's first row: "strength minutes not filled" (the
 --   gym has fewer exercises to give than the day holds), "groups left out by
 --   strength minutes", "no cardio machine", "no exercise available" (no
@@ -70,8 +82,10 @@ plan as (
         r.gym_id, r.schedule_id, r.split_id,
         r.gym_id || '__' || r.schedule_id || '__' || r.split_id as plan_id,
         s.days_per_week, s.strength_minutes, s.cardio_minutes,
-        case when f.days_per_week <> s.days_per_week
-             then 'no sourced split for this many days' end as split_flag,
+        case when f.days_per_week = s.days_per_week then null
+             when exists (select 1 from dim_split_template x where x.days_per_week = s.days_per_week)
+                 then 'split does not match the schedule'
+             else 'no sourced split for this many days' end as split_flag,
         floor(s.strength_minutes * 60 / t.exercise_seconds)::integer as capacity
     from input_plan_request r
     join input_gym g on g.gym_id = r.gym_id
@@ -86,34 +100,43 @@ plan_day as (
 ),
 gym_group as (
     select
-        c.gym_id, c.muscle_group_id, g.display_order, c.candidates,
-        row_number() over (partition by c.gym_id order by g.display_order)::integer as group_position,
-        count(*) over (partition by c.gym_id)::integer as groups_at_gym
-    from (select distinct gym_id, muscle_group_id, candidates
-          from int_session_candidates where kind = 'strength') c
-    join dim_muscle_group g on g.muscle_group_id = c.muscle_group_id
+        gym_id, muscle_group_id, group_tier, group_position, rotation_pool,
+        row_number() over (partition by gym_id, group_tier order by group_position)::integer as tier_position,
+        count(*) filter (group_tier = 'major') over (partition by gym_id)::integer as majors_at_gym,
+        count(*) filter (group_tier = 'minor') over (partition by gym_id)::integer as minors_at_gym,
+        count(*) over (partition by gym_id)::integer as groups_at_gym
+    from (select distinct gym_id, muscle_group_id, group_tier, group_position, rotation_pool
+          from int_session_candidates where kind = 'strength')
 ),
 first_pick as (
-    select
-        d.plan_id, d.day_number, 1 as pass, g.muscle_group_id, g.display_order,
-        ((d.day_number - 1) % g.candidates) + 1 as candidate_rank
-    from plan_day d
-    join gym_group g on g.gym_id = d.gym_id
-    where g.groups_at_gym <= d.capacity
-       or (g.group_position - 1 - ((d.day_number - 1) * d.capacity) % g.groups_at_gym
-           + g.groups_at_gym) % g.groups_at_gym < d.capacity
-),
-second_pick as (
-    select plan_id, day_number, 2 as pass, muscle_group_id, display_order, candidate_rank
+    -- minor_room: the slots the major groups leave
+    select plan_id, day_number, 1 as pass, muscle_group_id, group_position,
+           ((day_number - 1 + group_position - 1) % rotation_pool) + 1 as candidate_rank
     from (
-        select
-            d.plan_id, d.day_number, g.muscle_group_id, g.display_order,
-            (d.day_number % g.candidates) + 1 as candidate_rank,
-            d.capacity - g.groups_at_gym as room,
-            row_number() over (partition by d.plan_id, d.day_number order by g.display_order) as rn
+        select d.plan_id, d.day_number, d.capacity, g.*,
+               d.capacity - least(g.majors_at_gym, d.capacity) as minor_room
         from plan_day d
         join gym_group g on g.gym_id = d.gym_id
-        where g.groups_at_gym < d.capacity and g.candidates >= 2
+    )
+    where (group_tier = 'major' and tier_position <= capacity)
+       or (group_tier = 'minor'
+           and (minors_at_gym <= minor_room
+                or (tier_position - 1 - ((day_number - 1) * minor_room) % minors_at_gym
+                    + minors_at_gym) % minors_at_gym < minor_room))
+),
+second_pick as (
+    select plan_id, day_number, 2 as pass, muscle_group_id, group_position, candidate_rank
+    from (
+        select
+            d.plan_id, d.day_number, g.muscle_group_id, g.group_position,
+            ((d.day_number - 1 + g.group_position - 1
+              + case when g.rotation_pool > d.days_per_week then d.days_per_week else 1 end)
+             % g.rotation_pool) + 1 as candidate_rank,
+            d.capacity - g.groups_at_gym as room,
+            row_number() over (partition by d.plan_id, d.day_number order by g.group_position) as rn
+        from plan_day d
+        join gym_group g on g.gym_id = d.gym_id
+        where g.groups_at_gym < d.capacity and g.rotation_pool >= 2
     )
     where rn <= room
 ),
@@ -122,7 +145,7 @@ picked as (
         d.plan_id, d.day_number, c.exercise_id, c.equipment_type_id, c.top_muscle_id,
         row_number() over (partition by d.plan_id, d.day_number
                            order by case when c.guided then 0 else 1 end, k.pass,
-                                    k.display_order) as position_0,
+                                    k.group_position) as position_0,
         count(*) over (partition by d.plan_id, d.day_number) as exercises
     from (select * from first_pick union all select * from second_pick) k
     join plan_day d on d.plan_id = k.plan_id and d.day_number = k.day_number
@@ -175,11 +198,12 @@ strength as (
 cardio as (
     select
         d.plan_id, d.day_number, c.equipment_type_id, c.met,
-        case when c.met is null then 'no MET' end as row_flag
+        case when c.met is null then 'no moderate MET row' end as row_flag
     from plan_day d
     join int_session_candidates c
       on c.gym_id = d.gym_id and c.kind = 'cardio'
-     and c.candidate_rank = ((d.day_number - 1) % c.candidates) + 1
+     and c.family_position = ((d.day_number - 1) % c.families) + 1
+     and c.candidate_rank = (((d.day_number - 1) // c.families) % c.candidates) + 1
     where d.cardio_minutes > 0
 ),
 day_count as (
@@ -208,7 +232,7 @@ session_row as (
     select
         s.plan_id, s.day_number, s.slot, 'strength' as kind, s.exercise_id, s.equipment_type_id,
         t.sets, t.reps_low, t.reps_high, t.rest_seconds,
-        round(t.exercise_seconds / 60.0, 1) as minutes,
+        (t.exercise_seconds * 10 // 60) / 10.0 as minutes,
         null::decimal(4,1) as met, s.row_flag
     from strength s
     cross join timing t
@@ -268,8 +292,9 @@ order by d.plan_id, d.day_number, r.slot;
 --     below weekly minimum: prime_mover_sets under rule_low
 --     under 2 sessions: sessions_with_group under the low value of
 --     sessions_per_week_per_muscle_group
---     no sourced split for this many days: on every row of a plan whose
---     split and schedule differ in days per week
+--     split does not match the schedule, or no sourced split for this many
+--     days: on every row of a plan whose split and schedule differ in days
+--     per week, as in mart_plan_session
 -- Core SQL only; rows sorted by plan_id, then group display order.
 create or replace table mart_plan_muscle_week as
 with
@@ -285,7 +310,9 @@ rule as (
 plan as (
     select gym_id, schedule_id, split_id, plan_id,
            case when bool_or(flag like '%no sourced split for this many days%')
-                then 'no sourced split for this many days' end as split_flag
+                    then 'no sourced split for this many days'
+                when bool_or(flag like '%split does not match the schedule%')
+                    then 'split does not match the schedule' end as split_flag
     from mart_plan_session
     group by gym_id, schedule_id, split_id, plan_id
 ),

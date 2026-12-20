@@ -153,17 +153,18 @@ CLAIMS = [
         "select count(*) from int_session_candidates",
         "select count(*) from int_session_candidates where kind = 'strength'",
         "select count(*) from int_session_candidates where kind = 'cardio'"]),
-    (r"Each sample gym has exercises for (\d+) of the (\d+) groups\. A day of (\d+) exercises", [
-        "select case when min(n) = max(n) then min(n) end from (select count(distinct muscle_group_id) "
-        "as n from int_session_candidates where kind = 'strength' group by gym_id)",
-        "select count(*) from dim_muscle_group", DAY_SIZE.format("> 0")]),
+    (r"The (\d+) major groups go in every day", [
+        "select count(distinct muscle_group_id) from int_session_candidates where group_tier = 'major'"]),
+    (r"The (\d+) minor groups \(", [
+        "select (select count(*) from dim_muscle_group) - count(distinct muscle_group_id) "
+        "from int_session_candidates where group_tier = 'major'"]),
     (r"mart_plan_session has (\d+) rows: (\d+) strength rows and (\d+) cardio rows\. (\d+) of the "
      r"cardio rows have no MET", [
         "select count(*) from mart_plan_session",
         "select count(*) from mart_plan_session where kind = 'strength'",
         "select count(*) from mart_plan_session where kind = 'cardio'",
         "select count(*) from mart_plan_session where kind = 'cardio' and met is null "
-        "and flag like '%no MET%'"]),
+        "and flag like '%no moderate MET row%'"]),
     (r"mart_plan_muscle_week has (\d+) rows", ["select count(*) from mart_plan_muscle_week"]),
     (r"\"no exercise available\": (\d+) rows, the lower back and the forearms in each plan", [
         "select count(*) from mart_plan_muscle_week where flag like '%no exercise available%' "

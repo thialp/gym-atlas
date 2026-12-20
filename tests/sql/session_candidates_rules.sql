@@ -4,21 +4,36 @@
 -- above 0.
 --   1. a strength row whose exercise is not in int_gym_exercise_available for
 --      the gym, or is a cardio exercise
---   2. an available exercise outside the cardio tier has no strength row
+--   2. an available exercise outside the cardio tier has no strength row,
+--      unless its top prime mover is in the front thigh group and is not the
+--      quadriceps or one of its heads
 --   3. top_muscle_id is not a prime mover of the exercise, another prime mover
 --      of the exercise comes before it (higher involvement, or the same and a
 --      lower muscle_id), or muscle_group_id is not that muscle's group
 --   4. equipment_type_id is not a primary or alternative type of the exercise
 --      at the gym, or the primary type is at the gym and another type is used
 --   5. a strength row comes before a row of its gym and group that sorts ahead
---      of it (equipment_rank, involvement from high to low, also_needed_types,
---      exercise_id)
---   6. candidate_rank is used twice within the gym, kind and group (every
---      copy), or candidates is not the number of rows of the gym, kind and
---      group
+--      of it: guided first; in a major group, prime_mover_groups of 2 or more
+--      first; then equipment_rank, involvement from high to low,
+--      also_needed_types, exercise_id
+--   6. candidate_rank is used twice within the gym, kind and group or cardio
+--      family (every copy), or candidates is not the number of those rows
 --   7. a cardio row whose type is not a cardio type at the gym
 --   8. a cardio type at the gym has no cardio row
 --   9. kind is not strength or cardio
+--  10. a front thigh row whose top prime mover is not the quadriceps or one of
+--      its heads
+--  11. group_tier and group_position are not the fixed plan order: major
+--      chest 1, upper back 2, shoulders 3, front thigh 4, back thigh 5,
+--      glutes 6, core 7; minor biceps and front arm 8, triceps 9, lower back
+--      10, calves 11, inner thigh 12, forearms 13
+--  12. prime_mover_groups is not the number of muscle groups with a prime
+--      mover of the exercise, or guided is not the type's guided value
+--  13. rotation_pool is not the guided rows of the gym and group when there
+--      are two or more, else all its rows
+--  14. cardio_family is not the family of the type, family_position is not
+--      its order among the gym's families (treadmill, elliptical, bike,
+--      rower, climber, ski erg, other), or families is not their number
 with
 at_gym as (
     select distinct m.gym_id, m.equipment_type_id
@@ -32,6 +47,42 @@ strength as (
 ),
 cardio as (
     select * from int_session_candidates where kind = 'cardio'
+),
+plan_order (muscle_group_id, group_tier, group_position) as (
+    values ('grp_chest', 'major', 1), ('grp_upper_back', 'major', 2), ('grp_shoulders', 'major', 3),
+           ('grp_front_thigh', 'major', 4), ('grp_back_thigh', 'major', 5), ('grp_glutes', 'major', 6),
+           ('grp_core', 'major', 7), ('grp_biceps_front_arm', 'minor', 8), ('grp_triceps', 'minor', 9),
+           ('grp_lower_back', 'minor', 10), ('grp_calves', 'minor', 11),
+           ('grp_inner_thigh', 'minor', 12), ('grp_forearms', 'minor', 13)
+),
+family (equipment_type_id, cardio_family, family_order) as (
+    values ('eqt_treadmill', 'treadmill', 1), ('eqt_treadmill_curved', 'treadmill', 1),
+           ('eqt_elliptical', 'elliptical', 2),
+           ('eqt_bike_upright', 'bike', 3), ('eqt_bike_recumbent', 'bike', 3),
+           ('eqt_bike_indoor_cycle', 'bike', 3), ('eqt_bike_air', 'bike', 3),
+           ('eqt_rower', 'rower', 4),
+           ('eqt_stair_climber', 'climber', 5), ('eqt_vertical_climber', 'climber', 5),
+           ('eqt_ski_erg', 'ski erg', 6)
+),
+cardio_family as (
+    select c.gym_id, c.equipment_type_id, c.cardio_family, c.family_position, c.families,
+           coalesce(f.cardio_family, 'other') as want_family,
+           coalesce(f.family_order, 7) as family_order
+    from cardio c
+    left join family f on f.equipment_type_id = c.equipment_type_id
+),
+not_quad_led as (
+    -- exercises whose top prime mover is in the front thigh group and is not a quadriceps head
+    select f.exercise_id
+    from fact_exercise_muscle f
+    join dim_muscle m on m.muscle_id = f.muscle_id
+    where f.role = 'prime mover' and m.muscle_group_id = 'grp_front_thigh'
+      and m.muscle_id <> 'mus_quadriceps_femoris'
+      and m.part_of_muscle_id is distinct from 'mus_quadriceps_femoris'
+      and not exists (select 1 from fact_exercise_muscle x
+                      where x.exercise_id = f.exercise_id and x.role = 'prime mover'
+                        and (x.involvement > f.involvement
+                             or (x.involvement = f.involvement and x.muscle_id < f.muscle_id)))
 )
 select c.gym_id, c.exercise_id as subject, 'exercise is not available at the gym' as problem
 from strength c
@@ -42,6 +93,7 @@ union all
 select a.gym_id, a.exercise_id, 'available exercise has no row'
 from int_gym_exercise_available a
 where exists (select 1 from dim_exercise e where e.exercise_id = a.exercise_id and e.tier <> 'cardio')
+  and not exists (select 1 from not_quad_led n where n.exercise_id = a.exercise_id)
   and not exists (select 1 from strength c
                   where c.gym_id = a.gym_id and c.exercise_id = a.exercise_id)
 union all
@@ -74,23 +126,22 @@ from strength c
 where exists (select 1 from strength x
               where x.gym_id = c.gym_id and x.muscle_group_id = c.muscle_group_id
                 and x.candidate_rank > c.candidate_rank
-                and (x.equipment_rank < c.equipment_rank
-                     or (x.equipment_rank = c.equipment_rank and x.involvement > c.involvement)
-                     or (x.equipment_rank = c.equipment_rank and x.involvement = c.involvement
-                         and x.also_needed_types < c.also_needed_types)
-                     or (x.equipment_rank = c.equipment_rank and x.involvement = c.involvement
-                         and x.also_needed_types = c.also_needed_types
-                         and x.exercise_id < c.exercise_id)))
+                and row(not x.guided, x.group_tier = 'major' and x.prime_mover_groups < 2,
+                        x.equipment_rank, -x.involvement, x.also_needed_types, x.exercise_id)
+                  < row(not c.guided, c.group_tier = 'major' and c.prime_mover_groups < 2,
+                        c.equipment_rank, -c.involvement, c.also_needed_types, c.exercise_id))
 union all
 select c.gym_id, coalesce(c.exercise_id, c.equipment_type_id), 'rank used twice or candidates is wrong'
 from int_session_candidates c
 where (select count(*) from int_session_candidates x
        where x.gym_id = c.gym_id and x.kind = c.kind
          and x.muscle_group_id is not distinct from c.muscle_group_id
+         and x.cardio_family is not distinct from c.cardio_family
          and x.candidate_rank = c.candidate_rank) > 1
    or c.candidates <> (select count(*) from int_session_candidates x
                        where x.gym_id = c.gym_id and x.kind = c.kind
-                         and x.muscle_group_id is not distinct from c.muscle_group_id)
+                         and x.muscle_group_id is not distinct from c.muscle_group_id
+                         and x.cardio_family is not distinct from c.cardio_family)
 union all
 select c.gym_id, c.equipment_type_id, 'cardio type is not a cardio type at the gym'
 from cardio c
@@ -108,4 +159,40 @@ where exists (select 1 from dim_equipment_type q
 union all
 select c.gym_id, coalesce(c.exercise_id, c.equipment_type_id), 'kind is not strength or cardio'
 from int_session_candidates c
-where c.kind is null or c.kind not in ('strength', 'cardio');
+where c.kind is null or c.kind not in ('strength', 'cardio')
+union all
+select c.gym_id, c.exercise_id, 'front thigh row is not led by the quadriceps'
+from strength c
+where exists (select 1 from not_quad_led n where n.exercise_id = c.exercise_id)
+union all
+select c.gym_id, c.exercise_id, 'group tier or position is not the plan order'
+from strength c
+where not exists (select 1 from plan_order p
+                  where p.muscle_group_id = c.muscle_group_id and p.group_tier = c.group_tier
+                    and p.group_position = c.group_position)
+union all
+select c.gym_id, c.exercise_id, 'prime_mover_groups or guided is wrong'
+from strength c
+where c.prime_mover_groups is distinct from (
+          select count(distinct m.muscle_group_id) from fact_exercise_muscle f
+          join dim_muscle m on m.muscle_id = f.muscle_id
+          where f.exercise_id = c.exercise_id and f.role = 'prime mover')
+   or not exists (select 1 from dim_equipment_type q
+                  where q.equipment_type_id = c.equipment_type_id and q.guided = c.guided)
+union all
+select c.gym_id, c.exercise_id, 'rotation_pool is wrong'
+from strength c
+where c.rotation_pool is distinct from (
+          select case when count(*) filter (x.guided) >= 2 then count(*) filter (x.guided)
+                      else count(*) end
+          from strength x
+          where x.gym_id = c.gym_id and x.muscle_group_id = c.muscle_group_id)
+union all
+select c.gym_id, c.equipment_type_id, 'cardio family, its position or the family count is wrong'
+from cardio_family c
+where c.cardio_family is distinct from c.want_family
+   or c.family_position is distinct from (
+          select count(distinct x.family_order) from cardio_family x
+          where x.gym_id = c.gym_id and x.family_order <= c.family_order)
+   or c.families is distinct from (
+          select count(distinct x.family_order) from cardio_family x where x.gym_id = c.gym_id);
