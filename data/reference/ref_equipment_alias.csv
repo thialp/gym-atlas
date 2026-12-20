@@ -1,0 +1,432 @@
+alias,equipment_type_id,alias_kind,source_id
+seated leg press,eqt_leg_press_seated,common name,src_gym_atlas
+leg extension,eqt_leg_extension,common name,src_gym_atlas
+seated leg curl,eqt_leg_curl_seated,common name,src_gym_atlas
+lying leg curl,eqt_leg_curl_lying,common name,src_gym_atlas
+standing leg curl,eqt_leg_curl_standing,common name,src_gym_atlas
+hip abduction machine,eqt_hip_abduction,common name,src_gym_atlas
+hip adduction machine,eqt_hip_adduction,common name,src_gym_atlas
+hip adduction and abduction machine,eqt_hip_adduction_abduction_combo,common name,src_gym_atlas
+multi hip machine,eqt_multi_hip,common name,src_gym_atlas
+glute kickback machine,eqt_glute_kickback,common name,src_gym_atlas
+standing calf raise machine,eqt_calf_raise_standing,common name,src_gym_atlas
+chest press machine,eqt_chest_press,common name,src_gym_atlas
+incline chest press machine,eqt_chest_press_incline,common name,src_gym_atlas
+decline chest press machine,eqt_chest_press_decline,common name,src_gym_atlas
+pec fly and rear delt machine,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+shoulder press machine,eqt_shoulder_press,common name,src_gym_atlas
+lateral raise machine,eqt_lateral_raise,common name,src_gym_atlas
+seated row machine,eqt_row_seated,common name,src_gym_atlas
+pullover machine,eqt_pullover,common name,src_gym_atlas
+biceps curl machine,eqt_biceps_curl,common name,src_gym_atlas
+triceps extension machine,eqt_triceps_extension,common name,src_gym_atlas
+seated dip machine,eqt_dip_seated,common name,src_gym_atlas
+abdominal crunch machine,eqt_abdominal_crunch,common name,src_gym_atlas
+torso rotation machine,eqt_torso_rotation,common name,src_gym_atlas
+back extension machine,eqt_back_extension_seated,common name,src_gym_atlas
+45 degree leg press,eqt_leg_press_45_degree,common name,src_gym_atlas
+hack squat machine,eqt_squat_hack,common name,src_gym_atlas
+lever squat machine,eqt_squat_lever,common name,src_gym_atlas
+belt squat machine,eqt_squat_belt,common name,src_gym_atlas
+hip thrust machine,eqt_hip_thrust,common name,src_gym_atlas
+seated calf raise machine,eqt_calf_raise_seated,common name,src_gym_atlas
+t-bar row machine,eqt_row_t_bar,common name,src_gym_atlas
+smith machine,eqt_smith_machine,common name,src_gym_atlas
+lat pulldown,eqt_lat_pulldown,common name,src_gym_atlas
+seated cable row,eqt_row_seated_cable,common name,src_gym_atlas
+lat pulldown and low row station,eqt_lat_pulldown_low_row_combo,common name,src_gym_atlas
+cable crossover,eqt_cable_crossover,common name,src_gym_atlas
+dual adjustable pulley,eqt_dual_adjustable_pulley,common name,src_gym_atlas
+single cable column,eqt_single_cable_column,common name,src_gym_atlas
+treadmill,eqt_treadmill,common name,src_gym_atlas
+curved treadmill,eqt_treadmill_curved,common name,src_gym_atlas
+elliptical,eqt_elliptical,common name,src_gym_atlas
+rowing machine,eqt_rower,common name,src_gym_atlas
+ski erg,eqt_ski_erg,common name,src_gym_atlas
+stair climber,eqt_stair_climber,common name,src_gym_atlas
+vertical climber,eqt_vertical_climber,common name,src_gym_atlas
+upright bike,eqt_bike_upright,common name,src_gym_atlas
+recumbent bike,eqt_bike_recumbent,common name,src_gym_atlas
+indoor cycle,eqt_bike_indoor_cycle,common name,src_gym_atlas
+air bike,eqt_bike_air,common name,src_gym_atlas
+recumbent stepper,eqt_recumbent_stepper,common name,src_gym_atlas
+arm ergometer,eqt_arm_ergometer,common name,src_gym_atlas
+rope trainer,eqt_rope_trainer,common name,src_gym_atlas
+dumbbells,eqt_dumbbells,common name,src_gym_atlas
+adjustable bench,eqt_bench_adjustable,common name,src_gym_atlas
+flat bench,eqt_bench_flat,common name,src_gym_atlas
+decline bench,eqt_bench_decline,common name,src_gym_atlas
+upright utility bench,eqt_bench_utility,common name,src_gym_atlas
+preacher curl bench,eqt_preacher_curl_bench,common name,src_gym_atlas
+assisted pull-up and dip machine,eqt_pull_up_dip_assisted,common name,src_gym_atlas
+vertical knee raise station,eqt_knee_raise_station,common name,src_gym_atlas
+power tower,eqt_power_tower,common name,src_gym_atlas
+back extension bench,eqt_back_extension_bench,common name,src_gym_atlas
+glute ham developer,eqt_glute_ham_developer,common name,src_gym_atlas
+pull-up bar,eqt_pull_up_bar,common name,src_gym_atlas
+dip station,eqt_dip_station,common name,src_gym_atlas
+ABDUCTOR,eqt_hip_abduction,placard text,src_sample_gym_survey
+ARM EXTENSION,eqt_triceps_extension,placard text,src_sample_gym_survey
+HIGH PULL,eqt_lat_pulldown,placard text,src_sample_gym_survey
+LOW PULL,eqt_row_seated_cable,placard text,src_sample_gym_survey
+DELTS MACHINE,eqt_lateral_raise,placard text,src_sample_gym_survey
+LEG PRESS,eqt_leg_press_seated,placard text,src_sample_gym_survey
+OVERHEAD PRESS,eqt_shoulder_press,placard text,src_sample_gym_survey
+SHOULDER PRESS,eqt_shoulder_press,placard text,src_sample_gym_survey
+PEC FLY,eqt_pec_fly_rear_delt,placard text,src_sample_gym_survey
+PECTORAL FLY/REAR DELTOID,eqt_pec_fly_rear_delt,placard text,src_sample_gym_survey
+STANDING CALF,eqt_calf_raise_standing,placard text,src_sample_gym_survey
+UPPER BACK,eqt_row_seated,placard text,src_sample_gym_survey
+CHEST PRESS,eqt_chest_press,placard text,src_sample_gym_survey
+HAMMER STRENGTH CHEST PRESS,eqt_chest_press,placard text,src_sample_gym_survey
+HAMMER STRENGTH BELT SQUAT,eqt_squat_belt,placard text,src_sample_gym_survey
+BELT SQUAT,eqt_squat_belt,placard text,src_sample_gym_survey
+FREEMOTION CHEST,eqt_chest_press,placard text,src_sample_gym_survey
+FREEMOTION HAMSTRING,eqt_leg_curl_standing,placard text,src_sample_gym_survey
+FREEMOTION LAT,eqt_lat_pulldown,placard text,src_sample_gym_survey
+FREEMOTION SHOULDER,eqt_shoulder_press,placard text,src_sample_gym_survey
+FREEMOTION TRICEP,eqt_triceps_extension,placard text,src_sample_gym_survey
+Technogym Selection 900 Leg Press,eqt_leg_press_seated,brand line,src_manufacturer_catalogs
+Selection 900 Leg Press,eqt_leg_press_seated,brand line,src_manufacturer_catalogs
+Selection 900 Leg Extension,eqt_leg_extension,brand line,src_manufacturer_catalogs
+Selection 900 Leg Curl,eqt_leg_curl_seated,brand line,src_manufacturer_catalogs
+Selection 900 Prone Leg Curl,eqt_leg_curl_lying,brand line,src_manufacturer_catalogs
+Selection 900 Abductor,eqt_hip_abduction,brand line,src_manufacturer_catalogs
+Selection 900 Adductor,eqt_hip_adduction,brand line,src_manufacturer_catalogs
+Selection 900 Arm Extension,eqt_triceps_extension,brand line,src_manufacturer_catalogs
+Selection 900 Delts Machine,eqt_lateral_raise,brand line,src_manufacturer_catalogs
+Selection 900 Shoulder Press,eqt_shoulder_press,brand line,src_manufacturer_catalogs
+Selection 900 Upper Back,eqt_row_seated,brand line,src_manufacturer_catalogs
+Selection 900 Vertical Traction,eqt_lat_pulldown,brand line,src_manufacturer_catalogs
+Vertical Traction,eqt_lat_pulldown,brand line,src_manufacturer_catalogs
+Pure Strength Pulldown,eqt_lat_pulldown,brand line,src_manufacturer_catalogs
+Pure Strength Row,eqt_row_seated,brand line,src_manufacturer_catalogs
+Pure Strength Seated Calf,eqt_calf_raise_seated,brand line,src_manufacturer_catalogs
+Pure Strength Shoulder Press,eqt_shoulder_press,brand line,src_manufacturer_catalogs
+Pure Strength Adjustable Decline Ab Crunch,eqt_bench_decline,brand line,src_manufacturer_catalogs
+Kinesis High Pull,eqt_lat_pulldown,brand line,src_manufacturer_catalogs
+Kinesis Low Pull,eqt_row_seated_cable,brand line,src_manufacturer_catalogs
+Kinesis Overhead Press,eqt_shoulder_press,brand line,src_manufacturer_catalogs
+Kinesis Press,eqt_chest_press,brand line,src_manufacturer_catalogs
+Technogym Skillrow,eqt_rower,brand line,src_manufacturer_catalogs
+Skillrow,eqt_rower,brand line,src_manufacturer_catalogs
+Skillrun,eqt_treadmill,brand line,src_manufacturer_catalogs
+Skillmill,eqt_treadmill_curved,brand line,src_manufacturer_catalogs
+Hoist ROC-IT Pec Fly,eqt_pec_fly_rear_delt,brand line,src_manufacturer_catalogs
+Hoist ROC-IT Shoulder Press,eqt_shoulder_press,brand line,src_manufacturer_catalogs
+Hoist ROC-IT Abdominals,eqt_abdominal_crunch,brand line,src_manufacturer_catalogs
+Hammer Strength Select Pectoral Fly/Rear Deltoid,eqt_pec_fly_rear_delt,brand line,src_manufacturer_catalogs
+Hammer Strength Iso-Lateral Row,eqt_row_seated,brand line,src_manufacturer_catalogs
+Hammer Strength Iso-Lateral Chest Press,eqt_chest_press,brand line,src_manufacturer_catalogs
+Hammer Strength Iso-Lateral Incline Press,eqt_chest_press_incline,brand line,src_manufacturer_catalogs
+Hammer Strength Iso-Lateral Decline Press,eqt_chest_press_decline,brand line,src_manufacturer_catalogs
+Hammer Strength Iso-Lateral Front Lat Pulldown,eqt_lat_pulldown,brand line,src_manufacturer_catalogs
+Cybex Prestige VRS Standing Calf,eqt_calf_raise_standing,brand line,src_manufacturer_catalogs
+Cybex Arc Trainer,eqt_elliptical,brand line,src_manufacturer_catalogs
+Life Fitness Insignia Seated Leg Curl,eqt_leg_curl_seated,brand line,src_manufacturer_catalogs
+Life Fitness Signature Shoulder Press,eqt_shoulder_press,brand line,src_manufacturer_catalogs
+Life Fitness Cable Motion Adjustable Cable Crossover,eqt_cable_crossover,brand line,src_manufacturer_catalogs
+Freemotion Genesis Biceps,eqt_biceps_curl,brand line,src_manufacturer_catalogs
+Freemotion Genesis Lat,eqt_lat_pulldown,brand line,src_manufacturer_catalogs
+Freemotion Genesis Multi-Plane Chest,eqt_chest_press,brand line,src_manufacturer_catalogs
+Freemotion Genesis Multi-Plane Shoulder,eqt_shoulder_press,brand line,src_manufacturer_catalogs
+Freemotion Genesis Row,eqt_row_seated_cable,brand line,src_manufacturer_catalogs
+Freemotion Genesis Triceps,eqt_triceps_extension,brand line,src_manufacturer_catalogs
+Freemotion Genesis Total Glute/Hamstring,eqt_leg_curl_standing,brand line,src_manufacturer_catalogs
+Freemotion Genesis Cable Column,eqt_single_cable_column,brand line,src_manufacturer_catalogs
+Freemotion Dual Cable Cross,eqt_cable_crossover,brand line,src_manufacturer_catalogs
+Concept2 SkiErg,eqt_ski_erg,brand line,src_manufacturer_catalogs
+Concept2 RowErg,eqt_rower,brand line,src_manufacturer_catalogs
+Concept2 rower,eqt_rower,brand line,src_manufacturer_catalogs
+StairMaster StepMill,eqt_stair_climber,brand line,src_manufacturer_catalogs
+Jacobs Ladder,eqt_vertical_climber,brand line,src_manufacturer_catalogs
+VersaClimber,eqt_vertical_climber,brand line,src_manufacturer_catalogs
+Stages bike,eqt_bike_indoor_cycle,brand line,src_manufacturer_catalogs
+Stages SC3,eqt_bike_indoor_cycle,brand line,src_manufacturer_catalogs
+Assault AirBike,eqt_bike_air,brand line,src_manufacturer_catalogs
+Assault AirRunner,eqt_treadmill_curved,brand line,src_manufacturer_catalogs
+Woodway Curve,eqt_treadmill_curved,brand line,src_manufacturer_catalogs
+Rogue Echo Bike,eqt_bike_air,brand line,src_manufacturer_catalogs
+Precor AMT,eqt_elliptical,brand line,src_manufacturer_catalogs
+NuStep,eqt_recumbent_stepper,brand line,src_manufacturer_catalogs
+StairMaster Gravitron,eqt_pull_up_dip_assisted,brand line,src_manufacturer_catalogs
+Gravitron,eqt_pull_up_dip_assisted,brand line,src_manufacturer_catalogs
+Schwinn Airdyne,eqt_bike_air,brand line,src_manufacturer_catalogs
+Airdyne,eqt_bike_air,brand line,src_manufacturer_catalogs
+Marpo rope trainer,eqt_rope_trainer,brand line,src_manufacturer_catalogs
+horizontal leg press,eqt_leg_press_seated,common name,src_gym_atlas
+seated leg press machine,eqt_leg_press_seated,common name,src_gym_atlas
+leg press machine,eqt_leg_press_seated,common name,src_gym_atlas
+leg extension machine,eqt_leg_extension,common name,src_gym_atlas
+leg extensions,eqt_leg_extension,common name,src_gym_atlas
+quad extension,eqt_leg_extension,common name,src_gym_atlas
+knee extension machine,eqt_leg_extension,common name,src_gym_atlas
+seated leg curl machine,eqt_leg_curl_seated,common name,src_gym_atlas
+seated hamstring curl,eqt_leg_curl_seated,common name,src_gym_atlas
+prone leg curl,eqt_leg_curl_lying,common name,src_gym_atlas
+lying hamstring curl,eqt_leg_curl_lying,common name,src_gym_atlas
+lying leg curl machine,eqt_leg_curl_lying,common name,src_gym_atlas
+standing hamstring curl,eqt_leg_curl_standing,common name,src_gym_atlas
+standing leg curl machine,eqt_leg_curl_standing,common name,src_gym_atlas
+abductor machine,eqt_hip_abduction,common name,src_gym_atlas
+hip abductor,eqt_hip_abduction,common name,src_gym_atlas
+outer thigh machine,eqt_hip_abduction,common name,src_gym_atlas
+abduction machine,eqt_hip_abduction,common name,src_gym_atlas
+adductor machine,eqt_hip_adduction,common name,src_gym_atlas
+hip adductor,eqt_hip_adduction,common name,src_gym_atlas
+inner thigh machine,eqt_hip_adduction,common name,src_gym_atlas
+adduction machine,eqt_hip_adduction,common name,src_gym_atlas
+inner outer thigh machine,eqt_hip_adduction_abduction_combo,common name,src_gym_atlas
+adductor abductor machine,eqt_hip_adduction_abduction_combo,common name,src_gym_atlas
+abductor adductor machine,eqt_hip_adduction_abduction_combo,common name,src_gym_atlas
+hip adduction abduction machine,eqt_hip_adduction_abduction_combo,common name,src_gym_atlas
+hip abduction adduction machine,eqt_hip_adduction_abduction_combo,common name,src_gym_atlas
+multi hip,eqt_multi_hip,common name,src_gym_atlas
+4 way hip machine,eqt_multi_hip,common name,src_gym_atlas
+four way hip machine,eqt_multi_hip,common name,src_gym_atlas
+glute kickback,eqt_glute_kickback,common name,src_gym_atlas
+rear kick machine,eqt_glute_kickback,common name,src_gym_atlas
+glute press machine,eqt_glute_kickback,common name,src_gym_atlas
+standing calf raise,eqt_calf_raise_standing,common name,src_gym_atlas
+standing calf machine,eqt_calf_raise_standing,common name,src_gym_atlas
+seated chest press,eqt_chest_press,common name,src_gym_atlas
+machine chest press,eqt_chest_press,common name,src_gym_atlas
+chest press station,eqt_chest_press,common name,src_gym_atlas
+incline chest press,eqt_chest_press_incline,common name,src_gym_atlas
+incline press machine,eqt_chest_press_incline,common name,src_gym_atlas
+machine incline press,eqt_chest_press_incline,common name,src_gym_atlas
+decline chest press,eqt_chest_press_decline,common name,src_gym_atlas
+decline press machine,eqt_chest_press_decline,common name,src_gym_atlas
+pec deck,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+pec dec,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+butterfly,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+butterfly machine,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+pec fly machine,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+chest fly machine,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+chest fly,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+fly machine,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+reverse fly,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+rear delt machine,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+rear delt fly machine,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+reverse pec deck,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+reverse fly machine,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+pec fly rear delt,eqt_pec_fly_rear_delt,common name,src_gym_atlas
+seated shoulder press,eqt_shoulder_press,common name,src_gym_atlas
+machine shoulder press,eqt_shoulder_press,common name,src_gym_atlas
+overhead press machine,eqt_shoulder_press,common name,src_gym_atlas
+lateral raise,eqt_lateral_raise,common name,src_gym_atlas
+delt raise machine,eqt_lateral_raise,common name,src_gym_atlas
+side raise machine,eqt_lateral_raise,common name,src_gym_atlas
+deltoid machine,eqt_lateral_raise,common name,src_gym_atlas
+chest supported row,eqt_row_seated,common name,src_gym_atlas
+chest-supported row machine,eqt_row_seated,common name,src_gym_atlas
+machine row,eqt_row_seated,common name,src_gym_atlas
+iso lateral row,eqt_row_seated,common name,src_gym_atlas
+upper back machine,eqt_row_seated,common name,src_gym_atlas
+rear delt row machine,eqt_row_seated,common name,src_gym_atlas
+pullover,eqt_pullover,common name,src_gym_atlas
+machine pullover,eqt_pullover,common name,src_gym_atlas
+bicep curl machine,eqt_biceps_curl,common name,src_gym_atlas
+arm curl machine,eqt_biceps_curl,common name,src_gym_atlas
+arm curl,eqt_biceps_curl,common name,src_gym_atlas
+machine curl,eqt_biceps_curl,common name,src_gym_atlas
+preacher curl machine,eqt_biceps_curl,common name,src_gym_atlas
+biceps machine,eqt_biceps_curl,common name,src_gym_atlas
+tricep extension machine,eqt_triceps_extension,common name,src_gym_atlas
+arm extension machine,eqt_triceps_extension,common name,src_gym_atlas
+triceps machine,eqt_triceps_extension,common name,src_gym_atlas
+tricep machine,eqt_triceps_extension,common name,src_gym_atlas
+triceps press machine,eqt_triceps_extension,common name,src_gym_atlas
+seated dip,eqt_dip_seated,common name,src_gym_atlas
+triceps dip machine,eqt_dip_seated,common name,src_gym_atlas
+tricep dip machine,eqt_dip_seated,common name,src_gym_atlas
+seated triceps dip,eqt_dip_seated,common name,src_gym_atlas
+ab crunch machine,eqt_abdominal_crunch,common name,src_gym_atlas
+abdominal machine,eqt_abdominal_crunch,common name,src_gym_atlas
+abdominal crunch,eqt_abdominal_crunch,common name,src_gym_atlas
+crunch machine,eqt_abdominal_crunch,common name,src_gym_atlas
+abdominals machine,eqt_abdominal_crunch,common name,src_gym_atlas
+ab crunch,eqt_abdominal_crunch,common name,src_gym_atlas
+rotary torso,eqt_torso_rotation,common name,src_gym_atlas
+rotary torso machine,eqt_torso_rotation,common name,src_gym_atlas
+torso rotation,eqt_torso_rotation,common name,src_gym_atlas
+oblique twist machine,eqt_torso_rotation,common name,src_gym_atlas
+lower back machine,eqt_back_extension_seated,common name,src_gym_atlas
+seated back extension,eqt_back_extension_seated,common name,src_gym_atlas
+lumbar extension machine,eqt_back_extension_seated,common name,src_gym_atlas
+45 leg press,eqt_leg_press_45_degree,common name,src_gym_atlas
+incline leg press,eqt_leg_press_45_degree,common name,src_gym_atlas
+inclined leg press,eqt_leg_press_45_degree,common name,src_gym_atlas
+leg press sled,eqt_leg_press_45_degree,common name,src_gym_atlas
+sled leg press,eqt_leg_press_45_degree,common name,src_gym_atlas
+plate loaded leg press,eqt_leg_press_45_degree,common name,src_gym_atlas
+hack squat,eqt_squat_hack,common name,src_gym_atlas
+hack squat sled,eqt_squat_hack,common name,src_gym_atlas
+hack machine,eqt_squat_hack,common name,src_gym_atlas
+pendulum squat,eqt_squat_lever,common name,src_gym_atlas
+v squat,eqt_squat_lever,common name,src_gym_atlas
+v-squat machine,eqt_squat_lever,common name,src_gym_atlas
+lever squat,eqt_squat_lever,common name,src_gym_atlas
+power squat machine,eqt_squat_lever,common name,src_gym_atlas
+hip thrust,eqt_hip_thrust,common name,src_gym_atlas
+glute bridge machine,eqt_hip_thrust,common name,src_gym_atlas
+glute drive machine,eqt_hip_thrust,common name,src_gym_atlas
+seated calf raise,eqt_calf_raise_seated,common name,src_gym_atlas
+seated calf machine,eqt_calf_raise_seated,common name,src_gym_atlas
+seated calf,eqt_calf_raise_seated,common name,src_gym_atlas
+t bar row,eqt_row_t_bar,common name,src_gym_atlas
+chest supported t bar row,eqt_row_t_bar,common name,src_gym_atlas
+smith,eqt_smith_machine,common name,src_gym_atlas
+smith rack,eqt_smith_machine,common name,src_gym_atlas
+lat pull down,eqt_lat_pulldown,common name,src_gym_atlas
+lat pulldown machine,eqt_lat_pulldown,common name,src_gym_atlas
+pulldown,eqt_lat_pulldown,common name,src_gym_atlas
+pull down machine,eqt_lat_pulldown,common name,src_gym_atlas
+pulldown machine,eqt_lat_pulldown,common name,src_gym_atlas
+lat machine,eqt_lat_pulldown,common name,src_gym_atlas
+front pulldown,eqt_lat_pulldown,common name,src_gym_atlas
+low row,eqt_row_seated_cable,common name,src_gym_atlas
+cable row,eqt_row_seated_cable,common name,src_gym_atlas
+seated cable row machine,eqt_row_seated_cable,common name,src_gym_atlas
+low pulley row,eqt_row_seated_cable,common name,src_gym_atlas
+low row machine,eqt_row_seated_cable,common name,src_gym_atlas
+lat pulldown low row combo,eqt_lat_pulldown_low_row_combo,common name,src_gym_atlas
+pulldown row combo,eqt_lat_pulldown_low_row_combo,common name,src_gym_atlas
+lat row combo,eqt_lat_pulldown_low_row_combo,common name,src_gym_atlas
+lat pulldown seated row combo,eqt_lat_pulldown_low_row_combo,common name,src_gym_atlas
+cable cross,eqt_cable_crossover,common name,src_gym_atlas
+cable crossover machine,eqt_cable_crossover,common name,src_gym_atlas
+crossover,eqt_cable_crossover,common name,src_gym_atlas
+cable crossover station,eqt_cable_crossover,common name,src_gym_atlas
+cable cross over,eqt_cable_crossover,common name,src_gym_atlas
+cable fly,eqt_cable_crossover,common name,src_gym_atlas
+functional trainer,eqt_dual_adjustable_pulley,common name,src_gym_atlas
+dual pulley,eqt_dual_adjustable_pulley,common name,src_gym_atlas
+dual adjustable pulley machine,eqt_dual_adjustable_pulley,common name,src_gym_atlas
+dap,eqt_dual_adjustable_pulley,common name,src_gym_atlas
+functional training machine,eqt_dual_adjustable_pulley,common name,src_gym_atlas
+dual cable column,eqt_dual_adjustable_pulley,common name,src_gym_atlas
+single adjustable pulley,eqt_single_cable_column,common name,src_gym_atlas
+cable column,eqt_single_cable_column,common name,src_gym_atlas
+single pulley,eqt_single_cable_column,common name,src_gym_atlas
+adjustable cable column,eqt_single_cable_column,common name,src_gym_atlas
+single cable station,eqt_single_cable_column,common name,src_gym_atlas
+treadmills,eqt_treadmill,common name,src_gym_atlas
+running machine,eqt_treadmill,common name,src_gym_atlas
+motorized treadmill,eqt_treadmill,common name,src_gym_atlas
+manual treadmill,eqt_treadmill_curved,common name,src_gym_atlas
+self powered treadmill,eqt_treadmill_curved,common name,src_gym_atlas
+non motorized treadmill,eqt_treadmill_curved,common name,src_gym_atlas
+curve treadmill,eqt_treadmill_curved,common name,src_gym_atlas
+elliptical trainer,eqt_elliptical,common name,src_gym_atlas
+elliptical machine,eqt_elliptical,common name,src_gym_atlas
+cross trainer,eqt_elliptical,common name,src_gym_atlas
+crosstrainer,eqt_elliptical,common name,src_gym_atlas
+arc trainer,eqt_elliptical,common name,src_gym_atlas
+rower,eqt_rower,common name,src_gym_atlas
+erg,eqt_rower,common name,src_gym_atlas
+rowing erg,eqt_rower,common name,src_gym_atlas
+indoor rower,eqt_rower,common name,src_gym_atlas
+ergometer rower,eqt_rower,common name,src_gym_atlas
+skierg,eqt_ski_erg,common name,src_gym_atlas
+ski machine,eqt_ski_erg,common name,src_gym_atlas
+ski ergometer,eqt_ski_erg,common name,src_gym_atlas
+stairmaster,eqt_stair_climber,common name,src_gym_atlas
+stair master,eqt_stair_climber,common name,src_gym_atlas
+stepmill,eqt_stair_climber,common name,src_gym_atlas
+step mill,eqt_stair_climber,common name,src_gym_atlas
+stair machine,eqt_stair_climber,common name,src_gym_atlas
+stairs machine,eqt_stair_climber,common name,src_gym_atlas
+revolving stairs,eqt_stair_climber,common name,src_gym_atlas
+stair climber machine,eqt_stair_climber,common name,src_gym_atlas
+ladder climber,eqt_vertical_climber,common name,src_gym_atlas
+ladder machine,eqt_vertical_climber,common name,src_gym_atlas
+vertical climbing machine,eqt_vertical_climber,common name,src_gym_atlas
+upright exercise bike,eqt_bike_upright,common name,src_gym_atlas
+upright cycle,eqt_bike_upright,common name,src_gym_atlas
+upright stationary bike,eqt_bike_upright,common name,src_gym_atlas
+recumbent exercise bike,eqt_bike_recumbent,common name,src_gym_atlas
+recumbent cycle,eqt_bike_recumbent,common name,src_gym_atlas
+recumbent stationary bike,eqt_bike_recumbent,common name,src_gym_atlas
+spin bike,eqt_bike_indoor_cycle,common name,src_gym_atlas
+spinning bike,eqt_bike_indoor_cycle,common name,src_gym_atlas
+studio bike,eqt_bike_indoor_cycle,common name,src_gym_atlas
+indoor cycling bike,eqt_bike_indoor_cycle,common name,src_gym_atlas
+cycle studio bike,eqt_bike_indoor_cycle,common name,src_gym_atlas
+fan bike,eqt_bike_air,common name,src_gym_atlas
+assault bike,eqt_bike_air,common name,src_gym_atlas
+air resistance bike,eqt_bike_air,common name,src_gym_atlas
+seated stepper,eqt_recumbent_stepper,common name,src_gym_atlas
+seated total body trainer,eqt_recumbent_stepper,common name,src_gym_atlas
+recumbent cross trainer,eqt_recumbent_stepper,common name,src_gym_atlas
+upper body ergometer,eqt_arm_ergometer,common name,src_gym_atlas
+ube,eqt_arm_ergometer,common name,src_gym_atlas
+arm bike,eqt_arm_ergometer,common name,src_gym_atlas
+hand bike,eqt_arm_ergometer,common name,src_gym_atlas
+arm cycle,eqt_arm_ergometer,common name,src_gym_atlas
+endless rope,eqt_rope_trainer,common name,src_gym_atlas
+rope climber,eqt_rope_trainer,common name,src_gym_atlas
+rope pull machine,eqt_rope_trainer,common name,src_gym_atlas
+endless rope trainer,eqt_rope_trainer,common name,src_gym_atlas
+dumbbell,eqt_dumbbells,common name,src_gym_atlas
+dumbbell rack,eqt_dumbbells,common name,src_gym_atlas
+dumbbell set,eqt_dumbbells,common name,src_gym_atlas
+hex dumbbells,eqt_dumbbells,common name,src_gym_atlas
+free weights dumbbells,eqt_dumbbells,common name,src_gym_atlas
+dumbbell and kettlebell rack,eqt_dumbbells,common name,src_gym_atlas
+adjustable weight bench,eqt_bench_adjustable,common name,src_gym_atlas
+incline bench,eqt_bench_adjustable,common name,src_gym_atlas
+flat incline bench,eqt_bench_adjustable,common name,src_gym_atlas
+fid bench,eqt_bench_adjustable,common name,src_gym_atlas
+adjustable incline bench,eqt_bench_adjustable,common name,src_gym_atlas
+flat weight bench,eqt_bench_flat,common name,src_gym_atlas
+flat utility bench,eqt_bench_flat,common name,src_gym_atlas
+flat dumbbell bench,eqt_bench_flat,common name,src_gym_atlas
+decline ab bench,eqt_bench_decline,common name,src_gym_atlas
+ab bench,eqt_bench_decline,common name,src_gym_atlas
+sit up bench,eqt_bench_decline,common name,src_gym_atlas
+decline sit up bench,eqt_bench_decline,common name,src_gym_atlas
+decline crunch bench,eqt_bench_decline,common name,src_gym_atlas
+utility bench,eqt_bench_utility,common name,src_gym_atlas
+upright bench,eqt_bench_utility,common name,src_gym_atlas
+seated utility bench,eqt_bench_utility,common name,src_gym_atlas
+shoulder press bench,eqt_bench_utility,common name,src_gym_atlas
+military bench,eqt_bench_utility,common name,src_gym_atlas
+preacher bench,eqt_preacher_curl_bench,common name,src_gym_atlas
+preacher curl,eqt_preacher_curl_bench,common name,src_gym_atlas
+scott bench,eqt_preacher_curl_bench,common name,src_gym_atlas
+preacher curl station,eqt_preacher_curl_bench,common name,src_gym_atlas
+assisted pull up machine,eqt_pull_up_dip_assisted,common name,src_gym_atlas
+assisted chin dip,eqt_pull_up_dip_assisted,common name,src_gym_atlas
+assisted chin and dip,eqt_pull_up_dip_assisted,common name,src_gym_atlas
+assisted dip machine,eqt_pull_up_dip_assisted,common name,src_gym_atlas
+assisted pull up,eqt_pull_up_dip_assisted,common name,src_gym_atlas
+chin dip assist,eqt_pull_up_dip_assisted,common name,src_gym_atlas
+assisted chin up machine,eqt_pull_up_dip_assisted,common name,src_gym_atlas
+captain's chair,eqt_knee_raise_station,common name,src_gym_atlas
+captains chair,eqt_knee_raise_station,common name,src_gym_atlas
+knee raise station,eqt_knee_raise_station,common name,src_gym_atlas
+vertical knee raise,eqt_knee_raise_station,common name,src_gym_atlas
+knee raise,eqt_knee_raise_station,common name,src_gym_atlas
+vkr,eqt_knee_raise_station,common name,src_gym_atlas
+leg raise station,eqt_knee_raise_station,common name,src_gym_atlas
+pull up dip station,eqt_power_tower,common name,src_gym_atlas
+pull up and dip tower,eqt_power_tower,common name,src_gym_atlas
+knee raise dip pull up station,eqt_power_tower,common name,src_gym_atlas
+hyperextension bench,eqt_back_extension_bench,common name,src_gym_atlas
+hyperextension,eqt_back_extension_bench,common name,src_gym_atlas
+45 degree back extension,eqt_back_extension_bench,common name,src_gym_atlas
+45 degree hyperextension,eqt_back_extension_bench,common name,src_gym_atlas
+back hyper bench,eqt_back_extension_bench,common name,src_gym_atlas
+hyper bench,eqt_back_extension_bench,common name,src_gym_atlas
+ghd,eqt_glute_ham_developer,common name,src_gym_atlas
+glute ham bench,eqt_glute_ham_developer,common name,src_gym_atlas
+glute ham raise bench,eqt_glute_ham_developer,common name,src_gym_atlas
+ghr bench,eqt_glute_ham_developer,common name,src_gym_atlas
+pull up station,eqt_pull_up_bar,common name,src_gym_atlas
+chin up bar,eqt_pull_up_bar,common name,src_gym_atlas
+pullup bar,eqt_pull_up_bar,common name,src_gym_atlas
+dip bars,eqt_dip_station,common name,src_gym_atlas
+parallel bars,eqt_dip_station,common name,src_gym_atlas
+dip stand,eqt_dip_station,common name,src_gym_atlas
+parallel dip bars,eqt_dip_station,common name,src_gym_atlas

@@ -1,0 +1,48 @@
+name,reason,source_id
+multi station,could mean more than one equipment type,src_gym_atlas
+multi gym,could mean more than one equipment type,src_gym_atlas
+roman chair,could mean more than one equipment type,src_gym_atlas
+press,could mean more than one equipment type,src_gym_atlas
+core,could mean more than one equipment type,src_gym_atlas
+squat,could mean more than one equipment type,src_gym_atlas
+squat machine,could mean more than one equipment type,src_gym_atlas
+row,could mean more than one equipment type,src_gym_atlas
+row machine,could mean more than one equipment type,src_gym_atlas
+seated row,could mean more than one equipment type,src_gym_atlas
+lever row,could mean more than one equipment type,src_gym_atlas
+bike,could mean more than one equipment type,src_gym_atlas
+exercise bike,could mean more than one equipment type,src_gym_atlas
+stationary bike,could mean more than one equipment type,src_gym_atlas
+stepper,could mean more than one equipment type,src_gym_atlas
+stair stepper,could mean more than one equipment type,src_gym_atlas
+calf raise,could mean more than one equipment type,src_gym_atlas
+calf raise machine,could mean more than one equipment type,src_gym_atlas
+calf machine,could mean more than one equipment type,src_gym_atlas
+leg curl,could mean more than one equipment type,src_gym_atlas
+leg curl machine,could mean more than one equipment type,src_gym_atlas
+incline press,could mean more than one equipment type,src_gym_atlas
+climbing machine,could mean more than one equipment type,src_gym_atlas
+total body trainer,could mean more than one equipment type,src_gym_atlas
+back extension,could mean more than one equipment type,src_gym_atlas
+dip machine,could mean more than one equipment type,src_gym_atlas
+ab machine,could mean more than one equipment type,src_gym_atlas
+glute machine,could mean more than one equipment type,src_gym_atlas
+chest machine,could mean more than one equipment type,src_gym_atlas
+shoulder machine,could mean more than one equipment type,src_gym_atlas
+leg machine,could mean more than one equipment type,src_gym_atlas
+hip machine,could mean more than one equipment type,src_gym_atlas
+thigh machine,could mean more than one equipment type,src_gym_atlas
+cable machine,could mean more than one equipment type,src_gym_atlas
+cable tower,could mean more than one equipment type,src_gym_atlas
+cable,too generic to name any one equipment type,src_gym_atlas
+machine,too generic to name any one equipment type,src_gym_atlas
+pulley,too generic to name any one equipment type,src_gym_atlas
+bench,too generic to name any one equipment type,src_gym_atlas
+rack,too generic to name any one equipment type,src_gym_atlas
+kinesis core,brand station with no single fitting type,src_gym_atlas
+freemotion squat,brand station with no single fitting type,src_gym_atlas
+genesis squat,brand station with no single fitting type,src_gym_atlas
+genesis step,brand station with no single fitting type,src_gym_atlas
+kinesis step squat,brand station with no single fitting type,src_gym_atlas
+pure strength leg press,brand line sold as more than one leg press type,src_gym_atlas
+octane,brand name that makes several machine types,src_gym_atlas

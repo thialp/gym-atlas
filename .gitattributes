@@ -1,0 +1,4 @@
+# CSVs are compared byte for byte by the tests: the data/ and marts/ CSVs have
+# CRLF rows (Python's csv module, as the build and tools/make_*.py write them),
+# the test fixtures have LF rows. Git must never convert their line endings.
+*.csv -text

@@ -1,0 +1,37 @@
+gym_id,raw_name,quantity
+gym_sample_a,abdominal crunch machine,1
+gym_sample_a,belt squat machine,1
+gym_sample_a,cable crossover,1
+gym_sample_a,chest press machine,1
+gym_sample_a,decline bench,2
+gym_sample_a,dumbbells,1
+gym_sample_a,hip abduction machine,1
+gym_sample_a,lat pulldown,5
+gym_sample_a,lateral raise machine,1
+gym_sample_a,lever squat machine,1
+gym_sample_a,pec fly and rear delt machine,2
+gym_sample_a,preacher curl bench,1
+gym_sample_a,seated cable row,1
+gym_sample_a,seated calf raise machine,1
+gym_sample_a,seated leg curl,1
+gym_sample_a,seated leg press,3
+gym_sample_a,seated row machine,1
+gym_sample_a,shoulder press machine,6
+gym_sample_a,ski erg,1
+gym_sample_a,smith machine,1
+gym_sample_a,standing calf raise machine,1
+gym_sample_a,standing leg curl,1
+gym_sample_a,triceps extension machine,2
+gym_sample_a,vertical climber,1
+gym_sample_b,abdominal crunch machine,1
+gym_sample_b,cable crossover,1
+gym_sample_b,chest press machine,1
+gym_sample_b,dual adjustable pulley,1
+gym_sample_b,hip thrust machine,1
+gym_sample_b,leg extension,1
+gym_sample_b,preacher curl bench,1
+gym_sample_b,recumbent stepper,1
+gym_sample_b,rope trainer,1
+gym_sample_b,seated leg curl,1
+gym_sample_b,seated leg press,1
+gym_sample_b,smith machine,1

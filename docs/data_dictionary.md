@@ -1,0 +1,203 @@
+# Gym Atlas data dictionary
+
+Written by tools/make_data_dictionary.py from the built database (`python -m gym_atlas.build`); do not edit by hand. Column names, order, types and row counts come from DuckDB's information_schema and the tables themselves. Empty means NULL.
+
+Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
+
+## ref_source
+
+Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 12.
+
+Grain: One row per source of data, facts or study.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| source_id | VARCHAR | Source key | unique; starts with src_ |
+| title | VARCHAR | Title of the source |  |
+| publisher | VARCHAR | Who publishes it |  |
+| url | VARCHAR | Where to read it | required except for src_manufacturer_catalogs, src_sample_gym_survey, src_gym_atlas |
+| license | VARCHAR | License or terms, as the source states them | never empty |
+| accessed_on | DATE | Day the source and its terms were read | required except for the same three sources as url |
+| use | VARCHAR | How Gym Atlas uses it | copied, facts cited, studied only (studied-only sources supply no rows) |
+
+## dim_muscle_group
+
+Layer: staging (sql/02_staging/dim_muscle.sql). Rows in this build: 13.
+
+Grain: One row per gym-facing muscle group.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| muscle_group_id | VARCHAR | Muscle group key | unique; starts with grp_ |
+| name | VARCHAR | Plain name of the group (chest, back thigh) |  |
+| region | VARCHAR | Body region | upper body, lower body, core |
+| display_order | INTEGER | Order in lists and legends | integer |
+| color | VARCHAR | Display color for the hex body map | empty until the palette is chosen |
+
+## dim_muscle
+
+Layer: staging (sql/02_staging/dim_muscle.sql). Rows in this build: 47.
+
+Grain: One row per muscle or named part of a muscle (a head, a fiber group).
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| muscle_id | VARCHAR | Muscle key | unique; starts with mus_ |
+| name | VARCHAR | Anatomical name |  |
+| common_name | VARCHAR | Name used in gyms (pecs, lats) |  |
+| muscle_group_id | VARCHAR | Group the muscle belongs to | a dim_muscle_group.muscle_group_id |
+| part_of_muscle_id | VARCHAR | Parent muscle when the row is a named part | a dim_muscle.muscle_id, or empty for a whole muscle |
+| layer | VARCHAR | Drawing layer | surface, deep |
+| shown_as_muscle_id | VARCHAR | For a deep muscle, the surface muscle it is drawn under | empty for surface rows; a surface dim_muscle.muscle_id for deep rows |
+| view | VARCHAR | Body view the muscle is seen from | front, back, both |
+| uberon_id | VARCHAR | Uberon anatomy ontology id (see docs/sources/uberon_matches.md) | UBERON:nnnnnnn, or empty when Uberon has no class |
+| origin | VARCHAR | Where the muscle starts, in our words from Gray's Anatomy 1918 |  |
+| insertion | VARCHAR | Where the muscle attaches at its moving end, in our words from Gray's Anatomy 1918 |  |
+| action | VARCHAR | What the muscle does, in our words from Gray's Anatomy 1918 |  |
+| source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
+
+## dim_equipment_type
+
+Layer: staging (sql/02_staging/dim_equipment_type.sql). Rows in this build: 66.
+
+Grain: One row per generic, functional equipment type (not a brand model).
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| equipment_type_id | VARCHAR | Equipment type key, built as eqt_<movement or machine>_<form>: the movement or machine first (leg_press, row, bike, bench), then the form that tells siblings apart (seated, incline, cable, 45_degree), only when siblings exist (eqt_leg_press_seated, eqt_chest_press, eqt_chest_press_incline) | unique; starts with eqt_; lowercase words joined by single underscores; never contains the word machine except in eqt_smith_machine, where it is part of the name |
+| name | VARCHAR | Plain name of the type; sample gyms list equipment by this name |  |
+| category | VARCHAR | Form the type most often takes in gyms | selectorized, plate-loaded, cable, cardio, free weight, bench or rack, bodyweight station |
+| guided | BOOLEAN | True when the machine sets the path of the movement (pads, lever arms, pulleys, pedals, a belt) | true, false |
+| description | VARCHAR | One sentence on what the machine is, in our words |  |
+| source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
+
+## ref_equipment_alias
+
+Layer: staging (sql/02_staging/ref_equipment_alias.sql). Rows in this build: 431.
+
+Grain: One row per name that people or placards use for an equipment type.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| alias | VARCHAR | The name as written |  |
+| alias_normalized | VARCHAR | normalize_name(alias), computed in the build; matching joins on it | points to exactly one equipment type; never a ref_equipment_ambiguous name |
+| equipment_type_id | VARCHAR | Type the name means | a dim_equipment_type.equipment_type_id |
+| alias_kind | VARCHAR | Kind of name | common name, brand line, placard text, function |
+| source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
+
+## ref_equipment_ambiguous
+
+Layer: staging (sql/02_staging/ref_equipment_ambiguous.sql). Rows in this build: 47.
+
+Grain: One row per name that could mean more than one equipment type, or none.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| name | VARCHAR | The name as written |  |
+| name_normalized | VARCHAR | normalize_name(name), computed in the build | never empty; never equal to an alias_normalized |
+| reason | VARCHAR | Why the name is not matched to one type |  |
+| source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
+
+## ref_match_contrast
+
+Layer: staging (sql/02_staging/ref_match_contrast.sql). Rows in this build: 32.
+
+Grain: One row per pair of words whose swap changes the machine (abductor and adductor).
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| token_a | VARCHAR | First word | one lowercase word, letters and digits only |
+| token_b | VARCHAR | Second word | one lowercase word, letters and digits only; differs from token_a; each pair entered once |
+| source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
+
+## raw_free_exercise_db
+
+Layer: raw (sql/01_raw/free_exercise_db.sql). Rows in this build: 897.
+
+Grain: One row per exercise in free-exercise-db dist/exercises.json, as loaded from the pinned commit.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| id | VARCHAR | free-exercise-db's own exercise id | unique |
+| name | VARCHAR | Exercise name |  |
+| force | VARCHAR | Force type | free-exercise-db values |
+| level | VARCHAR | Difficulty level | free-exercise-db values |
+| mechanic | VARCHAR | Compound or isolation | free-exercise-db values |
+| equipment | VARCHAR | Equipment tag | free-exercise-db values |
+| primaryMuscles | VARCHAR[] | Primary muscle tags | list of free-exercise-db muscle names |
+| secondaryMuscles | VARCHAR[] | Secondary muscle tags | list of free-exercise-db muscle names |
+| instructions | VARCHAR[] | Instruction steps (loaded, not carried to staging) |  |
+| category | VARCHAR | Exercise category | free-exercise-db values |
+| images | VARCHAR[] | Image paths in the upstream repo (the images are never downloaded) |  |
+
+## stg_free_exercise_db
+
+Layer: staging (sql/02_staging/stg_free_exercise_db.sql). Rows in this build: 897.
+
+Grain: One row per free-exercise-db exercise; instructions and images are not carried.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| fedb_id | VARCHAR | free-exercise-db's own exercise id | unique |
+| name | VARCHAR | Exercise name |  |
+| category | VARCHAR | Exercise category | cardio, olympic weightlifting, plyometrics, powerlifting, strength, stretching, strongman |
+| equipment | VARCHAR | Equipment tag | bands, barbell, body only, cable, dumbbell, e-z curl bar, exercise ball, foam roll, kettlebells, machine, medicine ball, other |
+| force | VARCHAR | Force type | pull, push, static |
+| mechanic | VARCHAR | Compound or isolation | compound, isolation |
+| level | VARCHAR | Difficulty level | beginner, intermediate, expert |
+| primary_muscles | VARCHAR[] | Primary muscle tags | list of free-exercise-db muscle names; empty list when none |
+| secondary_muscles | VARCHAR[] | Secondary muscle tags | list of free-exercise-db muscle names; empty list when none |
+| source_id | VARCHAR | Source of the row | src_free_exercise_db |
+
+## input_gym
+
+Layer: staging (sql/02_staging/input_gym.sql). Rows in this build: 2.
+
+Grain: One row per sample gym.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| gym_id | VARCHAR | Gym key | unique; starts with gym_ |
+| name | VARCHAR | Public name of the sample gym | Sample club A, Sample club B, a large US club chain |
+| kind | VARCHAR | Kind of gym | sample real, test fixture |
+
+## input_gym_equipment
+
+Layer: staging (sql/02_staging/input_gym.sql). Rows in this build: 36.
+
+Grain: One row per sample gym and equipment name.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| gym_id | VARCHAR | Gym the equipment is in | an input_gym.gym_id |
+| raw_name | VARCHAR | Equipment name as the gym lists it | for sample real gyms, exactly a dim_equipment_type.name; (gym_id, raw_name) unique |
+| quantity | INTEGER | Number of units | integer |
+
+## int_gym_equipment_match
+
+Layer: intermediate (sql/03_intermediate/int_gym_equipment_match.sql). Rows in this build: 36.
+
+Grain: One row per distinct gym and raw_name in input_gym_equipment; no name is dropped.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| gym_id | VARCHAR | Gym key | an input_gym.gym_id |
+| raw_name | VARCHAR | Equipment name as the gym lists it |  |
+| raw_name_normalized | VARCHAR | normalize_name(raw_name) |  |
+| equipment_type_id | VARCHAR | Matched type | a dim_equipment_type.equipment_type_id, or empty when unmatched |
+| match_method | VARCHAR | How the name was matched | exact alias, fuzzy, unmatched |
+| match_score | DOUBLE | 1.0 for an exact alias; Jaro-Winkler similarity for fuzzy; best similarity left for unmatched | 0 to 1, or empty when no candidate was scored |
+
+## mart_match_report
+
+Layer: mart (sql/04_marts/mart_match_report.sql). Rows in this build: 2.
+
+Grain: One row per gym and match method; exported to marts/mart_match_report.csv.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| gym_id | VARCHAR | Gym key | an input_gym.gym_id |
+| match_method | VARCHAR | How the names were matched | exact alias, fuzzy, unmatched |
+| rows | BIGINT | Distinct equipment names with this method | integer |
+| quantity | BIGINT | Units behind those names | integer |
+| share_of_rows | DOUBLE | Share of the gym's names with this method | 0 to 1; sums to 1 per gym |

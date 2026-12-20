@@ -1,0 +1,13 @@
+source_id,title,publisher,url,license,accessed_on,use
+src_free_exercise_db,free-exercise-db: open public domain exercise dataset,yuhonas (GitHub),https://github.com/yuhonas/free-exercise-db,Unlicense,2026-12-19,copied
+src_grays_anatomy_1918,"Anatomy of the Human Body (Gray's Anatomy, 20th edition, 1918)",Lea & Febiger; scan at Internet Archive,https://archive.org/details/anatomyofhumanbo1918gray,Public domain in the US,2026-12-19,facts cited
+src_uberon,Uberon multi-species anatomy ontology,Uberon project (obophenotype),https://uberon.github.io/,CC BY 3.0 (LICENSE file in github.com/obophenotype/uberon),2026-12-19,facts cited
+src_compendium_2024,2024 Compendium of Physical Activities,"Compendium of Physical Activities (Journal of Sport and Health Science, 2024)",https://pacompendium.com/,Free to use; MET values must not be changed; cite the Compendium website or publication,2026-12-19,facts cited
+src_acsm_2026,ACSM 2026 position stand on resistance training prescription for healthy adults,American College of Sports Medicine (Medicine & Science in Sports & Exercise),https://acsm.org/resistance-training-guideline/,"(c) ACSM, all rights reserved; facts cited only",2026-12-19,facts cited
+src_manufacturer_catalogs,Manufacturer product catalogs,"Equipment manufacturers (Technogym, Life Fitness, Hammer Strength, Hoist, Matrix, Precor, Cybex, Nautilus, Freemotion and others)",,Manufacturer copyright; product names used as facts only,,facts cited
+src_sample_gym_survey,Sample gym equipment survey,Gym Atlas,,CC BY 4.0,,copied
+src_gym_atlas,Gym Atlas authored rows,Gym Atlas,,CC BY 4.0,,copied
+src_wger,wger workout manager,wger project,https://wger.de,Code AGPL-3.0-or-later; exercise data Creative Commons per entry (README at github.com/wger-project/wger),2026-12-19,studied only
+src_exrx,ExRx.net exercise and muscle directory,ExRx.net,https://exrx.net/Notes/Legal,All rights reserved; no modification or republishing without written permission,2026-12-19,studied only
+src_exercisedb,ExerciseDB API,ExerciseDB,https://exercisedb.notion.site/ExerciseDB-API-Terms-of-Use-226983b728ca8090bf7be79564e4b356,Proprietary API terms of use (terms page did not render); API code AGPL-3.0 (github.com/exercisedb/exercisedb-api),2026-12-19,studied only
+src_musclewiki,MuscleWiki API,MuscleWiki,https://musclewiki.com/api-terms,"All rights reserved; limited revocable API license, no redistribution (api.musclewiki.com/api-terms)",2026-12-19,studied only
