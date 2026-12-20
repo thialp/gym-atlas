@@ -25,7 +25,7 @@ It states facts and does not coach. There are no tips, no motivation lines and n
 - 49 cardio MET values from the 2024 Compendium of Physical Activities (ref_cardio_met) for 10 of the 15 cardio machine types, by speed, watts or effort, with each value exactly as published. The other 5 (recumbent bike, recumbent stepper, vertical climber, rope trainer, pedal stepper) have no Compendium row that names them.
 - 897 catalog exercises from free-exercise-db, as published.
 - 2 sample gyms, with their equipment types and counts.
-- A hex body map (dim_body_hex) in 4 views of 6950 hexes each, with 25 drawn muscles in front, 24 in back, 33 in deep_front and 32 in deep_back. mart_library_exercise_region has 2306 rows, one per exercise, view and drawn region it lights.
+- A hex body map (dim_body_hex) in 4 views of 7152 hexes each, with 27 drawn muscles in front, 24 in back, 35 in deep_front and 32 in deep_back. mart_library_exercise_region has 2392 rows, one per exercise, view and drawn region it lights.
 - Three library marts for Tableau and the coming artifact, plus the body table: marts/mart_library_exercise_muscle.csv, marts/mart_library_coverage.csv, marts/mart_library_exercise_region.csv and data/reference/dim_body_hex.csv.
 
 ## How the exercise-to-muscle levels are derived

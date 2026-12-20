@@ -37,7 +37,7 @@ def test_dim_body_hex_is_staged_with_typed_columns(con):
                        "where table_name = 'dim_body_hex' order by ordinal_position").fetchall()
     assert cols == HEX_COLUMNS
     assert con.execute("select view, count(*) from dim_body_hex group by 1 order by 1").fetchall() == [
-        (v, 6950) for v in VIEWS]
+        (v, 7152) for v in VIEWS]
 
 
 def test_depth_is_a_share_of_the_way_to_the_middle_of_each_owner(con):

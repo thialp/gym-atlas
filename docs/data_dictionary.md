@@ -58,7 +58,7 @@ Grain: One row per muscle or named part of a muscle (a head, a fiber group).
 
 ## dim_body_hex
 
-Layer: staging (sql/02_staging/dim_body_hex.sql). Rows in this build: 27800.
+Layer: staging (sql/02_staging/dim_body_hex.sql). Rows in this build: 28608.
 
 Grain: One row per hex of the hex body map in one view. Written by tools/make_body_hex.py from our own outlines in data/reference/sources/body_outlines.json (Gray's Anatomy 1918 as the reference). One grid of offset rows with pointy-top hexes, the same for all four views; odd rows are shifted half a hex to the right, so a hex sits at x = col + 0.5 * (row % 2), y = -row * 0.866.
 
@@ -338,7 +338,7 @@ Grain: One row per distinct gym and raw_name in input_gym_equipment; no name is 
 
 ## int_muscle_region
 
-Layer: intermediate (sql/03_intermediate/int_muscle_region.sql). Rows in this build: 154.
+Layer: intermediate (sql/03_intermediate/int_muscle_region.sql). Rows in this build: 158.
 
 Grain: One row per muscle, body map view and drawn region the muscle lights in that view. A drawn region is a leaf muscle (one with no parts) with hexes in dim_body_hex in that view; a parent is never drawn. front and back draw the surface leaves of that side; deep_front and deep_back draw the deep leaves of that side and the surface leaves of the matching surface view that no deep muscle covers, so the body still reads. A muscle with view both is in all four views. Every muscle in dim_muscle lights at least one region in front or back, and every fact_exercise_muscle row lights a region in each view of its side.
 
@@ -414,7 +414,7 @@ Grain: One row per subject and measure: every equipment type, every muscle (surf
 
 ## mart_library_exercise_region
 
-Layer: mart (sql/04_marts/mart_library_exercise_region.sql). Rows in this build: 2306.
+Layer: mart (sql/04_marts/mart_library_exercise_region.sql). Rows in this build: 2392.
 
 Grain: One row per exercise, body map view and drawn region it lights: fact_exercise_muscle joined to int_muscle_region; exported to marts/mart_library_exercise_region.csv. The hex body map is lit from it. Fact rows that land on one region (a deep muscle shown as the surface muscle over it, a parent and a part) give one row.
 
