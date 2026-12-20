@@ -18,6 +18,7 @@ What is in it today:
 - 1757 aliases: the common names, brand lines and placard text that gyms use for those types. Most brand lines are written without model numbers ("Selection Leg Press", "Insignia Chest Press", "Life Fitness Leg Press"), so a beginner can type what the placard says.
 - 469 manufacturer products from the current catalogs of 14 manufacturers (product and line names only), each mapped to its equipment type.
 - 185 exercises in the library's scope: 47 on guided machines, 61 on cable stations, 50 with dumbbells on a bench, 11 on bodyweight stations or lying or seated on a bench, and 16 on cardio machines. Each names the equipment type it is done on, any other type that does the same exercise, and any second item it needs (the bench for dumbbell work). An adjustable bench stands in for a flat bench or an upright utility bench (ref_equipment_substitute); a utility bench, a seat with a fixed back, does not replace a flat bench. 158 come from free-exercise-db and 27 from manufacturer product names; 96 more free-exercise-db entries were judged and left out, each with the reason, and 49 variants (a grip, attachment or one-arm version) point to the exercise they belong to (ref_exercise_variant).
+- 49 cardio MET values from the 2024 Compendium of Physical Activities for 10 of the 15 cardio machine types, by speed, watts or effort, with each value exactly as published. The other 5 (recumbent bike, recumbent stepper, vertical climber, rope trainer, pedal stepper) have no Compendium row that names them.
 - 897 catalog exercises from free-exercise-db, as published.
 - 2 sample gyms, with their equipment types and counts.
 
@@ -45,7 +46,7 @@ The library is a small data warehouse in DuckDB. Hand-authored CSVs and one pinn
 
 Every table and column is described in [docs/data_dictionary.md](docs/data_dictionary.md).
 
-ref_source.csv is edited by hand. The muscle, equipment and exercise CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py, make_exercises.py), and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output.
+ref_source.csv is edited by hand. The muscle, equipment, exercise and cardio MET CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py, make_exercises.py, make_cardio_met.py), and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output.
 
 ### How to build
 

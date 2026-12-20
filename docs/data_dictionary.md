@@ -2,7 +2,7 @@
 
 Written by tools/make_data_dictionary.py from the built database (`python -m gym_atlas.build`); do not edit by hand. Column names, order, types and row counts come from DuckDB's information_schema and the tables themselves. Empty means NULL.
 
-Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_equipment_substitute](#ref_equipment_substitute), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
+Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_cardio_met](#ref_cardio_met), [ref_equipment_substitute](#ref_equipment_substitute), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
 
 ## ref_source
 
@@ -211,6 +211,21 @@ Grain: One row per in-scope exercise and muscle it works. Written by tools/make_
 | involvement | INTEGER | How hard the muscle works: 1 low, 2 moderate, 3 high. From EMG, by the share of the muscle's maximal voluntary contraction: 60% or more is 3, 30 to 59% is 2, under 30% is 1. A source that only ranks muscles gives its top-ranked prime mover 3 and the others their rank. A study that shows a muscle active without a usable magnitude gives the anatomy numbers. Floors and caps: a study's top-ranked prime mover is at least 2 even at a light test load; a lab measurement of the joint movement (not a loaded gym exercise) gives at most 2; a study of the unassisted exercise used for an assisted machine is lowered one level; a stabilizer is at most 2 | 1, 2, 3; anatomy derivation rows: prime mover at most 2, synergist and stabilizer 1, and never above the highest emg row of the same exercise |
 | evidence | VARCHAR | What kind of source set the row: a systematic review of EMG studies, a single EMG study (of the exercise, or of the same movement on equivalent equipment), or the muscle's anatomy in bridge_movement_muscle and dim_muscle | emg review, emg study, anatomy derivation, catalog (no catalog rows in this release) |
 | source_id | VARCHAR | Source of the row: the study for emg rows (each has a DOI or PubMed Central URL in ref_source); for anatomy derivation rows the source of the muscle's bridge row or muscle row | a ref_source.source_id |
+
+## ref_cardio_met
+
+Layer: staging (sql/02_staging/ref_cardio_met.sql). Rows in this build: 49.
+
+Grain: One row per cardio equipment type and 2024 Compendium of Physical Activities code; a type has several rows for different speeds, watts or effort levels. A row is kept only when the Compendium names the machine or the activity done on it; rows that do not (running by speed, stationary bicycling given to a recumbent bike) are not attached. Cardio types with no such row are listed in tools/make_cardio_met.py (NO_ENTRY). Written by tools/make_cardio_met.py.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| equipment_type_id | VARCHAR | Cardio machine | a dim_equipment_type.equipment_type_id with category cardio |
+| compendium_code | VARCHAR | Compendium activity code | 5 digits, kept as text for the leading zero; (equipment_type_id, compendium_code) unique |
+| activity_description | VARCHAR | The activity, its speed, watts or effort, in our own words |  |
+| met | DECIMAL(4,1) | MET value exactly as the Compendium publishes it (never changed, rounded or combined) | above 0, one decimal |
+| exercise_id | VARCHAR | Cardio exercise the row is, when one plainly is | a cardio dim_exercise.exercise_id whose primary equipment type is equipment_type_id, or empty |
+| source_id | VARCHAR | Source of the row | src_compendium_2024 |
 
 ## ref_equipment_substitute
 

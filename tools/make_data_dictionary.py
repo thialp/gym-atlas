@@ -234,6 +234,22 @@ TABLES = [
                       "ref_source); for anatomy derivation rows the source of the muscle's bridge row or "
                       "muscle row", "a ref_source.source_id"),
     }),
+    ("ref_cardio_met", "staging", "sql/02_staging/ref_cardio_met.sql",
+     "One row per cardio equipment type and 2024 Compendium of Physical Activities code; a type has "
+     "several rows for different speeds, watts or effort levels. A row is kept only when the Compendium "
+     "names the machine or the activity done on it; rows that do not (running by speed, stationary "
+     "bicycling given to a recumbent bike) are not attached. Cardio types with no such row are listed in "
+     "tools/make_cardio_met.py (NO_ENTRY). Written by tools/make_cardio_met.py.", {
+        "equipment_type_id": ("Cardio machine", "a dim_equipment_type.equipment_type_id with category cardio"),
+        "compendium_code": ("Compendium activity code", "5 digits, kept as text for the leading zero; "
+                            "(equipment_type_id, compendium_code) unique"),
+        "activity_description": ("The activity, its speed, watts or effort, in our own words", ""),
+        "met": ("MET value exactly as the Compendium publishes it (never changed, rounded or combined)",
+                "above 0, one decimal"),
+        "exercise_id": ("Cardio exercise the row is, when one plainly is", "a cardio dim_exercise.exercise_id "
+                        "whose primary equipment type is equipment_type_id, or empty"),
+        "source_id": ("Source of the row", "src_compendium_2024"),
+    }),
     ("ref_equipment_substitute", "staging", "sql/02_staging/ref_equipment_substitute.sql",
      "One row per equipment type and a type that can stand in for it when an exercise lists it as also "
      "needed (an adjustable bench set flat replaces a flat bench; a utility bench, a seat with a fixed back, "
