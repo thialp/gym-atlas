@@ -7,38 +7,49 @@ and muscle it works, with the muscle's role, an involvement level (1 low,
     python tools/make_exercise_muscle.py --report   (prints what the rules changed)
 
 The readings are curated in data/reference/sources/exercise_muscle_evidence.csv
-(one row per exercise, muscle and source: what a study or the anatomy table
-says, before any rule). This script checks that file and applies the rules
-below, in this order, so that no level in the table is typed by hand:
+(one row per exercise, muscle and source). A reading holds what the source
+reports, never a level: the %MVIC value (pct_mvic; the midpoint when the source
+gives a range, the mean when it gives several conditions or studies), or the
+muscle's place in the source's ranking (rank, 1 = top), or neither when the
+source shows the muscle active without a usable magnitude. Every level in the
+table is worked out here, by these rules in this order:
 
 1. Level of one reading (reading_level)
-   - EMG with a normalized value (basis "band"): 60% of maximum or more = 3,
-     30 to 59% = 2, under 30% = 1. The band is read when the row is curated.
-   - A source that only ranks muscles (basis "rank"): top-ranked prime mover 3,
-     the others by rank.
-   - A study that shows the muscle active but gives no usable magnitude (basis
-     "no magnitude"): the anatomy numbers, prime mover 2, others 1. The row
-     keeps evidence "emg study".
-   - A lab task (match "lab task": the joint movement measured in a lab, not a
-     loaded gym exercise): at most 2.
-   - A study of the unassisted exercise used for an assisted machine (match
-     "unassisted version"): one level down, never below 1.
-   - A stabilizer: at most 2.
-2. Two readings of the same exercise and muscle (merge_readings): the higher
-   evidence wins (emg review, emg study, anatomy derivation, catalog), then the
-   higher level. The table never holds two rows for one exercise and muscle.
+   - basis "band" (band_level): 60 %MVIC or more = 3, 30 to 59 = 2, under 30 = 1.
+   - basis "rank" (rank_level): rank 1 = 3, rank 2 = 2, lower ranks = 1.
+   - basis "no magnitude": the anatomy numbers, prime mover 2, others 1. The
+     row keeps evidence "emg study".
+   - top_at_heavy_load "yes": the source reports the muscle as the top-ranked
+     prime mover of the loaded gym exercise (a repetition-maximum load, or 60%
+     of 1RM and above): 3.
+   - match "lab task" (the joint movement measured in a lab, not a loaded gym
+     exercise) and match "light steady effort" (cardio machines at an easy to
+     moderate steady pace): at most 2.
+   - match "unassisted version" (a study of the unassisted exercise used for an
+     assisted machine): one level down, never below 1.
+   - a stabilizer: at most 2.
+2. Two readings of the same exercise and muscle (merge_readings): the stronger
+   evidence wins (evidence_strength: emg review, emg study, anatomy derivation,
+   catalog), then the higher level. One exception: a review reading of an
+   unloaded version of the exercise (match "unloaded version") ranks below a
+   study of the loaded gym exercise. The table never holds two rows for one
+   exercise and muscle.
 3. Parts (resolve_parts): an exercise never has a parent muscle beside one of
    its parts. The higher evidence wins; at equal evidence the parts win when a
    study names them, and the parent wins when both come from anatomy.
 4. Low-load floor (apply_low_load_floor): when a light test load leaves every
-   measured prime mover of an exercise at 1, the top-ranked one is lifted to 2.
+   prime mover of an exercise that has a %MVIC value at 1, the one with the
+   highest value is lifted to 2.
 5. Consistency (harmonize): exercises in one CONSISTENCY_GROUPS entry are the
-   same movement on the same kind of equipment. When they disagree on the role
-   or level of a muscle they share, all take the row with the higher evidence,
-   then the higher level. A muscle is never added to an exercise this way.
+   same movement on equivalent equipment. When they disagree on the role or
+   level of a muscle they share, all take the row with the stronger evidence,
+   then the higher level. A muscle is never added to an exercise this way. A
+   group may be limited to named muscles (the leading muscle of a wider family).
 6. Anatomy-derived levels (set_anatomy_levels): prime mover 2, synergist and
    stabilizer 1, and never above the highest EMG level of the same exercise. A
    muscle with a measured twin (twin_of) takes the twin's level when lower.
+7. Stabilizers (cap_stabilizers): a stabilizer always sits below the highest
+   prime mover level of its exercise, and never below 1.
 
 An in-scope exercise with no reading in the source file gets anatomy-derived
 rows from bridge_movement_muscle for its movement (derive_anatomy), plus the
@@ -52,15 +63,15 @@ REPO = Path(__file__).resolve().parent.parent
 REFERENCE = REPO / "data" / "reference"
 SOURCE_FILE = REFERENCE / "sources" / "exercise_muscle_evidence.csv"
 OUT_COLUMNS = ["exercise_id", "muscle_id", "role", "involvement", "evidence", "source_id"]
-SOURCE_COLUMNS = ["exercise_id", "muscle_id", "role", "evidence", "source_id", "level", "basis", "match",
-                  "twin_of", "finding"]
+SOURCE_COLUMNS = ["exercise_id", "muscle_id", "role", "evidence", "source_id", "pct_mvic", "rank", "basis",
+                  "match", "top_at_heavy_load", "twin_of", "finding"]
 
 ROLES = ("prime mover", "synergist", "stabilizer")
 EVIDENCE_RANK = {"emg review": 3, "emg study": 2, "anatomy derivation": 1, "catalog": 0}
 EMG = ("emg review", "emg study")
 ANATOMY = "anatomy derivation"
 BASES = {"band", "rank", "no magnitude", "anatomy", "twin"}
-MATCHES = {"gym exercise", "lab task", "unassisted version"}
+MATCHES = {"gym exercise", "lab task", "unassisted version", "light steady effort", "unloaded version"}
 
 # Rule 4. Exercises whose measured prime movers all sit at 1 because the study
 # used a light load, and the prime mover the study ranks highest among them.
@@ -74,25 +85,27 @@ LOW_LOAD_FLOOR = {
     "ex_cable_pull_through": ("mus_gluteus_maximus",),
     # easy steady pedaling: semitendinosus peak 30%, biceps femoris 18%, gluteus maximus 15%
     "ex_recumbent_bike": ("mus_semitendinosus",),
-    # light fixed-rate rowing: rectus femoris is the only prime mover the study recorded
-    "ex_rowing_machine": ("mus_rectus_femoris",),
+    # light fixed-rate rowing: latissimus dorsi 20 to 25%, rectus femoris 10 to 14%
+    "ex_rowing_machine": ("mus_latissimus_dorsi",),
     # stair ascent at walking effort: the two vasti were recorded together
     "ex_stair_climber": ("mus_vastus_lateralis", "mus_vastus_medialis"),
 }
 
-# Rule 5. Same movement on the same kind of equipment; an exercise sits in one
-# group at most. Members agree on the role and level of every muscle they share.
+# Rule 5. Same movement on equivalent equipment. Members agree on the role and
+# level of every muscle they share; a dict entry limits the group to "muscles".
 CONSISTENCY_GROUPS = {
-    # flat and seated horizontal presses, harmonized on the bench press review
+    # flat, seated, decline and cable chest presses, harmonized on the review of the flat bench press
     "horizontal press": ("ex_dumbbell_bench_press", "ex_one_arm_dumbbell_bench_press",
-                         "ex_machine_lying_chest_press", "ex_machine_chest_press"),
-    "incline press": ("ex_machine_incline_chest_press", "ex_incline_dumbbell_press"),
-    "decline press": ("ex_machine_decline_chest_press", "ex_decline_dumbbell_bench_press"),
-    "cable chest press": ("ex_standing_cable_chest_press", "ex_seated_cable_chest_press",
-                          "ex_incline_cable_chest_press"),
-    "flat fly": ("ex_dumbbell_fly", "ex_one_arm_dumbbell_fly", "ex_flat_bench_cable_fly"),
-    "incline fly": ("ex_incline_dumbbell_fly", "ex_incline_cable_fly"),
-    "cable crossover": ("ex_cable_crossover", "ex_low_cable_crossover", "ex_single_arm_cable_crossover"),
+                         "ex_machine_lying_chest_press", "ex_machine_chest_press",
+                         "ex_machine_decline_chest_press", "ex_decline_dumbbell_bench_press",
+                         "ex_standing_cable_chest_press", "ex_seated_cable_chest_press"),
+    # the review sets triceps and anterior deltoid; the incline study names the pectoralis heads
+    "incline press": ("ex_machine_incline_chest_press", "ex_incline_dumbbell_press",
+                      "ex_incline_cable_chest_press"),
+    # the dumbbell fly study, the pec deck study and the cable crossovers
+    "fly": ("ex_dumbbell_fly", "ex_one_arm_dumbbell_fly", "ex_flat_bench_cable_fly",
+            "ex_incline_dumbbell_fly", "ex_incline_cable_fly", "ex_decline_dumbbell_fly", "ex_machine_pec_fly",
+            "ex_cable_crossover", "ex_low_cable_crossover", "ex_single_arm_cable_crossover"),
     "dumbbell shoulder press": ("ex_seated_dumbbell_shoulder_press", "ex_seated_one_arm_dumbbell_shoulder_press",
                                 "ex_seated_arnold_press"),
     "cable shoulder press": ("ex_standing_cable_shoulder_press", "ex_seated_cable_shoulder_press"),
@@ -110,6 +123,13 @@ CONSISTENCY_GROUPS = {
                    "ex_chest_supported_t_bar_row", "ex_seated_machine_row"),
     "dumbbell row": ("ex_chest_supported_dumbbell_row", "ex_one_arm_dumbbell_row"),
     "high row": ("ex_high_row_machine", "ex_kneeling_single_arm_high_pulley_row"),
+    # dumbbell and high rows take the measured seated row level for the leading muscle only
+    "row, latissimus": {"members": ("ex_seated_cable_row", "ex_one_arm_seated_cable_row",
+                                    "ex_standing_one_arm_low_cable_row", "ex_chest_supported_t_bar_row",
+                                    "ex_seated_machine_row", "ex_chest_supported_dumbbell_row",
+                                    "ex_one_arm_dumbbell_row", "ex_high_row_machine",
+                                    "ex_kneeling_single_arm_high_pulley_row"),
+                        "muscles": ("mus_latissimus_dorsi",)},
     "straight-arm pulldown": ("ex_straight_arm_pulldown", "ex_incline_straight_arm_cable_pulldown"),
     "shrug": ("ex_machine_shrug", "ex_cable_shrug"),
     "machine and cable deadlift": ("ex_lever_deadlift", "ex_cable_deadlift"),
@@ -121,12 +141,13 @@ CONSISTENCY_GROUPS = {
                       "ex_lying_dumbbell_curl", "ex_one_arm_dumbbell_curl_over_incline_bench"),
     "neutral-grip curl": ("ex_cable_hammer_curl_with_rope", "ex_incline_dumbbell_hammer_curl",
                           "ex_dumbbell_preacher_hammer_curl"),
+    # the measured lying triceps extension (8RM) sets the level; the lab task alone gives 2
     "triceps extension and pushdown": (
-        "ex_triceps_pushdown", "ex_one_arm_cable_triceps_pushdown", "ex_cable_rope_overhead_triceps_extension",
-        "ex_standing_one_arm_low_pulley_overhead_triceps_extension", "ex_incline_cable_triceps_extension",
-        "ex_kneeling_cable_triceps_extension", "ex_lying_cable_triceps_extension",
-        "ex_seated_overhead_dumbbell_triceps_extension", "ex_seated_one_arm_overhead_dumbbell_triceps_extension",
-        "ex_lying_dumbbell_triceps_extension", "ex_decline_dumbbell_triceps_extension",
+        "ex_lying_dumbbell_triceps_extension", "ex_triceps_pushdown", "ex_one_arm_cable_triceps_pushdown",
+        "ex_cable_rope_overhead_triceps_extension", "ex_standing_one_arm_low_pulley_overhead_triceps_extension",
+        "ex_incline_cable_triceps_extension", "ex_kneeling_cable_triceps_extension",
+        "ex_lying_cable_triceps_extension", "ex_seated_overhead_dumbbell_triceps_extension",
+        "ex_seated_one_arm_overhead_dumbbell_triceps_extension", "ex_decline_dumbbell_triceps_extension",
         "ex_one_arm_lying_dumbbell_triceps_extension", "ex_seated_bent_over_dumbbell_triceps_extension",
         "ex_seated_bent_over_one_arm_dumbbell_triceps_extension", "ex_machine_triceps_extension",
         "ex_tate_press"),
@@ -138,7 +159,6 @@ CONSISTENCY_GROUPS = {
     # the cable crunches take the seated crunch machine study as an equivalent loaded crunch
     "loaded crunch": ("ex_abdominal_crunch_machine", "ex_seated_cable_crunch", "ex_kneeling_cable_crunch",
                       "ex_standing_rope_crunch", "ex_kneeling_cable_crunch_with_alternating_twists"),
-    "bench crunch": ("ex_decline_crunch", "ex_decline_oblique_crunch"),
     "reverse crunch": ("ex_cable_reverse_crunch", "ex_decline_reverse_crunch"),
     "supported leg raise": ("ex_vertical_knee_raise", "ex_flat_bench_lying_leg_raise", "ex_flat_bench_leg_pull_in",
                             "ex_seated_flat_bench_leg_pull_in"),
@@ -148,6 +168,11 @@ CONSISTENCY_GROUPS = {
     "standing hip adduction": ("ex_multi_hip_adduction", "ex_cable_hip_adduction"),
     "leg press": ("ex_seated_leg_press", "ex_45_degree_leg_press"),
     "machine squat": ("ex_hack_squat", "ex_lever_squat", "ex_pendulum_squat"),
+    # guided squats take the leg press review for the two vasti only
+    "leg press and guided squat, vasti": {"members": ("ex_seated_leg_press", "ex_45_degree_leg_press",
+                                                      "ex_hack_squat", "ex_lever_squat", "ex_pendulum_squat",
+                                                      "ex_belt_squat"),
+                                          "muscles": ("mus_vastus_lateralis", "mus_vastus_medialis")},
     "machine leg curl": ("ex_seated_leg_curl", "ex_lying_leg_curl", "ex_standing_leg_curl", "ex_kneeling_leg_curl"),
     "straight-knee calf raise": ("ex_standing_calf_raise", "ex_horizontal_calf_press",
                                  "ex_calf_press_on_the_leg_press"),
@@ -163,7 +188,7 @@ CONSISTENCY_GROUPS = {
 # the trunk or pelvis still.
 DERIVED = {
     "ex_decline_crunch": {},
-    "ex_decline_oblique_crunch": {"secondary": {"mov_trunk_rotation": "synergist"}},
+    "ex_decline_oblique_crunch": {"secondary": {"mov_trunk_rotation": "prime mover"}},
     "ex_decline_reverse_crunch": {"secondary": {"mov_hip_flexion": "prime mover"}},
     "ex_flat_bench_lying_leg_raise": {"stabilizers": ("mus_rectus_abdominis", "mus_external_oblique")},
     "ex_flat_bench_leg_pull_in": {"stabilizers": ("mus_rectus_abdominis", "mus_external_oblique")},
@@ -191,23 +216,49 @@ def anatomy_level(role):
     return 2 if role == "prime mover" else 1
 
 
+def band_level(pct_mvic):
+    """Band of a normalized EMG value: 60 %MVIC or more 3, 30 to 59 2, under 30 1."""
+    return 3 if pct_mvic >= 60 else 2 if pct_mvic >= 30 else 1
+
+
+def rank_level(rank):
+    """Level of a muscle a source only ranks: top-ranked 3, second 2, the rest 1."""
+    return max(4 - rank, 1)
+
+
 def reading_level(reading):
     """Rule 1: the level of one reading of the source file."""
     role = reading["role"]
-    if reading["evidence"] == ANATOMY or reading["basis"] == "no magnitude":
+    if reading["evidence"] == ANATOMY:
         return anatomy_level(role)
-    level = int(reading["level"])
-    if reading["match"] == "lab task":
+    if reading["basis"] == "band":
+        level = band_level(float(reading["pct_mvic"]))
+    elif reading["basis"] == "rank":
+        level = rank_level(int(reading["rank"]))
+    else:
+        level = anatomy_level(role)
+    if reading["top_at_heavy_load"] == "yes":
+        level = 3
+    if reading["match"] in ("lab task", "light steady effort"):
         level = min(level, 2)
-    if reading["match"] == "unassisted version":
+    if reading["match"] == "unassisted version" and reading["basis"] != "no magnitude":
         level = max(level - 1, 1)
     if role == "stabilizer":
         level = min(level, 2)
     return level
 
 
+def evidence_strength(row):
+    """Order of evidence for rule 2 and rule 5. A review reading of an unloaded
+    version of the exercise sits between a study and anatomy derivation, so a
+    study of the loaded gym exercise outranks it."""
+    if row["evidence"] == "emg review" and row.get("match") == "unloaded version":
+        return 1.5
+    return EVIDENCE_RANK[row["evidence"]]
+
+
 def _strength(row):
-    return (EVIDENCE_RANK[row["evidence"]], row["involvement"])
+    return (evidence_strength(row), row["involvement"])
 
 
 def merge_readings(rows):
@@ -230,11 +281,11 @@ def merge_readings(rows):
 
 def apply_low_load_floor(rows, floor):
     """Rule 4: lift the top-ranked measured prime mover to 2 where every
-    measured prime mover of the exercise sits at 1. `floor` must name exactly
-    those exercises, so an entry cannot go stale and none can be forgotten."""
+    prime mover of the exercise with a %MVIC value sits at 1. `floor` must name
+    exactly those exercises, so an entry cannot go stale and none can be forgotten."""
     measured = {}
     for row in rows:
-        if row["evidence"] in EMG and row["role"] == "prime mover":
+        if row["evidence"] in EMG and row["role"] == "prime mover" and row.get("basis", "band") == "band":
             measured.setdefault(row["exercise_id"], []).append(row)
     needs = {e for e, prime in measured.items() if max(r["involvement"] for r in prime) == 1}
     if needs != set(floor):
@@ -251,6 +302,13 @@ def apply_low_load_floor(rows, floor):
     return lifted
 
 
+def group_scope(group):
+    """(members, muscles) of a CONSISTENCY_GROUPS entry; muscles None = every shared muscle."""
+    if isinstance(group, dict):
+        return tuple(group["members"]), tuple(group["muscles"])
+    return tuple(group), None
+
+
 def harmonize(rows, groups):
     """Rule 5: inside a group, a muscle shared by several exercises takes one
     role and level. Returns (exercise_id, muscle_id, old row, new row) changes."""
@@ -258,11 +316,12 @@ def harmonize(rows, groups):
     for row in rows:
         by_exercise.setdefault(row["exercise_id"], {})[row["muscle_id"]] = row
     changes = []
-    for members in groups.values():
+    for group in groups.values():
+        members, scope = group_scope(group)
         muscles = []
         for exercise_id in members:
             for muscle_id in by_exercise.get(exercise_id, {}):
-                if muscle_id not in muscles:
+                if muscle_id not in muscles and (scope is None or muscle_id in scope):
                     muscles.append(muscle_id)
         for muscle_id in muscles:
             shared = [by_exercise[e][muscle_id] for e in members if muscle_id in by_exercise.get(e, {})]
@@ -273,8 +332,9 @@ def harmonize(rows, groups):
             for row in shared:
                 if (row["role"], row["involvement"]) != (best["role"], best["involvement"]):
                     old = dict(row)
-                    for field in ("role", "involvement", "evidence", "source_id", "twin_of"):
-                        row[field] = best[field]
+                    for field in ("role", "involvement", "evidence", "source_id", "twin_of", "match", "basis"):
+                        if field in best:
+                            row[field] = best[field]
                     changes.append((row["exercise_id"], muscle_id, old, dict(row)))
     return changes
 
@@ -323,6 +383,24 @@ def set_anatomy_levels(rows):
         row["involvement"] = level
 
 
+def cap_stabilizers(rows):
+    """Rule 7: a stabilizer sits below the highest prime mover level of its
+    exercise, never below 1. Returns the (exercise_id, muscle_id) lowered."""
+    prime_max = {}
+    for row in rows:
+        if row["role"] == "prime mover":
+            prime_max[row["exercise_id"]] = max(prime_max.get(row["exercise_id"], 0), row["involvement"])
+    lowered = []
+    for row in rows:
+        if row["role"] != "stabilizer":
+            continue
+        cap = max(prime_max.get(row["exercise_id"], 1) - 1, 1)
+        if row["involvement"] > cap:
+            row["involvement"] = cap
+            lowered.append((row["exercise_id"], row["muscle_id"]))
+    return lowered
+
+
 def derive_anatomy(exercise_id, movement_id, bridge, parent_of, extra):
     """Anatomy-derived readings for an exercise with none in the source file.
     `bridge` is (movement_id, muscle_id, role, source_id) rows in file order. A
@@ -335,10 +413,14 @@ def derive_anatomy(exercise_id, movement_id, bridge, parent_of, extra):
     rows = []
 
     def add(muscle_id, role):
-        if muscle_id not in {r["muscle_id"] for r in rows}:
-            rows.append({"exercise_id": exercise_id, "muscle_id": muscle_id, "role": role, "evidence": ANATOMY,
-                         "source_id": "", "level": "", "basis": "anatomy", "match": "", "twin_of": "",
-                         "finding": ""})
+        for row in rows:
+            if row["muscle_id"] == muscle_id:
+                if role == "prime mover":  # a main second joint action lifts a helper
+                    row["role"] = role
+                return
+        rows.append({"exercise_id": exercise_id, "muscle_id": muscle_id, "role": role, "evidence": ANATOMY,
+                     "source_id": "", "pct_mvic": "", "rank": "", "basis": "anatomy", "match": "",
+                     "top_at_heavy_load": "", "twin_of": "", "finding": ""})
 
     for muscle_id, role in movers(movement_id, ("prime mover", "synergist")):
         add(muscle_id, role)
@@ -369,6 +451,7 @@ def anatomy_source(movement_id, muscle_id, role, bridge_source, muscle_source, p
 
 def validate(readings, exercises, muscles, sources, bridge):
     in_scope = {e["exercise_id"] for e in exercises if e["in_scope"] == "true"}
+    cardio = {e["exercise_id"] for e in exercises if e["tier"] == "cardio"}
     prime_somewhere = {m for _, m, role, _ in bridge if role == "prime mover"}
     moves_something = {m for _, m, _, _ in bridge}
     parent_of = {m["muscle_id"]: m["part_of_muscle_id"] for m in muscles if m["part_of_muscle_id"]}
@@ -393,15 +476,28 @@ def validate(readings, exercises, muscles, sources, bridge):
                 fail(f"{where}: study source without a DOI or PubMed Central URL")
             if r["basis"] not in ("band", "rank", "no magnitude") or r["match"] not in MATCHES or r["twin_of"]:
                 fail(f"{where}: basis, match or twin_of not allowed on a study reading")
-            if (r["basis"] == "no magnitude") != (r["level"] == ""):
-                fail(f"{where}: level is given exactly when the source gives a band or a rank")
-            if r["level"] not in ("", "1", "2", "3"):
-                fail(f"{where}: level must be 1, 2 or 3")
+            if (r["basis"] == "band") != (r["pct_mvic"] != "") or (r["basis"] == "rank") != (r["rank"] != ""):
+                fail(f"{where}: pct_mvic goes with basis band, rank with basis rank, neither with no magnitude")
+            if r["pct_mvic"] and not 0 < float(r["pct_mvic"]) < 150:
+                fail(f"{where}: pct_mvic out of range")
+            if r["rank"] and not r["rank"].isdigit() or r["rank"] == "0":
+                fail(f"{where}: rank must be a whole number from 1")
+            if (r["match"] == "light steady effort") != (r["exercise_id"] in cardio):
+                fail(f"{where}: every study reading of a cardio machine, and no other, is light steady effort")
+            if r["match"] == "unloaded version" and r["evidence"] != "emg review":
+                fail(f"{where}: unloaded version marks a review reading")
+            if r["top_at_heavy_load"] not in ("", "yes"):
+                fail(f"{where}: top_at_heavy_load is yes or empty")
+            if r["top_at_heavy_load"] == "yes":
+                plain = dict(r, top_at_heavy_load="")
+                if r["role"] != "prime mover" or r["match"] != "gym exercise" or reading_level(plain) == 3:
+                    fail(f"{where}: top_at_heavy_load is for a prime mover of the loaded gym exercise "
+                         "whose number alone gives less than 3")
             if not 0 < len(r["finding"].split()) < 25:
                 fail(f"{where}: finding must be 1 to 24 words")
         elif r["evidence"] == ANATOMY:
-            if r["source_id"] or r["level"] or r["match"] or r["finding"]:
-                fail(f"{where}: an anatomy reading carries no source, level, match or finding")
+            if r["source_id"] or r["pct_mvic"] or r["rank"] or r["match"] or r["top_at_heavy_load"] or r["finding"]:
+                fail(f"{where}: an anatomy reading carries no source, number, match or finding")
             if (r["basis"] == "twin") != bool(r["twin_of"]) or r["basis"] not in ("anatomy", "twin"):
                 fail(f"{where}: basis and twin_of disagree")
             ids = {r["muscle_id"], parent_of.get(r["muscle_id"])}
@@ -443,12 +539,13 @@ def build(report=None):
 
     rows = [{"exercise_id": r["exercise_id"], "muscle_id": r["muscle_id"], "role": r["role"],
              "evidence": r["evidence"], "source_id": r["source_id"], "twin_of": r["twin_of"],
-             "involvement": reading_level(r)} for r in readings]
+             "match": r["match"], "basis": r["basis"], "involvement": reading_level(r)} for r in readings]
     rows, merged = merge_readings(rows)
     rows, parts_dropped = resolve_parts(rows, parent_of)
     lifted = apply_low_load_floor(rows, LOW_LOAD_FLOOR)
     harmonized = harmonize(rows, CONSISTENCY_GROUPS)
     set_anatomy_levels(rows)
+    stabilizers_lowered = cap_stabilizers(rows)
     for row in rows:
         if row["evidence"] == ANATOMY:
             row["source_id"] = anatomy_source(movement[row["exercise_id"]], row["muscle_id"], row["role"],
@@ -459,7 +556,8 @@ def build(report=None):
         fail(f"no prime mover: {without_prime}")
     if report is not None:
         report.update(derived=uncovered, merged=merged, lifted=lifted, harmonized=harmonized,
-                      parts_dropped=parts_dropped, readings=len(readings))
+                      parts_dropped=parts_dropped, stabilizers_lowered=stabilizers_lowered,
+                      readings=len(readings))
 
     exercise_order = {e["exercise_id"]: i for i, e in enumerate(exercises)}
     rows.sort(key=lambda r: (exercise_order[r["exercise_id"]], ROLES.index(r["role"]), -r["involvement"],
@@ -483,6 +581,9 @@ def print_report():
     for exercise_id, muscle_id, old, new in report["harmonized"]:
         print(f"  {exercise_id} {muscle_id}: {old['role']} {old['involvement']} {old['evidence']} -> "
               f"{new['role']} {new['involvement']} {new['evidence']} {new['source_id']}")
+    print("stabilizers lowered below the top prime mover:")
+    for exercise_id, muscle_id in report["stabilizers_lowered"]:
+        print(f"  {exercise_id} {muscle_id}")
     print("parent or part rows dropped:")
     for row in report["parts_dropped"]:
         print(f"  {row['exercise_id']} {row['muscle_id']} {row['evidence']} {row['source_id']}")

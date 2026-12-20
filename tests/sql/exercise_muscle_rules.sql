@@ -6,7 +6,8 @@
 -- is neither surface nor shown as a surface muscle. Parts: an exercise with a
 -- parent muscle row and a row for one of its parts. Sources: an emg review or
 -- emg study row whose source has no DOI or PubMed Central URL.
--- Level caps: a stabilizer above 2; an
+-- Level caps: a stabilizer above 2, or not below the exercise's highest prime
+-- mover level (a stabilizer at 1 is always allowed); an
 -- anatomy-derived prime mover above 2; an anatomy-derived synergist or
 -- stabilizer not at 1; an anatomy-derived row above the highest EMG level of
 -- the same exercise.
@@ -15,6 +16,12 @@ with study_source as (
     from ref_source
     where starts_with(url, 'https://doi.org/')
        or starts_with(url, 'https://pmc.ncbi.nlm.nih.gov/articles/PMC')
+),
+prime_max as (
+    select exercise_id, max(involvement) as max_level
+    from fact_exercise_muscle
+    where role = 'prime mover'
+    group by exercise_id
 ),
 emg_max as (
     select exercise_id, max(involvement) as max_level
@@ -84,6 +91,11 @@ union all
 select exercise_id, muscle_id, 'stabilizer above 2'
 from fact_exercise_muscle
 where role = 'stabilizer' and involvement > 2
+union all
+select f.exercise_id, f.muscle_id, 'stabilizer not below the highest prime mover'
+from fact_exercise_muscle f
+join prime_max p using (exercise_id)
+where f.role = 'stabilizer' and f.involvement > 1 and f.involvement >= p.max_level
 union all
 select exercise_id, muscle_id, 'anatomy-derived prime mover above 2'
 from fact_exercise_muscle

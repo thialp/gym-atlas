@@ -29,16 +29,17 @@ def _failing(con):
 
 def _reading(**kw):
     row = {"exercise_id": "ex_a", "muscle_id": "mus_a", "role": "prime mover", "evidence": "emg study",
-           "source_id": "src_s", "level": "3", "basis": "band", "match": "gym exercise", "twin_of": "",
-           "finding": "x"}
+           "source_id": "src_s", "pct_mvic": "75", "rank": "", "basis": "band", "match": "gym exercise",
+           "top_at_heavy_load": "", "twin_of": "", "finding": "x"}
     row.update(kw)
     return row
 
 
 def _row(exercise_id="ex_a", muscle_id="mus_a", role="prime mover", evidence="emg study",
-         involvement=3, source_id="src_s", twin_of=""):
+         involvement=3, source_id="src_s", twin_of="", match="gym exercise"):
     return {"exercise_id": exercise_id, "muscle_id": muscle_id, "role": role, "evidence": evidence,
-            "involvement": involvement, "source_id": source_id, "twin_of": twin_of}
+            "involvement": involvement, "source_id": source_id, "twin_of": twin_of,
+            "match": match if evidence != "anatomy derivation" else ""}
 
 
 # ---- the built table ---------------------------------------------------------
@@ -86,8 +87,15 @@ def test_rules_pass_and_catch_bad_rows(con):
         ('ex_tibialis_raise', 'mus_soleus', 'prime mover', 3, 'anatomy derivation', '{GRAYS}'),
         ('ex_tibialis_raise', 'mus_gastrocnemius', 'synergist', 2, 'anatomy derivation', '{GRAYS}'),
         ('ex_tibialis_raise', 'mus_fibularis_longus', 'stabilizer', 2, 'anatomy derivation', '{GRAYS}')""")
-    # stabilizer above 2: 1; anatomy prime mover above 2: 1; anatomy synergist and stabilizer not at 1: 2
-    assert _failing(con) == 14
+    # stabilizer above 2, and not below the prime mover at 3: 2; anatomy prime mover above 2: 1;
+    # anatomy synergist and stabilizer not at 1: 2
+    assert _failing(con) == 15
+    con.execute(f"""insert into fact_exercise_muscle values
+        ('ex_tibialis_raise', 'mus_tibialis_posterior', 'stabilizer', 2, 'emg study', '{STUDY}')""")
+    con.execute("delete from fact_exercise_muscle where exercise_id = 'ex_tibialis_raise' and involvement = 3")
+    # the top prime mover is now 2, so both stabilizers at 2 break the rule: 2 more; the deleted
+    # anatomy prime mover at 3 took 1 away
+    assert _failing(con) == 16
 
 
 def test_anatomy_row_above_the_exercise_emg_level_is_caught(con):
@@ -133,15 +141,17 @@ def test_parts_are_used_when_a_study_names_them(con):
 def test_consistency_groups_agree_on_shared_muscles(con, mk):
     """Equivalent exercises never disagree on the role or level of a muscle they share."""
     in_scope = {r[0] for r in con.execute("select exercise_id from dim_exercise where in_scope").fetchall()}
-    seen = set()
-    for name, members in mk.CONSISTENCY_GROUPS.items():
+    known = {r[0] for r in con.execute("select muscle_id from dim_muscle").fetchall()}
+    for name, group in mk.CONSISTENCY_GROUPS.items():
+        members, muscles = mk.group_scope(group)
         assert len(members) >= 2 and set(members) <= in_scope, name
-        assert not seen & set(members), name  # an exercise sits in one group at most
-        seen |= set(members)
+        assert muscles is None or set(muscles) <= known, name
         marks = ", ".join("?" for _ in members)
-        clashes = con.execute(f"""select muscle_id from fact_exercise_muscle
+        clashes = [r[0] for r in con.execute(f"""select muscle_id from fact_exercise_muscle
             where exercise_id in ({marks}) group by muscle_id
-            having count(distinct role) > 1 or count(distinct involvement) > 1""", list(members)).fetchall()
+            having count(distinct role) > 1 or count(distinct involvement) > 1""", list(members)).fetchall()]
+        if muscles is not None:
+            clashes = [m for m in clashes if m in muscles]
         assert clashes == [], name
 
 
@@ -149,18 +159,50 @@ def test_ruling_levels_in_the_built_table(con):
     def level(exercise_id, muscle_id):
         return con.execute("""select role, involvement, evidence from fact_exercise_muscle
             where exercise_id = ? and muscle_id = ?""", [exercise_id, muscle_id]).fetchone()
-    # horizontal presses share the bench press review
-    for exercise_id in ("ex_dumbbell_bench_press", "ex_machine_chest_press", "ex_machine_lying_chest_press"):
+    # flat, seated, decline and cable chest presses share the bench press review
+    for exercise_id in ("ex_dumbbell_bench_press", "ex_machine_chest_press", "ex_machine_lying_chest_press",
+                        "ex_seated_cable_chest_press", "ex_decline_dumbbell_bench_press"):
         assert level(exercise_id, "mus_pectoralis_major") == ("prime mover", 3, "emg review")
         assert level(exercise_id, "mus_deltoid_anterior") == ("synergist", 2, "emg review")
+    # incline presses: clavicular head leads at a heavy load, the review sets triceps and anterior deltoid
+    for exercise_id in ("ex_machine_incline_chest_press", "ex_incline_dumbbell_press", "ex_incline_cable_chest_press"):
+        assert level(exercise_id, "mus_pectoralis_major_clavicular") == ("prime mover", 3, "emg study")
+        assert level(exercise_id, "mus_triceps_brachii") == ("synergist", 3, "emg review")
+    assert level("ex_close_grip_dumbbell_press", "mus_deltoid_anterior") == ("synergist", 2, "emg review")
+    # one fly group: pec deck and cable crossovers agree with the dumbbell fly study
+    assert level("ex_machine_pec_fly", "mus_pectoralis_major") == ("prime mover", 3, "emg study")
+    assert level("ex_cable_crossover", "mus_pectoralis_major") == ("prime mover", 3, "emg study")
     # cable crunches take the crunch machine study
     assert level("ex_kneeling_cable_crunch", "mus_rectus_abdominis") == ("prime mover", 3, "emg study")
     assert level("ex_kneeling_cable_crunch", "mus_rectus_femoris") is None
-    # lab-task cap, low-load floor, assisted drop, stabilizer cap
-    assert level("ex_lying_dumbbell_triceps_extension", "mus_triceps_brachii") == ("prime mover", 2, "emg study")
+    # a measured loaded triceps extension lifts the whole triceps group; the lab task alone gave 2
+    assert level("ex_lying_dumbbell_triceps_extension", "mus_triceps_brachii") == ("prime mover", 3, "emg study")
+    assert level("ex_tate_press", "mus_triceps_brachii") == ("prime mover", 3, "emg study")
+    # low-load floor, top-ranked prime mover at a heavy load, assisted drop
     assert level("ex_straight_arm_pulldown", "mus_latissimus_dorsi") == ("prime mover", 2, "emg study")
+    assert level("ex_lat_pulldown", "mus_latissimus_dorsi") == ("prime mover", 3, "emg study")
+    assert level("ex_seated_leg_curl", "mus_biceps_femoris") == ("prime mover", 3, "emg review")
     assert level("ex_assisted_pull_up", "mus_latissimus_dorsi") == ("prime mover", 2, "emg study")
+    # pectoralis in an overhead pull is a helper, filed on the sternal part
+    assert level("ex_lat_pulldown", "mus_pectoralis_major_sternal") == ("synergist", 1, "anatomy derivation")
+    assert level("ex_lat_pulldown", "mus_pectoralis_major") is None
+    # rows and squats join the measured groups for the leading muscle only
+    assert level("ex_one_arm_dumbbell_row", "mus_latissimus_dorsi") == ("prime mover", 3, "emg study")
+    assert level("ex_one_arm_dumbbell_row", "mus_trapezius") == ("synergist", 1, "anatomy derivation")
+    assert level("ex_hack_squat", "mus_vastus_lateralis") == ("prime mover", 3, "emg review")
+    # a stabilizer sits below the top prime mover; light steady cardio effort gives at most 2
     assert level("ex_machine_hip_thrust", "mus_erector_spinae") == ("stabilizer", 2, "emg review")
+    assert level("ex_treadmill_walking", "mus_rectus_abdominis") == ("stabilizer", 1, "emg study")
+    assert level("ex_upright_bike", "mus_gastrocnemius") == ("synergist", 2, "emg study")
+    # the loaded study outranks the review of unloaded back extensions; the deadlift takes the glute review
+    assert level("ex_back_extension_on_bench", "mus_erector_spinae") == ("prime mover", 3, "emg study")
+    assert level("ex_lever_deadlift", "mus_gluteus_maximus") == ("prime mover", 3, "emg review")
+    # roles by the anatomy of the movement
+    assert level("ex_rowing_machine", "mus_latissimus_dorsi")[0] == "prime mover"
+    assert level("ex_rowing_machine", "mus_erector_spinae")[0] == "prime mover"
+    assert level("ex_arm_ergometer", "mus_biceps_brachii")[0] == "prime mover"
+    assert level("ex_decline_oblique_crunch", "mus_external_oblique") == ("prime mover", 2, "anatomy derivation")
+    assert level("ex_seated_back_extension_machine", "mus_biceps_femoris") == ("synergist", 1, "anatomy derivation")
     # an exercise added after the research gets anatomy-derived rows
     assert level("ex_decline_crunch", "mus_rectus_abdominis") == ("prime mover", 2, "anatomy derivation")
 
@@ -172,38 +214,101 @@ def test_arnold_press_is_a_shoulder_abduction_press(con):
 
 # ---- the curated source file ---------------------------------------------------
 
-def test_source_file_findings_are_short_and_private_columns_absent():
+def _readings():
     with SOURCE_CSV.open(encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f))
-    assert list(rows[0]) == ["exercise_id", "muscle_id", "role", "evidence", "source_id", "level",
-                             "basis", "match", "twin_of", "finding"]
+        return list(csv.DictReader(f))
+
+
+def test_source_file_holds_numbers_not_levels():
+    rows = _readings()
+    assert list(rows[0]) == ["exercise_id", "muscle_id", "role", "evidence", "source_id", "pct_mvic", "rank",
+                             "basis", "match", "top_at_heavy_load", "twin_of", "finding"]
     for r in rows:
         if r["evidence"] == "anatomy derivation":
-            assert r["finding"] == "" and r["source_id"] == "" and r["level"] == ""
+            assert r["finding"] == r["source_id"] == r["pct_mvic"] == r["rank"] == "", r
         else:
             assert 0 < len(r["finding"].split()) < 25, r
             assert r["source_id"].startswith("src_")
+            # exactly the number its basis needs: a %MVIC value, a rank, or neither
+            assert (r["basis"] == "band") == (r["pct_mvic"] != ""), r
+            assert (r["basis"] == "rank") == (r["rank"] != ""), r
+            if r["pct_mvic"]:
+                assert 0 < float(r["pct_mvic"]) < 150, r
+
+
+def test_every_banded_reading_level_is_derived_from_its_number(mk):
+    """No level is typed: a banded reading's level is the band of its %MVIC value, then the named
+    adjustments (top-ranked prime mover at a heavy load, lab task, light steady effort, assisted
+    machine, stabilizer), recomputed here independently of reading_level."""
+    banded = [r for r in _readings() if r["basis"] == "band"]
+    assert len(banded) > 200
+    for r in banded:
+        pct = float(r["pct_mvic"])
+        expected = 3 if pct >= 60 else 2 if pct >= 30 else 1
+        if r["top_at_heavy_load"] == "yes":
+            expected = 3
+        if r["match"] in ("lab task", "light steady effort"):
+            expected = min(expected, 2)
+        if r["match"] == "unassisted version":
+            expected = max(expected - 1, 1)
+        if r["role"] == "stabilizer":
+            expected = min(expected, 2)
+        assert mk.reading_level(r) == expected, r
+
+
+def test_table_levels_follow_the_winning_reading(mk):
+    """A table row that comes straight from a banded reading (no floor, no group copy, not a
+    stabilizer) carries exactly that reading's derived level."""
+    report = {}
+    table = {(row[0], row[1]): row for row in mk.build(report)}
+    touched = {(e, m) for e, m in report["lifted"]} | {(e, m) for e, m, _, _ in report["harmonized"]}
+    checked = 0
+    for r in _readings():
+        key = (r["exercise_id"], r["muscle_id"])
+        row = table.get(key)
+        if r["basis"] != "band" or row is None or row[5] != r["source_id"] or key in touched:
+            continue
+        if r["role"] == "stabilizer" or row[2] != r["role"]:
+            continue
+        assert row[3] == mk.reading_level(r), r
+        checked += 1
+    assert checked > 150
 
 
 # ---- the rules, one by one -------------------------------------------------------
 
+def test_band_and_rank_levels(mk):
+    assert [mk.band_level(p) for p in (0.5, 29.9, 30, 59.9, 60, 107)] == [1, 1, 2, 2, 3, 3]
+    assert [mk.rank_level(n) for n in (1, 2, 3, 4, 7)] == [3, 2, 1, 1, 1]
+
+
 def test_reading_level_bands_and_caps(mk):
-    assert mk.reading_level(_reading(level="3")) == 3
+    assert mk.reading_level(_reading(pct_mvic="75")) == 3
+    assert mk.reading_level(_reading(pct_mvic="45.5")) == 2
+    assert mk.reading_level(_reading(pct_mvic="", rank="2", basis="rank")) == 2
     # a study that confirms activity without a magnitude takes the anatomy numbers
-    assert mk.reading_level(_reading(level="", basis="no magnitude")) == 2
-    assert mk.reading_level(_reading(level="", basis="no magnitude", role="synergist")) == 1
-    # lab task: at most 2
-    assert mk.reading_level(_reading(level="3", match="lab task")) == 2
+    assert mk.reading_level(_reading(pct_mvic="", basis="no magnitude")) == 2
+    assert mk.reading_level(_reading(pct_mvic="", basis="no magnitude", role="synergist")) == 1
+    # lab task and light steady effort: at most 2
+    assert mk.reading_level(_reading(match="lab task")) == 2
+    assert mk.reading_level(_reading(match="light steady effort")) == 2
+    assert mk.reading_level(_reading(pct_mvic="12", match="light steady effort")) == 1
     # unassisted study on an assisted machine: one level down, never below 1
-    assert mk.reading_level(_reading(level="3", match="unassisted version")) == 2
-    assert mk.reading_level(_reading(level="1", match="unassisted version")) == 1
-    assert mk.reading_level(_reading(level="", basis="no magnitude", match="unassisted version")) == 2
+    assert mk.reading_level(_reading(match="unassisted version")) == 2
+    assert mk.reading_level(_reading(pct_mvic="20", match="unassisted version")) == 1
+    assert mk.reading_level(_reading(pct_mvic="", basis="no magnitude", match="unassisted version")) == 2
     # stabilizer: at most 2
-    assert mk.reading_level(_reading(level="3", role="stabilizer")) == 2
+    assert mk.reading_level(_reading(role="stabilizer")) == 2
     # anatomy derivation before the exercise caps
-    assert mk.reading_level(_reading(evidence="anatomy derivation", level="", basis="anatomy")) == 2
-    assert mk.reading_level(_reading(evidence="anatomy derivation", level="", basis="anatomy",
+    assert mk.reading_level(_reading(evidence="anatomy derivation", pct_mvic="", basis="anatomy")) == 2
+    assert mk.reading_level(_reading(evidence="anatomy derivation", pct_mvic="", basis="anatomy",
                                      role="stabilizer")) == 1
+
+
+def test_top_ranked_prime_mover_at_a_heavy_load_gets_3(mk):
+    assert mk.reading_level(_reading(pct_mvic="47.5", top_at_heavy_load="yes")) == 3
+    assert mk.reading_level(_reading(pct_mvic="", basis="no magnitude", top_at_heavy_load="yes")) == 3
+    assert mk.reading_level(_reading(pct_mvic="47.5")) == 2
 
 
 def test_merge_keeps_higher_evidence_then_higher_level(mk):
@@ -219,6 +324,18 @@ def test_merge_keeps_higher_evidence_then_higher_level(mk):
     assert kept == [low, other] and dropped == []
 
 
+def test_loaded_study_outranks_a_review_of_the_unloaded_version(mk):
+    unloaded = _row(evidence="emg review", involvement=2, source_id="src_review", match="unloaded version")
+    study = _row(evidence="emg study", involvement=3, source_id="src_study")
+    assert mk.evidence_strength(study) > mk.evidence_strength(unloaded)
+    kept, dropped = mk.merge_readings([unloaded, study])
+    assert kept == [study] and dropped == [(unloaded, study)]
+    anatomy = _row(evidence="anatomy derivation", involvement=2, source_id="")
+    assert mk.evidence_strength(unloaded) > mk.evidence_strength(anatomy)
+    review = _row(evidence="emg review", involvement=1, source_id="src_review")
+    assert mk.evidence_strength(review) > mk.evidence_strength(study)
+
+
 def test_low_load_floor_lifts_the_top_ranked_prime_mover(mk):
     rows = [_row(involvement=1), _row(muscle_id="mus_b", involvement=1),
             _row(muscle_id="mus_c", role="synergist", involvement=1)]
@@ -229,6 +346,9 @@ def test_low_load_floor_lifts_the_top_ranked_prime_mover(mk):
         mk.apply_low_load_floor([_row(involvement=3)], {"ex_a": ("mus_a",)})
     with pytest.raises(SystemExit):
         mk.apply_low_load_floor([_row(involvement=1)], {})
+    # only prime movers with a %MVIC value count: one filed without a magnitude does not hide the need
+    rows = [dict(_row(involvement=1), basis="band"), dict(_row(muscle_id="mus_b", involvement=2), basis="no magnitude")]
+    assert mk.apply_low_load_floor(rows, {"ex_a": ("mus_a",)}) == [("ex_a", "mus_a")]
 
 
 def test_harmonize_copies_the_best_row_to_members_that_disagree(mk):
@@ -243,6 +363,16 @@ def test_harmonize_copies_the_best_row_to_members_that_disagree(mk):
     assert by["ex_c", "mus_a"]["source_id"] == "src_other"  # already agreed: keeps its own source
     assert ("ex_a", "mus_b") not in by  # a muscle is never added to an exercise
     assert [(c[0], c[1]) for c in changed] == [("ex_b", "mus_a")]
+
+
+def test_harmonize_can_be_limited_to_named_muscles(mk):
+    rows = [_row("ex_a", "mus_a", involvement=3), _row("ex_a", "mus_b", role="synergist", involvement=2),
+            _row("ex_b", "mus_a", evidence="anatomy derivation", involvement=2, source_id=""),
+            _row("ex_b", "mus_b", role="synergist", evidence="anatomy derivation", involvement=1, source_id="")]
+    mk.harmonize(rows, {"group": {"members": ("ex_a", "ex_b"), "muscles": ("mus_a",)}})
+    by = {(r["exercise_id"], r["muscle_id"]): r["involvement"] for r in rows}
+    assert by["ex_b", "mus_a"] == 3 and by["ex_b", "mus_b"] == 1
+    assert mk.group_scope(("ex_a", "ex_b")) == (("ex_a", "ex_b"), None)
 
 
 def test_resolve_parts_never_leaves_a_parent_beside_a_part(mk):
@@ -281,10 +411,25 @@ def test_anatomy_levels_are_capped_by_role_emg_level_and_twin(mk):
     assert by["ex_c", "mus_twin"] == 1   # takes its measured twin's level when that is lower
 
 
+def test_stabilizers_sit_below_the_top_prime_mover(mk):
+    rows = [_row(involvement=3), _row(muscle_id="mus_t", role="stabilizer", involvement=2),
+            _row("ex_b", "mus_a", involvement=2), _row("ex_b", "mus_t", role="stabilizer", involvement=2),
+            _row("ex_b", "mus_s", role="synergist", involvement=2),
+            _row("ex_c", "mus_a", involvement=1), _row("ex_c", "mus_t", role="stabilizer", involvement=2)]
+    lowered = mk.cap_stabilizers(rows)
+    by = {(r["exercise_id"], r["muscle_id"]): r["involvement"] for r in rows}
+    assert by["ex_a", "mus_t"] == 2   # below a prime mover at 3
+    assert by["ex_b", "mus_t"] == 1   # below a prime mover at 2
+    assert by["ex_b", "mus_s"] == 2   # synergists are not touched
+    assert by["ex_c", "mus_t"] == 1   # floor 1
+    assert sorted(lowered) == [("ex_b", "mus_t"), ("ex_c", "mus_t")]
+
+
 def test_derive_anatomy_uses_parent_rows_and_secondary_movements(mk):
     bridge = [("mov_x", "mus_whole", "prime mover", "src_g"), ("mov_x", "mus_part", "prime mover", "src_g"),
               ("mov_x", "mus_help", "synergist", "src_g"), ("mov_y", "mus_other", "prime mover", "src_g"),
-              ("mov_y", "mus_help2", "synergist", "src_g"), ("mov_y", "mus_lone_part", "prime mover", "src_g")]
+              ("mov_y", "mus_help2", "synergist", "src_g"), ("mov_y", "mus_lone_part", "prime mover", "src_g"),
+              ("mov_z", "mus_help", "prime mover", "src_g")]
     parent_of = {"mus_part": "mus_whole", "mus_lone_part": "mus_absent"}
     rows = mk.derive_anatomy("ex_a", "mov_x", bridge, parent_of,
                              {"secondary": {"mov_y": "synergist"}, "stabilizers": ("mus_hold",)})
@@ -292,3 +437,6 @@ def test_derive_anatomy_uses_parent_rows_and_secondary_movements(mk):
         ("mus_whole", "prime mover"), ("mus_help", "synergist"),
         ("mus_other", "synergist"), ("mus_lone_part", "synergist"), ("mus_hold", "stabilizer")]
     assert all(r["evidence"] == "anatomy derivation" for r in rows)
+    # a main second joint action lifts a helper of the first movement to prime mover
+    rows = mk.derive_anatomy("ex_a", "mov_x", bridge, parent_of, {"secondary": {"mov_z": "prime mover"}})
+    assert [(r["muscle_id"], r["role"]) for r in rows] == [("mus_whole", "prime mover"), ("mus_help", "prime mover")]

@@ -198,15 +198,21 @@ TABLES = [
     }),
     ("fact_exercise_muscle", "staging", "sql/02_staging/fact_exercise_muscle.sql",
      "One row per in-scope exercise and muscle it works. Written by tools/make_exercise_muscle.py from "
-     "the readings in data/reference/sources/exercise_muscle_evidence.csv (one row per exercise, muscle and "
-     "source, with our one-line finding for each study row); the rules below are applied by the script, "
-     "never typed. Two sources for the same exercise and muscle give one row: the higher evidence wins "
-     "(emg review, then emg study, then anatomy derivation, then catalog), then the higher level. "
-     "Exercises that are the same movement on the same kind of equipment (the script's consistency groups) "
-     "agree on the role and level of every muscle they share, taken from the higher-evidence row: the "
-     "horizontal presses follow the bench press review, and the cable crunches take the seated crunch "
-     "machine study as an equivalent loaded crunch. Levels describe the loads the studies used; they are "
-     "not a measure for one person.", {
+     "the readings in data/reference/sources/exercise_muscle_evidence.csv. A reading is one exercise, muscle "
+     "and source, and holds what the source reports, not a level: the %MVIC value (pct_mvic), or the muscle's "
+     "place in the source's ranking (rank), or neither when the source shows the muscle active without a "
+     "usable magnitude, plus our one-line finding. Every level is worked out by the script from those "
+     "numbers and the rules below. Two sources for the same exercise and muscle give one row: the stronger "
+     "evidence wins (emg review, then emg study, then anatomy derivation, then catalog), then the higher "
+     "level; a study of the loaded gym exercise outranks a review reading of an unloaded version. "
+     "Exercises that are the same movement on equivalent equipment (the script's consistency groups) "
+     "agree on the role and level of every muscle they share, taken from the stronger row: the flat, "
+     "seated, decline and cable chest presses follow a review that covers the flat barbell bench press; the "
+     "cable crunches take the seated crunch machine study; the triceps extensions and pushdowns take the "
+     "measured lying triceps extension; flies, pec deck and cable crossovers share one group; dumbbell and "
+     "high rows take the seated row level for latissimus dorsi only, and guided squats the leg press "
+     "level for the two vasti only. Levels describe the loads the studies used; they are not a measure "
+     "for one person.", {
         "exercise_id": ("Exercise", "an in-scope dim_exercise.exercise_id; every in-scope exercise has at "
                         "least one prime mover"),
         "muscle_id": ("Muscle or named part", "a dim_muscle.muscle_id that is surface or has a "
@@ -218,12 +224,15 @@ TABLES = [
                  "prime mover, synergist, stabilizer"),
         "involvement": ("How hard the muscle works: 1 low, 2 moderate, 3 high. From EMG, by the share of the "
                         "muscle's maximal voluntary contraction: 60% or more is 3, 30 to 59% is 2, under 30% "
-                        "is 1. A source that only ranks muscles gives its top-ranked prime mover 3 and the "
-                        "others their rank. A study that shows a muscle active without a usable magnitude "
-                        "gives the anatomy numbers. Floors and caps: a study's top-ranked prime mover is "
-                        "at least 2 even at a light test load; a lab measurement of the joint movement (not "
-                        "a loaded gym exercise) gives at most 2; a study of the unassisted exercise used for "
-                        "an assisted machine is lowered one level; a stabilizer is at most 2",
+                        "is 1. A source that only ranks muscles gives its top-ranked muscle 3, the second 2, "
+                        "the rest 1. A study that shows a muscle active without a usable magnitude gives the "
+                        "anatomy numbers. Lifts: the top-ranked prime mover of a loaded gym exercise (a "
+                        "repetition-maximum load, or 60% of 1RM and above) is 3; a study's top-ranked prime "
+                        "mover is at least 2 even at a light test load. Caps: a lab measurement of the joint "
+                        "movement (not a loaded gym exercise) and cardio machines at a light steady effort "
+                        "give at most 2; a study of the unassisted exercise used for an assisted machine is "
+                        "lowered one level; a stabilizer is always below the exercise's highest prime mover "
+                        "level, and never below 1",
                         "1, 2, 3; anatomy derivation rows: prime mover at most 2, synergist and stabilizer "
                         "1, and never above the highest emg row of the same exercise"),
         "evidence": ("What kind of source set the row: a systematic review of EMG studies, a single EMG "
