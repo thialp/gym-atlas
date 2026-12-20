@@ -4,7 +4,7 @@
         [--views front,back] [--px 6] [--color-by group|muscle] [--hex-size 10]
 
 Hexes are colored by muscle group (dim_muscle_group.color, or a stand-in palette while that
-column is empty); body parts are gray; hexes with is_outline true get a dark edge. With
+column is empty); every body part is the body gray #d4d4d4; hexes with is_outline true get a dark edge. With
 --color-by muscle each muscle gets its own color, so neighbors in one group differ. With
 --outlines the raw region polygons are drawn on top, each labeled with its region id, so a
 drawer can see which polygon is which; --hex-size must then match the size the CSV was built
@@ -29,12 +29,11 @@ _spec = importlib.util.spec_from_file_location("make_body_hex", Path(__file__).r
 mbh = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(mbh)
 
-# Stand-in colors by muscle group display order, used only while dim_muscle_group.color is
-# empty (Task 6 sets the real palette).
+# Stand-in colors by muscle group display order, used only for a group whose
+# dim_muscle_group.color is empty, and for --color-by muscle.
 STAND_IN = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948", "#b07aa1",
             "#ff9da7", "#9c755f", "#1f77b4", "#8c564b", "#17becf", "#bcbd22"]
-BODY_COLOR = "#d4d4d4"       # body filler
-PART_COLOR = "#a9a9a9"       # head, hands, joints, spine
+BODY_COLOR = "#d4d4d4"       # every body_part hex (body, head, hands, joints, spine); README body gray
 UNKNOWN_COLOR = "#ff00ff"    # a muscle_id missing from dim_muscle
 OUTLINE_STROKE = "#333333"
 REGION_STROKES = ["#000000", "#d62728", "#1f3fbf", "#007a3d", "#8a2be2", "#b8860b"]
@@ -117,7 +116,7 @@ def main(argv=None):
             if r["muscle_id"]:
                 fill = colors.get(r["muscle_id"], UNKNOWN_COLOR)
             else:
-                fill = BODY_COLOR if r["body_part"] == "body" else PART_COLOR
+                fill = BODY_COLOR
             stroke = (f' stroke="{OUTLINE_STROKE}" stroke-width="{min(px * 0.12, 1.2):.2f}"'
                       if r["is_outline"] == "true" else "")
             out.append(f'<polygon data-hex="{r["hex_id"]}" points="{hex_points(cx, cy, px)}" '

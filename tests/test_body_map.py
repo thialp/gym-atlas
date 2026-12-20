@@ -1,9 +1,12 @@
 """The hex body map in the warehouse: dim_body_hex joined to the muscle data,
 the "covered" rule of int_muscle_region, the muscle group colors and the docs.
 The drawing itself is tested in tests/test_body_outlines.py."""
+import csv
+import importlib.util
 import itertools
 import math
 import re
+import xml.etree.ElementTree as ET
 
 from gym_atlas.build import REPO_ROOT, run_data_tests
 
@@ -75,7 +78,11 @@ def test_rectus_femoris_is_covered_by_vastus_intermedius_in_deep_front(con):
 
 
 def test_covered_rows_point_at_a_deep_leaf_shown_as_the_hidden_leaf_or_its_parent(con):
-    assert _one(con, "select count(*) from int_muscle_region where rule = 'covered'") > 0
+    # Pinned on purpose: a new covered row means a surface muscle vanished from a deep
+    # view, so review the drawing before adding it here.
+    assert con.execute("select muscle_id, view, region_muscle_id from int_muscle_region "
+                       "where rule = 'covered' order by all").fetchall() == [
+        ("mus_rectus_femoris", "deep_front", "mus_vastus_intermedius")]
     assert _one(con, """
         select count(*) from int_muscle_region r
         join dim_muscle s on s.muscle_id = r.muscle_id
@@ -110,6 +117,18 @@ def test_every_fact_row_lights_a_drawn_region_in_every_view_of_its_side(con):
             join dim_body_hex h on h.view = m.view and h.muscle_id = m.region_muscle_id
             where m.exercise_id = f.exercise_id and m.view = v.view
               and list_contains(string_split(m.contributing_muscle_ids, '; '), f.muscle_id))
+    """) == 0
+
+
+def test_every_surface_leaf_of_a_deep_views_side_has_hexes_there_or_is_covered(con):
+    assert _one(con, """
+        select count(*) from dim_muscle d
+        join (values ('deep_front', 'front'), ('deep_back', 'back')) v(view, side) on d.view in (v.side, 'both')
+        where d.layer = 'surface'
+          and d.muscle_id not in (select part_of_muscle_id from dim_muscle where part_of_muscle_id is not null)
+          and not exists (select 1 from dim_body_hex h where h.view = v.view and h.muscle_id = d.muscle_id)
+          and not exists (select 1 from int_muscle_region r
+                          where r.muscle_id = d.muscle_id and r.view = v.view and r.rule = 'covered')
     """) == 0
 
 
@@ -249,6 +268,34 @@ def test_groups_that_touch_on_the_body_differ_for_colorblind_readers(con):
             assert _delta_e(ca, cb, kind) >= 8, (a, b, kind, round(_delta_e(ca, cb, kind), 1))
 
 
+def _render_module():
+    spec = importlib.util.spec_from_file_location("render_body", REPO_ROOT / "tools" / "render_body.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_renderer_draws_every_body_part_in_the_readme_body_gray(tmp_path):
+    render = _render_module()
+    assert render.BODY_COLOR == BODY_GRAY
+    assert not hasattr(render, "PART_COLOR")
+    hexes = tmp_path / "hex.csv"
+    rows = [("front", "front-000-0000", 0, 0, "right", "", "head", "true"),
+            ("front", "front-001-0000", 1, 0, "center", "", "body", "true"),
+            ("front", "front-002-0000", 2, 0, "left", "", "knee", "true"),
+            ("front", "front-001-0002", 1, 2, "center", "mus_rectus_abdominis", "", "true")]
+    with hexes.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow([c for c, _ in HEX_COLUMNS])
+        w.writerows(rows)
+    out = tmp_path / "body.svg"
+    render.main([str(hexes), str(out)])
+    fill = {p.get("data-hex"): p.get("fill") for p in ET.parse(out).getroot().iter("{http://www.w3.org/2000/svg}polygon")
+            if p.get("data-hex")}
+    assert [fill[r[1]] for r in rows[:3]] == [BODY_GRAY] * 3
+    assert fill["front-001-0002"] != BODY_GRAY
+
+
 # ---- docs ----------------------------------------------------------------------
 
 def _section(heading):
@@ -268,6 +315,20 @@ def test_readme_has_a_hex_body_map_section():
                  "serves as", "boasts", "features", "**"]:
         assert word not in section.lower(), word
     assert not re.search(r"\w+ing\.(\s|$)", section), re.findall(r"[^.]*\w+ing\.(?:\s|$)", section)
+    for text in [
+        "Groups whose hexes touch on the body differ by at least 8 (OKLab delta E x 100) under simulated "
+        "protan, deutan and tritan vision, and by at least 15 in normal vision.",
+        "Some pairs that never touch are closer, so legends and tooltips show the group name.",
+        "dim_muscle_group.color is the same in the deep views",
+        "the higher the level, the stronger the fill (1 low, 2 moderate, 3 high)",
+        "continuous (green) pills",
+        "solid single-color PNG with a transparent background",
+        "Edit Colors",
+        ".tps",
+        'IF ISNULL([lit level]) THEN "none" ELSE ATTR([muscle_group_id]) END',
+        "plan 05",
+    ]:
+        assert " ".join(text.split()) in " ".join(section.split()), text
 
 
 def test_readme_names_every_library_mart_and_the_body_table():
