@@ -92,6 +92,8 @@ Colors: dim_muscle_group.color holds one color per group, 13 in all. Draw every 
 
 These steps are written from the Tableau documentation; the coming Tableau How-To checks them in a workbook.
 
+data/reference/body_layers.geojson holds the same body as shapes for Tableau map layers, in longitude and latitude: every hex, each muscle piece per side, the body parts, a pop-out and a shadow of each piece, the outline of each surface muscle for the deep view and a callout line per side, built by tools/make_body_geojson.py from dim_body_hex.
+
 The outlines are our own drawing, with Gray's Anatomy (1918, public domain in the US) as the anatomical reference; no copyrighted figure was traced. tools/make_body_hex.py fills the grid from data/reference/sources/body_outlines.json, and tools/body/outline_format.md describes the outline format. The counts in the library section above are tested, and so is the drawing: every hex has one owner, each drawn muscle has at least 12 hexes per side (8 for deep and forearm muscles), each view holds 3,000 to 15,000 hexes, every deep muscle has hexes in its deep view, and every exercise-to-muscle row lights a drawn region in each view of its side.
 
 ## Weekly plans for the sample gyms

@@ -21,7 +21,9 @@ jobs:
         run: python -m gym_atlas.build
       - name: Regenerate the data dictionary
         run: python tools/make_data_dictionary.py
+      - name: Regenerate the body GeoJSON
+        run: python tools/make_body_geojson.py
       - name: Committed outputs match the build
-        run: git diff --exit-code marts docs
+        run: git diff --exit-code marts docs data/reference/body_layers.geojson
       - name: Unit tests
         run: pytest -q
