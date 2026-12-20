@@ -6,7 +6,7 @@ Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_m
 
 ## ref_source
 
-Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 22.
+Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 24.
 
 Grain: One row per source of data, facts or study.
 
@@ -53,7 +53,7 @@ Grain: One row per muscle or named part of a muscle (a head, a fiber group).
 | uberon_id | VARCHAR | Uberon anatomy ontology id (see docs/sources/uberon_matches.md) | UBERON:nnnnnnn, or empty when Uberon has no class |
 | origin | VARCHAR | Where the muscle starts, in our words from Gray's Anatomy 1918 |  |
 | insertion | VARCHAR | Where the muscle attaches at its moving end, in our words from Gray's Anatomy 1918 |  |
-| action | VARCHAR | What the muscle does, in our words from Gray's Anatomy 1918 |  |
+| action | VARCHAR | What the muscle does, in our words from Gray's Anatomy 1918; a clause taken from a later study is cited on its bridge_movement_muscle row |  |
 | source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
 
 ## dim_movement
@@ -72,15 +72,15 @@ Grain: One row per joint movement (shoulder flexion, knee extension).
 
 ## bridge_movement_muscle
 
-Layer: staging (sql/02_staging/dim_movement.sql). Rows in this build: 125.
+Layer: staging (sql/02_staging/dim_movement.sql). Rows in this build: 141.
 
-Grain: One row per joint movement and muscle that produces it, for each joint movement the muscle's dim_muscle.action states. A named part has rows only where its action differs from its parent's; actions that are not joint movements (compressing the abdomen, steadying a joint) have no row.
+Grain: One row per joint movement and muscle that produces it, for each joint movement the muscle's dim_muscle.action states. A named part has a row for every movement its own action states; a part with no bridge rows of its own inherits its parent's rows. Actions that are not joint movements (compressing the abdomen, steadying a joint) have no row. Roles are position-neutral defaults for the movement alone; fact_exercise_muscle may raise a muscle's role for a given exercise.
 
 | column | type | meaning | allowed values |
 |---|---|---|---|
 | movement_id | VARCHAR | Movement | a dim_movement.movement_id; every movement has at least one prime mover |
-| muscle_id | VARCHAR | Muscle that produces it | a dim_muscle.muscle_id; (movement_id, muscle_id) unique |
-| role | VARCHAR | Prime mover when Gray's Anatomy 1918 gives the movement to the muscle outright; synergist when it says the muscle helps, acts slightly, or joins in a movement led by another muscle | prime mover, synergist |
+| muscle_id | VARCHAR | Muscle that produces it | a dim_muscle.muscle_id; (movement_id, muscle_id) unique; a named part with no rows must have a parent with rows |
+| role | VARCHAR | Prime mover when Gray's Anatomy 1918 gives the movement to the muscle outright; synergist when it says the muscle helps, acts slightly, or joins in a movement led by another muscle; our judgment where Gray's states a movement for several muscles without ranking them | prime mover, synergist |
 | source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
 
 ## dim_equipment_type

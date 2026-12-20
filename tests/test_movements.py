@@ -174,8 +174,67 @@ def test_known_prime_movers(con):
 
 
 def test_bridge_sources(con):
-    assert con.execute("select distinct source_id from bridge_movement_muscle").fetchall() == [
-        ("src_grays_anatomy_1918",)]
+    """Gray's 1918 for every row but the two that a later study supplies."""
+    rows = con.execute("""select movement_id, muscle_id, role, source_id from bridge_movement_muscle
+        where source_id <> 'src_grays_anatomy_1918' order by 1, 2""").fetchall()
+    assert rows == [
+        ("mov_hip_extension", "mus_adductor_magnus", "synergist", "src_neumann_2010_hip"),
+        ("mov_trunk_extension", "mus_multifidus", "synergist", "src_macintosh_1986_multifidus"),
+    ]
+
+
+def _role(con, movement_id, muscle_id):
+    row = con.execute("select role from bridge_movement_muscle where movement_id = ? and muscle_id = ?",
+                      [movement_id, muscle_id]).fetchone()
+    return row[0] if row else None
+
+
+def test_review_fixes(con):
+    assert _role(con, "mov_trunk_lateral_flexion", "mus_erector_spinae") == "synergist"
+    assert _role(con, "mov_trunk_rotation", "mus_multifidus") == "synergist"
+    action = dict(con.execute("select muscle_id, action from dim_muscle").fetchall())
+    assert "one side alone" in action["mus_erector_spinae"]
+    assert "backward" in action["mus_multifidus"]
+    assert "extend the hip" in action["mus_adductor_magnus"]
+
+
+def test_parts_have_rows_for_the_movements_their_action_states(con):
+    for movement_id, muscle_id, role in [
+        ("mov_shoulder_abduction", "mus_deltoid_lateral", "prime mover"),
+        ("mov_shoulder_flexion", "mus_deltoid_anterior", "prime mover"),
+        ("mov_shoulder_horizontal_adduction", "mus_deltoid_anterior", "synergist"),
+        ("mov_shoulder_extension", "mus_deltoid_posterior", "prime mover"),
+        ("mov_shoulder_horizontal_abduction", "mus_deltoid_posterior", "prime mover"),
+        ("mov_shoulder_horizontal_adduction", "mus_pectoralis_major_clavicular", "prime mover"),
+        ("mov_shoulder_horizontal_adduction", "mus_pectoralis_major_sternal", "prime mover"),
+        ("mov_shoulder_flexion", "mus_pectoralis_major_clavicular", "synergist"),
+        ("mov_shoulder_flexion", "mus_pectoralis_major_sternal", "synergist"),
+        ("mov_shoulder_internal_rotation", "mus_pectoralis_major_clavicular", "synergist"),
+        ("mov_shoulder_internal_rotation", "mus_pectoralis_major_sternal", "synergist"),
+        ("mov_hip_flexion", "mus_rectus_femoris", "synergist"),
+        ("mov_knee_extension", "mus_rectus_femoris", "prime mover"),
+        ("mov_knee_extension", "mus_vastus_lateralis", "prime mover"),
+        ("mov_knee_extension", "mus_vastus_medialis", "prime mover"),
+        ("mov_knee_extension", "mus_vastus_intermedius", "prime mover"),
+        ("mov_hip_flexion", "mus_psoas_major", "prime mover"),
+        ("mov_hip_flexion", "mus_iliacus", "prime mover"),
+    ]:
+        assert _role(con, movement_id, muscle_id) == role, (movement_id, muscle_id)
+
+
+def test_part_without_rows_must_have_a_parent_with_rows(con):
+    """A part with no bridge rows of its own inherits its parent's rows, so the
+    parent must have some."""
+    assert _failing(con, "movement_muscle_rules") == 0
+    base = "'x', 'x', 'grp_core', {parent}, 'surface', null, 'front', null, 'o', 'i', 'a', 'src_grays_anatomy_1918'"
+    # inherits from a parent that has rows: allowed
+    con.execute("insert into dim_muscle values ('mus_test_part_ok', "
+                + base.format(parent="'mus_rectus_abdominis'") + ")")
+    assert _failing(con, "movement_muscle_rules") == 0
+    # the parent (transversus abdominis) has no rows to inherit
+    con.execute("insert into dim_muscle values ('mus_test_part_bad', "
+                + base.format(parent="'mus_transversus_abdominis'") + ")")
+    assert _failing(con, "movement_muscle_rules") == 1
 
 
 def test_make_muscles_reproduces_movement_csvs(tmp_path):

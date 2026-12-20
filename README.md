@@ -100,6 +100,8 @@ From data/reference/ref_source.csv. "Studied only" sources were read to check co
 | src_catalog_nautilus | [Nautilus product catalog: Leverage, Instinct, Inspiration and plate-loaded lines](https://corehandf.com/collections/strength-training) | Product names cited as facts | facts cited |
 | src_catalog_freemotion | [Freemotion product catalog: GENESIS, GENESIS DS, EPIC Selectorized and EPIC Plate Loaded](https://www.freemotionfitness.com/strength/) | Product names cited as facts | facts cited |
 | src_catalog_star_trac | [Star Trac product catalog: cardio](https://corehandf.com/collections/star-trac) | Product names cited as facts | facts cited |
+| src_macintosh_1986_multifidus | [The biomechanics of the lumbar multifidus (Macintosh and Bogduk, 1986)](https://doi.org/10.1016/0268-0033(86)90147-6) | Facts cited | facts cited |
+| src_neumann_2010_hip | [Kinesiology of the hip: a focus on muscular actions (Neumann, 2010)](https://doi.org/10.2519/jospt.2010.3025) | Facts cited | facts cited |
 
 ### Sample gyms
 

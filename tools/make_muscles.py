@@ -5,7 +5,10 @@ bridge_movement_muscle.csv and docs/sources/uberon_matches.md.
 This file is where the rows are authored: edit the lists below, then run
     python tools/make_muscles.py            (writes into the repo)
     python tools/make_muscles.py <root>     (writes under another root)
-Origin, insertion and action are our own words from Gray's Anatomy 1918.
+Origin, insertion and action are our own words from Gray's Anatomy 1918; two
+action clauses that Gray's lacks come from later studies, each cited on its
+bridge row (multifidus bending the spine backward, adductor magnus extending
+the hip).
 The movement rows live here too, because every bridge row is read off the
 action text of a muscle row in this file and must change with it.
 """
@@ -132,7 +135,7 @@ M = [
  ("mus_erector_spinae","erector spinae","lower back muscles","grp_lower_back","","back","UBERON:0002462",
   "Broad tendon from the sacrum, the spines of the lumbar and last two thoracic vertebrae, and the back of the iliac crest",
   "Divides into three columns (iliocostalis, longissimus, spinalis) that attach to the ribs and vertebrae up to the neck and skull",
-  "Holds the spine upright and bends the trunk backward"),
+  "Holds the spine upright and bends the trunk backward; one side alone helps bend it to that side"),
  ("mus_deltoid","deltoid","delts","grp_shoulders","","both","UBERON:0001476",
   "Outer third of the collarbone, the acromion, and the spine of the shoulder blade",
   "Deltoid prominence (tuberosity) on the outer side of the middle of the humerus",
@@ -264,7 +267,7 @@ M = [
  ("mus_adductor_magnus","adductor magnus","adductors (large)","grp_inner_thigh","","both","UBERON:0000370",
   "Lower rami of the pubis and ischium and the lower outer edge of the ischial tuberosity",
   "Linea aspera and the line running up from it toward the greater trochanter, and the adductor tubercle on the medial condyle of the femur",
-  "Pulls the thigh inward (adduction) and rotates it outward"),
+  "Pulls the thigh inward (adduction) and rotates it outward; its back part, which starts at the sit bone, helps extend the hip"),
  ("mus_gracilis","gracilis","gracilis","grp_inner_thigh","","both","UBERON:0000950",
   "Lower half of the pubic symphysis and the upper half of the pubic arch",
   "Upper part of the inner surface of the shaft of the tibia, below the condyle",
@@ -346,7 +349,7 @@ D = [
  ("mus_multifidus","multifidus","multifidus","grp_lower_back","","back","",
   "Back of the sacrum and the erector spinae tendon; higher up, the mamillary processes of the lumbar vertebrae, the transverse processes of the thoracic vertebrae and the articular processes of the lower four neck vertebrae",
   "Spinous process of a vertebra one to four levels above each origin, as far up as the second neck vertebra",
-  "Rotates the spine, one vertebra on the next, so the front of the trunk turns to the opposite side",
+  "Helps bend the lower spine backward and steadies each vertebra on the next; helps rotate the spine so the front of the trunk turns to the opposite side",
   "mus_erector_spinae"),
  ("mus_gluteus_minimus","gluteus minimus","deep side glutes","grp_glutes","","back","UBERON:0008521",
   "Outer surface of the ilium between the anterior and inferior gluteal lines",
@@ -420,25 +423,33 @@ MOVEMENTS = [
 ]
 
 # Movement to muscle bridge: one row for each joint movement that a muscle's
-# action text above states. A named part has its own rows only where its action
-# differs from the rest of the muscle (deltoid parts, rectus femoris at the hip,
-# psoas major on the spine); otherwise the parent row stands for all its parts.
-# Actions that are not joint movements (compressing the abdomen, steadying a
-# joint, tightening a fascia, holding up an arch) have no row.
-# Role: P = prime mover, the muscle Gray's 1918 gives the movement to outright;
-# S = synergist, where Gray's says the muscle helps, assists, acts slightly or to a
-# lesser extent, acts only once another muscle has begun or by continuing its own
-# action, or where the movement accompanies the muscle's main pull and Gray's
-# names another muscle as its chief agent.
+# action text above states. A named part gets a row for every movement its own
+# action text states, beside its parent's rows; a part with no bridge rows of its
+# own inherits its parent's rows (none is in that case today, a data test keeps
+# the parent from being empty). Actions that are not joint movements (compressing
+# the abdomen, steadying a joint, tightening a fascia, holding up an arch) have no row.
+# Role: P = prime mover, S = synergist. Gray's 1918 decides where it ranks the
+# muscles: P when it gives the movement to the muscle outright or calls it the
+# chief or direct agent; S when it says the muscle helps, assists, acts slightly
+# or to a lesser extent, acts only once another muscle has begun, or by
+# continuing its own action. Where Gray's states a movement for several muscles
+# without ranking them, the role is our judgment: the muscle whose main pull it
+# is gets P, a muscle for which it accompanies another main pull gets S (for
+# example latissimus dorsi and pectoralis major rotating the arm inward beside
+# subscapularis, the adductors rotating the thigh outward beside piriformis).
+# Roles are defaults for the movement alone, whatever the position or load;
+# fact_exercise_muscle may raise a muscle's role for a given exercise.
+# A third item on a row is its source when that is not Gray's 1918.
+MB86, N10 = "src_macintosh_1986_multifidus", "src_neumann_2010_hip"
 P, S = "prime mover", "synergist"
 BRIDGE = {
- ("shoulder","flexion"): [("mus_deltoid_anterior",P),("mus_pectoralis_major",S),("mus_biceps_brachii",S),("mus_coracobrachialis",S)],
+ ("shoulder","flexion"): [("mus_deltoid_anterior",P),("mus_pectoralis_major",S),("mus_pectoralis_major_clavicular",S),("mus_pectoralis_major_sternal",S),("mus_biceps_brachii",S),("mus_coracobrachialis",S)],
  ("shoulder","extension"): [("mus_latissimus_dorsi",P),("mus_deltoid_posterior",P),("mus_teres_major",S),("mus_triceps_brachii",S),("mus_infraspinatus",S),("mus_teres_minor",S)],
- ("shoulder","abduction"): [("mus_deltoid",P),("mus_supraspinatus",S)],
+ ("shoulder","abduction"): [("mus_deltoid",P),("mus_deltoid_lateral",P),("mus_supraspinatus",S)],
  ("shoulder","adduction"): [("mus_latissimus_dorsi",P),("mus_pectoralis_major",P),("mus_teres_major",S),("mus_triceps_brachii",S),("mus_coracobrachialis",S)],
- ("shoulder","horizontal adduction"): [("mus_pectoralis_major",P),("mus_deltoid_anterior",S)],
+ ("shoulder","horizontal adduction"): [("mus_pectoralis_major",P),("mus_pectoralis_major_clavicular",P),("mus_pectoralis_major_sternal",P),("mus_deltoid_anterior",S)],
  ("shoulder","horizontal abduction"): [("mus_deltoid_posterior",P),("mus_infraspinatus",S),("mus_teres_minor",S)],
- ("shoulder","internal rotation"): [("mus_subscapularis",P),("mus_latissimus_dorsi",S),("mus_pectoralis_major",S),("mus_teres_major",S)],
+ ("shoulder","internal rotation"): [("mus_subscapularis",P),("mus_latissimus_dorsi",S),("mus_pectoralis_major",S),("mus_pectoralis_major_clavicular",S),("mus_pectoralis_major_sternal",S),("mus_teres_major",S)],
  ("shoulder","external rotation"): [("mus_infraspinatus",P),("mus_teres_minor",P)],
  ("shoulder blade","retraction"): [("mus_trapezius",P),("mus_rhomboids",P)],
  ("shoulder blade","protraction"): [("mus_serratus_anterior",P)],
@@ -456,17 +467,17 @@ BRIDGE = {
  ("wrist","ulnar deviation"): [("mus_flexor_carpi_ulnaris",P),("mus_extensor_carpi_ulnaris",P)],
  ("fingers","extension"): [("mus_extensor_digitorum",P)],
  ("trunk","flexion"): [("mus_rectus_abdominis",P),("mus_external_oblique",S),("mus_internal_oblique",S),("mus_psoas_major",S)],
- ("trunk","extension"): [("mus_erector_spinae",P)],
- ("trunk","lateral flexion"): [("mus_external_oblique",P),("mus_internal_oblique",P),("mus_quadratus_lumborum",P),("mus_psoas_major",S)],
- ("trunk","rotation"): [("mus_external_oblique",P),("mus_internal_oblique",P),("mus_multifidus",P)],
- ("hip","flexion"): [("mus_iliopsoas",P),("mus_rectus_femoris",S),("mus_sartorius",S),("mus_pectineus",S),("mus_adductor_longus",S),("mus_adductor_brevis",S)],
- ("hip","extension"): [("mus_gluteus_maximus",P),("mus_biceps_femoris",P),("mus_semitendinosus",P),("mus_semimembranosus",P)],
+ ("trunk","extension"): [("mus_erector_spinae",P),("mus_multifidus",S,MB86)],
+ ("trunk","lateral flexion"): [("mus_external_oblique",P),("mus_internal_oblique",P),("mus_quadratus_lumborum",P),("mus_erector_spinae",S),("mus_psoas_major",S)],
+ ("trunk","rotation"): [("mus_external_oblique",P),("mus_internal_oblique",P),("mus_multifidus",S)],
+ ("hip","flexion"): [("mus_iliopsoas",P),("mus_psoas_major",P),("mus_iliacus",P),("mus_rectus_femoris",S),("mus_sartorius",S),("mus_pectineus",S),("mus_adductor_longus",S),("mus_adductor_brevis",S)],
+ ("hip","extension"): [("mus_gluteus_maximus",P),("mus_biceps_femoris",P),("mus_semitendinosus",P),("mus_semimembranosus",P),("mus_adductor_magnus",S,N10)],
  ("hip","abduction"): [("mus_gluteus_medius",P),("mus_gluteus_minimus",P),("mus_tensor_fasciae_latae",S),("mus_sartorius",S),("mus_piriformis",S)],
  ("hip","adduction"): [("mus_adductor_longus",P),("mus_adductor_magnus",P),("mus_adductor_brevis",P),("mus_pectineus",P),("mus_gracilis",P)],
  ("hip","internal rotation"): [("mus_gluteus_medius",P),("mus_gluteus_minimus",P),("mus_tensor_fasciae_latae",S)],
  ("hip","external rotation"): [("mus_piriformis",P),("mus_gluteus_maximus",S),("mus_sartorius",S),("mus_pectineus",S),("mus_adductor_longus",S),("mus_adductor_magnus",S),("mus_adductor_brevis",S)],
  ("knee","flexion"): [("mus_biceps_femoris",P),("mus_semitendinosus",P),("mus_semimembranosus",P),("mus_sartorius",S),("mus_gracilis",S),("mus_gastrocnemius",S)],
- ("knee","extension"): [("mus_quadriceps_femoris",P)],
+ ("knee","extension"): [("mus_quadriceps_femoris",P),("mus_rectus_femoris",P),("mus_vastus_lateralis",P),("mus_vastus_medialis",P),("mus_vastus_intermedius",P)],
  ("knee","internal rotation"): [("mus_semitendinosus",P),("mus_semimembranosus",S),("mus_gracilis",S)],
  ("knee","external rotation"): [("mus_biceps_femoris",P)],
  ("ankle","plantarflexion"): [("mus_gastrocnemius",P),("mus_soleus",P),("mus_tibialis_posterior",S),("mus_fibularis_longus",S)],
@@ -484,7 +495,7 @@ muscle_ids = [m[0] for m in M] + [d[0] for d in D]
 assert len(set(muscle_ids)) == len(muscle_ids), "duplicate muscle_id"
 assert set(BRIDGE) == set((j, a) for j, a, _ in MOVEMENTS), "BRIDGE and MOVEMENTS differ"
 for pairs in BRIDGE.values():
-    assert all(mid in muscle_ids for mid, _ in pairs), pairs
+    assert all(row[0] in muscle_ids for row in pairs), pairs
 
 with open(root / "data" / "reference" / "dim_muscle_group.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\r\n")
@@ -508,8 +519,8 @@ with open(root / "data" / "reference" / "bridge_movement_muscle.csv", "w", newli
     w = csv.writer(f, lineterminator="\r\n")
     w.writerow(["movement_id", "muscle_id", "role", "source_id"])
     for (joint, action, plane) in MOVEMENTS:
-        for (mid, role) in BRIDGE[(joint, action)]:
-            w.writerow([movement_id(joint, action), mid, role, G])
+        for (mid, role, *src) in BRIDGE[(joint, action)]:
+            w.writerow([movement_id(joint, action), mid, role, src[0] if src else G])
 
 lines = [
     "# Uberon matches for dim_muscle",
