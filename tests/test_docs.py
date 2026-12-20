@@ -37,3 +37,26 @@ def test_readme_names_sample_gyms_only_by_their_labels():
     labels = re.findall(r"Sample club [A-Za-z]+", text)
     assert labels
     assert all(re.fullmatch(r"Sample club [A-Z]", lab) for lab in labels), labels
+
+
+def test_readme_follows_the_writing_rules():
+    """Plain sentences: no bold, curly quotes, emoji or the banned words (a product line
+    name such as Nautilus Leverage is a proper name and is written capitalized)."""
+    import re
+    text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    prose = re.sub(r"```.*?```", "", text, flags=re.S)
+    assert "**" not in prose
+    assert not re.search("[\u2018\u2019\u201c\u201d]", prose)
+    assert not re.search("[\U0001F300-\U0001FAFF\u2600-\u27BF]", prose)
+    banned = ["delve", "tapestry", "testament", "pivotal", "vibrant", "crucial", "foster", "leverage",
+              "enhance", "showcase", "underscore", "multifaceted", "robust", "landscape",
+              "serves as", "boasts"]
+    found = [w for w in banned if re.search(rf"\b{w}", prose)]  # lowercase: product line names stay
+    assert found == []
+    headings = [ln.lstrip("#").strip() for ln in text.splitlines() if ln.startswith("#")]
+    for h in headings[1:]:
+        words = h.split()
+        assert all(not w[0].isupper() or w in KEEP_CAPS for w in words[1:]), h
+
+
+KEEP_CAPS = {"DuckDB", "Tableau", "Public", "How-To", "Claude", "Gray's", "EMG", "MVIC"}

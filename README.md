@@ -6,27 +6,58 @@ Every machine, every muscle: an open library for gym beginners.
 
 Gym Atlas is an open, downloadable library of gym machines, the muscles of the body and the exercises that link them. It is for people starting at a gym who don't know how the machines work and are shy to ask.
 
-Today it is three things: the reference library (muscles, equipment types and their aliases, a catalog of exercises), the matching SQL that maps a gym's own equipment names to equipment types, and two sample gyms that the matching runs on. There is no app or page for it yet; you build it and read the CSVs.
+Today it is four things: the reference library (muscles, joint movements, equipment types with their aliases and products, a catalog of exercises), a table of which muscles each exercise works and how hard, the matching SQL that maps a gym's own equipment names to equipment types, and two sample gyms that the matching runs on. There is no app or page for it yet; you build it and read the CSVs.
 
 It states facts and does not coach. There are no tips, no motivation lines and no technique advice. It is not a substitute for a personal trainer, a physical therapist or a doctor.
 
-What is in it today:
+## What is in the library today
 
 - 13 muscle groups, such as chest, upper back, front thigh and calves.
-- 47 surface muscle entries: 39 whole muscles and 8 named parts (for example the three parts of the deltoid). Each has where it starts, where it attaches and what it does, in our own words from Gray's Anatomy (1918), and 42 of them carry an Uberon anatomy id. Muscle actions follow the 1918 text in modern words, and they get a read by someone outside the project before the first release.
+- 65 muscle entries: 47 surface entries (39 whole muscles and 8 named parts, for example the three parts of the deltoid) and 18 deep entries (15 whole muscles and 3 named parts), such as the rotator cuff and the deep hip rotators. A body map cannot show a deep muscle, so each deep entry names the surface muscle over it, which the map lights in its place. Each entry has where the muscle starts, where it attaches and what it does, in our own words from Gray's Anatomy (1918), and 59 carry an Uberon anatomy id. Muscle actions follow the 1918 text in modern words, and they get a read by someone outside the project before the first release.
+- 41 joint movements, such as shoulder flexion and knee extension, and 141 movement-to-muscle rows that say which muscles produce each movement, as prime mover or synergist. A named part has the movements of its own rows and of its parent's rows.
 - 90 equipment types, from seated leg press to rowing machine, in 7 categories.
 - 1757 aliases: the common names, brand lines and placard text that gyms use for those types. Most brand lines are written without model numbers ("Selection Leg Press", "Insignia Chest Press", "Life Fitness Leg Press"), so a beginner can type what the placard says.
-- 469 manufacturer products from the current catalogs of 14 manufacturers (product and line names only), each mapped to its equipment type.
-- 185 exercises in the library's scope: 47 on guided machines, 61 on cable stations, 50 with dumbbells on a bench, 11 on bodyweight stations or lying or seated on a bench, and 16 on cardio machines. Each names the equipment type it is done on, any other type that does the same exercise, and any second item it needs (the bench for dumbbell work). An adjustable bench stands in for a flat bench or an upright utility bench (ref_equipment_substitute); a utility bench, a seat with a fixed back, does not replace a flat bench. 158 come from free-exercise-db and 27 from manufacturer product names; 96 more free-exercise-db entries were judged and left out, each with the reason, and 49 variants (a grip, attachment or one-arm version) point to the exercise they belong to (ref_exercise_variant).
-- 49 cardio MET values from the 2024 Compendium of Physical Activities for 10 of the 15 cardio machine types, by speed, watts or effort, with each value exactly as published. The other 5 (recumbent bike, recumbent stepper, vertical climber, rope trainer, pedal stepper) have no Compendium row that names them.
+- 469 manufacturer products from the current catalogs of 14 manufacturers (product and line names only), each mapped to its equipment type (ref_equipment_model).
+- 185 exercises in the library's scope: 47 on guided machines, 61 on cable stations, 50 with dumbbells on a bench, 11 on bodyweight stations or lying or seated on a bench, and 16 on cardio machines. Each names its primary equipment type, any alternative type that does the same exercise, and any second item it also needs (the bench for dumbbell work). An adjustable bench stands in for a flat bench or an upright utility bench (ref_equipment_substitute); a utility bench, a seat with a fixed back, does not replace a flat bench. 158 come from free-exercise-db and 27 from manufacturer product names; 96 more free-exercise-db entries were judged and left out, each with the reason, and 49 variants (a grip, attachment or one-arm version) point to the exercise they belong to (ref_exercise_variant).
+- 1086 exercise-to-muscle rows (fact_exercise_muscle) for the 185 exercises: 420 prime mover, 557 synergist and 109 stabilizer rows. Involvement is 3 on 163 rows, 2 on 362 and 1 on 561. 461 rows rest on EMG (86 from systematic reviews and 375 from single studies) and 625 on anatomy; 139 of the 185 exercises have at least one EMG row.
+- 1070 readings in data/reference/sources/exercise_muscle_evidence.csv, the public file the exercise-to-muscle rows are worked out from. A reading is one exercise, muscle and source, with the number the source reports and our one-line finding.
+- 55 cited studies, each its own row in ref_source with a DOI or PubMed Central link. 51 of them are the source of at least one exercise-to-muscle row; the readings of the other 4 lost to a stronger reading for the same exercise and muscle, and they stay in the evidence file.
+- 49 cardio MET values from the 2024 Compendium of Physical Activities (ref_cardio_met) for 10 of the 15 cardio machine types, by speed, watts or effort, with each value exactly as published. The other 5 (recumbent bike, recumbent stepper, vertical climber, rope trainer, pedal stepper) have no Compendium row that names them.
 - 897 catalog exercises from free-exercise-db, as published.
 - 2 sample gyms, with their equipment types and counts.
+- Two library marts for Tableau and the coming artifact: marts/mart_library_exercise_muscle.csv and marts/mart_library_coverage.csv.
 
-What is coming:
+## How the exercise-to-muscle levels are derived
 
-- You write your gym's equipment in your own words, and the library tells you what each machine is.
-- A full table of which muscles each exercise works, and in what role.
-- A body map drawn as thousands of small hexagons, front and back, colored by muscle group.
+Each row of fact_exercise_muscle gives a muscle a role in an exercise (prime mover, synergist or stabilizer) and an involvement level: 1 low, 2 moderate, 3 high. The levels are never typed by hand. tools/make_exercise_muscle.py works them out from the readings in the evidence file, by these rules in this order.
+
+1. Bands. Most EMG studies report a muscle's activity as a share of its maximal voluntary contraction (%MVIC). 60% or more is level 3, 30 to 59% is level 2, under 30% is level 1. When a source gives a range, the reading holds the midpoint; when it pools several studies, the mean.
+2. Ranks. Some sources only rank the muscles they recorded. The top-ranked muscle gets 3, the second 2, the rest 1. When the studies in a review disagree by a band or more and the review ranks the muscle, the rank is used.
+3. Loaded lifts. The top-ranked prime mover of a loaded gym exercise (a repetition-maximum load, or 60% of one-repetition maximum and above) gets 3, when the source recorded at least two muscles. At a light test load, a study's top-ranked prime mover still gets at least 2.
+4. Caps. A lab measurement of the joint movement, and a cardio machine at a light steady effort, give at most 2. A study of an unassisted exercise used for an assisted machine drops one level, never below 1. A stabilizer always sits below the exercise's highest prime mover, and never below 1.
+5. Evidence order. When two sources cover the same exercise and muscle, the table keeps one row: a systematic review of EMG studies first, then a single EMG study, then anatomy. At equal evidence the higher level wins. A study of the loaded gym exercise outranks a review reading of an unloaded version.
+6. Parts. An exercise never lists a parent muscle beside one of its parts. A part (a deltoid head, one quadriceps muscle) is used when a study names it, otherwise the parent.
+7. Consistency groups. Exercises that are the same movement on equivalent equipment, such as the flat, seated, decline and cable chest presses, or the fly, pec deck and cable crossover, take the same role and level for every muscle they share, from the row with the stronger evidence. No muscle is added to an exercise this way.
+8. Anatomy. A muscle with no study for an exercise gets its role from the movement-to-muscle rows and at most level 2 as a prime mover and 1 as a synergist or stabilizer, never above the exercise's highest EMG level.
+
+The levels describe the loads the studies used. They are not a measure for one person, and they are not advice on what to train.
+
+## How to read a row
+
+This is one row of marts/mart_library_exercise_muscle.csv, cut to the main columns:
+
+| exercise_name | primary_equipment_type_name | muscle_name | muscle_group_name | role | involvement | evidence | source_id |
+|---|---|---|---|---|---|---|---|
+| Seated leg press | seated leg press | vastus lateralis | front thigh | prime mover | 3 | emg review | src_martin_fuentes_2020_leg_press |
+
+It reads: on the seated leg press, the vastus lateralis (the outer quad, a part of the quadriceps) is a prime mover and works hard, level 3. A systematic review of leg press EMG studies set the level, and its DOI is in ref_source. The full row also has the alternative and also-needed equipment types, the muscle's layer and view, and map_muscle_id, the surface muscle a body map lights for the row. The exercise is available at a gym that has its primary type or any alternative, and every also-needed item or one of its substitutes.
+
+mart_library_coverage counts, for every equipment type, muscle and source, how many exercises or rows it has, zero included. A muscle with no exercise yet (the pronator teres) shows 0 in its three role rows.
+
+## What is coming
+
+- You write your gym's equipment in your own words, and the library tells you what each machine is and which exercises it does.
+- A hex body map: the body drawn as thousands of small hexagons, front and back, colored by muscle group and by how hard each exercise works each muscle.
 - A plan generator: pick days per week and session length, and get a weekly plan from the machines your gym has.
 - A Tableau Public How-To that teaches the hex body map.
 - A Claude artifact where anyone can build their own plan.
@@ -41,12 +72,28 @@ The library is a small data warehouse in DuckDB. Hand-authored CSVs and one pinn
 | raw | sql/01_raw/ | free-exercise-db exercises.json as loaded, at a pinned commit |
 | staging | sql/02_staging/ | reference tables from data/reference/, the cleaned catalog, the sample gyms from data/samples/ |
 | intermediate | sql/03_intermediate/ | int_gym_equipment_match: each sample gym name matched to an equipment type |
-| marts | sql/04_marts/ | mart_match_report, exported to marts/ |
+| marts | sql/04_marts/ | mart_library_exercise_muscle, mart_library_coverage and mart_match_report, exported to marts/ |
 | tests | tests/sql/ | one SELECT per data rule; it returns the rows that break the rule, and zero rows is a pass |
 
-Every table and column is described in [docs/data_dictionary.md](docs/data_dictionary.md).
+Every table and column is described in [docs/data_dictionary.md](docs/data_dictionary.md). The reference tables in data/reference/ are:
 
-ref_source.csv is edited by hand. The muscle, equipment, exercise and cardio MET CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py, make_exercises.py, make_cardio_met.py), and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output.
+| Table | What it holds |
+|---|---|
+| dim_muscle_group, dim_muscle | muscle groups, and the surface and deep muscles and their named parts |
+| dim_movement, bridge_movement_muscle | joint movements, and the muscles that produce each one |
+| dim_equipment_type, ref_equipment_alias | equipment types, and the names gyms and placards use for them |
+| ref_equipment_model | manufacturer products, each mapped to its equipment type |
+| ref_equipment_substitute | types that stand in for another when an exercise also needs it (an adjustable bench for a flat bench) |
+| ref_equipment_ambiguous, ref_match_contrast | names that could mean more than one type, and word pairs that change the machine |
+| dim_exercise, bridge_exercise_equipment | exercises in and out of scope, and the primary, alternative, also-needed and optional equipment of each |
+| ref_exercise_variant | free-exercise-db variants merged into a base exercise |
+| fact_exercise_muscle | the muscles each exercise works, with role, involvement, evidence and source |
+| ref_cardio_met | cardio MET values from the 2024 Compendium of Physical Activities |
+| ref_source | every source, with its license and how it is used |
+
+data/reference/sources/exercise_muscle_evidence.csv is the public source file for fact_exercise_muscle: one reading per exercise, muscle and source, with the %MVIC value or rank the source reports and our finding. It holds numbers, never levels.
+
+ref_source.csv and the evidence file are edited by hand. The muscle, movement, equipment, exercise, exercise-to-muscle and cardio MET CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py, make_exercises.py, make_exercise_muscle.py, make_cardio_met.py), and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output, and that every count in this README equals the build.
 
 ### How to build
 
@@ -76,7 +123,7 @@ An alias that points to two types would make matching ambiguous, so the build fa
 
 ### Sources and licenses
 
-From data/reference/ref_source.csv. "Studied only" sources were read to check coverage and supply no rows, text or structure.
+There are 81 sources in ref_source: 3 copied, 74 facts cited and 4 studied only. The table lists them as data/reference/ref_source.csv has them. Each cited study has its own row, named src_ with the first author, year and topic, and a DOI or PubMed Central link; Gym Atlas cites its facts and copies none of its text. "Studied only" sources were read to check coverage and supply no rows, text or structure.
 
 | source_id | Source | License or terms | Use |
 |---|---|---|---|
@@ -172,7 +219,7 @@ Because the sample files use type names, every sample row matches by exact alias
 
 ### How to contribute
 
-Open a pull request. Every new row needs a source_id that is in ref_source, and that source needs a license; CI checks both and fails the build otherwise. A new alias must point to one equipment type only and must not be a name listed as ambiguous. For muscles, equipment and exercises, edit the lists in tools/make_muscles.py, tools/make_equipment.py or tools/make_exercises.py and run the script; for a new source, add a row to data/reference/ref_source.csv. Then run the build and the tests, and run tools/make_data_dictionary.py if a table or column changed.
+Open a pull request. Every new row needs a source_id that is in ref_source, and that source needs a license; CI checks both and fails the build otherwise. A new alias must point to one equipment type only and must not be a name listed as ambiguous. For muscles, equipment and exercises, edit the lists in tools/make_muscles.py, tools/make_equipment.py or tools/make_exercises.py and run the script. For an exercise-to-muscle reading, add a row to data/reference/sources/exercise_muscle_evidence.csv with the number the study reports (never a level) and run tools/make_exercise_muscle.py. For a new source, add a row to data/reference/ref_source.csv. Then run the build and the tests, run tools/make_data_dictionary.py if a table or column changed, and update the counts in this README if the tests say they drifted.
 
 Maintainers also run tools/check_private_terms.py before every push. It reads a private list of words that must never be published (kept outside the repo, given with --terms or the GYM_ATLAS_PRIVATE_TERMS_FILE variable), scans every tracked file and every commit message, and prints only counts and file paths. Without a terms file it skips. The pinned upstream data/raw/free_exercise_db/exercises.json is passed with --exclude, because its ordinary English text contains one listed term inside a longer word; that file is pinned by sha256 and never edited here.
 

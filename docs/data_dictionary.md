@@ -2,7 +2,7 @@
 
 Written by tools/make_data_dictionary.py from the built database (`python -m gym_atlas.build`); do not edit by hand. Column names, order, types and row counts come from DuckDB's information_schema and the tables themselves. Empty means NULL.
 
-Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_cardio_met](#ref_cardio_met), [ref_equipment_substitute](#ref_equipment_substitute), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
+Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_cardio_met](#ref_cardio_met), [ref_equipment_substitute](#ref_equipment_substitute), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report), [mart_library_exercise_muscle](#mart_library_exercise_muscle), [mart_library_coverage](#mart_library_coverage).
 
 ## ref_source
 
@@ -330,3 +330,52 @@ Grain: One row per gym and match method; exported to marts/mart_match_report.csv
 | rows | BIGINT | Distinct equipment names with this method | integer |
 | quantity | BIGINT | Units behind those names | integer |
 | share_of_rows | DOUBLE | Share of the gym's names with this method | 0 to 1; sums to 1 per gym |
+
+## mart_library_exercise_muscle
+
+Layer: mart (sql/04_marts/mart_library_exercise_muscle.sql). Rows in this build: 1086.
+
+Grain: One row per fact_exercise_muscle row (an in-scope exercise and a muscle it works), with the exercise, its equipment and the muscle's place on the body map joined on; exported to marts/mart_library_exercise_muscle.csv. The row carries the exercise's primary equipment type and lists the alternatives and also-needed types in one column each, so it does not repeat per equipment type and its row count equals fact_exercise_muscle. An exercise is available at a gym under the rule in bridge_exercise_equipment.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| exercise_id | VARCHAR | Exercise | a dim_exercise.exercise_id; (exercise_id, muscle_id) unique |
+| exercise_name | VARCHAR | dim_exercise.name |  |
+| movement_id | VARCHAR | dim_exercise.movement_id, the exercise's main joint movement | a dim_movement.movement_id |
+| laterality | VARCHAR | dim_exercise.laterality | both, one side |
+| tier | VARCHAR | dim_exercise.tier | machine guided, cable, basic free weight, bodyweight station, cardio |
+| primary_equipment_type_id | VARCHAR | The exercise's primary equipment type in bridge_exercise_equipment | a dim_equipment_type.equipment_type_id; never empty |
+| primary_equipment_type_name | VARCHAR | dim_equipment_type.name of the primary type |  |
+| category | VARCHAR | dim_equipment_type.category of the primary type | selectorized, plate-loaded, cable, cardio, free weight, bench or rack, bodyweight station |
+| alternative_count | INTEGER | Number of alternative equipment types for the exercise | 0 or more |
+| alternative_equipment_type_ids | VARCHAR | The alternative types, sorted, joined by "; " | empty when alternative_count is 0 |
+| also_needed_equipment_type_ids | VARCHAR | The also-needed types, sorted, joined by "; " (a bench for dumbbell work; its substitutes are in ref_equipment_substitute) | empty when the exercise needs no second item |
+| muscle_id | VARCHAR | Muscle or named part | a dim_muscle.muscle_id |
+| muscle_name | VARCHAR | dim_muscle.name |  |
+| common_name | VARCHAR | dim_muscle.common_name |  |
+| muscle_group_id | VARCHAR | dim_muscle.muscle_group_id | a dim_muscle_group.muscle_group_id |
+| muscle_group_name | VARCHAR | dim_muscle_group.name |  |
+| region | VARCHAR | dim_muscle_group.region | upper body, lower body, core |
+| layer | VARCHAR | dim_muscle.layer | surface, deep |
+| part_of_muscle_id | VARCHAR | dim_muscle.part_of_muscle_id, the parent of a named part | empty for a whole muscle |
+| shown_as_muscle_id | VARCHAR | dim_muscle.shown_as_muscle_id, the surface muscle over a deep muscle | empty for surface rows |
+| map_muscle_id | VARCHAR | The surface muscle a body map lights for the row: shown_as_muscle_id for a deep muscle, otherwise muscle_id | a surface dim_muscle.muscle_id; never empty |
+| view | VARCHAR | dim_muscle.view | front, back, both |
+| role | VARCHAR | fact_exercise_muscle.role | prime mover, synergist, stabilizer |
+| involvement | INTEGER | fact_exercise_muscle.involvement | 1, 2, 3 |
+| evidence | VARCHAR | fact_exercise_muscle.evidence | emg review, emg study, anatomy derivation, catalog |
+| source_id | VARCHAR | fact_exercise_muscle.source_id | a ref_source.source_id |
+
+## mart_library_coverage
+
+Layer: mart (sql/04_marts/mart_library_coverage.sql). Rows in this build: 537.
+
+Grain: One row per subject and measure: every equipment type, every muscle (surface and deep) and every source, each with all of its measures, zero included; exported to marts/mart_library_coverage.csv.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| subject | VARCHAR | What the row counts for | equipment type, muscle, source |
+| subject_id | VARCHAR | Key of the subject | a dim_equipment_type.equipment_type_id, dim_muscle.muscle_id or ref_source.source_id; (subject, subject_id, measure) unique |
+| subject_name | VARCHAR | Name of the equipment type or muscle, or the title of the source |  |
+| measure | VARCHAR | What is counted. equipment type: exercises done on it (it is the primary type or an alternative), exercises it is also needed for. muscle: exercises as prime mover, synergist, stabilizer (a deep muscle is counted under its own id). source: exercise-muscle rows (fact_exercise_muscle), other reference rows (every other reference table with a source_id, free-exercise-db's staged catalog included) | exercises done on it, exercises it is also needed for, exercises as prime mover, exercises as synergist, exercises as stabilizer, exercise-muscle rows, other reference rows |
+| value | INTEGER | The count | 0 or more |

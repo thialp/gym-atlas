@@ -334,6 +334,64 @@ TABLES = [
         "quantity": ("Units behind those names", "integer"),
         "share_of_rows": ("Share of the gym's names with this method", "0 to 1; sums to 1 per gym"),
     }),
+    ("mart_library_exercise_muscle", "mart", "sql/04_marts/mart_library_exercise_muscle.sql",
+     "One row per fact_exercise_muscle row (an in-scope exercise and a muscle it works), with the "
+     "exercise, its equipment and the muscle's place on the body map joined on; exported to "
+     "marts/mart_library_exercise_muscle.csv. The row carries the exercise's primary equipment type and "
+     "lists the alternatives and also-needed types in one column each, so it does not repeat per "
+     "equipment type and its row count equals fact_exercise_muscle. An exercise is available at a gym "
+     "under the rule in bridge_exercise_equipment.", {
+        "exercise_id": ("Exercise", "a dim_exercise.exercise_id; (exercise_id, muscle_id) unique"),
+        "exercise_name": ("dim_exercise.name", ""),
+        "movement_id": ("dim_exercise.movement_id, the exercise's main joint movement", "a dim_movement.movement_id"),
+        "laterality": ("dim_exercise.laterality", "both, one side"),
+        "tier": ("dim_exercise.tier", "machine guided, cable, basic free weight, bodyweight station, cardio"),
+        "primary_equipment_type_id": ("The exercise's primary equipment type in bridge_exercise_equipment",
+                                      "a dim_equipment_type.equipment_type_id; never empty"),
+        "primary_equipment_type_name": ("dim_equipment_type.name of the primary type", ""),
+        "category": ("dim_equipment_type.category of the primary type",
+                     "selectorized, plate-loaded, cable, cardio, free weight, bench or rack, bodyweight station"),
+        "alternative_count": ("Number of alternative equipment types for the exercise", "0 or more"),
+        "alternative_equipment_type_ids": ("The alternative types, sorted, joined by \"; \"",
+                                           "empty when alternative_count is 0"),
+        "also_needed_equipment_type_ids": ("The also-needed types, sorted, joined by \"; \" (a bench for "
+                                           "dumbbell work; its substitutes are in ref_equipment_substitute)",
+                                           "empty when the exercise needs no second item"),
+        "muscle_id": ("Muscle or named part", "a dim_muscle.muscle_id"),
+        "muscle_name": ("dim_muscle.name", ""),
+        "common_name": ("dim_muscle.common_name", ""),
+        "muscle_group_id": ("dim_muscle.muscle_group_id", "a dim_muscle_group.muscle_group_id"),
+        "muscle_group_name": ("dim_muscle_group.name", ""),
+        "region": ("dim_muscle_group.region", "upper body, lower body, core"),
+        "layer": ("dim_muscle.layer", "surface, deep"),
+        "part_of_muscle_id": ("dim_muscle.part_of_muscle_id, the parent of a named part", "empty for a whole muscle"),
+        "shown_as_muscle_id": ("dim_muscle.shown_as_muscle_id, the surface muscle over a deep muscle",
+                               "empty for surface rows"),
+        "map_muscle_id": ("The surface muscle a body map lights for the row: shown_as_muscle_id for a deep "
+                          "muscle, otherwise muscle_id", "a surface dim_muscle.muscle_id; never empty"),
+        "view": ("dim_muscle.view", "front, back, both"),
+        "role": ("fact_exercise_muscle.role", "prime mover, synergist, stabilizer"),
+        "involvement": ("fact_exercise_muscle.involvement", "1, 2, 3"),
+        "evidence": ("fact_exercise_muscle.evidence", "emg review, emg study, anatomy derivation, catalog"),
+        "source_id": ("fact_exercise_muscle.source_id", "a ref_source.source_id"),
+    }),
+    ("mart_library_coverage", "mart", "sql/04_marts/mart_library_coverage.sql",
+     "One row per subject and measure: every equipment type, every muscle (surface and deep) and every "
+     "source, each with all of its measures, zero included; exported to marts/mart_library_coverage.csv.", {
+        "subject": ("What the row counts for", "equipment type, muscle, source"),
+        "subject_id": ("Key of the subject", "a dim_equipment_type.equipment_type_id, dim_muscle.muscle_id "
+                       "or ref_source.source_id; (subject, subject_id, measure) unique"),
+        "subject_name": ("Name of the equipment type or muscle, or the title of the source", ""),
+        "measure": ("What is counted. equipment type: exercises done on it (it is the primary type or an "
+                    "alternative), exercises it is also needed for. muscle: exercises as prime mover, "
+                    "synergist, stabilizer (a deep muscle is counted under its own id). source: "
+                    "exercise-muscle rows (fact_exercise_muscle), other reference rows (every other "
+                    "reference table with a source_id, free-exercise-db's staged catalog included)",
+                    "exercises done on it, exercises it is also needed for, exercises as prime mover, "
+                    "exercises as synergist, exercises as stabilizer, exercise-muscle rows, other "
+                    "reference rows"),
+        "value": ("The count", "0 or more"),
+    }),
 ]
 
 con = build_database()
