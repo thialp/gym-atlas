@@ -12,8 +12,7 @@ ex_45_degree_leg_press,45 degree leg press,deep_back,mus_gluteus_maximus,gluteus
 ex_45_degree_leg_press,45 degree leg press,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,1,synergist,mus_semimembranosus,1
 ex_45_degree_leg_press,45 degree leg press,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,1,synergist,mus_semitendinosus,1
 ex_45_degree_leg_press,45 degree leg press,deep_front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
-ex_45_degree_leg_press,45 degree leg press,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_45_degree_leg_press,45 degree leg press,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_45_degree_leg_press,45 degree leg press,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_45_degree_leg_press,45 degree leg press,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,3,prime mover,mus_vastus_lateralis,1
 ex_45_degree_leg_press,45 degree leg press,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,3,prime mover,mus_vastus_medialis,1
 ex_45_degree_leg_press,45 degree leg press,front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
@@ -24,7 +23,7 @@ ex_abdominal_crunch_machine,Abdominal crunch machine,deep_front,mus_external_obl
 ex_abdominal_crunch_machine,Abdominal crunch machine,deep_front,mus_internal_oblique,internal oblique,grp_core,1,synergist,mus_internal_oblique,1
 ex_abdominal_crunch_machine,Abdominal crunch machine,deep_front,mus_psoas_major,psoas major,grp_front_thigh,1,synergist,mus_psoas_major,1
 ex_abdominal_crunch_machine,Abdominal crunch machine,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,3,prime mover,mus_rectus_abdominis,1
-ex_abdominal_crunch_machine,Abdominal crunch machine,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,3,synergist,mus_rectus_femoris,1
+ex_abdominal_crunch_machine,Abdominal crunch machine,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,3,synergist,mus_rectus_femoris,1
 ex_abdominal_crunch_machine,Abdominal crunch machine,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,1,stabilizer,mus_vastus_lateralis,1
 ex_abdominal_crunch_machine,Abdominal crunch machine,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,1,stabilizer,mus_vastus_medialis,1
 ex_abdominal_crunch_machine,Abdominal crunch machine,front,mus_external_oblique,external oblique,grp_core,3,synergist,mus_external_oblique; mus_internal_oblique,2
@@ -58,8 +57,7 @@ ex_air_bike,Air bike,deep_front,mus_deltoid_anterior,"deltoid, anterior (clavicu
 ex_air_bike,Air bike,deep_front,mus_pectoralis_major_clavicular,"pectoralis major, clavicular head",grp_chest,1,synergist,mus_pectoralis_major,1
 ex_air_bike,Air bike,deep_front,mus_pectoralis_major_sternal,"pectoralis major, sternocostal head",grp_chest,1,synergist,mus_pectoralis_major,1
 ex_air_bike,Air bike,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_air_bike,Air bike,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_air_bike,Air bike,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_air_bike,Air bike,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_air_bike,Air bike,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_air_bike,Air bike,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_air_bike,Air bike,front,mus_biceps_brachii,biceps brachii,grp_biceps_front_arm,1,synergist,mus_biceps_brachii,1
@@ -182,8 +180,7 @@ ex_belt_squat,Belt squat,deep_back,mus_gluteus_maximus,gluteus maximus,grp_glute
 ex_belt_squat,Belt squat,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,1,synergist,mus_semimembranosus,1
 ex_belt_squat,Belt squat,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,1,synergist,mus_semitendinosus,1
 ex_belt_squat,Belt squat,deep_front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
-ex_belt_squat,Belt squat,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_belt_squat,Belt squat,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_belt_squat,Belt squat,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_belt_squat,Belt squat,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,3,prime mover,mus_vastus_lateralis,1
 ex_belt_squat,Belt squat,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,3,prime mover,mus_vastus_medialis,1
 ex_belt_squat,Belt squat,front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
@@ -221,7 +218,6 @@ ex_cable_deadlift,Cable deadlift,deep_back,mus_multifidus,multifidus,grp_lower_b
 ex_cable_deadlift,Cable deadlift,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,2,prime mover,mus_semimembranosus,1
 ex_cable_deadlift,Cable deadlift,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,2,prime mover,mus_semitendinosus,1
 ex_cable_deadlift,Cable deadlift,deep_front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
-ex_cable_deadlift,Cable deadlift,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,3,prime mover,mus_quadriceps_femoris,1
 ex_cable_deadlift,Cable deadlift,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,3,prime mover,mus_quadriceps_femoris,1
 ex_cable_deadlift,Cable deadlift,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,3,prime mover,mus_quadriceps_femoris,1
 ex_cable_deadlift,Cable deadlift,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,3,prime mover,mus_quadriceps_femoris,1
@@ -319,7 +315,7 @@ ex_cable_reverse_crunch,Cable reverse crunch,deep_front,mus_iliacus,iliacus,grp_
 ex_cable_reverse_crunch,Cable reverse crunch,deep_front,mus_internal_oblique,internal oblique,grp_core,1,synergist,mus_internal_oblique,1
 ex_cable_reverse_crunch,Cable reverse crunch,deep_front,mus_psoas_major,psoas major,grp_front_thigh,2,prime mover,mus_iliopsoas,1
 ex_cable_reverse_crunch,Cable reverse crunch,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,2,prime mover,mus_rectus_abdominis,1
-ex_cable_reverse_crunch,Cable reverse crunch,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
+ex_cable_reverse_crunch,Cable reverse crunch,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_cable_reverse_crunch,Cable reverse crunch,front,mus_external_oblique,external oblique,grp_core,1,synergist,mus_external_oblique; mus_internal_oblique,2
 ex_cable_reverse_crunch,Cable reverse crunch,front,mus_rectus_abdominis,rectus abdominis,grp_core,2,prime mover,mus_rectus_abdominis,1
 ex_cable_reverse_crunch,Cable reverse crunch,front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
@@ -487,9 +483,8 @@ ex_curved_treadmill_running,Curved treadmill running,deep_back,mus_soleus,soleus
 ex_curved_treadmill_running,Curved treadmill running,deep_front,mus_iliacus,iliacus,grp_front_thigh,1,synergist,mus_iliopsoas,1
 ex_curved_treadmill_running,Curved treadmill running,deep_front,mus_psoas_major,psoas major,grp_front_thigh,1,synergist,mus_iliopsoas,1
 ex_curved_treadmill_running,Curved treadmill running,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_curved_treadmill_running,Curved treadmill running,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
 ex_curved_treadmill_running,Curved treadmill running,deep_front,mus_tibialis_anterior,tibialis anterior,grp_calves,1,synergist,mus_tibialis_anterior,1
-ex_curved_treadmill_running,Curved treadmill running,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_curved_treadmill_running,Curved treadmill running,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_curved_treadmill_running,Curved treadmill running,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_curved_treadmill_running,Curved treadmill running,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_curved_treadmill_running,Curved treadmill running,front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
@@ -608,8 +603,7 @@ ex_elliptical,Elliptical,deep_back,mus_gluteus_medius,gluteus medius,grp_glutes,
 ex_elliptical,Elliptical,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,1,prime mover,mus_semimembranosus,1
 ex_elliptical,Elliptical,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,1,prime mover,mus_semitendinosus,1
 ex_elliptical,Elliptical,deep_back,mus_soleus,soleus,grp_calves,1,synergist,mus_soleus,1
-ex_elliptical,Elliptical,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_elliptical,Elliptical,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_elliptical,Elliptical,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_elliptical,Elliptical,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_elliptical,Elliptical,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_elliptical,Elliptical,front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
@@ -645,8 +639,8 @@ ex_flat_bench_leg_pull_in,Flat bench leg pull-in,deep_front,mus_iliacus,iliacus,
 ex_flat_bench_leg_pull_in,Flat bench leg pull-in,deep_front,mus_pectineus,pectineus,grp_inner_thigh,1,synergist,mus_pectineus,1
 ex_flat_bench_leg_pull_in,Flat bench leg pull-in,deep_front,mus_psoas_major,psoas major,grp_front_thigh,2,prime mover,mus_iliopsoas,1
 ex_flat_bench_leg_pull_in,Flat bench leg pull-in,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_flat_bench_leg_pull_in,Flat bench leg pull-in,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_flat_bench_leg_pull_in,Flat bench leg pull-in,deep_front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
+ex_flat_bench_leg_pull_in,Flat bench leg pull-in,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_flat_bench_leg_pull_in,Flat bench leg pull-in,front,mus_adductor_longus,adductor longus,grp_inner_thigh,1,synergist,mus_adductor_brevis; mus_adductor_longus,2
 ex_flat_bench_leg_pull_in,Flat bench leg pull-in,front,mus_external_oblique,external oblique,grp_core,1,stabilizer,mus_external_oblique,1
 ex_flat_bench_leg_pull_in,Flat bench leg pull-in,front,mus_pectineus,pectineus,grp_inner_thigh,1,synergist,mus_pectineus,1
@@ -660,8 +654,8 @@ ex_flat_bench_lying_leg_raise,Flat bench lying leg raise,deep_front,mus_iliacus,
 ex_flat_bench_lying_leg_raise,Flat bench lying leg raise,deep_front,mus_pectineus,pectineus,grp_inner_thigh,1,synergist,mus_pectineus,1
 ex_flat_bench_lying_leg_raise,Flat bench lying leg raise,deep_front,mus_psoas_major,psoas major,grp_front_thigh,2,prime mover,mus_iliopsoas,1
 ex_flat_bench_lying_leg_raise,Flat bench lying leg raise,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_flat_bench_lying_leg_raise,Flat bench lying leg raise,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_flat_bench_lying_leg_raise,Flat bench lying leg raise,deep_front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
+ex_flat_bench_lying_leg_raise,Flat bench lying leg raise,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_flat_bench_lying_leg_raise,Flat bench lying leg raise,front,mus_adductor_longus,adductor longus,grp_inner_thigh,1,synergist,mus_adductor_brevis; mus_adductor_longus,2
 ex_flat_bench_lying_leg_raise,Flat bench lying leg raise,front,mus_external_oblique,external oblique,grp_core,1,stabilizer,mus_external_oblique,1
 ex_flat_bench_lying_leg_raise,Flat bench lying leg raise,front,mus_pectineus,pectineus,grp_inner_thigh,1,synergist,mus_pectineus,1
@@ -706,8 +700,7 @@ ex_hack_squat,Hack squat,deep_back,mus_gluteus_maximus,gluteus maximus,grp_glute
 ex_hack_squat,Hack squat,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,1,synergist,mus_semimembranosus,1
 ex_hack_squat,Hack squat,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,1,synergist,mus_semitendinosus,1
 ex_hack_squat,Hack squat,deep_front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
-ex_hack_squat,Hack squat,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_hack_squat,Hack squat,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_hack_squat,Hack squat,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_hack_squat,Hack squat,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,3,prime mover,mus_vastus_lateralis,1
 ex_hack_squat,Hack squat,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,3,prime mover,mus_vastus_medialis,1
 ex_hack_squat,Hack squat,front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
@@ -852,9 +845,8 @@ ex_indoor_cycle,Indoor cycle,deep_back,mus_semimembranosus,semimembranosus,grp_b
 ex_indoor_cycle,Indoor cycle,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,1,prime mover,mus_semitendinosus,1
 ex_indoor_cycle,Indoor cycle,deep_back,mus_soleus,soleus,grp_calves,1,synergist,mus_soleus,1
 ex_indoor_cycle,Indoor cycle,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_indoor_cycle,Indoor cycle,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_indoor_cycle,Indoor cycle,deep_front,mus_tibialis_anterior,tibialis anterior,grp_calves,1,synergist,mus_tibialis_anterior,1
-ex_indoor_cycle,Indoor cycle,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_indoor_cycle,Indoor cycle,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_indoor_cycle,Indoor cycle,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_indoor_cycle,Indoor cycle,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_indoor_cycle,Indoor cycle,front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
@@ -956,8 +948,7 @@ ex_lat_pulldown,Lat pulldown,front,mus_biceps_brachii,biceps brachii,grp_biceps_
 ex_lat_pulldown,Lat pulldown,front,mus_brachialis,brachialis,grp_biceps_front_arm,1,synergist,mus_brachialis,1
 ex_lat_pulldown,Lat pulldown,front,mus_brachioradialis,brachioradialis,grp_forearms,1,synergist,mus_brachioradialis,1
 ex_lat_pulldown,Lat pulldown,front,mus_pectoralis_major_sternal,"pectoralis major, sternocostal head",grp_chest,1,synergist,mus_pectoralis_major_sternal,1
-ex_leg_extension,Leg extension,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,3,prime mover,mus_rectus_femoris,1
-ex_leg_extension,Leg extension,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_leg_extension,Leg extension,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,3,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_leg_extension,Leg extension,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,3,prime mover,mus_vastus_lateralis,1
 ex_leg_extension,Leg extension,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,3,prime mover,mus_vastus_medialis,1
 ex_leg_extension,Leg extension,front,mus_rectus_femoris,rectus femoris,grp_front_thigh,3,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
@@ -979,7 +970,6 @@ ex_lever_deadlift,Lever deadlift,deep_back,mus_multifidus,multifidus,grp_lower_b
 ex_lever_deadlift,Lever deadlift,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,2,prime mover,mus_semimembranosus,1
 ex_lever_deadlift,Lever deadlift,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,2,prime mover,mus_semitendinosus,1
 ex_lever_deadlift,Lever deadlift,deep_front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
-ex_lever_deadlift,Lever deadlift,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,3,prime mover,mus_quadriceps_femoris,1
 ex_lever_deadlift,Lever deadlift,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,3,prime mover,mus_quadriceps_femoris,1
 ex_lever_deadlift,Lever deadlift,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,3,prime mover,mus_quadriceps_femoris,1
 ex_lever_deadlift,Lever deadlift,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,3,prime mover,mus_quadriceps_femoris,1
@@ -1000,8 +990,7 @@ ex_lever_squat,Lever squat,deep_back,mus_gluteus_maximus,gluteus maximus,grp_glu
 ex_lever_squat,Lever squat,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,1,synergist,mus_semimembranosus,1
 ex_lever_squat,Lever squat,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,1,synergist,mus_semitendinosus,1
 ex_lever_squat,Lever squat,deep_front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
-ex_lever_squat,Lever squat,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_lever_squat,Lever squat,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_lever_squat,Lever squat,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_lever_squat,Lever squat,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,3,prime mover,mus_vastus_lateralis,1
 ex_lever_squat,Lever squat,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,3,prime mover,mus_vastus_medialis,1
 ex_lever_squat,Lever squat,front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
@@ -1091,7 +1080,6 @@ ex_machine_glute_kickback,Machine glute kickback,deep_back,mus_gluteus_maximus,g
 ex_machine_glute_kickback,Machine glute kickback,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,2,prime mover,mus_semimembranosus,1
 ex_machine_glute_kickback,Machine glute kickback,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,2,prime mover,mus_semitendinosus,1
 ex_machine_glute_kickback,Machine glute kickback,deep_front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
-ex_machine_glute_kickback,Machine glute kickback,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_quadriceps_femoris,1
 ex_machine_glute_kickback,Machine glute kickback,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,1,synergist,mus_quadriceps_femoris,1
 ex_machine_glute_kickback,Machine glute kickback,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,1,synergist,mus_quadriceps_femoris,1
 ex_machine_glute_kickback,Machine glute kickback,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,1,synergist,mus_quadriceps_femoris,1
@@ -1215,9 +1203,9 @@ ex_multi_hip_abduction,Multi hip abduction,deep_back,mus_gluteus_maximus,gluteus
 ex_multi_hip_abduction,Multi hip abduction,deep_back,mus_gluteus_medius,gluteus medius,grp_glutes,3,prime mover,mus_gluteus_medius,1
 ex_multi_hip_abduction,Multi hip abduction,deep_back,mus_gluteus_minimus,gluteus minimus,grp_glutes,2,prime mover,mus_gluteus_minimus,1
 ex_multi_hip_abduction,Multi hip abduction,deep_back,mus_piriformis,piriformis,grp_glutes,1,synergist,mus_piriformis,1
-ex_multi_hip_abduction,Multi hip abduction,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,stabilizer,mus_rectus_femoris,1
 ex_multi_hip_abduction,Multi hip abduction,deep_front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
 ex_multi_hip_abduction,Multi hip abduction,deep_front,mus_tensor_fasciae_latae,tensor fasciae latae,grp_glutes,1,synergist,mus_tensor_fasciae_latae,1
+ex_multi_hip_abduction,Multi hip abduction,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,stabilizer,mus_rectus_femoris,1
 ex_multi_hip_abduction,Multi hip abduction,front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,stabilizer,mus_rectus_femoris,1
 ex_multi_hip_abduction,Multi hip abduction,front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
 ex_multi_hip_abduction,Multi hip abduction,front,mus_tensor_fasciae_latae,tensor fasciae latae,grp_glutes,1,synergist,mus_tensor_fasciae_latae,1
@@ -1255,8 +1243,8 @@ ex_multi_hip_flexion,Multi hip flexion,deep_front,mus_adductor_longus,adductor l
 ex_multi_hip_flexion,Multi hip flexion,deep_front,mus_iliacus,iliacus,grp_front_thigh,2,prime mover,mus_iliopsoas,1
 ex_multi_hip_flexion,Multi hip flexion,deep_front,mus_pectineus,pectineus,grp_inner_thigh,1,synergist,mus_pectineus,1
 ex_multi_hip_flexion,Multi hip flexion,deep_front,mus_psoas_major,psoas major,grp_front_thigh,2,prime mover,mus_iliopsoas,1
-ex_multi_hip_flexion,Multi hip flexion,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_multi_hip_flexion,Multi hip flexion,deep_front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
+ex_multi_hip_flexion,Multi hip flexion,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_multi_hip_flexion,Multi hip flexion,front,mus_adductor_longus,adductor longus,grp_inner_thigh,1,synergist,mus_adductor_brevis; mus_adductor_longus,2
 ex_multi_hip_flexion,Multi hip flexion,front,mus_pectineus,pectineus,grp_inner_thigh,1,synergist,mus_pectineus,1
 ex_multi_hip_flexion,Multi hip flexion,front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
@@ -1424,8 +1412,7 @@ ex_pedal_stepper,Pedal stepper,deep_back,mus_gluteus_medius,gluteus medius,grp_g
 ex_pedal_stepper,Pedal stepper,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,2,prime mover,mus_semimembranosus,1
 ex_pedal_stepper,Pedal stepper,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,2,prime mover,mus_semitendinosus,1
 ex_pedal_stepper,Pedal stepper,deep_back,mus_soleus,soleus,grp_calves,1,synergist,mus_soleus,1
-ex_pedal_stepper,Pedal stepper,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_pedal_stepper,Pedal stepper,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_pedal_stepper,Pedal stepper,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_pedal_stepper,Pedal stepper,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_pedal_stepper,Pedal stepper,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_pedal_stepper,Pedal stepper,front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
@@ -1442,8 +1429,7 @@ ex_pendulum_squat,Pendulum squat,deep_back,mus_gluteus_maximus,gluteus maximus,g
 ex_pendulum_squat,Pendulum squat,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,1,synergist,mus_semimembranosus,1
 ex_pendulum_squat,Pendulum squat,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,1,synergist,mus_semitendinosus,1
 ex_pendulum_squat,Pendulum squat,deep_front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
-ex_pendulum_squat,Pendulum squat,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_pendulum_squat,Pendulum squat,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_pendulum_squat,Pendulum squat,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_pendulum_squat,Pendulum squat,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,3,prime mover,mus_vastus_lateralis,1
 ex_pendulum_squat,Pendulum squat,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,3,prime mover,mus_vastus_medialis,1
 ex_pendulum_squat,Pendulum squat,front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
@@ -1467,9 +1453,8 @@ ex_recumbent_bike,Recumbent bike,deep_back,mus_semimembranosus,semimembranosus,g
 ex_recumbent_bike,Recumbent bike,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,2,prime mover,mus_semitendinosus,1
 ex_recumbent_bike,Recumbent bike,deep_back,mus_soleus,soleus,grp_calves,1,synergist,mus_soleus,1
 ex_recumbent_bike,Recumbent bike,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_recumbent_bike,Recumbent bike,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_recumbent_bike,Recumbent bike,deep_front,mus_tibialis_anterior,tibialis anterior,grp_calves,1,synergist,mus_tibialis_anterior,1
-ex_recumbent_bike,Recumbent bike,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_recumbent_bike,Recumbent bike,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_recumbent_bike,Recumbent bike,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_recumbent_bike,Recumbent bike,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_recumbent_bike,Recumbent bike,front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
@@ -1495,8 +1480,7 @@ ex_recumbent_stepper,Recumbent stepper,deep_back,mus_soleus,soleus,grp_calves,1,
 ex_recumbent_stepper,Recumbent stepper,deep_back,mus_triceps_brachii,triceps brachii,grp_triceps,1,synergist,mus_triceps_brachii,1
 ex_recumbent_stepper,Recumbent stepper,deep_front,mus_biceps_brachii,biceps brachii,grp_biceps_front_arm,1,synergist,mus_biceps_brachii,1
 ex_recumbent_stepper,Recumbent stepper,deep_front,mus_deltoid_anterior,"deltoid, anterior (clavicular) part",grp_shoulders,1,synergist,mus_deltoid_anterior,1
-ex_recumbent_stepper,Recumbent stepper,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_recumbent_stepper,Recumbent stepper,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_recumbent_stepper,Recumbent stepper,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_recumbent_stepper,Recumbent stepper,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_recumbent_stepper,Recumbent stepper,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_recumbent_stepper,Recumbent stepper,front,mus_biceps_brachii,biceps brachii,grp_biceps_front_arm,1,synergist,mus_biceps_brachii,1
@@ -1586,9 +1570,8 @@ ex_rowing_machine,Rowing machine,deep_front,mus_brachialis,brachialis,grp_biceps
 ex_rowing_machine,Rowing machine,deep_front,mus_brachioradialis,brachioradialis,grp_forearms,1,synergist,mus_brachioradialis,1
 ex_rowing_machine,Rowing machine,deep_front,mus_deltoid_anterior,"deltoid, anterior (clavicular) part",grp_shoulders,1,synergist,mus_deltoid,1
 ex_rowing_machine,Rowing machine,deep_front,mus_deltoid_lateral,"deltoid, lateral (acromial) part",grp_shoulders,1,synergist,mus_deltoid,1
-ex_rowing_machine,Rowing machine,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,prime mover,mus_rectus_femoris,1
 ex_rowing_machine,Rowing machine,deep_front,mus_tibialis_anterior,tibialis anterior,grp_calves,1,synergist,mus_tibialis_anterior,1
-ex_rowing_machine,Rowing machine,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_rowing_machine,Rowing machine,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_rowing_machine,Rowing machine,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_rowing_machine,Rowing machine,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_rowing_machine,Rowing machine,front,mus_biceps_brachii,biceps brachii,grp_biceps_front_arm,2,synergist,mus_biceps_brachii,1
@@ -1806,8 +1789,8 @@ ex_seated_flat_bench_leg_pull_in,Seated flat bench leg pull-in,deep_front,mus_il
 ex_seated_flat_bench_leg_pull_in,Seated flat bench leg pull-in,deep_front,mus_pectineus,pectineus,grp_inner_thigh,1,synergist,mus_pectineus,1
 ex_seated_flat_bench_leg_pull_in,Seated flat bench leg pull-in,deep_front,mus_psoas_major,psoas major,grp_front_thigh,2,prime mover,mus_iliopsoas,1
 ex_seated_flat_bench_leg_pull_in,Seated flat bench leg pull-in,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_seated_flat_bench_leg_pull_in,Seated flat bench leg pull-in,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_seated_flat_bench_leg_pull_in,Seated flat bench leg pull-in,deep_front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
+ex_seated_flat_bench_leg_pull_in,Seated flat bench leg pull-in,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_seated_flat_bench_leg_pull_in,Seated flat bench leg pull-in,front,mus_adductor_longus,adductor longus,grp_inner_thigh,1,synergist,mus_adductor_brevis; mus_adductor_longus,2
 ex_seated_flat_bench_leg_pull_in,Seated flat bench leg pull-in,front,mus_external_oblique,external oblique,grp_core,1,stabilizer,mus_external_oblique,1
 ex_seated_flat_bench_leg_pull_in,Seated flat bench leg pull-in,front,mus_pectineus,pectineus,grp_inner_thigh,1,synergist,mus_pectineus,1
@@ -1820,9 +1803,9 @@ ex_seated_hip_abduction,Seated hip abduction,deep_back,mus_gluteus_maximus,glute
 ex_seated_hip_abduction,Seated hip abduction,deep_back,mus_gluteus_medius,gluteus medius,grp_glutes,3,prime mover,mus_gluteus_medius,1
 ex_seated_hip_abduction,Seated hip abduction,deep_back,mus_gluteus_minimus,gluteus minimus,grp_glutes,2,prime mover,mus_gluteus_minimus,1
 ex_seated_hip_abduction,Seated hip abduction,deep_back,mus_piriformis,piriformis,grp_glutes,1,synergist,mus_piriformis,1
-ex_seated_hip_abduction,Seated hip abduction,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,stabilizer,mus_rectus_femoris,1
 ex_seated_hip_abduction,Seated hip abduction,deep_front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
 ex_seated_hip_abduction,Seated hip abduction,deep_front,mus_tensor_fasciae_latae,tensor fasciae latae,grp_glutes,1,synergist,mus_tensor_fasciae_latae,1
+ex_seated_hip_abduction,Seated hip abduction,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,stabilizer,mus_rectus_femoris,1
 ex_seated_hip_abduction,Seated hip abduction,front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,stabilizer,mus_rectus_femoris,1
 ex_seated_hip_abduction,Seated hip abduction,front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
 ex_seated_hip_abduction,Seated hip abduction,front,mus_tensor_fasciae_latae,tensor fasciae latae,grp_glutes,1,synergist,mus_tensor_fasciae_latae,1
@@ -1866,8 +1849,7 @@ ex_seated_leg_press,Seated leg press,deep_back,mus_gluteus_maximus,gluteus maxim
 ex_seated_leg_press,Seated leg press,deep_back,mus_semimembranosus,semimembranosus,grp_back_thigh,1,synergist,mus_semimembranosus,1
 ex_seated_leg_press,Seated leg press,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,1,synergist,mus_semitendinosus,1
 ex_seated_leg_press,Seated leg press,deep_front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
-ex_seated_leg_press,Seated leg press,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_seated_leg_press,Seated leg press,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_seated_leg_press,Seated leg press,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_seated_leg_press,Seated leg press,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,3,prime mover,mus_vastus_lateralis,1
 ex_seated_leg_press,Seated leg press,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,3,prime mover,mus_vastus_medialis,1
 ex_seated_leg_press,Seated leg press,front,mus_adductor_magnus,adductor magnus,grp_inner_thigh,1,synergist,mus_adductor_magnus,1
@@ -2002,8 +1984,7 @@ ex_stair_climber,Stair climber,deep_back,mus_semitendinosus,semitendinosus,grp_b
 ex_stair_climber,Stair climber,deep_back,mus_soleus,soleus,grp_calves,1,synergist,mus_soleus,1
 ex_stair_climber,Stair climber,deep_front,mus_iliacus,iliacus,grp_front_thigh,1,synergist,mus_iliopsoas,1
 ex_stair_climber,Stair climber,deep_front,mus_psoas_major,psoas major,grp_front_thigh,1,synergist,mus_iliopsoas,1
-ex_stair_climber,Stair climber,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_stair_climber,Stair climber,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_stair_climber,Stair climber,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_stair_climber,Stair climber,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_stair_climber,Stair climber,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_stair_climber,Stair climber,front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
@@ -2082,9 +2063,9 @@ ex_standing_hip_abduction,Standing hip abduction,deep_back,mus_gluteus_maximus,g
 ex_standing_hip_abduction,Standing hip abduction,deep_back,mus_gluteus_medius,gluteus medius,grp_glutes,3,prime mover,mus_gluteus_medius,1
 ex_standing_hip_abduction,Standing hip abduction,deep_back,mus_gluteus_minimus,gluteus minimus,grp_glutes,2,prime mover,mus_gluteus_minimus,1
 ex_standing_hip_abduction,Standing hip abduction,deep_back,mus_piriformis,piriformis,grp_glutes,1,synergist,mus_piriformis,1
-ex_standing_hip_abduction,Standing hip abduction,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,stabilizer,mus_rectus_femoris,1
 ex_standing_hip_abduction,Standing hip abduction,deep_front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
 ex_standing_hip_abduction,Standing hip abduction,deep_front,mus_tensor_fasciae_latae,tensor fasciae latae,grp_glutes,1,synergist,mus_tensor_fasciae_latae,1
+ex_standing_hip_abduction,Standing hip abduction,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,stabilizer,mus_rectus_femoris,1
 ex_standing_hip_abduction,Standing hip abduction,front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,stabilizer,mus_rectus_femoris,1
 ex_standing_hip_abduction,Standing hip abduction,front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
 ex_standing_hip_abduction,Standing hip abduction,front,mus_tensor_fasciae_latae,tensor fasciae latae,grp_glutes,1,synergist,mus_tensor_fasciae_latae,1
@@ -2191,9 +2172,8 @@ ex_treadmill_running,Treadmill running,deep_back,mus_soleus,soleus,grp_calves,1,
 ex_treadmill_running,Treadmill running,deep_front,mus_iliacus,iliacus,grp_front_thigh,1,synergist,mus_iliopsoas,1
 ex_treadmill_running,Treadmill running,deep_front,mus_psoas_major,psoas major,grp_front_thigh,1,synergist,mus_iliopsoas,1
 ex_treadmill_running,Treadmill running,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_treadmill_running,Treadmill running,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
 ex_treadmill_running,Treadmill running,deep_front,mus_tibialis_anterior,tibialis anterior,grp_calves,1,synergist,mus_tibialis_anterior,1
-ex_treadmill_running,Treadmill running,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_treadmill_running,Treadmill running,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_treadmill_running,Treadmill running,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_treadmill_running,Treadmill running,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_treadmill_running,Treadmill running,front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
@@ -2221,8 +2201,8 @@ ex_treadmill_walking,Treadmill walking,deep_back,mus_soleus,soleus,grp_calves,1,
 ex_treadmill_walking,Treadmill walking,deep_front,mus_iliacus,iliacus,grp_front_thigh,1,synergist,mus_iliopsoas,1
 ex_treadmill_walking,Treadmill walking,deep_front,mus_psoas_major,psoas major,grp_front_thigh,1,synergist,mus_iliopsoas,1
 ex_treadmill_walking,Treadmill walking,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_treadmill_walking,Treadmill walking,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_treadmill_walking,Treadmill walking,deep_front,mus_tibialis_anterior,tibialis anterior,grp_calves,2,synergist,mus_tibialis_anterior,1
+ex_treadmill_walking,Treadmill walking,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_treadmill_walking,Treadmill walking,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,1,synergist,mus_vastus_lateralis,1
 ex_treadmill_walking,Treadmill walking,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,1,synergist,mus_vastus_medialis,1
 ex_treadmill_walking,Treadmill walking,front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
@@ -2250,9 +2230,8 @@ ex_upright_bike,Upright bike,deep_back,mus_semimembranosus,semimembranosus,grp_b
 ex_upright_bike,Upright bike,deep_back,mus_semitendinosus,semitendinosus,grp_back_thigh,1,prime mover,mus_semitendinosus,1
 ex_upright_bike,Upright bike,deep_back,mus_soleus,soleus,grp_calves,1,synergist,mus_soleus,1
 ex_upright_bike,Upright bike,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_upright_bike,Upright bike,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_upright_bike,Upright bike,deep_front,mus_tibialis_anterior,tibialis anterior,grp_calves,1,synergist,mus_tibialis_anterior,1
-ex_upright_bike,Upright bike,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_upright_bike,Upright bike,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_upright_bike,Upright bike,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_upright_bike,Upright bike,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_upright_bike,Upright bike,front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
@@ -2293,8 +2272,7 @@ ex_vertical_climber,Vertical climber,deep_front,mus_biceps_brachii,biceps brachi
 ex_vertical_climber,Vertical climber,deep_front,mus_deltoid_anterior,"deltoid, anterior (clavicular) part",grp_shoulders,1,synergist,mus_deltoid_anterior,1
 ex_vertical_climber,Vertical climber,deep_front,mus_external_oblique,external oblique,grp_core,1,stabilizer,mus_external_oblique,1
 ex_vertical_climber,Vertical climber,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_vertical_climber,Vertical climber,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,2,prime mover,mus_rectus_femoris,1
-ex_vertical_climber,Vertical climber,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_vastus_intermedius,1
+ex_vertical_climber,Vertical climber,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,2,prime mover,mus_rectus_femoris; mus_vastus_intermedius,2
 ex_vertical_climber,Vertical climber,deep_front,mus_vastus_lateralis,vastus lateralis,grp_front_thigh,2,prime mover,mus_vastus_lateralis,1
 ex_vertical_climber,Vertical climber,deep_front,mus_vastus_medialis,vastus medialis,grp_front_thigh,2,prime mover,mus_vastus_medialis,1
 ex_vertical_climber,Vertical climber,front,mus_biceps_brachii,biceps brachii,grp_biceps_front_arm,1,synergist,mus_biceps_brachii,1
@@ -2311,8 +2289,8 @@ ex_vertical_knee_raise,Vertical knee raise,deep_front,mus_iliacus,iliacus,grp_fr
 ex_vertical_knee_raise,Vertical knee raise,deep_front,mus_pectineus,pectineus,grp_inner_thigh,1,synergist,mus_pectineus,1
 ex_vertical_knee_raise,Vertical knee raise,deep_front,mus_psoas_major,psoas major,grp_front_thigh,2,prime mover,mus_iliopsoas,1
 ex_vertical_knee_raise,Vertical knee raise,deep_front,mus_rectus_abdominis,rectus abdominis,grp_core,1,stabilizer,mus_rectus_abdominis,1
-ex_vertical_knee_raise,Vertical knee raise,deep_front,mus_rectus_femoris,rectus femoris,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_vertical_knee_raise,Vertical knee raise,deep_front,mus_sartorius,sartorius,grp_front_thigh,1,synergist,mus_sartorius,1
+ex_vertical_knee_raise,Vertical knee raise,deep_front,mus_vastus_intermedius,vastus intermedius,grp_front_thigh,1,synergist,mus_rectus_femoris,1
 ex_vertical_knee_raise,Vertical knee raise,front,mus_adductor_longus,adductor longus,grp_inner_thigh,1,synergist,mus_adductor_brevis; mus_adductor_longus,2
 ex_vertical_knee_raise,Vertical knee raise,front,mus_external_oblique,external oblique,grp_core,1,stabilizer,mus_external_oblique,1
 ex_vertical_knee_raise,Vertical knee raise,front,mus_pectineus,pectineus,grp_inner_thigh,1,synergist,mus_pectineus,1

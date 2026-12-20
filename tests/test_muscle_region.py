@@ -2,7 +2,7 @@
 (mart_library_exercise_region) that the hex body map is lit from."""
 
 VIEWS = ["back", "deep_back", "deep_front", "front"]
-RULES = ["deep_self", "part", "self", "shown_as"]
+RULES = ["covered", "deep_self", "part", "self", "shown_as"]
 REGION_COLUMNS = ["muscle_id", "view", "region_muscle_id", "rule"]
 MART_COLUMNS = [
     "exercise_id", "exercise_name", "view", "region_muscle_id", "region_name", "muscle_group_id",
@@ -59,9 +59,9 @@ def test_rollup_parent_maps_to_its_parts(con):
         ("mus_deltoid_lateral", "part"), ("mus_deltoid_posterior", "part")]
     assert _rollup(con, "mus_quadriceps_femoris", "front") == [
         ("mus_rectus_femoris", "part"), ("mus_vastus_lateralis", "part"), ("mus_vastus_medialis", "part")]
+    # rectus femoris has no hexes in deep_front: vastus intermedius covers it
     assert _rollup(con, "mus_quadriceps_femoris", "deep_front") == [
-        ("mus_rectus_femoris", "part"), ("mus_vastus_intermedius", "part"),
-        ("mus_vastus_lateralis", "part"), ("mus_vastus_medialis", "part")]
+        ("mus_vastus_intermedius", "part"), ("mus_vastus_lateralis", "part"), ("mus_vastus_medialis", "part")]
     assert _rollup(con, "mus_iliopsoas", "deep_front") == [
         ("mus_iliacus", "part"), ("mus_psoas_major", "part")]
 
@@ -81,7 +81,8 @@ def test_rollup_deep_muscles(con):
 
 def test_rollup_surface_leaves_are_drawn_in_their_deep_view(con):
     """Every surface leaf maps to itself in its surface view and the matching deep
-    view; a view "both" leaf in all four."""
+    view, unless a deep muscle covers all of it there (rule covered, ruling 11); a
+    view "both" leaf in all four."""
     assert _rollup(con, "mus_biceps_brachii", "front") == [("mus_biceps_brachii", "self")]
     assert _rollup(con, "mus_biceps_brachii", "deep_front") == [("mus_biceps_brachii", "self")]
     assert _rollup(con, "mus_biceps_brachii", "back") == []
@@ -102,6 +103,8 @@ def test_rollup_surface_leaves_are_drawn_in_their_deep_view(con):
           on r.muscle_id = e.muscle_id and r.view = e.view and r.region_muscle_id = e.muscle_id
          and r.rule = 'self'
         where r.muscle_id is null
+          and not exists (select 1 from int_muscle_region c
+                          where c.muscle_id = e.muscle_id and c.view = e.view and c.rule = 'covered')
     """) == 0
 
 

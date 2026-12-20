@@ -3,11 +3,12 @@
 -- region that is a parent muscle, or a deep muscle in a surface view; a muscle
 -- with no region in front or back. Mart: the same exercise, view and region
 -- twice; a level outside 1 to 3; a role outside the allowed set; a contributor
--- count below 1.
+-- count below 1. The allowed views and rules change together with the views
+-- list and the rules in sql/03_intermediate/int_muscle_region.sql.
 select muscle_id as key_a, view as key_b, region_muscle_id as key_c, 'view or rule outside allowed values' as problem
 from int_muscle_region
 where view not in ('front', 'back', 'deep_front', 'deep_back')
-   or rule not in ('self', 'part', 'shown_as', 'deep_self')
+   or rule not in ('self', 'part', 'shown_as', 'deep_self', 'covered')
 union all
 select muscle_id, view, region_muscle_id, 'duplicate muscle, view and region'
 from int_muscle_region

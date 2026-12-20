@@ -40,7 +40,8 @@ TABLES = [
         "name": ("Plain name of the group (chest, back thigh)", ""),
         "region": ("Body region", "upper body, lower body, core"),
         "display_order": ("Order in lists and legends", "integer"),
-        "color": ("Display color for the hex body map", "empty until the palette is chosen"),
+        "color": ("Display color of the group on the hex body map; deep muscles take their group's color",
+                  "#rrggbb; 13 distinct colors, each at least 3:1 against the body gray #d4d4d4"),
     }),
     ("dim_muscle", "staging", "sql/02_staging/dim_muscle.sql",
      "One row per muscle or named part of a muscle (a head, a fiber group).", {
@@ -58,6 +59,25 @@ TABLES = [
         "action": ("What the muscle does, in our words from Gray's Anatomy 1918; a clause taken from a later "
                    "study is cited on its bridge_movement_muscle row", ""),
         "source_id": SOURCE_ID,
+    }),
+    ("dim_body_hex", "staging", "sql/02_staging/dim_body_hex.sql",
+     "One row per hex of the hex body map in one view. Written by tools/make_body_hex.py from our own "
+     "outlines in data/reference/sources/body_outlines.json (Gray's Anatomy 1918 as the reference). One "
+     "grid of offset rows with pointy-top hexes, the same for all four views; odd rows are shifted half a "
+     "hex to the right, so a hex sits at x = col + 0.5 * (row % 2), y = -row * 0.866.", {
+        "view": ("Body map view. front and back show the surface muscles; deep_front and deep_back show the "
+                 "deep muscles where they lie and the surface muscles of the matching side elsewhere",
+                 "front, back, deep_front, deep_back"),
+        "hex_id": ("Hex key, built as <view>-<col, 3 digits>-<row, 4 digits>", "unique"),
+        "col": ("Grid column, 0 at the viewer's left", "0 or more"),
+        "row": ("Grid row, 0 at the top of the head", "0 or more"),
+        "side": ("Side of the body the hex is on. The person's right half is drawn and mirrored, so left and "
+                 "right counts are equal for every muscle", "left, right, center (the middle column)"),
+        "muscle_id": ("Drawn leaf muscle that owns the hex", "a dim_muscle.muscle_id with no parts; empty when "
+                      "body_part is set"),
+        "body_part": ("Non-muscle part that owns the hex", "body, head, neck, hand, foot, knee, elbow, wrist, "
+                      "ankle, spine; empty when muscle_id is set"),
+        "is_outline": ("One of the six neighbors has another owner or lies outside the body", "true, false"),
     }),
     ("dim_movement", "staging", "sql/02_staging/dim_movement.sql",
      "One row per joint movement (shoulder flexion, knee extension).", {
@@ -341,10 +361,12 @@ TABLES = [
     }),
     ("int_muscle_region", "intermediate", "sql/03_intermediate/int_muscle_region.sql",
      "One row per muscle, body map view and drawn region the muscle lights in that view. A drawn region "
-     "is a leaf muscle (one with no parts); a parent is never drawn. front and back draw the surface "
-     "leaves of that side; deep_front and deep_back draw the deep leaves of that side and every surface "
-     "leaf of the matching surface view, so the body still reads. A muscle with view both is in all four "
-     "views. Every muscle in dim_muscle lights at least one region in front or back.", {
+     "is a leaf muscle (one with no parts) with hexes in dim_body_hex in that view; a parent is never "
+     "drawn. front and back draw the surface leaves of that side; deep_front and deep_back draw the deep "
+     "leaves of that side and the surface leaves of the matching surface view that no deep muscle covers, "
+     "so the body still reads. A muscle with view both is in all four views. Every muscle in dim_muscle "
+     "lights at least one region in front or back, and every fact_exercise_muscle row lights a region in "
+     "each view of its side.", {
         "muscle_id": ("Muscle or named part", "a dim_muscle.muscle_id"),
         "view": ("Body map view", "front, back, deep_front, deep_back"),
         "region_muscle_id": ("Drawn region the muscle lights", "a leaf dim_muscle.muscle_id drawn in the "
@@ -352,8 +374,11 @@ TABLES = [
         "rule": ("Why the muscle lights the region. self: a surface leaf drawn in the view, as itself. "
                  "deep_self: a deep leaf in its deep view, as itself. shown_as: a deep muscle in a surface "
                  "view, as its shown_as_muscle_id, or that muscle's drawn parts when it has parts. part: a "
+                 "covered: a surface leaf with no hexes in a deep view, because a deep muscle is drawn over "
+                 "all of it there, as the deep leaves whose shown_as_muscle_id is that leaf or its parent "
+                 "(rectus femoris as vastus intermedius in deep_front). part: a "
                  "parent, as every region its parts light in the view",
-                 "self, deep_self, shown_as, part"),
+                 "self, deep_self, shown_as, covered, part"),
     }),
     ("mart_match_report", "mart", "sql/04_marts/mart_match_report.sql",
      "One row per gym and match method; exported to marts/mart_match_report.csv.", {
@@ -429,7 +454,8 @@ TABLES = [
         "exercise_id": ("Exercise", "a dim_exercise.exercise_id; (exercise_id, view, region_muscle_id) unique"),
         "exercise_name": ("dim_exercise.name", ""),
         "view": ("Body map view", "front, back, deep_front, deep_back"),
-        "region_muscle_id": ("Drawn region", "an int_muscle_region.region_muscle_id of the view"),
+        "region_muscle_id": ("Drawn region; join to dim_body_hex on view and muscle_id = region_muscle_id "
+                             "to color its hexes", "an int_muscle_region.region_muscle_id of the view"),
         "region_name": ("dim_muscle.name of the region", ""),
         "muscle_group_id": ("dim_muscle.muscle_group_id of the region", "a dim_muscle_group.muscle_group_id"),
         "level": ("Highest fact_exercise_muscle.involvement of the contributing rows", "1, 2, 3"),

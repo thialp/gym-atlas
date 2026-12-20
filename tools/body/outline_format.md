@@ -14,16 +14,13 @@ The hex body map starts from hand-drawn outlines in data/reference/sources/body_
        "polygons": [[[0, 0], [120, 0], [140, 1000], [0, 1000]]]},
       {"id": "rectus_abdominis", "muscle_id": "mus_rectus_abdominis", "body_part": null, "z": 10,
        "polygons": [[[0, 620], [70, 620], [75, 980], [0, 980]]]}
-    ],
-    "back": [],
-    "deep_front": [],
-    "deep_back": []
+    ]
   }
 }
 ```
 
 - frame is the drawing area for one half of the body, in frame units. The real file uses 500 by 2000.
-- views holds up to four views: front, back, deep_front and deep_back. Each view is a list of regions.
+- views holds up to four views: front, back, deep_front and deep_back. Each view is a list of regions. Leave out a view that has no regions yet; the script rejects an empty list.
 - A region has an id (unique within its view, used only for labels and error messages), exactly one of muscle_id or body_part, an integer z, and polygons.
 - muscle_id is a dim_muscle id such as mus_vastus_lateralis. Draw leaf muscles only: a muscle that has parts in dim_muscle is drawn as its parts.
 - polygons is a list of rings. A ring is a list of [x, y] points, at least three, and it closes by itself (do not repeat the first point). Every point lies inside the frame.

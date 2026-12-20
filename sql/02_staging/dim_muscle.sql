@@ -1,5 +1,5 @@
 -- dim_muscle_group: the 13 gym-facing muscle groups. Hand-authored CSV.
--- color stays empty until the palette is chosen (hex plan).
+-- color is the group's hex body map color, written by tools/make_muscles.py.
 create or replace table dim_muscle_group as
 select *
 from read_csv(

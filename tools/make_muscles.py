@@ -102,6 +102,21 @@ groups = [
  ("grp_back_thigh","back thigh","lower body"),("grp_inner_thigh","inner thigh","lower body"),
  ("grp_calves","calves","lower body"),
 ]
+# Hex body map color per group, in the order of groups. Chosen so that every
+# color has at least 3:1 contrast against the body gray #d4d4d4 (the color of
+# every body_part hex), every two groups differ in normal vision (OKLab delta E
+# x 100 of 8 or more), and groups that touch on the body differ by 15 or more in
+# normal vision and by 8 or more under simulated protan, deutan and tritan color
+# vision (Machado, Oliveira and Fernandes 2009). tests/test_body_map.py checks
+# all of it. Deep muscles take their group's color.
+GROUP_COLORS = {
+ "grp_chest": "#b33d6e", "grp_upper_back": "#1f6ec9", "grp_lower_back": "#ad5109",
+ "grp_shoulders": "#7c3301", "grp_biceps_front_arm": "#4a3d8e", "grp_triceps": "#01546e",
+ "grp_forearms": "#028544", "grp_core": "#524f09", "grp_glutes": "#7b275a",
+ "grp_front_thigh": "#8750b6", "grp_back_thigh": "#7d7009", "grp_inner_thigh": "#0b7e87",
+ "grp_calves": "#025b42",
+}
+assert list(GROUP_COLORS) == [g[0] for g in groups]
 # id, name, common, group, part_of, view, uberon, origin, insertion, action
 M = [
  ("mus_pectoralis_major","pectoralis major","pecs","grp_chest","","front","UBERON:0002381",
@@ -502,7 +517,7 @@ with open(root / "data" / "reference" / "dim_muscle_group.csv", "w", newline="",
     w = csv.writer(f, lineterminator="\r\n")
     w.writerow(["muscle_group_id", "name", "region", "display_order", "color"])
     for i, (gid, n, r) in enumerate(groups, 1):
-        w.writerow([gid, n, r, i, ""])
+        w.writerow([gid, n, r, i, GROUP_COLORS[gid]])
 with open(root / "data" / "reference" / "dim_muscle.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\r\n")
     w.writerow(["muscle_id", "name", "common_name", "muscle_group_id", "part_of_muscle_id", "layer",
