@@ -292,6 +292,21 @@ def checks():
     dashes = sum(1 for r in slots if r["layer"] == "surface" and r["kind"] == "group"
                  and box_state(parts["surface", r["select_id"]], one_each) == 1)
     add("groups that show a dash for it", f"{dashes} groups show a dash")
+    # the tick boxes are assigned in two passes (nothing picked, then one muscle per group): together the two
+    # states must show every Box Shape value that any pick can produce
+    surface_rows = [r for r in slots if r["layer"] == "surface"]
+    shape = lambda r, pick: f"{r['muscle_group_id']}_{box_state(parts['surface', r['select_id']], pick)}"
+    first_pass = {shape(r, EMPTY) for r in surface_rows}
+    second_pass = {shape(r, one_each) for r in surface_rows} - first_pass
+    possible = {f"{r['muscle_group_id']}_0" for r in surface_rows} | {f"{r['muscle_group_id']}_2" for r in surface_rows}
+    possible |= {f"{r['muscle_group_id']}_1" for r in surface_rows if r["kind"] != "part" and selected_count(parts["surface", r["select_id"]]) > 1}
+    assert first_pass | second_pass == possible, sorted(possible - first_pass - second_pass)
+    add("tick boxes, first pass", f"the {len(first_pass)} values that end in `_0`")
+    add("tick boxes, second pass", f"the {sum(v.endswith('_2') for v in second_pass)} values that end in `_2` (the check) and the "
+                                   f"{sum(v.endswith('_1') for v in second_pass)} that end in `_1` (the dash)")
+    add("tick boxes, both passes", f"{len(possible)} values in all over the two passes")
+    with_parts = sum(1 for (lay, sid), v in parts.items() if v != f"|{sid}|")
+    add("Row Parts lines", f"{with_parts} rows with parts under them")
     hip = tick(parts["deep", "mus_iliopsoas"], EMPTY)
     add("tick Hip flexors in Deep", f"`{hip}`")
 
@@ -330,6 +345,7 @@ def checks():
     assert all(p["part_of_muscle_id"] == "mus_deltoid" for p in feats if p["kind"] == "muscle" and p["muscle_id"] in delt)
     add("a row keyed mus_deltoid", f"{len(delt)} parts ({', '.join(name(m).lower() for m in delt)})")
     add("roll-up keys", f"{len(rolled)} values of `Join Id`")
+    add("rows with no roll-up key", f"the {bare:,} hexes outside a muscle")
     add("parents with drawn parts", " · ".join(f"{k} {len(v)}" for k, v in sorted(rolled.items()) if len(v) > 1))
 
     # --- Level 2: hex shading and callouts
@@ -358,7 +374,7 @@ def checks():
     add("callout line length", f"{WRAP} characters")
     assert longest <= WRAP + 3, longest      # a single long word may run past the wrap width
     joints = Counter(p["body"] for p in feats if p["kind"] == "body" and p["body_part"] in ("knee", "elbow", "wrist", "ankle", "spine"))
-    add("joint shapes", f"{sum(joints.values())} of the {kinds['body']} body shapes are joints")
+    add("joint shapes", f"{sum(joints.values())} of the {kinds['body']} body shapes are joints or the spine")
 
     # --- the deep list's second lines
     seconds = sum(1 for r in slots if r["layer"] == "deep" and r["second_line"])

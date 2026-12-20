@@ -1,6 +1,7 @@
 """How-To #5: every number the guide states is replayed from the data by tools/howto05_checks.py,
 and every phrase that script prints is in how-to/05-hex-body-map/GUIDE.md."""
 import importlib.util
+import os
 import re
 
 import pytest
@@ -105,21 +106,39 @@ def test_synced_to_the_final_workbook():
     assert "check against stage 2" not in GUIDE
     for gone in ("Second Line", "Item Label", "Foot Text", "Page · Foot", "Level 1 · The body", "Level 2 · Shading and callouts",
                  "Page · Body 2", "Page · List 2", "Page · Reset 2", "Page · Layer 2", "Page · Back 2", "Page · Note", "Drawn Note",
-                 "Selected Count", "Step 10 · Finished page", "Finished Level 2 page", "Navigation"):
+                 "Selected Count", "Step 10 · Finished page", "Finished Level 2 page", "Navigation", "// Indent", "[Indent]"):
         assert gone not in GUIDE, gone
         assert gone not in README, gone
-    for needed in ("// Sub Line", "// Indent", "// Layer Word", "// Geo Anchor", "// Back Shape", "**Page · Back**",
+    for needed in ("// Sub Line", "// Name Indent", "// Layer Word", "// Geo Anchor", "// Back Shape", "**Page · Back**",
                    "Map > Map Options", "Presentation Mode", "Layers** button", "**The hex body map**",
                    "Pick (Step 10 · Level 1 checkpoint)", "Hex body map.twbx"):
         assert needed in GUIDE, needed
 
 
 def test_page_zone_positions():
-    """the final layout: intro right of the title, map card and list at their stage 2h positions"""
+    """the final layout: intro right of the title, map card and list at their final positions"""
     for row in ("| Page · Body | 28 | 76 | 720 | 712 |", "| Page · Back | 28 | 88 | 92 | 32 |", "| Page · Layer | 838 | 105 | 155 | 32 |",
                 "| Page · Side | 1005 | 105 | 230 | 32 |", "| Page · Reset | 1280 | 105 | 71 | 32 |",
                 "| Page · List | 785 | 192 | 582 | 548 |", "at x 764, y 21 and 608 wide", "(x 764, y 86, 608 × 700)"):
         assert row in GUIDE, row
+
+
+def test_map_options_only_on_the_dashboard():
+    """map settings on a worksheet stopped clicks and tooltips on the step sheets: the click is in Step 14 only"""
+    step14 = GUIDE[GUIDE.index("### Step 14: the finished page"):GUIDE.index("## Use it on your own data")]
+    assert "Map > Map Options" in step14 and "Layers** button" in step14
+    assert GUIDE.count("Map > Map Options") == 1
+
+
+@pytest.mark.skipif(os.environ.get("GYM_ATLAS_RELEASE") != "1",
+                    reason="the Tableau Public link and the finished image are added at publish; set GYM_ATLAS_RELEASE=1 to enforce")
+@pytest.mark.parametrize("name", ["GUIDE.md", "README.md"])
+def test_no_placeholder_at_release(name):
+    text = GUIDE if name == "GUIDE.md" else README
+    assert "goes here" not in text, f"{name}: the live link placeholder is still in"
+    assert "<!-- live link" not in text, f"{name}: the live link comment is still in"
+    for needed in ("hex-body-map-files.zip", "Hex body map.twbx", "images/finished.jpg"):
+        assert (LESSON / needed).exists(), f"{needed} is not in the lesson folder"
 
 
 def test_footnote_verbatim():

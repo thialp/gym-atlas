@@ -9,7 +9,9 @@ The live page link goes here once the workbook is on Tableau Public.
 
 ## ⬇️ Download
 
-**[Download everything (hex-body-map-files.zip)](https://github.com/thialp/gym-atlas/raw/main/how-to/05-hex-body-map/hex-body-map-files.zip)**: a folder `data` with the body (`body_layers.geojson`, 17,469 features), the tick list (`body_list_slots.csv`, 89 rows) and two lookups (`dim_muscle.csv`, `dim_muscle_group.csv`), and the images (folder `Hex body map`). The finished workbook is `Hex body map.twbx`.
+**[Download everything (hex-body-map-files.zip)](https://github.com/thialp/gym-atlas/raw/main/how-to/05-hex-body-map/hex-body-map-files.zip)**: a folder `data` with the body (`body_layers.geojson`, 17,469 features), the tick list (`body_list_slots.csv`, 89 rows) and two lookups (`dim_muscle.csv`, `dim_muscle_group.csv`), and the images (folder `Hex body map`).
+
+The finished workbook is **[Hex body map.twbx](Hex%20body%20map.twbx)**, in this folder: every step sheet and the page.
 
 ## Get started
 
@@ -23,7 +25,7 @@ The live page link goes here once the workbook is on Tableau Public.
 - **On this page:** the same 14 steps, with the reasons behind them, are in the **[step-by-step guide](GUIDE.md)**.
 - **Level 1** (Steps 1–10, about 90 minutes) is for everyone, and ends on a checkpoint sheet with a working body map. **Level 2** (Steps 11–14, about an hour) is advanced: do Level 1 first.
 
-The workbook has one finished page, **The hex body map**: the shaded bodies, a Surface and Deep switch, a side switch, Reset and the tick list.
+The workbook has one finished page, **The hex body map**: the shaded bodies, a Surface and Deep switch, a side switch, Reset and the tick list. It is built for desktop screens (1400 × 850) and has no phone layout.
 
 ## Use it on your own data
 
