@@ -1,13 +1,16 @@
 """Draw dim_body_hex.csv as an SVG for visual review, one panel per view, side by side.
 
     python tools/render_body.py HEX_CSV OUT.svg [--outlines OUTLINES_JSON] [--png OUT.png]
-        [--views front,back] [--px 6]
+        [--views front,back] [--px 6] [--color-by group|muscle] [--hex-size 10]
 
 Hexes are colored by muscle group (dim_muscle_group.color, or a stand-in palette while that
-column is empty); body parts are gray; hexes with is_outline true get a dark edge; --color-by muscle gives each muscle its own color. With
+column is empty); body parts are gray; hexes with is_outline true get a dark edge. With
+--color-by muscle each muscle gets its own color, so neighbors in one group differ. With
 --outlines the raw region polygons are drawn on top, each labeled with its region id, so a
-drawer can see which polygon is which. --png also converts the SVG with rsvg-convert, when it
-is installed. The output is for looking at and is never committed.
+drawer can see which polygon is which; --hex-size must then match the size the CSV was built
+with. Without --outlines the middle column is read from the center hexes of the CSV, and the
+script stops if it has none. --png also converts the SVG with rsvg-convert, when it is
+installed. The output is for looking at and is never committed.
 """
 import argparse
 import csv
@@ -62,7 +65,8 @@ def hex_points(cx, cy, px):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
+                                 usage="python tools/render_body.py HEX_CSV OUT.svg [options]")
     ap.add_argument("hex_csv", type=Path)
     ap.add_argument("out", type=Path, help="SVG file to write")
     ap.add_argument("--outlines", type=Path, help="outline JSON to draw on top, with region ids")
@@ -85,7 +89,10 @@ def main(argv=None):
         middle, n_rows = mbh.grid_shape(frame, args.hex_size)
     else:
         centers = [int(r["col"]) for r in rows if r["side"] == "center"]
-        middle = centers[0] if centers else math.ceil(max(int(r["col"]) for r in rows) / 2)
+        if not centers:
+            raise SystemExit(f"{args.hex_csv}: no center hexes to find the middle column from; "
+                             "pass --outlines with the outline file the CSV was built from")
+        middle = centers[0]
         n_rows = max(int(r["row"]) for r in rows) + 1
     colors = group_colors() if args.color_by == "group" else muscle_colors()
 

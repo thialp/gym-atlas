@@ -65,15 +65,19 @@ def _check_region(view, i, region, width, height):
         if not isinstance(ring, list) or len(ring) < 3:
             _fail(where, "each polygon needs at least 3 points")
         for p in ring:
-            if not (isinstance(p, list) and len(p) == 2 and all(isinstance(v, (int, float)) for v in p)):
+            if not (isinstance(p, list) and len(p) == 2
+                    and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in p)):
                 _fail(where, f"a point must be [x, y], got {p!r}")
+            if not all(math.isfinite(v) for v in p):
+                _fail(where, f"a point must have finite coordinates, got {p!r}")
             if not (0 <= p[0] <= width and 0 <= p[1] <= height):
                 _fail(where, f"point {p} lies outside the frame {width} x {height}")
 
 
 def load_outlines(path):
     """Read and check an outline file. Returns (frame, {view: [region, ...]}) where each view's
-    list holds its base view's regions first, then its own, in file order."""
+    list holds its base view's regions first (marked "inherited": True), then its own, in file
+    order. Each view must hold at least one region with body_part "body"."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     frame = data.get("frame") or {}
     width, height = frame.get("width"), frame.get("height")
@@ -96,7 +100,10 @@ def load_outlines(path):
         base = bases.get(view)
         if base is not None and (base not in views or base in bases):
             _fail("base_views", f"{view} uses {base!r}, which must be a drawn view without a base of its own")
-        regions = (views[base] if base else []) + views.get(view, [])
+        regions = ([dict(r, inherited=True) for r in views[base]] if base else []) + \
+            [dict(r, inherited=False) for r in views.get(view, [])]
+        if not any(r["body_part"] == "body" for r in regions):
+            _fail(view, 'no region with body_part "body"; start the view with a silhouette')
         ids = [r["id"] for r in regions]
         dupes = sorted({x for x in ids if ids.count(x) > 1})
         if dupes:
@@ -163,12 +170,14 @@ def _prepared(regions):
     return out
 
 
-def owner_at(x, y, prepared):
+def covering(x, y, prepared):
+    """Every region that covers the point, the winner (highest z, then listed later) first."""
+    out = []
     for region, rings in prepared:
-        for x0, x1, y0, y1, ring in rings:
-            if x0 <= x <= x1 and y0 <= y <= y1 and point_in_ring(x, y, ring):
-                return region
-    return None
+        if any(x0 <= x <= x1 and y0 <= y <= y1 and point_in_ring(x, y, ring)
+               for x0, x1, y0, y1, ring in rings):
+            out.append(region)
+    return out
 
 
 def neighbors(col, row):
@@ -182,38 +191,77 @@ def neighbors(col, row):
 
 # ---- the fill -------------------------------------------------------------------
 
+def _owner(region):
+    return (region["muscle_id"] or "", region["body_part"] or "")
+
+
 def fill(frame, views, hex_size):
-    """All filled hexes as CSV rows (lists), views in VIEWS order, then row, then column."""
+    """All filled hexes as CSV rows (lists), views in VIEWS order, then row, then column, and
+    the hex count of each region by side. Raises one ValueError that lists every drawing slip:
+    two owners overlapping at one z, a hex outside the view's body regions, a region of the
+    view's own with no hexes."""
     middle, rows = grid_shape(frame, hex_size)
-    out = []
+    out, region_counts, problems = [], {}, []
     for view in VIEWS:
         if view not in views:
             continue
-        prepared = _prepared(views[view])
+        regions = views[view]
+        index = {id(r): i for i, r in enumerate(regions)}
+        prepared = _prepared(regions)
+        counts = {r["id"]: {"right": 0, "center": 0, "left": 0} for r in regions}
+        overlaps, outside = {}, {}
         cells = {}  # (col, row) -> (side, muscle_id, body_part)
         for row, k, x, y in half_positions(middle, rows, hex_size):
-            region = owner_at(max(x, MIDLINE_NUDGE), y, prepared)
-            if region is None:
+            hits = covering(max(x, MIDLINE_NUDGE), y, prepared)
+            if not hits:
                 continue
-            owner = (region["muscle_id"] or "", region["body_part"] or "")
+            region = hits[0]
             drawn, mirrored = columns_for(view, row, k, middle)
+            example = f"{view}-{drawn:03d}-{row:04d}"
+            for a in hits:
+                for b in hits:
+                    if (index[id(a)] < index[id(b)] and a["z"] == b["z"] and _owner(a) != _owner(b)
+                            and not (a["inherited"] and b["inherited"])):  # the base view reports those
+                        overlaps.setdefault((a["z"], index[id(a)], index[id(b)]), (a["id"], b["id"], example))
+            if (region["body_part"] != "body" and not region["inherited"]
+                    and not any(h["body_part"] == "body" for h in hits)):
+                outside.setdefault(index[id(region)], (region["id"], example))
+            owner = _owner(region)
             if row % 2 == 0 and k == 0:
                 cells[(drawn, row)] = ("center",) + owner
+                counts[region["id"]]["center"] += 1
             else:
                 cells[(drawn, row)] = ("right",) + owner
                 cells[(mirrored, row)] = ("left",) + owner
+                counts[region["id"]]["right"] += 1
+                counts[region["id"]]["left"] += 1
+        for (z, _, _), (a, b, example) in sorted(overlaps.items()):
+            problems.append(f"{view} z {z}: {a} and {b} overlap with different owners (first at {example}); "
+                            "give one of them another z")
+        for _, (rid, example) in sorted(outside.items()):
+            problems.append(f"{view}: {rid} has hexes outside the body regions (first at {example})")
+        for r in regions:
+            if not r["inherited"] and not any(counts[r["id"]].values()):
+                problems.append(f"{view}: {r['id']} has no hexes (too small, or hidden under a higher z)")
+        region_counts[view] = counts
         for (col, row) in sorted(cells, key=lambda c: (c[1], c[0])):
             side, muscle_id, body_part = cells[(col, row)]
             mine = (muscle_id, body_part)
             edge = any(cells.get(n, (None, None, None))[1:] != mine for n in neighbors(col, row))
             out.append([view, f"{view}-{col:03d}-{row:04d}", col, row, side, muscle_id, body_part,
                         "true" if edge else "false"])
-    return out
+    if problems:
+        raise ValueError("the outlines have drawing slips:\n" + "\n".join(problems))
+    return out, region_counts
 
 
 def main(outlines_path, out_path, hex_size=HEX_SIZE):
+    """Write the hex CSV. Returns {"views": {view: hexes}, "regions": {view: {region id:
+    {"right": n, "center": n, "left": n}}}}."""
+    if not (isinstance(hex_size, (int, float)) and math.isfinite(hex_size) and hex_size > 0):
+        raise ValueError(f"hex_size must be a positive number, got {hex_size!r}")
     frame, views = load_outlines(outlines_path)
-    rows = fill(frame, views, hex_size)
+    rows, region_counts = fill(frame, views, hex_size)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8", newline="") as f:
@@ -223,7 +271,7 @@ def main(outlines_path, out_path, hex_size=HEX_SIZE):
     counts = {}
     for r in rows:
         counts[r[0]] = counts.get(r[0], 0) + 1
-    return counts
+    return {"views": counts, "regions": region_counts}
 
 
 def cli(argv=None):
@@ -239,9 +287,16 @@ def cli(argv=None):
             return 0
         src = DEFAULT_OUTLINES
     hex_size = int(args.hex_size) if float(args.hex_size).is_integer() else args.hex_size
-    counts = main(src, args.out, hex_size)
-    for view, n in counts.items():
+    stats = main(src, args.out, hex_size)
+    _, views = load_outlines(src)
+    for view, n in stats["views"].items():
         print(f"{view}: {n} hexes")
+        for r in views[view]:
+            c = stats["regions"][view][r["id"]]
+            owner = r["muscle_id"] or r["body_part"]
+            mark = "  (from base view)" if r["inherited"] else ""
+            print(f"  {view}  {r['id']}  {owner}  right {c['right']}  center {c['center']}  "
+                  f"left {c['left']}{mark}")
     return 0
 
 

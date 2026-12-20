@@ -133,14 +133,108 @@ def test_higher_z_wins_whatever_the_order(mk, tmp_path):
     assert cells[(2, 2)] == OBL
 
 
-def test_equal_z_goes_to_the_region_listed_later(mk, tmp_path):
+def test_equal_z_overlap_of_two_owners_is_an_error(mk, tmp_path):
+    """abs and oblique both at z 2 share the x 10 hex on row 2: one error names the pair."""
     data = json.loads(TINY.read_text(encoding="utf-8"))
     data["views"]["front"][1]["z"] = 2
-    cells = {(int(r["col"]), int(r["row"])): _owner(r) for r in _fill(mk, tmp_path, data)}
-    assert cells[(3, 2)] == OBL
-    data["views"]["front"][1], data["views"]["front"][2] = data["views"]["front"][2], data["views"]["front"][1]
-    cells = {(int(r["col"]), int(r["row"])): _owner(r) for r in _fill(mk, tmp_path, data, name="b.csv")}
-    assert cells[(3, 2)] == ABS
+    with pytest.raises(ValueError, match=r"front z 2: abs and oblique overlap .*front-003-0002") as e:
+        _fill(mk, tmp_path, data)
+    assert str(e.value).count("abs and oblique") == 1  # one line per pair, not per hex
+
+
+def test_equal_z_overlap_lists_every_pair_once(mk, tmp_path):
+    data = json.loads(TINY.read_text(encoding="utf-8"))
+    data["views"]["front"][1]["z"] = 2
+    data["views"]["front"].append(_region("pec", 2, _rect(0, 2, 8, 12), muscle_id="mus_pectoralis_major_sternal"))
+    with pytest.raises(ValueError) as e:
+        _fill(mk, tmp_path, data)
+    assert "abs and oblique" in str(e.value) and "abs and pec" in str(e.value)
+
+
+def test_equal_z_overlap_of_one_owner_is_allowed(mk, tmp_path):
+    """Two regions of one muscle may overlap at one z, for example two pieces of one shape."""
+    data = json.loads(TINY.read_text(encoding="utf-8"))
+    data["views"]["front"].append(_region("oblique_top", 2, _rect(8, 12, 22, 20), muscle_id=OBL))
+    rows = _fill(mk, tmp_path, data)
+    assert Counter(_owner(r) for r in rows)[OBL] == 6
+
+
+def test_a_view_needs_a_body_region(mk, tmp_path):
+    data = json.loads(TINY.read_text(encoding="utf-8"))
+    data["views"]["front"] = data["views"]["front"][1:]
+    with pytest.raises(ValueError, match="front: no region with body_part \"body\""):
+        _fill(mk, tmp_path, data)
+
+
+def test_a_hex_outside_the_body_regions_is_an_error(mk, tmp_path):
+    """The oblique reaches x 25 on odd rows, past the silhouette edge at x 22."""
+    data = json.loads(TINY.read_text(encoding="utf-8"))
+    data["views"]["front"][2]["polygons"] = _rect(8, 12, 27, 30)
+    with pytest.raises(ValueError, match=r"front: oblique has hexes outside the body .*front-001-0003"):
+        _fill(mk, tmp_path, data)
+
+
+def test_a_slip_in_a_base_view_is_listed_once(mk, tmp_path):
+    """The deep view inherits the slip; only the view that draws the region reports it."""
+    data = json.loads(TINY.read_text(encoding="utf-8"))
+    data["views"]["front"][2]["polygons"] = _rect(8, 12, 27, 30)
+    data["views"]["front"][1]["z"] = 2
+    data["base_views"] = {"deep_front": "front"}
+    data["views"]["deep_front"] = [
+        _region("deep_transversus", 5, _rect(0, 2, 6, 30), muscle_id="mus_transversus_abdominis")]
+    with pytest.raises(ValueError) as e:
+        _fill(mk, tmp_path, data)
+    assert str(e.value).count("oblique has hexes outside") == 1
+    assert str(e.value).count("abs and oblique overlap") == 1
+    assert "deep_front" not in str(e.value)
+
+
+def test_a_base_view_body_counts_for_the_deep_view(mk, tmp_path):
+    data = json.loads(TINY.read_text(encoding="utf-8"))
+    data["base_views"] = {"deep_front": "front"}
+    data["views"]["deep_front"] = [
+        _region("deep_transversus", 5, _rect(0, 2, 6, 30), muscle_id="mus_transversus_abdominis")]
+    assert _fill(mk, tmp_path, data)
+
+
+def test_a_region_with_no_hexes_is_an_error(mk, tmp_path):
+    """A small square between hex centers, and a region hidden under a higher z, both fail."""
+    data = json.loads(TINY.read_text(encoding="utf-8"))
+    data["views"]["front"].append(_region("speck", 3, _rect(1, 10, 3, 12), muscle_id="mus_pectineus"))
+    data["views"]["front"].append(_region("hidden", 1, _rect(13, 24, 17, 28), muscle_id="mus_sartorius"))
+    with pytest.raises(ValueError, match=r"front: speck has no hexes") as e:
+        _fill(mk, tmp_path, data)
+    assert "front: hidden has no hexes" in str(e.value)
+
+
+def test_an_inherited_region_may_be_hidden_in_the_deep_view(mk, tmp_path):
+    """The surface abs vanish under a deep muscle: they still have hexes in front, so no error."""
+    data = json.loads(TINY.read_text(encoding="utf-8"))
+    data["base_views"] = {"deep_front": "front"}
+    data["views"]["deep_front"] = [
+        _region("deep_transversus", 5, _rect(0, 2, 13, 21), muscle_id="mus_transversus_abdominis")]
+    rows = _fill(mk, tmp_path, data)
+    assert ABS not in {_owner(r) for r in rows if r["view"] == "deep_front"}
+
+
+def test_main_returns_hex_counts_per_region_and_side(mk, tmp_path):
+    out = tmp_path / "h.csv"
+    stats = mk.main(TINY, out, 10)
+    assert stats["views"] == {"front": 13}
+    assert stats["regions"]["front"] == {
+        "silhouette": {"right": 2, "center": 0, "left": 2},
+        "abs": {"right": 1, "center": 1, "left": 1},
+        "oblique": {"right": 3, "center": 0, "left": 3},
+    }
+
+
+def test_cli_prints_region_counts(tmp_path):
+    res = subprocess.run([sys.executable, str(REPO_ROOT / "tools" / "make_body_hex.py"),
+                          "--outlines", str(TINY), "--out", str(tmp_path / "c.csv")],
+                         check=True, capture_output=True, text=True)
+    assert "front: 13 hexes" in res.stdout
+    assert re.search(r"front\s+abs\s+mus_rectus_abdominis\s+right 1\s+center 1\s+left 1", res.stdout)
+    assert re.search(r"front\s+silhouette\s+body\s+right 2\s+center 0\s+left 2", res.stdout)
 
 
 def test_no_hex_inside_the_silhouette_is_empty(mk, tmp_path, tiny):
@@ -211,7 +305,7 @@ def test_base_views_copy_the_surface_regions_under_the_deep_ones(mk, tmp_path):
     data = json.loads(TINY.read_text(encoding="utf-8"))
     data["base_views"] = {"deep_front": "front"}
     data["views"]["deep_front"] = [
-        _region("transversus", 5, _rect(0, 2, 6, 30), muscle_id="mus_transversus_abdominis")]
+        _region("deep_transversus", 5, _rect(0, 2, 6, 30), muscle_id="mus_transversus_abdominis")]
     rows = _fill(mk, tmp_path, data)
     deep = {(int(r["col"]), int(r["row"])): _owner(r) for r in rows if r["view"] == "deep_front"}
     front = {(int(r["col"]), int(r["row"])): _owner(r) for r in rows if r["view"] == "front"}
@@ -229,12 +323,17 @@ def test_base_views_copy_the_surface_regions_under_the_deep_ones(mk, tmp_path):
     ({"polygons": [[[0, 0], [31, 0], [31, 5]]]}, "outside the frame"),
     ({"polygons": [[[0, 0], [5, 0]]]}, "at least 3 points"),
     ({"z": 1.5}, "z"),
+    ({"z": True}, "z"),
+    ({"polygons": [[[0, 2], [float("nan"), 2], [12, 20]]]}, "finite"),
+    ({"polygons": [[[0, 2], [float("inf"), 2], [12, 20]]]}, "finite"),
 ])
 def test_bad_regions_are_rejected(mk, tmp_path, bad, message):
     data = json.loads(TINY.read_text(encoding="utf-8"))
     data["views"]["front"][1].update(bad)
+    src = tmp_path / "bad.json"
+    src.write_text(json.dumps(data), encoding="utf-8")  # json writes NaN and Infinity as Python reads them
     with pytest.raises(ValueError, match=message):
-        _fill(mk, tmp_path, data)
+        mk.main(src, tmp_path / "bad.csv", 10)
 
 
 def test_unknown_view_and_duplicate_id_are_rejected(mk, tmp_path):
@@ -315,6 +414,16 @@ def test_render_outline_overlay_labels_each_region(render, tiny, tmp_path):
     assert {"silhouette", "abs", "oblique"} <= labels
 
 
+def test_render_refuses_to_guess_the_middle_column(render, tmp_path):
+    """Without a middle-column hex or an outline file the panel cannot be placed."""
+    src = tmp_path / "odd.csv"
+    src.write_text("view,hex_id,col,row,side,muscle_id,body_part,is_outline\r\n"
+                   "front,front-003-0001,3,1,right,,body,true\r\n"
+                   "front,front-004-0001,4,1,left,,body,true\r\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="middle column"):
+        render.main([str(src), str(tmp_path / "odd.svg")])
+
+
 def test_render_command_line_writes_svg(tiny, tmp_path):
     out = tmp_path / "cli.svg"
     subprocess.run([sys.executable, str(REPO_ROOT / "tools" / "render_body.py"), str(tiny), str(out),
@@ -339,3 +448,5 @@ def test_outline_format_doc_follows_the_writing_rules(mk):
     for name in sorted(mk.BODY_PARTS):
         assert f"`{name}`" in text, name
     assert f"{mk.HEX_SIZE}" in text and "render_body.py" in text and "## How to draw a region" in text
+    assert "deep_vastus_intermedius" in text and "odd rows have no hex on the midline" in text
+    assert "same z" in text and "is an error" in text
