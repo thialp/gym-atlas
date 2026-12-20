@@ -30,7 +30,7 @@ def _failing(con):
 def _reading(**kw):
     row = {"exercise_id": "ex_a", "muscle_id": "mus_a", "role": "prime mover", "evidence": "emg study",
            "source_id": "src_s", "pct_mvic": "75", "rank": "", "basis": "band", "match": "gym exercise",
-           "top_at_heavy_load": "", "twin_of": "", "finding": "x"}
+           "top_at_heavy_load": "", "muscles_recorded": "", "twin_of": "", "finding": "x"}
     row.update(kw)
     return row
 
@@ -163,25 +163,42 @@ def test_ruling_levels_in_the_built_table(con):
     for exercise_id in ("ex_dumbbell_bench_press", "ex_machine_chest_press", "ex_machine_lying_chest_press",
                         "ex_seated_cable_chest_press", "ex_decline_dumbbell_bench_press"):
         assert level(exercise_id, "mus_pectoralis_major") == ("prime mover", 3, "emg review")
-        assert level(exercise_id, "mus_deltoid_anterior") == ("synergist", 2, "emg review")
+        assert level(exercise_id, "mus_deltoid_anterior") == ("synergist", 3, "emg review")
     # incline presses: clavicular head leads at a heavy load, the review sets triceps and anterior deltoid
     for exercise_id in ("ex_machine_incline_chest_press", "ex_incline_dumbbell_press", "ex_incline_cable_chest_press"):
         assert level(exercise_id, "mus_pectoralis_major_clavicular") == ("prime mover", 3, "emg study")
         assert level(exercise_id, "mus_triceps_brachii") == ("synergist", 3, "emg review")
-    assert level("ex_close_grip_dumbbell_press", "mus_deltoid_anterior") == ("synergist", 2, "emg review")
+        assert level(exercise_id, "mus_deltoid_anterior") == ("synergist", 3, "emg review")
+    assert level("ex_close_grip_dumbbell_press", "mus_deltoid_anterior") == ("synergist", 3, "emg review")
+    # lateral deltoid helps in an overhead press; its level comes from its number
+    assert level("ex_seated_dumbbell_shoulder_press", "mus_deltoid_lateral") == ("synergist", 1, "emg study")
+    assert level("ex_machine_shoulder_press", "mus_deltoid_lateral") == ("synergist", 1, "emg study")
     # one fly group: pec deck and cable crossovers agree with the dumbbell fly study
     assert level("ex_machine_pec_fly", "mus_pectoralis_major") == ("prime mover", 3, "emg study")
     assert level("ex_cable_crossover", "mus_pectoralis_major") == ("prime mover", 3, "emg study")
     # cable crunches take the crunch machine study
     assert level("ex_kneeling_cable_crunch", "mus_rectus_abdominis") == ("prime mover", 3, "emg study")
     assert level("ex_kneeling_cable_crunch", "mus_rectus_femoris") is None
+    # the twist crunch shares rectus abdominis only; its obliques turn the trunk
+    twist = "ex_kneeling_cable_crunch_with_alternating_twists"
+    assert level(twist, "mus_rectus_abdominis") == ("prime mover", 3, "emg study")
+    assert level(twist, "mus_external_oblique") == ("prime mover", 2, "anatomy derivation")
+    assert level(twist, "mus_internal_oblique") == ("prime mover", 2, "anatomy derivation")
     # a measured loaded triceps extension lifts the whole triceps group; the lab task alone gave 2
     assert level("ex_lying_dumbbell_triceps_extension", "mus_triceps_brachii") == ("prime mover", 3, "emg study")
     assert level("ex_tate_press", "mus_triceps_brachii") == ("prime mover", 3, "emg study")
     # low-load floor, top-ranked prime mover at a heavy load, assisted drop
     assert level("ex_straight_arm_pulldown", "mus_latissimus_dorsi") == ("prime mover", 2, "emg study")
     assert level("ex_lat_pulldown", "mus_latissimus_dorsi") == ("prime mover", 3, "emg study")
-    assert level("ex_seated_leg_curl", "mus_biceps_femoris") == ("prime mover", 3, "emg review")
+    # a one-muscle review cannot name a top-ranked muscle: the leg curl stays at its band, and the
+    # other hamstrings follow the measured one
+    curl = [level("ex_seated_leg_curl", m) for m in ("mus_biceps_femoris", "mus_semitendinosus",
+                                                     "mus_semimembranosus")]
+    assert curl == [("prime mover", 2, "emg review"), ("prime mover", 2, "anatomy derivation"),
+                    ("prime mover", 2, "anatomy derivation")]
+    # the mean of the studies a finding gives sets the band
+    assert level("ex_upright_bike", "mus_rectus_femoris") == ("synergist", 1, "emg study")
+    assert level("ex_machine_hip_thrust", "mus_vastus_medialis") == ("synergist", 1, "emg review")
     assert level("ex_assisted_pull_up", "mus_latissimus_dorsi") == ("prime mover", 2, "emg study")
     # pectoralis in an overhead pull is a helper, filed on the sternal part
     assert level("ex_lat_pulldown", "mus_pectoralis_major_sternal") == ("synergist", 1, "anatomy derivation")
@@ -222,7 +239,7 @@ def _readings():
 def test_source_file_holds_numbers_not_levels():
     rows = _readings()
     assert list(rows[0]) == ["exercise_id", "muscle_id", "role", "evidence", "source_id", "pct_mvic", "rank",
-                             "basis", "match", "top_at_heavy_load", "twin_of", "finding"]
+                             "basis", "match", "top_at_heavy_load", "muscles_recorded", "twin_of", "finding"]
     for r in rows:
         if r["evidence"] == "anatomy derivation":
             assert r["finding"] == r["source_id"] == r["pct_mvic"] == r["rank"] == "", r
@@ -309,6 +326,21 @@ def test_top_ranked_prime_mover_at_a_heavy_load_gets_3(mk):
     assert mk.reading_level(_reading(pct_mvic="47.5", top_at_heavy_load="yes")) == 3
     assert mk.reading_level(_reading(pct_mvic="", basis="no magnitude", top_at_heavy_load="yes")) == 3
     assert mk.reading_level(_reading(pct_mvic="47.5")) == 2
+
+
+def test_top_at_heavy_load_needs_a_source_that_recorded_several_muscles(mk):
+    ok = _reading(pct_mvic="47.5", top_at_heavy_load="yes", muscles_recorded="6")
+    assert mk.top_at_heavy_load_problem(ok) is None
+    assert mk.top_at_heavy_load_problem(_reading()) is None
+    # one muscle recorded: "top-ranked" says nothing
+    assert mk.top_at_heavy_load_problem(dict(ok, muscles_recorded="1"))
+    assert mk.top_at_heavy_load_problem(dict(ok, muscles_recorded=""))
+    # only a prime mover of the loaded gym exercise, and only when the number alone gives less than 3
+    assert mk.top_at_heavy_load_problem(dict(ok, role="synergist"))
+    assert mk.top_at_heavy_load_problem(dict(ok, match="lab task"))
+    assert mk.top_at_heavy_load_problem(dict(ok, pct_mvic="75"))
+    # the count is recorded only with the flag
+    assert mk.top_at_heavy_load_problem(_reading(muscles_recorded="6"))
 
 
 def test_merge_keeps_higher_evidence_then_higher_level(mk):

@@ -8,11 +8,13 @@ and muscle it works, with the muscle's role, an involvement level (1 low,
 
 The readings are curated in data/reference/sources/exercise_muscle_evidence.csv
 (one row per exercise, muscle and source). A reading holds what the source
-reports, never a level: the %MVIC value (pct_mvic; the midpoint when the source
-gives a range, the mean when it gives several conditions or studies), or the
-muscle's place in the source's ranking (rank, 1 = top), or neither when the
-source shows the muscle active without a usable magnitude. Every level in the
-table is worked out here, by these rules in this order:
+reports, never a level: the %MVIC value (pct_mvic), or the muscle's place in
+the source's ranking (rank, 1 = top), or neither when the source shows the
+muscle active without a usable magnitude. pct_mvic is the midpoint when the
+source gives a range, and the mean of the studies or conditions the finding
+names when it gives several. Fallback: when those studies disagree by a band
+or more and the source itself ranks the muscle, the rank is filed instead.
+Every level in the table is worked out here, by these rules in this order:
 
 1. Level of one reading (reading_level)
    - basis "band" (band_level): 60 %MVIC or more = 3, 30 to 59 = 2, under 30 = 1.
@@ -21,7 +23,8 @@ table is worked out here, by these rules in this order:
      row keeps evidence "emg study".
    - top_at_heavy_load "yes": the source reports the muscle as the top-ranked
      prime mover of the loaded gym exercise (a repetition-maximum load, or 60%
-     of 1RM and above): 3.
+     of 1RM and above): 3. The source must have recorded at least two muscles
+     in the exercise (muscles_recorded); a one-muscle source cannot rank.
    - match "lab task" (the joint movement measured in a lab, not a loaded gym
      exercise) and match "light steady effort" (cardio machines at an easy to
      moderate steady pace): at most 2.
@@ -64,7 +67,7 @@ REFERENCE = REPO / "data" / "reference"
 SOURCE_FILE = REFERENCE / "sources" / "exercise_muscle_evidence.csv"
 OUT_COLUMNS = ["exercise_id", "muscle_id", "role", "involvement", "evidence", "source_id"]
 SOURCE_COLUMNS = ["exercise_id", "muscle_id", "role", "evidence", "source_id", "pct_mvic", "rank", "basis",
-                  "match", "top_at_heavy_load", "twin_of", "finding"]
+                  "match", "top_at_heavy_load", "muscles_recorded", "twin_of", "finding"]
 
 ROLES = ("prime mover", "synergist", "stabilizer")
 EVIDENCE_RANK = {"emg review": 3, "emg study": 2, "anatomy derivation": 1, "catalog": 0}
@@ -99,7 +102,7 @@ CONSISTENCY_GROUPS = {
                          "ex_machine_lying_chest_press", "ex_machine_chest_press",
                          "ex_machine_decline_chest_press", "ex_decline_dumbbell_bench_press",
                          "ex_standing_cable_chest_press", "ex_seated_cable_chest_press"),
-    # the review sets triceps and anterior deltoid; the incline study names the pectoralis heads
+    # triceps and anterior deltoid come from the flat-press review; the incline study names the pectoralis heads
     "incline press": ("ex_machine_incline_chest_press", "ex_incline_dumbbell_press",
                       "ex_incline_cable_chest_press"),
     # the dumbbell fly study, the pec deck study and the cable crossovers
@@ -158,7 +161,12 @@ CONSISTENCY_GROUPS = {
                               "ex_seated_one_arm_dumbbell_wrist_curl_palms_down"),
     # the cable crunches take the seated crunch machine study as an equivalent loaded crunch
     "loaded crunch": ("ex_abdominal_crunch_machine", "ex_seated_cable_crunch", "ex_kneeling_cable_crunch",
-                      "ex_standing_rope_crunch", "ex_kneeling_cable_crunch_with_alternating_twists"),
+                      "ex_standing_rope_crunch"),
+    # the twist crunch shares the crunch only: its obliques turn the trunk and follow rotation anatomy
+    "loaded crunch, rectus abdominis": {"members": ("ex_abdominal_crunch_machine", "ex_seated_cable_crunch",
+                                                    "ex_kneeling_cable_crunch", "ex_standing_rope_crunch",
+                                                    "ex_kneeling_cable_crunch_with_alternating_twists"),
+                                        "muscles": ("mus_rectus_abdominis",)},
     "reverse crunch": ("ex_cable_reverse_crunch", "ex_decline_reverse_crunch"),
     "supported leg raise": ("ex_vertical_knee_raise", "ex_flat_bench_lying_leg_raise", "ex_flat_bench_leg_pull_in",
                             "ex_seated_flat_bench_leg_pull_in"),
@@ -246,6 +254,27 @@ def reading_level(reading):
     if role == "stabilizer":
         level = min(level, 2)
     return level
+
+
+def top_at_heavy_load_problem(reading):
+    """Why a reading may not carry top_at_heavy_load (or muscles_recorded), or
+    None. The flag is for a prime mover of the loaded gym exercise whose number
+    alone gives less than 3, from a source that recorded at least two muscles
+    in the exercise: with one muscle recorded, "top-ranked" says nothing."""
+    flag, recorded = reading["top_at_heavy_load"], reading["muscles_recorded"]
+    if flag not in ("", "yes"):
+        return "top_at_heavy_load is yes or empty"
+    if recorded and not recorded.isdigit():
+        return "muscles_recorded is a whole number"
+    if flag != "yes":
+        return "muscles_recorded is given only with top_at_heavy_load" if recorded else None
+    if reading["role"] != "prime mover" or reading["match"] != "gym exercise":
+        return "top_at_heavy_load is for a prime mover of the loaded gym exercise"
+    if not recorded or int(recorded) < 2:
+        return "top_at_heavy_load needs a source that recorded at least two muscles (muscles_recorded)"
+    if reading_level(dict(reading, top_at_heavy_load="")) == 3:
+        return "top_at_heavy_load is only for a reading whose number alone gives less than 3"
+    return None
 
 
 def evidence_strength(row):
@@ -420,7 +449,7 @@ def derive_anatomy(exercise_id, movement_id, bridge, parent_of, extra):
                 return
         rows.append({"exercise_id": exercise_id, "muscle_id": muscle_id, "role": role, "evidence": ANATOMY,
                      "source_id": "", "pct_mvic": "", "rank": "", "basis": "anatomy", "match": "",
-                     "top_at_heavy_load": "", "twin_of": "", "finding": ""})
+                     "top_at_heavy_load": "", "muscles_recorded": "", "twin_of": "", "finding": ""})
 
     for muscle_id, role in movers(movement_id, ("prime mover", "synergist")):
         add(muscle_id, role)
@@ -486,17 +515,14 @@ def validate(readings, exercises, muscles, sources, bridge):
                 fail(f"{where}: every study reading of a cardio machine, and no other, is light steady effort")
             if r["match"] == "unloaded version" and r["evidence"] != "emg review":
                 fail(f"{where}: unloaded version marks a review reading")
-            if r["top_at_heavy_load"] not in ("", "yes"):
-                fail(f"{where}: top_at_heavy_load is yes or empty")
-            if r["top_at_heavy_load"] == "yes":
-                plain = dict(r, top_at_heavy_load="")
-                if r["role"] != "prime mover" or r["match"] != "gym exercise" or reading_level(plain) == 3:
-                    fail(f"{where}: top_at_heavy_load is for a prime mover of the loaded gym exercise "
-                         "whose number alone gives less than 3")
+            problem = top_at_heavy_load_problem(r)
+            if problem:
+                fail(f"{where}: {problem}")
             if not 0 < len(r["finding"].split()) < 25:
                 fail(f"{where}: finding must be 1 to 24 words")
         elif r["evidence"] == ANATOMY:
-            if r["source_id"] or r["pct_mvic"] or r["rank"] or r["match"] or r["top_at_heavy_load"] or r["finding"]:
+            if (r["source_id"] or r["pct_mvic"] or r["rank"] or r["match"] or r["top_at_heavy_load"]
+                    or r["muscles_recorded"] or r["finding"]):
                 fail(f"{where}: an anatomy reading carries no source, number, match or finding")
             if (r["basis"] == "twin") != bool(r["twin_of"]) or r["basis"] not in ("anatomy", "twin"):
                 fail(f"{where}: basis and twin_of disagree")
