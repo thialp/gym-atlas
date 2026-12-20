@@ -88,3 +88,51 @@ def test_missing_terms_file_fails(tmp_path):
     repo = _repo(tmp_path, {"a.txt": "hello"})
     r = _run(repo, "--terms", str(tmp_path / "nope.txt"))
     assert r.returncode == 1
+
+
+def _twbx(tmp_path, members, name="book.twbx"):
+    import zipfile
+    p = tmp_path / name
+    with zipfile.ZipFile(p, "w") as z:
+        for member, data in members.items():
+            z.writestr(member, data)
+    return p
+
+
+def test_twbx_scan_counts_hits(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    book = _twbx(tmp_path, {"book.twb": "<workbook>fine</workbook>",
+                            "Data/notes.csv": "id,name\n1,Zorblatt\n",
+                            "Image/pic.png": b"zorblatt"})
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(book))
+    assert r.returncode == 1
+    assert f"1 hit(s): {book}:Data/notes.csv" in r.stdout
+    assert "pic.png" not in r.stdout
+    assert "zorblatt" not in r.stdout.lower().replace("book.twbx", "")
+
+
+def test_twbx_clean_passes(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    book = _twbx(tmp_path, {"book.twb": "<workbook>fine</workbook>"})
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(book))
+    assert r.returncode == 0
+    assert "0 hits in 0 packaged members" in r.stdout
+
+
+def test_plain_twb_scanned_as_one_file(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    twb = tmp_path / "plain.twb"
+    twb.write_text("<workbook>zorblatt zorblatt</workbook>", encoding="utf-8")
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(twb))
+    assert r.returncode == 1
+    assert f"2 hit(s): {twb}" in r.stdout
+
+
+def test_twbx_only_skips_repo_scan(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "zorblatt"})
+    book = _twbx(tmp_path, {"book.twb": "<workbook>fine</workbook>"})
+    terms = str(_terms(tmp_path, ["zorblatt"]))
+    assert _run(repo, "--terms", terms, "--twbx", str(book)).returncode == 1
+    r = _run(repo, "--terms", terms, "--twbx", str(book), "--twbx-only")
+    assert r.returncode == 0
+    assert "tracked files" not in r.stdout

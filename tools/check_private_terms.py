@@ -16,6 +16,11 @@ Exit code 1 when anything matches, 0 otherwise. With no terms file it prints
 
 --exclude PATH skips one tracked file (repeatable), for a third-party file
 whose ordinary text happens to contain a term as part of a longer word.
+
+--twbx PATH scans a packaged Tableau workbook (repeatable): every text member
+(.twb .xml .csv .json .geojson .tps .txt .md) inside the zip, reported as
+"<path>:<member>". A plain .twb (not zipped) is scanned as one text file.
+The normal repo scan still runs unless --twbx-only is given.
 """
 from __future__ import annotations
 
@@ -24,6 +29,7 @@ import os
 import re
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 ENV_VAR = "GYM_ATLAS_PRIVATE_TERMS_FILE"
@@ -78,11 +84,39 @@ def scan(repo: Path, patterns: list[re.Pattern], exclude: set[str]) -> tuple[dic
     return file_hits, msg_hits, commits_hit
 
 
+TEXT_SUFFIXES = (".twb", ".xml", ".csv", ".json", ".geojson", ".tps", ".txt", ".md")
+
+
+def scan_twbx(path: Path, patterns: list[re.Pattern]) -> tuple[dict[str, int], int]:
+    """Return ({'<path>[:member]': hits}, number of text members scanned)."""
+    hits: dict[str, int] = {}
+    scanned = 0
+    if not zipfile.is_zipfile(path):
+        scanned = 1
+        n = count_hits(path.read_bytes().decode("utf-8", "replace"), patterns)
+        if n:
+            hits[str(path)] = n
+        return hits, scanned
+    with zipfile.ZipFile(path) as z:
+        for info in z.infolist():
+            if info.is_dir() or not info.filename.lower().endswith(TEXT_SUFFIXES):
+                continue
+            scanned += 1
+            n = count_hits(z.read(info).decode("utf-8", "replace"), patterns)
+            if n:
+                hits[f"{path}:{info.filename}"] = n
+    return hits, scanned
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--terms", help=f"terms file (default: ${ENV_VAR})")
     ap.add_argument("--exclude", action="append", default=[], metavar="PATH",
                     help="tracked file path to skip (repeatable)")
+    ap.add_argument("--twbx", action="append", default=[], metavar="PATH",
+                    help="packaged workbook (.twbx) or plain .twb to scan (repeatable)")
+    ap.add_argument("--twbx-only", action="store_true",
+                    help="with --twbx, skip the repo scan")
     ap.add_argument("--repo", default=".", help="repository to scan (default: current directory)")
     args = ap.parse_args(argv)
 
@@ -95,12 +129,32 @@ def main(argv: list[str] | None = None) -> int:
         print("private-term check failed: terms file not found")
         return 1
     patterns = load_patterns(terms_path)
-    file_hits, msg_hits, commits_hit = scan(Path(args.repo), patterns, set(args.exclude))
-    for rel, n in sorted(file_hits.items()):
-        print(f"{n} hit(s): {rel}")
-    print(f"{len(patterns)} terms; {sum(file_hits.values())} hits in {len(file_hits)} tracked files; "
-          f"{msg_hits} hits in {commits_hit} commit messages; {len(args.exclude)} files excluded")
-    return 1 if file_hits or msg_hits else 0
+    if args.twbx_only and not args.twbx:
+        print("private-term check failed: --twbx-only needs --twbx")
+        return 1
+    file_hits, msg_hits, commits_hit = {}, 0, 0
+    if not args.twbx_only:
+        file_hits, msg_hits, commits_hit = scan(Path(args.repo), patterns, set(args.exclude))
+        for rel, n in sorted(file_hits.items()):
+            print(f"{n} hit(s): {rel}")
+        print(f"{len(patterns)} terms; {sum(file_hits.values())} hits in {len(file_hits)} tracked files; "
+              f"{msg_hits} hits in {commits_hit} commit messages; {len(args.exclude)} files excluded")
+    pkg_hits: dict[str, int] = {}
+    members = 0
+    for item in args.twbx:
+        path = Path(item)
+        if not path.is_file():
+            print("private-term check failed: workbook not found")
+            return 1
+        h, m = scan_twbx(path, patterns)
+        pkg_hits.update(h)
+        members += m
+    if args.twbx:
+        for key, n in sorted(pkg_hits.items()):
+            print(f"{n} hit(s): {key}")
+        print(f"{sum(pkg_hits.values())} hits in {len(pkg_hits)} packaged members "
+              f"({members} text members scanned)")
+    return 1 if file_hits or msg_hits or pkg_hits else 0
 
 
 if __name__ == "__main__":
