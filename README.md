@@ -17,7 +17,8 @@ What is in it today:
 - 90 equipment types, from seated leg press to rowing machine, in 7 categories.
 - 1749 aliases: the common names, brand lines and placard text that gyms use for those types. Most brand lines are written without model numbers ("Selection Leg Press", "Insignia Chest Press", "Life Fitness Leg Press"), so a beginner can type what the placard says.
 - 464 manufacturer products from the current catalogs of 10 manufacturers (product and line names only), each mapped to its equipment type.
-- 897 catalog exercises from free-exercise-db.
+- 179 exercises in the library's scope: 47 on guided machines, 61 on cable stations, 50 with dumbbells on a bench, 5 on bodyweight stations and 16 on cardio machines. Each names the equipment type it is done on, any other type that does the same exercise, and any second item it needs (the bench for dumbbell work). 152 come from free-exercise-db and 27 from manufacturer product names; 91 more free-exercise-db entries were judged and left out, each with the reason.
+- 897 catalog exercises from free-exercise-db, as published.
 - 2 sample gyms, with their equipment types and counts.
 
 What is coming:
@@ -44,7 +45,7 @@ The library is a small data warehouse in DuckDB. Hand-authored CSVs and one pinn
 
 Every table and column is described in [docs/data_dictionary.md](docs/data_dictionary.md).
 
-ref_source.csv is edited by hand. The muscle and equipment CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py), and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output.
+ref_source.csv is edited by hand. The muscle, equipment and exercise CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py, make_exercises.py), and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output.
 
 ### How to build
 
@@ -102,6 +103,10 @@ From data/reference/ref_source.csv. "Studied only" sources were read to check co
 | src_catalog_star_trac | [Star Trac product catalog: cardio](https://corehandf.com/collections/star-trac) | Product names cited as facts | facts cited |
 | src_macintosh_1986_multifidus | [The biomechanics of the lumbar multifidus (Macintosh and Bogduk, 1986)](https://doi.org/10.1016/0268-0033(86)90147-6) | Facts cited | facts cited |
 | src_neumann_2010_hip | [Kinesiology of the hip: a focus on muscular actions (Neumann, 2010)](https://doi.org/10.2519/jospt.2010.3025) | Facts cited | facts cited |
+| src_catalog_concept2 | [Concept2 product catalog: SkiErg](https://concept2.com/skierg/concept2-skierg) | Product names cited as facts | facts cited |
+| src_catalog_versaclimber | [VersaClimber product catalog: SM Sport Model](https://versaclimber.com/product/sm-sport-model) | Product names cited as facts | facts cited |
+| src_catalog_marpo | [Marpo Kinetics product catalog: VMX rope trainer](https://marpofitness.com/vmx) | Product names cited as facts | facts cited |
+| src_catalog_scifit | [SciFit product catalog: StepOne recumbent stepper](https://www.lifefitness.com/en-us/catalog/cardio/stair-climbers-stepper-machines/stepone-recumbent-stepper) | Product names cited as facts | facts cited |
 
 ### Sample gyms
 
@@ -113,7 +118,7 @@ Because the sample files use type names, every sample row matches by exact alias
 
 ### How to contribute
 
-Open a pull request. Every new row needs a source_id that is in ref_source, and that source needs a license; CI checks both and fails the build otherwise. A new alias must point to one equipment type only and must not be a name listed as ambiguous. For muscles and equipment, edit the lists in tools/make_muscles.py or tools/make_equipment.py and run the script; for a new source, add a row to data/reference/ref_source.csv. Then run the build and the tests, and run tools/make_data_dictionary.py if a table or column changed.
+Open a pull request. Every new row needs a source_id that is in ref_source, and that source needs a license; CI checks both and fails the build otherwise. A new alias must point to one equipment type only and must not be a name listed as ambiguous. For muscles, equipment and exercises, edit the lists in tools/make_muscles.py, tools/make_equipment.py or tools/make_exercises.py and run the script; for a new source, add a row to data/reference/ref_source.csv. Then run the build and the tests, and run tools/make_data_dictionary.py if a table or column changed.
 
 Maintainers also run tools/check_private_terms.py before every push. It reads a private list of words that must never be published (kept outside the repo, given with --terms or the GYM_ATLAS_PRIVATE_TERMS_FILE variable), scans every tracked file and every commit message, and prints only counts and file paths. Without a terms file it skips. The pinned upstream data/raw/free_exercise_db/exercises.json is passed with --exclude, because its ordinary English text contains one listed term inside a longer word; that file is pinned by sha256 and never edited here.
 

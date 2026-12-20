@@ -134,6 +134,47 @@ TABLES = [
         "token_b": ("Second word", "one lowercase word, letters and digits only; differs from token_a; each pair entered once"),
         "source_id": SOURCE_ID,
     }),
+    ("dim_exercise", "staging", "sql/02_staging/dim_exercise.sql",
+     "One row per exercise considered for the library. In-scope rows are the catalog; out-of-scope rows "
+     "are free-exercise-db entries that were judged and left out, and carry only name, tier, scope_reason "
+     "and fedb_id. Written by tools/make_exercises.py; no exercise is invented: each row is a "
+     "free-exercise-db entry or a manufacturer's product name.", {
+        "exercise_id": ("Exercise key, built from the name", "unique; starts with ex_; lowercase words joined "
+                        "by single underscores"),
+        "name": ("Plain name of the exercise", "unique"),
+        "movement_id": ("Main joint movement of the exercise (back extensions lead with hip extension)",
+                        "a dim_movement.movement_id for in-scope rows; empty for out-of-scope rows"),
+        "laterality": ("Whether both sides work together or one side at a time",
+                       "both, one side; empty for out-of-scope rows"),
+        "start_position": ("Body and machine at the start of the lifting (concentric) phase, in our words; for an "
+                           "exercise done only as a lowering, the start of the lowering; for cardio, the start of "
+                           "one cycle. No cues", "at most 160 characters; required for in-scope rows"),
+        "end_position": ("Body and machine at the end of that phase (for cardio, the end of one cycle)",
+                         "at most 160 characters; required for in-scope rows"),
+        "tier": ("Kind of exercise, from the category of its primary equipment type (selectorized and "
+                 "plate-loaded give machine guided)",
+                 "machine guided, cable, basic free weight, bodyweight station, cardio"),
+        "in_scope": ("True when the exercise is in the library (design 13: a machine or cable guides the path, "
+                     "or a dumbbell or bodyweight-station move is done seated, lying on a bench or supported)",
+                     "true, false"),
+        "scope_reason": ("The scope clause that applied", "starts with \"in: \" or \"out: \""),
+        "fedb_id": ("free-exercise-db id the exercise was taken from; its variants merged into this row have no "
+                    "row of their own", "a stg_free_exercise_db.fedb_id, used once; empty for product-name rows"),
+        "source_id": ("Source of the exercise", "src_free_exercise_db when fedb_id is set, otherwise the "
+                      "manufacturer's src_catalog_ row"),
+    }),
+    ("bridge_exercise_equipment", "staging", "sql/02_staging/dim_exercise.sql",
+     "One row per in-scope exercise and equipment type it uses. An exercise is available at a gym when "
+     "the gym has its primary type or any alternative, and every also-needed item.", {
+        "exercise_id": ("Exercise", "an in-scope dim_exercise.exercise_id"),
+        "equipment_type_id": ("Equipment type", "a dim_equipment_type.equipment_type_id; "
+                              "(exercise_id, equipment_type_id) unique"),
+        "requirement": ("primary: the type the exercise is done on (exactly one per exercise); alternative: "
+                        "another type that performs the same exercise (a combo machine, another cable "
+                        "station); also needed: a second item the exercise needs (the bench for dumbbell "
+                        "work); optional: an item that can be used but is not needed",
+                        "primary, alternative, also needed, optional"),
+    }),
     ("raw_free_exercise_db", "raw", "sql/01_raw/free_exercise_db.sql",
      "One row per exercise in free-exercise-db dist/exercises.json, as loaded from the pinned commit.", {
         "id": ("free-exercise-db's own exercise id", "unique"),

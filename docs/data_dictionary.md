@@ -2,11 +2,11 @@
 
 Written by tools/make_data_dictionary.py from the built database (`python -m gym_atlas.build`); do not edit by hand. Column names, order, types and row counts come from DuckDB's information_schema and the tables themselves. Empty means NULL.
 
-Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
+Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
 
 ## ref_source
 
-Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 24.
+Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 28.
 
 Grain: One row per source of data, facts or study.
 
@@ -151,6 +151,38 @@ Grain: One row per pair of words whose swap changes the machine (abductor and ad
 | token_a | VARCHAR | First word | one lowercase word, letters and digits only |
 | token_b | VARCHAR | Second word | one lowercase word, letters and digits only; differs from token_a; each pair entered once |
 | source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
+
+## dim_exercise
+
+Layer: staging (sql/02_staging/dim_exercise.sql). Rows in this build: 270.
+
+Grain: One row per exercise considered for the library. In-scope rows are the catalog; out-of-scope rows are free-exercise-db entries that were judged and left out, and carry only name, tier, scope_reason and fedb_id. Written by tools/make_exercises.py; no exercise is invented: each row is a free-exercise-db entry or a manufacturer's product name.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| exercise_id | VARCHAR | Exercise key, built from the name | unique; starts with ex_; lowercase words joined by single underscores |
+| name | VARCHAR | Plain name of the exercise | unique |
+| movement_id | VARCHAR | Main joint movement of the exercise (back extensions lead with hip extension) | a dim_movement.movement_id for in-scope rows; empty for out-of-scope rows |
+| laterality | VARCHAR | Whether both sides work together or one side at a time | both, one side; empty for out-of-scope rows |
+| start_position | VARCHAR | Body and machine at the start of the lifting (concentric) phase, in our words; for an exercise done only as a lowering, the start of the lowering; for cardio, the start of one cycle. No cues | at most 160 characters; required for in-scope rows |
+| end_position | VARCHAR | Body and machine at the end of that phase (for cardio, the end of one cycle) | at most 160 characters; required for in-scope rows |
+| tier | VARCHAR | Kind of exercise, from the category of its primary equipment type (selectorized and plate-loaded give machine guided) | machine guided, cable, basic free weight, bodyweight station, cardio |
+| in_scope | BOOLEAN | True when the exercise is in the library (design 13: a machine or cable guides the path, or a dumbbell or bodyweight-station move is done seated, lying on a bench or supported) | true, false |
+| scope_reason | VARCHAR | The scope clause that applied | starts with "in: " or "out: " |
+| fedb_id | VARCHAR | free-exercise-db id the exercise was taken from; its variants merged into this row have no row of their own | a stg_free_exercise_db.fedb_id, used once; empty for product-name rows |
+| source_id | VARCHAR | Source of the exercise | src_free_exercise_db when fedb_id is set, otherwise the manufacturer's src_catalog_ row |
+
+## bridge_exercise_equipment
+
+Layer: staging (sql/02_staging/dim_exercise.sql). Rows in this build: 368.
+
+Grain: One row per in-scope exercise and equipment type it uses. An exercise is available at a gym when the gym has its primary type or any alternative, and every also-needed item.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| exercise_id | VARCHAR | Exercise | an in-scope dim_exercise.exercise_id |
+| equipment_type_id | VARCHAR | Equipment type | a dim_equipment_type.equipment_type_id; (exercise_id, equipment_type_id) unique |
+| requirement | VARCHAR | primary: the type the exercise is done on (exactly one per exercise); alternative: another type that performs the same exercise (a combo machine, another cable station); also needed: a second item the exercise needs (the bench for dumbbell work); optional: an item that can be used but is not needed | primary, alternative, also needed, optional |
 
 ## raw_free_exercise_db
 

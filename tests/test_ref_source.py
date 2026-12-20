@@ -1,5 +1,5 @@
 def test_ref_source_row_count(con):
-    assert con.execute("select count(*) from ref_source").fetchone()[0] == 24
+    assert con.execute("select count(*) from ref_source").fetchone()[0] == 28
 
 
 def test_ref_source_columns(con):
@@ -13,5 +13,5 @@ def test_ref_source_loads_from_any_cwd(tmp_path, monkeypatch):
     from gym_atlas.build import build_database
     monkeypatch.chdir(tmp_path)
     con = build_database()
-    assert con.execute("select count(*) from ref_source").fetchone()[0] == 24
+    assert con.execute("select count(*) from ref_source").fetchone()[0] == 28
     con.close()
