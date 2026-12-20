@@ -2,11 +2,11 @@
 
 Written by tools/make_data_dictionary.py from the built database (`python -m gym_atlas.build`); do not edit by hand. Column names, order, types and row counts come from DuckDB's information_schema and the tables themselves. Empty means NULL.
 
-Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [ref_equipment_substitute](#ref_equipment_substitute), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
+Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_equipment_substitute](#ref_equipment_substitute), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
 
 ## ref_source
 
-Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 28.
+Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 81.
 
 Grain: One row per source of data, facts or study.
 
@@ -196,6 +196,21 @@ Grain: One row per free-exercise-db entry merged into another exercise as a vari
 | fedb_id | VARCHAR | free-exercise-db id of the variant | a stg_free_exercise_db.fedb_id, unique; never the fedb_id of a dim_exercise row |
 | exercise_id | VARCHAR | Exercise the variant belongs to | a dim_exercise.exercise_id |
 | source_id | VARCHAR | Source of the row | src_free_exercise_db |
+
+## fact_exercise_muscle
+
+Layer: staging (sql/02_staging/fact_exercise_muscle.sql). Rows in this build: 1085.
+
+Grain: One row per in-scope exercise and muscle it works. Written by tools/make_exercise_muscle.py from the readings in data/reference/sources/exercise_muscle_evidence.csv (one row per exercise, muscle and source, with our one-line finding for each study row); the rules below are applied by the script, never typed. Two sources for the same exercise and muscle give one row: the higher evidence wins (emg review, then emg study, then anatomy derivation, then catalog), then the higher level. Exercises that are the same movement on the same kind of equipment (the script's consistency groups) agree on the role and level of every muscle they share, taken from the higher-evidence row: the horizontal presses follow the bench press review, and the cable crunches take the seated crunch machine study as an equivalent loaded crunch. Levels describe the loads the studies used; they are not a measure for one person.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| exercise_id | VARCHAR | Exercise | an in-scope dim_exercise.exercise_id; every in-scope exercise has at least one prime mover |
+| muscle_id | VARCHAR | Muscle or named part | a dim_muscle.muscle_id that is surface or has a shown_as_muscle_id; (exercise_id, muscle_id) unique. A part (a deltoid or pectoralis head, a quadriceps muscle) is used when a study names it, otherwise the parent; an exercise never has a parent beside one of its parts |
+| role | VARCHAR | The muscle's role in the exercise. A compound exercise lists prime movers for each main joint action (hip and knee extension in presses, squats, pedaling and rowing) | prime mover, synergist, stabilizer |
+| involvement | INTEGER | How hard the muscle works: 1 low, 2 moderate, 3 high. From EMG, by the share of the muscle's maximal voluntary contraction: 60% or more is 3, 30 to 59% is 2, under 30% is 1. A source that only ranks muscles gives its top-ranked prime mover 3 and the others their rank. A study that shows a muscle active without a usable magnitude gives the anatomy numbers. Floors and caps: a study's top-ranked prime mover is at least 2 even at a light test load; a lab measurement of the joint movement (not a loaded gym exercise) gives at most 2; a study of the unassisted exercise used for an assisted machine is lowered one level; a stabilizer is at most 2 | 1, 2, 3; anatomy derivation rows: prime mover at most 2, synergist and stabilizer 1, and never above the highest emg row of the same exercise |
+| evidence | VARCHAR | What kind of source set the row: a systematic review of EMG studies, a single EMG study (of the exercise, or of the same movement on equivalent equipment), or the muscle's anatomy in bridge_movement_muscle and dim_muscle | emg review, emg study, anatomy derivation, catalog (no catalog rows in this release) |
+| source_id | VARCHAR | Source of the row: the study for emg rows (each has a DOI or PubMed Central URL in ref_source); for anatomy derivation rows the source of the muscle's bridge row or muscle row | a ref_source.source_id |
 
 ## ref_equipment_substitute
 

@@ -195,6 +195,44 @@ TABLES = [
         "exercise_id": ("Exercise the variant belongs to", "a dim_exercise.exercise_id"),
         "source_id": ("Source of the row", "src_free_exercise_db"),
     }),
+    ("fact_exercise_muscle", "staging", "sql/02_staging/fact_exercise_muscle.sql",
+     "One row per in-scope exercise and muscle it works. Written by tools/make_exercise_muscle.py from "
+     "the readings in data/reference/sources/exercise_muscle_evidence.csv (one row per exercise, muscle and "
+     "source, with our one-line finding for each study row); the rules below are applied by the script, "
+     "never typed. Two sources for the same exercise and muscle give one row: the higher evidence wins "
+     "(emg review, then emg study, then anatomy derivation, then catalog), then the higher level. "
+     "Exercises that are the same movement on the same kind of equipment (the script's consistency groups) "
+     "agree on the role and level of every muscle they share, taken from the higher-evidence row: the "
+     "horizontal presses follow the bench press review, and the cable crunches take the seated crunch "
+     "machine study as an equivalent loaded crunch. Levels describe the loads the studies used; they are "
+     "not a measure for one person.", {
+        "exercise_id": ("Exercise", "an in-scope dim_exercise.exercise_id; every in-scope exercise has at "
+                        "least one prime mover"),
+        "muscle_id": ("Muscle or named part", "a dim_muscle.muscle_id that is surface or has a "
+                      "shown_as_muscle_id; (exercise_id, muscle_id) unique. A part (a deltoid or pectoralis "
+                      "head, a quadriceps muscle) is used when a study names it, otherwise the parent; an "
+                      "exercise never has a parent beside one of its parts"),
+        "role": ("The muscle's role in the exercise. A compound exercise lists prime movers for each main "
+                 "joint action (hip and knee extension in presses, squats, pedaling and rowing)",
+                 "prime mover, synergist, stabilizer"),
+        "involvement": ("How hard the muscle works: 1 low, 2 moderate, 3 high. From EMG, by the share of the "
+                        "muscle's maximal voluntary contraction: 60% or more is 3, 30 to 59% is 2, under 30% "
+                        "is 1. A source that only ranks muscles gives its top-ranked prime mover 3 and the "
+                        "others their rank. A study that shows a muscle active without a usable magnitude "
+                        "gives the anatomy numbers. Floors and caps: a study's top-ranked prime mover is "
+                        "at least 2 even at a light test load; a lab measurement of the joint movement (not "
+                        "a loaded gym exercise) gives at most 2; a study of the unassisted exercise used for "
+                        "an assisted machine is lowered one level; a stabilizer is at most 2",
+                        "1, 2, 3; anatomy derivation rows: prime mover at most 2, synergist and stabilizer "
+                        "1, and never above the highest emg row of the same exercise"),
+        "evidence": ("What kind of source set the row: a systematic review of EMG studies, a single EMG "
+                     "study (of the exercise, or of the same movement on equivalent equipment), or the "
+                     "muscle's anatomy in bridge_movement_muscle and dim_muscle",
+                     "emg review, emg study, anatomy derivation, catalog (no catalog rows in this release)"),
+        "source_id": ("Source of the row: the study for emg rows (each has a DOI or PubMed Central URL in "
+                      "ref_source); for anatomy derivation rows the source of the muscle's bridge row or "
+                      "muscle row", "a ref_source.source_id"),
+    }),
     ("ref_equipment_substitute", "staging", "sql/02_staging/ref_equipment_substitute.sql",
      "One row per equipment type and a type that can stand in for it when an exercise lists it as also "
      "needed (an adjustable bench set flat replaces a flat bench). Written by tools/make_equipment.py.", {

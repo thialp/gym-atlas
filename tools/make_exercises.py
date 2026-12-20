@@ -611,7 +611,7 @@ EXERCISES = [
   "eqt_dumbbells, also eqt_bench_utility", "in: dumbbell, seated",
   "Seated with the back against the pad, a dumbbell in each hand at shoulder height, palms forward, elbows bent.",
   "Arms straight overhead, dumbbells close together above the head."),
- ("ex_seated_arnold_press", "Seated Arnold press", "mov_shoulder_flexion", "both", "Arnold_Dumbbell_Press",
+ ("ex_seated_arnold_press", "Seated Arnold press", "mov_shoulder_abduction", "both", "Arnold_Dumbbell_Press",
   "eqt_dumbbells, also eqt_bench_utility", "in: dumbbell, seated",
   "Seated with the back against the pad, dumbbells in front of the upper chest, palms facing the body, elbows bent.",
   "Arms straight overhead with the palms turned to face forward."),
