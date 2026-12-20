@@ -1,0 +1,122 @@
+"""The real drawing: data/reference/sources/body_outlines.json and the hex table built from it.
+Checks for the views drawn so far. The front view holds every front surface leaf muscle."""
+import csv
+import json
+from collections import Counter
+
+import pytest
+
+from gym_atlas.build import REPO_ROOT
+
+REFERENCE = REPO_ROOT / "data" / "reference"
+OUTLINES = REFERENCE / "sources" / "body_outlines.json"
+HEX_CSV = REFERENCE / "dim_body_hex.csv"
+
+MIN_HEXES_PER_SIDE = 12
+MIN_HEXES_PER_SIDE_SMALL = 8
+# Thin muscles that may use the lower minimum: the forearm group and these.
+SMALL_MUSCLES = {"mus_pectineus", "mus_palmaris_longus", "mus_pronator_teres"}
+FRONT_BODY_PARTS = {"body", "head", "neck", "hand", "foot", "knee", "elbow", "wrist", "ankle"}
+
+
+def _read(path):
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+@pytest.fixture(scope="module")
+def muscles():
+    return {m["muscle_id"]: m for m in _read(REFERENCE / "dim_muscle.csv")}
+
+
+@pytest.fixture(scope="module")
+def hexes():
+    return _read(HEX_CSV)
+
+
+@pytest.fixture(scope="module")
+def front(hexes):
+    return [h for h in hexes if h["view"] == "front"]
+
+
+def _front_leaves(muscles):
+    parents = {m["part_of_muscle_id"] for m in muscles.values() if m["part_of_muscle_id"]}
+    return {mid for mid, m in muscles.items()
+            if m["layer"] == "surface" and m["view"] in ("front", "both") and mid not in parents}
+
+
+def test_outline_file_lists_only_drawn_views():
+    views = json.loads(OUTLINES.read_text(encoding="utf-8"))["views"]
+    assert "front" in views
+    assert all(regions for regions in views.values())
+
+
+def test_front_draws_every_front_surface_leaf_and_nothing_else(front, muscles):
+    drawn = {h["muscle_id"] for h in front if h["muscle_id"]}
+    assert drawn == _front_leaves(muscles)
+
+
+def test_front_never_draws_a_muscle_that_has_parts(front, muscles):
+    parents = {m["part_of_muscle_id"] for m in muscles.values() if m["part_of_muscle_id"]}
+    assert not {h["muscle_id"] for h in front} & parents
+
+
+def test_each_hex_has_one_muscle_or_one_body_part(hexes):
+    for h in hexes:
+        assert bool(h["muscle_id"]) != bool(h["body_part"]), h["hex_id"]
+
+
+def test_front_body_parts(front):
+    assert {h["body_part"] for h in front if h["body_part"]} == FRONT_BODY_PARTS
+    assert not [h for h in front if h["body_part"] == "spine"]
+
+
+def test_each_view_has_3000_to_15000_hexes(hexes):
+    for view, n in Counter(h["view"] for h in hexes).items():
+        assert 3000 <= n <= 15000, (view, n)
+
+
+def test_front_muscles_meet_the_minimum_size(front, muscles):
+    per_side = Counter((h["muscle_id"], h["side"]) for h in front if h["muscle_id"])
+    too_small = {}
+    for mid in {h["muscle_id"] for h in front if h["muscle_id"]}:
+        small = mid in SMALL_MUSCLES or muscles[mid]["muscle_group_id"] == "grp_forearms"
+        need = MIN_HEXES_PER_SIDE_SMALL if small else MIN_HEXES_PER_SIDE
+        for side in ("left", "right"):
+            if per_side[(mid, side)] < need:
+                too_small[(mid, side)] = per_side[(mid, side)]
+    assert not too_small
+
+
+def test_left_and_right_counts_match_for_every_owner(hexes):
+    per_side = Counter((h["view"], h["muscle_id"] or h["body_part"], h["side"]) for h in hexes)
+    for (view, owner, side), n in per_side.items():
+        if side == "left":
+            assert per_side[(view, owner, "right")] == n, (view, owner)
+
+
+def test_front_arms_hang_clear_of_the_trunk(front, muscles):
+    """Below the armpit no arm hex touches a trunk or thigh hex."""
+    arm_groups = {"grp_biceps_front_arm", "grp_forearms"}
+    arm_parts = {"elbow", "wrist", "hand"}
+    cells = {(int(h["col"]), int(h["row"])): h for h in front}
+
+    def is_arm(h):
+        return h["body_part"] in arm_parts or (
+            h["muscle_id"] and muscles[h["muscle_id"]]["muscle_group_id"] in arm_groups)
+
+    def is_trunk(h):
+        if h["body_part"]:
+            return h["body_part"] == "body"
+        return muscles[h["muscle_id"]]["muscle_group_id"] in {
+            "grp_core", "grp_glutes", "grp_front_thigh", "grp_inner_thigh"} or \
+            h["muscle_id"] == "mus_serratus_anterior"
+
+    touching = []
+    for (col, row), h in cells.items():
+        if not is_arm(h):
+            continue
+        near = [(col - 1, row), (col + 1, row)] + [(col + d, row + e) for e in (-1, 1)
+                                                    for d in ((-1, 0) if row % 2 == 0 else (0, 1))]
+        touching += [h["hex_id"] for n in near if n in cells and is_trunk(cells[n])]
+    assert not touching
