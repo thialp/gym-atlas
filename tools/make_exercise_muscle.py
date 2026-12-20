@@ -14,6 +14,9 @@ muscle active without a usable magnitude. pct_mvic is the midpoint when the
 source gives a range, and the mean of the studies or conditions the finding
 names when it gives several. Fallback: when those studies disagree by a band
 or more and the source itself ranks the muscle, the rank is filed instead.
+A muscle with one study's value may also be filed by the source's own ranking
+when review of this table chose the rank over the single value (hip thrust
+vastus medialis, ranked seventh of eight); its finding states both.
 Every level in the table is worked out here, by these rules in this order:
 
 1. Level of one reading (reading_level)

@@ -199,6 +199,8 @@ def test_ruling_levels_in_the_built_table(con):
     # the mean of the studies a finding gives sets the band
     assert level("ex_upright_bike", "mus_rectus_femoris") == ("synergist", 1, "emg study")
     assert level("ex_machine_hip_thrust", "mus_vastus_medialis") == ("synergist", 1, "emg review")
+    # studies a band apart and a source that ranks the muscle: the rank is used (third of eight)
+    assert level("ex_machine_hip_thrust", "mus_biceps_femoris") == ("synergist", 1, "emg review")
     assert level("ex_assisted_pull_up", "mus_latissimus_dorsi") == ("prime mover", 2, "emg study")
     # pectoralis in an overhead pull is a helper, filed on the sternal part
     assert level("ex_lat_pulldown", "mus_pectoralis_major_sternal") == ("synergist", 1, "anatomy derivation")

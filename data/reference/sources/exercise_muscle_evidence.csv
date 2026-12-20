@@ -99,7 +99,7 @@ ex_machine_glute_kickback,mus_adductor_magnus,synergist,anatomy derivation,,,,an
 ex_machine_glute_kickback,mus_quadriceps_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
 ex_machine_hip_thrust,mus_gluteus_maximus,prime mover,emg review,src_neto_2020_gluteus_maximus,75.4,,band,gym exercise,,,,Barbell and band hip thrust variants pooled averaged 75 %MVIC for gluteus maximus; five of six sat above 60.
 ex_machine_hip_thrust,mus_erector_spinae,stabilizer,emg review,src_neto_2019_hip_thrust,88,,band,gym exercise,,,,Barbell hip thrust: one reviewed study measured erector spinae at 83 to 93 %MVIC; the review ranks it second.
-ex_machine_hip_thrust,mus_biceps_femoris,synergist,emg review,src_neto_2019_hip_thrust,57,,band,gym exercise,,,,"Barbell hip thrust: biceps femoris read 41 %MVIC in two reviewed studies and 68 to 110 in a third, mean 57."
+ex_machine_hip_thrust,mus_biceps_femoris,synergist,emg review,src_neto_2019_hip_thrust,,3,rank,gym exercise,,,,"Barbell hip thrust: biceps femoris read 41 %MVIC in two studies, 68 to 110 in a third; the review ranks it third."
 ex_machine_hip_thrust,mus_semitendinosus,synergist,emg review,src_neto_2019_hip_thrust,32,,band,gym exercise,,,,Barbell hip thrust: semitendinosus averaged 32 %MVIC in the one reviewed study that recorded it.
 ex_machine_hip_thrust,mus_semimembranosus,synergist,anatomy derivation,,,,twin,,,,mus_semitendinosus,
 ex_machine_hip_thrust,mus_vastus_lateralis,synergist,emg review,src_neto_2019_hip_thrust,,5,rank,gym exercise,,,,Barbell hip thrust: vastus lateralis read 27 and 99 %MVIC in two studies; the review ranks it fifth of eight muscles.
