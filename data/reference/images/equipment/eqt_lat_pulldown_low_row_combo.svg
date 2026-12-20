@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Lat pulldown and low row station</title>
+<ellipse cx="256" cy="446" rx="190" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M96,442L132,422M408,442L444,422"/></g>
+<g fill="none" stroke="#667187" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M368,64V424M400,64V424"/></g>
+<rect x="352" y="264" width="64" height="160" rx="5" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M357,278H411M357,292H411M357,306H411M357,320H411M357,334H411M357,348H411M357,362H411M357,376H411M357,390H411M357,404H411M357,418H411"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M343,313H366"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M114,432H426M330,432V84Q330,64 310,64H170M330,64H410"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M194,346V432"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M330,288H242"/></g>
+<g fill="none" stroke="#667187" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M176,84V172M306,372H256"/></g>
+<circle cx="176" cy="72" r="13" fill="#667187"/><circle cx="176" cy="72" r="4.5" fill="#D8DEE8"/>
+<circle cx="316" cy="72" r="10" fill="#667187"/><circle cx="316" cy="72" r="3.5" fill="#D8DEE8"/>
+<circle cx="312" cy="372" r="10" fill="#667187"/><circle cx="312" cy="372" r="3.5" fill="#D8DEE8"/>
+<g fill="none" stroke="#465268" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M210,290H238"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M212,280H236"/></g>
+<g fill="none" stroke="#465268" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M158,338H230"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M162,329H226"/></g>
+<circle cx="306" cy="288" r="7" fill="#F06A1F"/>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M84,198L114,176H238L268,198"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M256,358V386"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M272,426L290,390"/></g>
+</svg>

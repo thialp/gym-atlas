@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Pendulum squat machine</title>
+<ellipse cx="256" cy="446" rx="205" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M50,442L86,422M422,442L458,422"/></g>
+<g fill="none" stroke="#667187" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M356,84L270,300"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M68,432H440M404,432V84H292"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M404,300L350,432M104,396L92,432"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M300,84L238,290"/></g>
+<g fill="none" stroke="#667187" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M238,294H276V336"/></g>
+<circle cx="300" cy="84" r="10" fill="#667187"/>
+<circle cx="356" cy="84" r="10" fill="#667187"/>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M276,336H336"/></g>
+<rect x="290" y="294" width="14" height="84" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M294,302V370"/></g>
+<rect x="307" y="294" width="14" height="84" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M311,302V370"/></g>
+<g fill="none" stroke="#465268" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M204,350L250,232"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M194,346L240,228"/></g>
+<g fill="none" stroke="#465268" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M254,216L220,200"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M258,206L226,191"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M266,208L286,192"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M84,372L150,424"/></g>
+</svg>

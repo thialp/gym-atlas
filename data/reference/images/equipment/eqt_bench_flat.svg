@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Flat bench</title>
+<ellipse cx="256" cy="446" rx="200" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M108,446L164,416M348,446L404,416"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M136,430V330M376,430V330M136,330H376"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M136,392H376"/></g>
+<g fill="none" stroke="#465268" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M96,300H416"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M100,289H412"/></g>
+</svg>

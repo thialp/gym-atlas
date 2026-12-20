@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Seated cable row</title>
+<ellipse cx="256" cy="446" rx="215" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M50,442L86,422M432,442L468,422"/></g>
+<g fill="none" stroke="#667187" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M404,140V424M436,140V424"/></g>
+<rect x="388" y="264" width="64" height="160" rx="5" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M393,278H447M393,292H447M393,306H447M393,320H447M393,334H447M393,348H447M393,362H447M393,376H447M393,390H447M393,404H447M393,418H447"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M379,313H402"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M68,432H450M366,432V140H458"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M110,362V432M196,362V432"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M270,398V432M366,318H350"/></g>
+<g fill="none" stroke="#667187" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M346,318H252M252,318L232,302M252,318L232,334"/></g>
+<circle cx="346" cy="318" r="12" fill="#667187"/><circle cx="346" cy="318" r="4.2" fill="#D8DEE8"/>
+<g fill="none" stroke="#465268" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M84,350H216"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M88,340H212"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M230,300V336"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M258,400L282,342"/></g>
+</svg>

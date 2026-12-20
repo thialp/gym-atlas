@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Hip thrust machine</title>
+<ellipse cx="256" cy="446" rx="215" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M50,442L86,422M432,442L468,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M68,432H450M424,432V322"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M424,330L258,336M378,388V432"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M340,332V290M118,310V432M158,328V432"/></g>
+<circle cx="424" cy="330" r="10" fill="#667187"/>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M340,288H398"/></g>
+<rect x="354" y="250" width="14" height="76" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M358,258V318"/></g>
+<rect x="371" y="250" width="14" height="76" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M375,258V318"/></g>
+<g fill="none" stroke="#465268" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"><path d="M104,294L170,322"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M111,283L173,309"/></g>
+<g fill="none" stroke="#465268" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M184,414H246"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M188,407H242"/></g>
+<g fill="none" stroke="#465268" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M214,338H258"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M216,329H256"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M284,330V300"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M330,426L378,386"/></g>
+</svg>

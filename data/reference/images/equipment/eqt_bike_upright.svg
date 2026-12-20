@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Upright bike</title>
+<ellipse cx="256" cy="446" rx="180" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M102,442L138,422M392,442L428,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M120,432H410"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M240,330L216,222M352,300L374,150"/></g>
+<path d="M188,424Q178,330 250,306L340,282Q386,290 390,350L384,424Z" fill="#8792A5"/>
+<g fill="none" stroke="#F06A1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M302,330H334"/></g>
+<circle cx="288" cy="366" r="30" fill="#667187"/>
+<g fill="none" stroke="#4D586C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M288,366L258,402"/></g>
+<circle cx="288" cy="366" r="9" fill="#D8DEE8"/>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M240,402H276"/></g>
+<g fill="none" stroke="#465268" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M186,208L242,212"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M188,201L240,205"/></g>
+<circle cx="228" cy="270" r="7" fill="#F06A1F"/>
+<g transform="translate(332,146) scale(0.55)"><path d="M-5,-60L111,-78Q119,-79 120,-71L125,-28Q126,-20 118,-19L9,0Q1,1 0,-7Z" fill="#667187"/><path d="M17,-46L97,-59L101,-34L21,-20Z" fill="#D8DEE8"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M368,190L318,182L306,160"/></g>
+</svg>

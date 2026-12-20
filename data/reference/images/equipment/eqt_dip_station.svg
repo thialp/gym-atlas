@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Dip station</title>
+<ellipse cx="256" cy="446" rx="180" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M166,442L202,422M402,442L438,422"/></g>
+<g fill="none" stroke="#667187" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M392,410V150"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M392,150H262"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M356,432L392,412"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M184,432H420M356,432V184"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M356,300L300,432"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M356,184H216"/></g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Preacher curl bench</title>
+<ellipse cx="256" cy="446" rx="185" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M92,442L128,422M392,442L428,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M110,432H410"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M150,346V432M280,300V432M380,432V306"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M150,400H280"/></g>
+<g fill="none" stroke="#667187" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M324,318L340,309M416,264L432,255"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M340,309L416,264"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M364,318L380,306L380,284"/></g>
+<g fill="none" stroke="#465268" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M112,330H190"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M116,321H186"/></g>
+<g fill="none" stroke="#465268" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"><path d="M214,206L304,312"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M226,198L314,302"/></g>
+<circle cx="150" cy="392" r="7" fill="#F06A1F"/>
+</svg>

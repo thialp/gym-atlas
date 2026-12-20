@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Rowing machine</title>
+<ellipse cx="256" cy="446" rx="215" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M54,442L90,422M368,442L404,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M72,372V432M386,380V432"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M60,372H326L372,352"/></g>
+<g fill="none" stroke="#667187" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M392,270L356,206"/></g>
+<circle cx="396" cy="326" r="59" fill="#667187"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M413,331L444,341M400,343L407,375M383,338L359,360M379,321L348,311M392,309L385,277M409,314L433,292"/></g>
+<circle cx="396" cy="326" r="59" fill="none" stroke="#8792A5" stroke-width="10"/>
+<circle cx="396" cy="326" r="10" fill="#D8DEE8"/>
+<g transform="translate(322,214) scale(0.5)"><path d="M-5,-60L111,-78Q119,-79 120,-71L125,-28Q126,-20 118,-19L9,0Q1,1 0,-7Z" fill="#667187"/><path d="M17,-46L97,-59L101,-34L21,-20Z" fill="#D8DEE8"/></g>
+<g fill="none" stroke="#667187" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M262,300L352,318"/></g>
+<g fill="none" stroke="#465268" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M118,352H178"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M121,345H175"/></g>
+<g fill="none" stroke="#667187" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M134,364H162"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M300,372L330,324"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M288,366L322,318"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M248,310L278,292"/></g>
+</svg>
