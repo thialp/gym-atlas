@@ -188,7 +188,7 @@ Grain: One row per in-scope exercise and equipment type it uses. An exercise is 
 
 Layer: staging (sql/02_staging/dim_exercise.sql). Rows in this build: 49.
 
-Grain: One row per free-exercise-db entry merged into another exercise as a variant (a grip that keeps the main muscles, an attachment, a seat height, one arm at a time, a duplicate entry), so a person typing the variant finds the base exercise. Written by tools/make_exercises.py.
+Grain: One row per free-exercise-db entry merged into another exercise as a variant (a grip that keeps the main muscles, an attachment, a seat height, one arm at a time, a duplicate entry), so a person typing the variant finds the base exercise. A variant may point to an out-of-scope base exercise (a chin-up to the pull-up); the base row's out reason then applies to it. Written by tools/make_exercises.py.
 
 | column | type | meaning | allowed values |
 |---|---|---|---|
@@ -214,9 +214,9 @@ Grain: One row per in-scope exercise and muscle it works. Written by tools/make_
 
 ## ref_equipment_substitute
 
-Layer: staging (sql/02_staging/ref_equipment_substitute.sql). Rows in this build: 3.
+Layer: staging (sql/02_staging/ref_equipment_substitute.sql). Rows in this build: 2.
 
-Grain: One row per equipment type and a type that can stand in for it when an exercise lists it as also needed (an adjustable bench set flat replaces a flat bench). Written by tools/make_equipment.py.
+Grain: One row per equipment type and a type that can stand in for it when an exercise lists it as also needed (an adjustable bench set flat replaces a flat bench; a utility bench, a seat with a fixed back, does not). Written by tools/make_equipment.py.
 
 | column | type | meaning | allowed values |
 |---|---|---|---|

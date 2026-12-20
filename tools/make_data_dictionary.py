@@ -187,7 +187,8 @@ TABLES = [
     ("ref_exercise_variant", "staging", "sql/02_staging/dim_exercise.sql",
      "One row per free-exercise-db entry merged into another exercise as a variant (a grip that keeps the "
      "main muscles, an attachment, a seat height, one arm at a time, a duplicate entry), so a person typing "
-     "the variant finds the base exercise. Written by tools/make_exercises.py.", {
+     "the variant finds the base exercise. A variant may point to an out-of-scope base exercise (a chin-up "
+     "to the pull-up); the base row's out reason then applies to it. Written by tools/make_exercises.py.", {
         "variant_name": ("The variant's name as free-exercise-db gives it",
                          "unique; never equal to a dim_exercise.name"),
         "fedb_id": ("free-exercise-db id of the variant", "a stg_free_exercise_db.fedb_id, unique; never the "
@@ -235,7 +236,8 @@ TABLES = [
     }),
     ("ref_equipment_substitute", "staging", "sql/02_staging/ref_equipment_substitute.sql",
      "One row per equipment type and a type that can stand in for it when an exercise lists it as also "
-     "needed (an adjustable bench set flat replaces a flat bench). Written by tools/make_equipment.py.", {
+     "needed (an adjustable bench set flat replaces a flat bench; a utility bench, a seat with a fixed back, "
+     "does not). Written by tools/make_equipment.py.", {
         "equipment_type_id": ("Type that is needed", "a dim_equipment_type.equipment_type_id"),
         "substitute_type_id": ("Type that can stand in for it", "a dim_equipment_type.equipment_type_id, "
                                "different from equipment_type_id; the pair unique"),

@@ -165,6 +165,7 @@ def test_rulings(con):
     for e, bench in (("ex_decline_crunch", "eqt_bench_decline"), ("ex_decline_oblique_crunch", "eqt_bench_decline"),
                      ("ex_decline_reverse_crunch", "eqt_bench_decline"),
                      ("ex_flat_bench_lying_leg_raise", "eqt_bench_flat"),
+                     ("ex_flat_bench_leg_pull_in", "eqt_bench_flat"),
                      ("ex_seated_flat_bench_leg_pull_in", "eqt_bench_flat")):
         assert ids[e][0] and ids[e][3] == "bodyweight station", e
         assert _equipment(con, e)[bench] == "primary", e
@@ -271,6 +272,12 @@ def test_availability_with_bench_substitutes(con):
     assert "ex_dumbbell_bench_press" in flat_only
     assert "ex_seated_dumbbell_shoulder_press" not in flat_only
     assert "ex_incline_dumbbell_press" not in flat_only
+    # a utility bench is a seat with a fixed back: it gives the upright seated work only
+    utility_only = {r[0] for r in con.execute(AVAILABLE, [["eqt_dumbbells", "eqt_bench_utility"]]).fetchall()}
+    assert "ex_seated_dumbbell_shoulder_press" in utility_only
+    for e in ("ex_dumbbell_bench_press", "ex_dumbbell_fly", "ex_lying_dumbbell_triceps_extension",
+              "ex_incline_dumbbell_press"):
+        assert e not in utility_only, e
 
 
 def test_bench_primary_only_for_bodyweight_on_a_bench(con):

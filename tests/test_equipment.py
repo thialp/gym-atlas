@@ -351,11 +351,11 @@ def test_manufacturer_names_only_when_one_type(con):
 
 
 def test_substitutes(con):
-    """Ruling 8: an adjustable or utility bench stands in for a flat bench, an adjustable
-    bench for a utility bench; the decline bench has no substitute."""
+    """Rulings 8 and 13: an adjustable bench stands in for a flat bench and for a utility
+    bench; a utility bench (a seat with a fixed back) does not replace a flat bench; the
+    decline bench has no substitute."""
     pairs = set(con.execute("select equipment_type_id, substitute_type_id from ref_equipment_substitute").fetchall())
-    assert pairs == {("eqt_bench_flat", "eqt_bench_adjustable"), ("eqt_bench_flat", "eqt_bench_utility"),
-                     ("eqt_bench_utility", "eqt_bench_adjustable")}
+    assert pairs == {("eqt_bench_flat", "eqt_bench_adjustable"), ("eqt_bench_utility", "eqt_bench_adjustable")}
     assert _columns(con, "ref_equipment_substitute") == ["equipment_type_id", "substitute_type_id", "source_id"]
 
 

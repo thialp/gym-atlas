@@ -851,7 +851,7 @@ MODELS = [
   ("4UB Upright Bike", "eqt_bike_upright")]),
  # Product pages cited by catalog-sourced exercises in tools/make_exercises.py
  # (read on 2026-12-19).
- ("Technogym", "Selection 900", "https://www.technogym.com/us/multi-hip-selection-900.html",
+ ("Technogym", "Selection 900", "https://www.technogym.com/us/multi-hip-selection-900.html",  # read 2026-12-19
   ["Selection 900", "Selection", "Technogym Selection", "Technogym Selection 900"], [
   ("Multi Hip", "eqt_multi_hip")]),
  ("Concept2", "Concept2", "https://concept2.com/skierg/concept2-skierg", ["Concept2"], [
@@ -935,10 +935,10 @@ UNMAPPED = [
 ]
 # Equipment substitutes: a type that can stand in for another when an exercise
 # lists it as also needed (an adjustable bench set flat replaces a flat bench).
-# (type, substitute). The decline bench has no substitute.
+# (type, substitute). The utility bench is a seat with a fixed tall back, so it does
+# not replace a flat bench; the decline bench has no substitute.
 SUBSTITUTES = [
  ("eqt_bench_flat", "eqt_bench_adjustable"),
- ("eqt_bench_flat", "eqt_bench_utility"),
  ("eqt_bench_utility", "eqt_bench_adjustable"),
 ]
 MODEL_NUMBER = re.compile(r"^(?=[a-z0-9]*\d)(?=[a-z0-9]*[a-z])[a-z0-9]+$|^\d{3,}$")
