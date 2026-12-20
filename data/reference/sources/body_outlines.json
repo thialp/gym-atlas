@@ -1,5 +1,6 @@
 {
   "frame": {"width": 500, "height": 2000},
+  "base_views": {"deep_front": "front", "deep_back": "back"},
   "views": {
     "front": [
       {"id": "silhouette", "muscle_id": null, "body_part": "body", "z": 0,
@@ -209,6 +210,61 @@
       {"id": "foot", "muscle_id": null, "body_part": "foot", "z": 33,
        "polygons": [
          [[56, 1915], [98, 1915], [114, 1940], [130, 1972], [128, 1990], [52, 1990], [44, 1972], [48, 1938]]]}
+    ],
+    "deep_front": [
+      {"id": "deep_pectoralis_minor", "muscle_id": "mus_pectoralis_minor", "body_part": null, "z": 100,
+       "polygons": [
+         [[134, 352], [150, 376], [164, 400], [146, 440], [134, 495], [120, 515], [92, 525], [78, 490], [96, 440], [118, 390]]]},
+      {"id": "deep_subscapularis", "muscle_id": "mus_subscapularis", "body_part": null, "z": 101,
+       "polygons": [
+         [[164, 400], [180, 428], [173, 432], [170, 470], [166, 540], [136, 540], [134, 495], [146, 440]]]},
+      {"id": "deep_coracobrachialis", "muscle_id": "mus_coracobrachialis", "body_part": null, "z": 102,
+       "polygons": [
+         [[178, 430], [200, 460], [226, 530], [237, 609], [211, 611], [207, 592], [196, 520], [184, 460]]]},
+      {"id": "deep_internal_oblique", "muscle_id": "mus_internal_oblique", "body_part": null, "z": 103,
+       "polygons": [
+         [[68, 628], [151, 657], [144, 700], [142, 740], [146, 790], [160, 835], [150, 852], [114, 886], [64, 780], [68, 700]]]},
+      {"id": "deep_transversus_abdominis", "muscle_id": "mus_transversus_abdominis", "body_part": null, "z": 104,
+       "polygons": [
+         [[64, 780], [114, 886], [22, 972], [38, 940], [54, 870]]]},
+      {"id": "deep_vastus_intermedius", "muscle_id": "mus_vastus_intermedius", "body_part": null, "z": 105,
+       "polygons": [
+         [[108, 1030], [143, 1050], [136, 1100], [125, 1200], [110, 1300], [106, 1340], [104, 1380], [104, 1414], [90, 1414], [90, 1380], [88, 1340], [86, 1300], [84, 1252], [70.57, 1233.87], [80, 1180], [90, 1100]]]},
+      {"id": "deep_psoas_major", "muscle_id": "mus_psoas_major", "body_part": null, "z": 106,
+       "polygons": [
+         [[75, 922], [114, 886], [122, 1038], [108, 1030], [84, 1030], [99, 982], [104, 985]]]},
+      {"id": "deep_iliacus", "muscle_id": "mus_iliacus", "body_part": null, "z": 107,
+       "polygons": [
+         [[114, 886], [150, 852], [152, 880], [145, 906], [146, 950], [146, 1000], [149.15, 1006.06], [143, 1050], [122, 1038]]]},
+      {"id": "deep_adductor_brevis", "muscle_id": "mus_adductor_brevis", "body_part": null, "z": 108,
+       "polygons": [
+         [[24, 972], [99, 982], [84, 1030], [76, 1065], [30, 1050], [24, 990], [7, 1005]]]}
+    ],
+    "deep_back": [
+      {"id": "deep_rhomboids", "muscle_id": "mus_rhomboids", "body_part": null, "z": 100,
+       "polygons": [
+         [[0, 318], [64, 385], [70, 372], [72, 400], [52, 470], [41, 515], [0, 450]]]},
+      {"id": "deep_levator_scapulae", "muscle_id": "mus_levator_scapulae", "body_part": null, "z": 101,
+       "polygons": [
+         [[18, 240], [31, 246], [45, 268], [62, 296], [85, 356], [70, 372], [64, 385], [40, 326], [20, 272]]]},
+      {"id": "deep_supraspinatus", "muscle_id": "mus_supraspinatus", "body_part": null, "z": 102,
+       "polygons": [
+         [[70, 372], [100, 340], [140, 338], [150, 356], [100, 378], [72, 400]]]},
+      {"id": "deep_quadratus_lumborum", "muscle_id": "mus_quadratus_lumborum", "body_part": null, "z": 103,
+       "polygons": [
+         [[52, 650], [92, 655], [100, 795], [60, 815], [50.28, 836.26], [56, 760]]]},
+      {"id": "deep_multifidus", "muscle_id": "mus_multifidus", "body_part": null, "z": 104,
+       "polygons": [
+         [[8, 640], [34, 640], [36, 760], [32, 866], [8, 866]]]},
+      {"id": "deep_gluteus_minimus", "muscle_id": "mus_gluteus_minimus", "body_part": null, "z": 105,
+       "polygons": [
+         [[100, 795], [146, 790], [162, 840], [176, 900], [180, 960], [150, 935], [110, 885]]]},
+      {"id": "deep_piriformis", "muscle_id": "mus_piriformis", "body_part": null, "z": 106,
+       "polygons": [
+         [[40, 855], [70, 855], [110, 885], [150, 935], [180, 960], [180.3, 990], [140, 968], [100, 925], [60, 900], [28, 903]]]},
+      {"id": "deep_tibialis_posterior", "muscle_id": "mus_tibialis_posterior", "body_part": null, "z": 107,
+       "polygons": [
+         [[70, 1560], [96, 1560], [96, 1690], [84, 1760], [70, 1760]]]}
     ]
   }
 }
