@@ -142,7 +142,7 @@ def test_popout_shadow_callout_follow_pieces(features):
     for f in callouts:
         p = f["properties"]
         assert f["geometry"]["type"] == "LineString"
-        assert p["label_lon"] == (-1.0 if p["body"] == "front" else 19.8)
+        assert p["label_lon"] == (1.1 if p["body"] == "front" else 17.03)
         assert f["geometry"]["coordinates"][-1] == [p["label_lon"], p["label_lat"]]
         has_right = (p["body"], "surface", p["muscle_id"], "right") in pieces
         assert p["side"] == ("right" if has_right else "center")
@@ -291,3 +291,28 @@ def test_hex_and_callout_carry_surface_pattern(features):
             else:
                 assert p["deep_pattern"] == "", (kind, p)
     assert seen["hex"] and seen["callout"]
+
+
+def test_back_body_offset(mk):
+    assert mk.BODY_X == {"front": 0.0, "back": 8.0}
+    assert mk.LABEL_X == {"front": 1.1, "back": 17.03}
+
+
+def test_callout_labels_outside_body_boxes(features):
+    def walk(c):
+        if isinstance(c[0], (int, float)):
+            yield c
+        else:
+            for x in c:
+                yield from walk(x)
+    boxes = {}
+    for f in features:
+        if f["properties"]["kind"] in ("hex", "body"):
+            for x, y in walk(f["geometry"]["coordinates"]):
+                b = boxes.setdefault(f["properties"]["body"], [x, y, x, y])
+                b[:] = [min(b[0], x), min(b[1], y), max(b[2], x), max(b[3], y)]
+    labels = [f["properties"] for f in _kind(features, "callout")]
+    assert labels
+    for p in labels:
+        for body, (x0, y0, x1, y1) in boxes.items():
+            assert not (x0 <= p["label_lon"] <= x1 and y0 <= p["label_lat"] <= y1), (p, body, boxes)

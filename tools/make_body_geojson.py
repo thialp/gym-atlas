@@ -21,7 +21,7 @@ Feature kinds (property kind):
 - shadow: the popout moved right and down by 0.03 Mercator degrees.
 - ghost: the outline hexes of each surface muscle, per body and side, for the deep layer.
 - callout: one line per body and surface muscle, from the centroid of the person's right piece
-  (the center piece when there is no right piece) to a label point at x -1.0 (front) or 19.8
+  (the center piece when there is no right piece) to a label point at x 1.1 (front) or 17.03
   (back). Labels start at the anchor's height; per body, sorted top to bottom, each label is
   pushed down until it sits at least LABEL_GAP Mercator degrees below the one above.
 
@@ -47,9 +47,9 @@ W = 0.1
 R = W / math.sqrt(3)
 ROW_STEP = 1.5 * R
 TOP_Y = 11.5
-BODY_X = {"front": 0.0, "back": 10.0}
+BODY_X = {"front": 0.0, "back": 8.0}
 VIEW_BODY = {"front": "front", "back": "back", "deep_front": "front", "deep_back": "back"}
-LABEL_X = {"front": -1.0, "back": 19.8}
+LABEL_X = {"front": 1.1, "back": 17.03}
 SHADOW_DX, SHADOW_DY = 0.03, -0.03
 LABEL_GAP = 0.35
 KIND_ORDER = ["body", "muscle", "hex", "popout", "shadow", "ghost", "callout"]
