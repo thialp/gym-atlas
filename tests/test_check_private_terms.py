@@ -136,3 +136,24 @@ def test_twbx_only_skips_repo_scan(tmp_path):
     r = _run(repo, "--terms", terms, "--twbx", str(book), "--twbx-only")
     assert r.returncode == 0
     assert "tracked files" not in r.stdout
+
+
+def test_twbx_scans_tds_member_and_member_names(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    book = _twbx(tmp_path, {"book.twb": "<workbook/>",
+                            "Data/source.tds": "<datasource>zorblatt</datasource>",
+                            "Data/zorblatt names.dat": "fine",
+                            "Image/pic.png": b"zorblatt"})
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(book))
+    assert r.returncode == 1
+    assert f"1 hit(s): {book}:Data/source.tds" in r.stdout
+    assert "1 binary members not scanned" in r.stdout
+    assert f"1 hit(s): {book}:Data/zorblatt names.dat" in r.stdout
+
+
+def test_twbx_with_no_text_members_fails(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    book = _twbx(tmp_path, {"Image/pic.png": b"x"})
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(book))
+    assert r.returncode == 1
+    assert "no text members" in r.stdout

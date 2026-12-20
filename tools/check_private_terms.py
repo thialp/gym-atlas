@@ -18,7 +18,7 @@ Exit code 1 when anything matches, 0 otherwise. With no terms file it prints
 whose ordinary text happens to contain a term as part of a longer word.
 
 --twbx PATH scans a packaged Tableau workbook (repeatable): every text member
-(.twb .xml .csv .json .geojson .tps .txt .md) inside the zip, reported as
+(everything except known binary types) inside the zip, plus member names, reported as
 "<path>:<member>". A plain .twb (not zipped) is scanned as one text file.
 The normal repo scan still runs unless --twbx-only is given.
 """
@@ -84,28 +84,37 @@ def scan(repo: Path, patterns: list[re.Pattern], exclude: set[str]) -> tuple[dic
     return file_hits, msg_hits, commits_hit
 
 
-TEXT_SUFFIXES = (".twb", ".xml", ".csv", ".json", ".geojson", ".tps", ".txt", ".md")
+BINARY_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".bmp", ".hyper", ".tde", ".zip", ".pdf",
+                   ".woff", ".woff2", ".ttf", ".otf")
 
 
-def scan_twbx(path: Path, patterns: list[re.Pattern]) -> tuple[dict[str, int], int]:
-    """Return ({'<path>[:member]': hits}, number of text members scanned)."""
+def scan_twbx(path: Path, patterns: list[re.Pattern]) -> tuple[dict[str, int], int, int]:
+    """Return ({'<path>[:member]': hits}, text members scanned, binary members skipped).
+
+    Every member except a known-binary type is scanned; member names too."""
     hits: dict[str, int] = {}
-    scanned = 0
+    scanned = skipped = 0
     if not zipfile.is_zipfile(path):
         scanned = 1
         n = count_hits(path.read_bytes().decode("utf-8", "replace"), patterns)
         if n:
             hits[str(path)] = n
-        return hits, scanned
+        return hits, scanned, skipped
     with zipfile.ZipFile(path) as z:
         for info in z.infolist():
-            if info.is_dir() or not info.filename.lower().endswith(TEXT_SUFFIXES):
+            if info.is_dir():
+                continue
+            name_hits = count_hits(info.filename, patterns)
+            if info.filename.lower().endswith(BINARY_SUFFIXES):
+                skipped += 1
+                if name_hits:
+                    hits[f"{path}:{info.filename}"] = name_hits
                 continue
             scanned += 1
-            n = count_hits(z.read(info).decode("utf-8", "replace"), patterns)
+            n = name_hits + count_hits(z.read(info).decode("utf-8", "replace"), patterns)
             if n:
                 hits[f"{path}:{info.filename}"] = n
-    return hits, scanned
+    return hits, scanned, skipped
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -140,20 +149,24 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(patterns)} terms; {sum(file_hits.values())} hits in {len(file_hits)} tracked files; "
               f"{msg_hits} hits in {commits_hit} commit messages; {len(args.exclude)} files excluded")
     pkg_hits: dict[str, int] = {}
-    members = 0
+    members = binary = 0
     for item in args.twbx:
         path = Path(item)
         if not path.is_file():
             print("private-term check failed: workbook not found")
             return 1
-        h, m = scan_twbx(path, patterns)
+        h, m, b = scan_twbx(path, patterns)
         pkg_hits.update(h)
         members += m
+        binary += b
     if args.twbx:
         for key, n in sorted(pkg_hits.items()):
             print(f"{n} hit(s): {key}")
         print(f"{sum(pkg_hits.values())} hits in {len(pkg_hits)} packaged members "
-              f"({members} text members scanned)")
+              f"({members} text members scanned); {binary} binary members not scanned")
+        if members == 0:
+            print("private-term check failed: no text members found in the workbook(s)")
+            return 1
     return 1 if file_hits or msg_hits or pkg_hits else 0
 
 
