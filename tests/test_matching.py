@@ -174,9 +174,33 @@ def test_brand_line_names_without_model_numbers_match_exactly(con_fixture):
 
 
 def test_new_type_contrasts_hold(con_fixture):
-    """A kneeling leg curl is not a lying one; a high row is not a low row."""
-    _rematch(con_fixture, ["Kneeling Leg Curls", "Iso Lateral High Rows", "Standing Hip Abductors"])
-    assert _match(con_fixture, "Kneeling Leg Curls")[:2] in {
-        ("fuzzy", "eqt_leg_curl_kneeling"), ("unmatched", None)}
-    assert _match(con_fixture, "Iso Lateral High Rows")[1] in {"eqt_row_high", None}
-    assert _match(con_fixture, "Standing Hip Abductors")[1] in {"eqt_hip_abduction_standing", None}
+    """A kneeling leg curl is not a lying one; a high row is not a low row; a
+    standing hip abductor is not the seated one."""
+    names = {"Kneeling Leg Curls": "eqt_leg_curl_kneeling", "Lying Leg Curls": "eqt_leg_curl_lying",
+             "High Rows": "eqt_row_high", "Low Rows": "eqt_row_seated_cable",
+             "Standing Hip Abductors": "eqt_hip_abduction_standing",
+             "Hip Abductors": "eqt_hip_abduction"}
+    _rematch(con_fixture, list(names))
+    for name, eqt in names.items():
+        assert _match(con_fixture, name)[:2] == ("fuzzy", eqt), name
+
+
+def test_triceps_press_is_never_a_pushdown(con_fixture):
+    _rematch(con_fixture, ["Triceps Press", "Tricep Press", "Triceps Presses"])
+    for name in ("Triceps Press", "Tricep Press"):
+        assert _match(con_fixture, name) == ("unmatched", None, None), name
+    # "presses" singularizes to "presse", not "press", so the plural escapes the
+    # ambiguous list; the press/pressdown contrast still keeps it off the pushdown.
+    assert _match(con_fixture, "Triceps Presses")[1] != "eqt_triceps_pushdown"
+
+
+def test_manufacturer_and_exercise_names(con_fixture):
+    _rematch(con_fixture, ["Life Fitness Leg Press", "Hammer Strength Row", "Matrix Low Row",
+                           "Technogym Bike", "Hammer Strength Iso-Lateral Bench Press"])
+    assert _match(con_fixture, "Life Fitness Leg Press") == ("exact alias", "eqt_leg_press_seated", 1.0)
+    assert _match(con_fixture, "Hammer Strength Row") == ("exact alias", "eqt_row_seated", 1.0)
+    assert _match(con_fixture, "Hammer Strength Iso-Lateral Bench Press") == (
+        "exact alias", "eqt_chest_press", 1.0)
+    # Matrix sells a plate-loaded and a cable low row: two types, no alias
+    assert _match(con_fixture, "Matrix Low Row")[:2] == ("unmatched", None)
+    assert _match(con_fixture, "Technogym Bike") == ("unmatched", None, None)

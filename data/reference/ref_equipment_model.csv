@@ -72,6 +72,7 @@ Technogym,Excite+,Bike,eqt_bike_upright,https://www.technogym.com/en-IN/category
 Technogym,Excite+,Recline,eqt_bike_recumbent,https://www.technogym.com/en-IN/category/excite/,src_catalog_technogym
 Technogym,Excite+,Vario,eqt_elliptical,https://www.technogym.com/en-IN/category/excite/,src_catalog_technogym
 Technogym,Excite+,Top,eqt_arm_ergometer,https://www.technogym.com/en-IN/category/excite/,src_catalog_technogym
+Technogym,Excite+ Climb,Climb,eqt_stair_climber,https://www.technogym.com/en-AU/product/excite-climb_DFE-DGE.html,src_catalog_technogym
 Life Fitness,Insignia Series,Dual Axis Chest Press,eqt_chest_press,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
 Life Fitness,Insignia Series,Assist Dip Chin,eqt_pull_up_dip_assisted,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
 Life Fitness,Insignia Series,Biceps Curl,eqt_biceps_curl,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
@@ -170,7 +171,7 @@ Hammer Strength,Hammer Strength Plate Loaded,Pendulum-X Squat,eqt_squat_pendulum
 Hammer Strength,Hammer Strength Plate Loaded,Super Fly,eqt_pec_fly_rear_delt,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
 Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Front Lat Pulldown,eqt_lat_pulldown,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
 Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Super Incline Press,eqt_chest_press_incline,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
-Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Bench Press,eqt_chest_press_lying,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Bench Press,eqt_chest_press,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
 Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Row,eqt_row_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
 Hammer Strength,Hammer Strength Plate Loaded,Seated Dip,eqt_dip_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
 Hammer Strength,Hammer Strength Plate Loaded,Seated Biceps,eqt_biceps_curl,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength

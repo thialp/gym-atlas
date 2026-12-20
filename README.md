@@ -15,8 +15,8 @@ What is in it today:
 - 13 muscle groups, such as chest, upper back, front thigh and calves.
 - 47 surface muscle entries: 39 whole muscles and 8 named parts (for example the three parts of the deltoid). Each has where it starts, where it attaches and what it does, in our own words from Gray's Anatomy (1918), and 42 of them carry an Uberon anatomy id. Muscle actions follow the 1918 text in modern words, and they get a read by someone outside the project before the first release.
 - 90 equipment types, from seated leg press to rowing machine, in 7 categories.
-- 1475 aliases: the common names, brand lines and placard text that gyms use for those types. Brand lines are written without model numbers ("Selection Leg Press", "Insignia Chest Press"), so a beginner can type what the placard says.
-- 463 manufacturer products from the current catalogs of 10 manufacturers (product and line names only), each mapped to its equipment type.
+- 1749 aliases: the common names, brand lines and placard text that gyms use for those types. Most brand lines are written without model numbers ("Selection Leg Press", "Insignia Chest Press", "Life Fitness Leg Press"), so a beginner can type what the placard says.
+- 464 manufacturer products from the current catalogs of 10 manufacturers (product and line names only), each mapped to its equipment type.
 - 897 catalog exercises from free-exercise-db.
 - 2 sample gyms, with their equipment types and counts.
 

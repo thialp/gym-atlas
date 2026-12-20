@@ -89,7 +89,8 @@ TYPES = [
   ["standing calf raise", "standing calf machine", "standing calf"]),
  ("eqt_chest_press", "chest press machine", "selectorized",
   "A seated machine where you push handles straight forward from your chest.",
-  ["chest press", "seated chest press", "machine chest press", "chest press station"]),
+  ["chest press", "seated chest press", "machine chest press", "chest press station",
+   "iso lateral bench press"]),
  ("eqt_chest_press_incline", "incline chest press machine", "selectorized",
   "A seated machine where you push handles forward and upward from your upper chest.",
   ["incline chest press", "incline press machine", "machine incline press"]),
@@ -198,7 +199,7 @@ TYPES = [
  ("eqt_chest_press_lying", "lying chest press machine", "plate-loaded",
   "A machine where you lie on your back on a bench and push handles straight up from your chest.",
   ["lying chest press", "supine chest press", "horizontal bench press", "supine bench press",
-   "lying press machine", "iso lateral bench press"]),
+   "lying press machine"]),
  ("eqt_chest_press_row_combo", "chest press and row machine", "plate-loaded",
   "A seated machine with lever arms that you push forward for a chest press or pull back for a row.",
   ["chest press row combo", "chest back machine", "chest/back", "chest press and row"]),
@@ -240,7 +241,7 @@ TYPES = [
   ["low row", "cable row", "seated cable row machine", "low pulley row", "low row machine"]),
  ("eqt_lat_pulldown_low_row_combo", "lat pulldown and low row station", "cable",
   "A station with a high pulley for pulldowns and a low pulley and foot rest for seated rows.",
-  ["lat pulldown low row combo", "pulldown row combo", "lat row combo", "lat pulldown seated row combo"]),
+  ["lat pulldown low row combo", "lat pulldown low row", "pulldown row combo", "lat row combo", "lat pulldown seated row combo"]),
  ("eqt_cable_crossover", "cable crossover", "cable",
   "Two tall cable towers joined by a frame, each with a pulley you can set high or low.",
   ["cable cross", "cable crossover machine", "crossover", "cable crossover station", "cable cross over", "cable fly"]),
@@ -479,6 +480,10 @@ AMBIGUOUS = [
  ("octane", "brand name that makes several machine types"),
  ("magnum low row", "brand line sold as a plate-loaded row and a cable row"),
  ("matrix magnum low row", "brand line sold as a plate-loaded row and a cable row"),
+ ("triceps press", "could be a seated dip or a triceps extension machine"),
+ ("tricep press", "could be a seated dip or a triceps extension machine"),
+ ("technogym bike", "brand name that makes several bike types"),
+ ("deadlift", TWO), ("deadlifts", TWO),
 ]
 
 # Word pairs whose swap changes the machine (ref_match_contrast). Fuzzy matching
@@ -493,7 +498,7 @@ CONTRAST = [
  ("lying", "standing"), ("prone", "seated"), ("high", "low"), ("pulldown", "pullover"),
  ("hack", "hip"), ("calf", "chest"), ("cable", "bench"), ("bike", "trainer"),
  ("kneeling", "lying"), ("kneeling", "seated"), ("kneeling", "standing"), ("kneeling", "prone"),
- ("pushdown", "pulldown"), ("pendulum", "hack"),
+ ("pushdown", "pulldown"), ("pendulum", "hack"), ("press", "pressdown"),
 ]
 
 # Manufacturer catalogs (ref_source rows src_catalog_<manufacturer>, written by
@@ -563,6 +568,9 @@ MODELS = [
  ("Technogym", "Excite+", TG + "excite/", ["Excite+", "Technogym Excite"], [
   ("Run", "eqt_treadmill"), ("Synchro", "eqt_elliptical"), ("Bike", "eqt_bike_upright"),
   ("Recline", "eqt_bike_recumbent"), ("Vario", "eqt_elliptical"), ("Top", "eqt_arm_ergometer")]),
+ # Excite+ Climb: its product page describes three steps always available (a stair climber).
+ ("Technogym", "Excite+ Climb", "https://www.technogym.com/en-AU/product/excite-climb_DFE-DGE.html",
+  ["Excite+", "Technogym Excite"], [("Climb", "eqt_stair_climber")]),
  ("Life Fitness", "Insignia Series", LF + "strength-training/selectorized/insignia-series",
   ["Insignia Series", "Insignia", "Life Fitness Insignia"], [
   ("Dual Axis Chest Press", "eqt_chest_press"), ("Assist Dip Chin", "eqt_pull_up_dip_assisted"),
@@ -630,7 +638,7 @@ MODELS = [
   ("Pendulum-X Squat", "eqt_squat_pendulum"), ("Super Fly", "eqt_pec_fly_rear_delt"),
   ("Iso-Lateral Front Lat Pulldown", "eqt_lat_pulldown"),
   ("Iso-Lateral Super Incline Press", "eqt_chest_press_incline"),
-  ("Iso-Lateral Bench Press", "eqt_chest_press_lying"), ("Iso-Lateral Row", "eqt_row_seated"),
+  ("Iso-Lateral Bench Press", "eqt_chest_press"), ("Iso-Lateral Row", "eqt_row_seated"),
   ("Seated Dip", "eqt_dip_seated"), ("Seated Biceps", "eqt_biceps_curl"),
   ("Iso-Lateral D.Y. Row", "eqt_row_seated"), ("Pullover", "eqt_pullover"),
   ("Iso-Lateral Kneeling Leg Curl", "eqt_leg_curl_kneeling"), ("Lateral Raise", "eqt_lateral_raise"),
@@ -803,6 +811,8 @@ MODELS = [
   ("Cable Column", "eqt_single_cable_column"), ("Dual Cable Cross", "eqt_cable_crossover"),
   ("Dual Cable Cross Lite", "eqt_cable_crossover"), ("Lat", "eqt_lat_pulldown"),
   ("Multi-Plane Chest", "eqt_chest_press"), ("Multi-Plane Shoulder", "eqt_shoulder_press"),
+  # Total Glute / Hamstring keeps the plan 01 mapping (its placard names the
+  # standing hamstring curl); Total Quad / Hip has no quad or hip type of its own.
   ("Row", "eqt_row_seated_cable"), ("Total Glute / Hamstring", "eqt_leg_curl_standing"),
   ("Triceps", "eqt_triceps_extension")]),
  ("Freemotion", "GENESIS DS", FM + "cable-machines/", ["Freemotion Genesis DS", "Genesis DS"], [
@@ -871,7 +881,6 @@ UNMAPPED = [
  ("Technogym", "Cable Stations", "Cable Tower, Cable Station 4/5/8/12/16, High Low Pulley", "multi-station or fixed pulley frame, no single type"),
  ("Technogym", "Skill", "Skillup", "name does not say which movement"),
  ("Technogym", "Skill", "Technogym Bench", "bench type not stated"),
- ("Technogym", "Excite+", "Climb", "stepper or stair climber not stated"),
  ("Life Fitness", "Insignia Series", "Triceps Press", "dip or triceps extension not stated; the alias triceps press machine already means triceps extension"),
  ("Life Fitness", "Axiom Series", "Leg Curl", "seated or lying not stated"),
  ("Life Fitness", "Axiom Series", "Flexibility Trainer, racks and storage", "stretching or storage"),
@@ -971,6 +980,30 @@ for manufacturer, line, url, line_names, products in MODELS:
                 add(alias, eqt, "brand line", source)
 for manufacturer, alias, eqt in EXTRA_BRAND:
     add(alias, eqt, "brand line", CATALOG[manufacturer])
+# Manufacturer + product names ("Life Fitness Leg Press"), and Hammer Strength
+# names without "Iso-Lateral", only when every line of that manufacturer that
+# sells the product name maps it to one type and no unmapped product has it.
+by_maker = {}
+for manufacturer, line, _, _, products in MODELS:
+    for product, eqt in products:
+        if (manufacturer, line, product) in NO_ALIAS:
+            continue
+        names = [product]
+        if manufacturer == "Hammer Strength" and product.startswith("Iso-Lateral "):
+            names.append(product[len("Iso-Lateral "):])
+        for name in names:
+            by_maker.setdefault((manufacturer, normalize(name)), (name, set()))[1].add(eqt)
+unmapped_names = {(m, normalize(n)) for m, _, names, _ in UNMAPPED for n in names.split(", ")}
+unmapped_names |= {(m, k[len("iso lateral "):]) for m, k in unmapped_names
+                   if m == "Hammer Strength" and k.startswith("iso lateral ")}
+for (manufacturer, key), (name, eqts) in by_maker.items():
+    if len(eqts) != 1 or (manufacturer, key) in unmapped_names:
+        continue
+    if any(MODEL_NUMBER.match(tok) for tok in key.split()) or key.startswith(normalize(manufacturer)):
+        continue
+    alias = f"{manufacturer} {name}"
+    if normalize(alias) not in ambiguous_keys:
+        add(alias, next(iter(eqts)), "brand line", CATALOG[manufacturer])
 for eqt, _, _, _, commons in TYPES:
     for c in commons:
         add(c, eqt, "common name", OWN)

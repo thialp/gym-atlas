@@ -326,3 +326,23 @@ def test_brand_line_aliases_without_model_numbers(con):
     for text, eqt in cases.items():
         assert _match(con, text) == [eqt], text
     assert _match(con, "Pure Strength Leg Press") == []
+
+
+def test_two_meaning_names_are_ambiguous(con):
+    names = {r[0] for r in con.execute("select name_normalized from ref_equipment_ambiguous").fetchall()}
+    for text in ("triceps press", "tricep press", "technogym bike", "deadlift", "deadlifts"):
+        assert text in names, text
+        assert _match(con, text) == [], text
+    pairs = {frozenset(r) for r in con.execute("select token_a, token_b from ref_match_contrast").fetchall()}
+    assert frozenset(("press", "pressdown")) in pairs
+
+
+def test_manufacturer_names_only_when_one_type(con):
+    assert _match(con, "Life Fitness Leg Press") == ["eqt_leg_press_seated"]
+    assert _match(con, "Hammer Strength Shoulder Press") == ["eqt_shoulder_press"]
+    assert _match(con, "lat pulldown low row") == ["eqt_lat_pulldown_low_row_combo"]
+    assert _match(con, "iso lateral bench press") == ["eqt_chest_press"]
+    for text in ("Matrix Low Row", "Hammer Strength Leg Curl", "Nautilus Leg Curl"):
+        assert _match(con, text) == [], text
+    assert con.execute("""select equipment_type_id from ref_equipment_model where manufacturer =
+        'Technogym' and product_name = 'Technogym Bike'""").fetchone()[0] == "eqt_bike_indoor_cycle"

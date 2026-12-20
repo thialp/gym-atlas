@@ -100,7 +100,7 @@ Grain: One row per generic, functional equipment type (not a brand model).
 
 ## ref_equipment_alias
 
-Layer: staging (sql/02_staging/ref_equipment_alias.sql). Rows in this build: 1475.
+Layer: staging (sql/02_staging/ref_equipment_alias.sql). Rows in this build: 1749.
 
 Grain: One row per name that people or placards use for an equipment type.
 
@@ -114,7 +114,7 @@ Grain: One row per name that people or placards use for an equipment type.
 
 ## ref_equipment_model
 
-Layer: staging (sql/02_staging/ref_equipment_model.sql). Rows in this build: 463.
+Layer: staging (sql/02_staging/ref_equipment_model.sql). Rows in this build: 464.
 
 Grain: One row per manufacturer product listed on a current catalog page, mapped to the equipment type it is. Products whose name does not say which type they are have no row.
 
@@ -129,7 +129,7 @@ Grain: One row per manufacturer product listed on a current catalog page, mapped
 
 ## ref_equipment_ambiguous
 
-Layer: staging (sql/02_staging/ref_equipment_ambiguous.sql). Rows in this build: 49.
+Layer: staging (sql/02_staging/ref_equipment_ambiguous.sql). Rows in this build: 54.
 
 Grain: One row per name that could mean more than one equipment type, or none.
 
@@ -142,7 +142,7 @@ Grain: One row per name that could mean more than one equipment type, or none.
 
 ## ref_match_contrast
 
-Layer: staging (sql/02_staging/ref_match_contrast.sql). Rows in this build: 38.
+Layer: staging (sql/02_staging/ref_match_contrast.sql). Rows in this build: 39.
 
 Grain: One row per pair of words whose swap changes the machine (abductor and adductor).
 

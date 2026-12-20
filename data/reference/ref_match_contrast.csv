@@ -37,3 +37,4 @@ kneeling,standing,src_gym_atlas
 kneeling,prone,src_gym_atlas
 pushdown,pulldown,src_gym_atlas
 pendulum,hack,src_gym_atlas
+press,pressdown,src_gym_atlas

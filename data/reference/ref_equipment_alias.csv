@@ -325,7 +325,6 @@ Technogym Dual Adjustable Pulley Fitness,eqt_dual_adjustable_pulley,brand line,s
 Technogym Adjustable Pulley,eqt_single_cable_column,brand line,src_catalog_technogym
 Technogym Cable Crossover,eqt_cable_crossover,brand line,src_catalog_technogym
 Technogym Run,eqt_treadmill,brand line,src_catalog_technogym
-Technogym Bike,eqt_bike_indoor_cycle,brand line,src_catalog_technogym
 Technogym Ride,eqt_bike_indoor_cycle,brand line,src_catalog_technogym
 Excite+ Run,eqt_treadmill,brand line,src_catalog_technogym
 Technogym Excite Run,eqt_treadmill,brand line,src_catalog_technogym
@@ -339,6 +338,8 @@ Excite+ Vario,eqt_elliptical,brand line,src_catalog_technogym
 Technogym Excite Vario,eqt_elliptical,brand line,src_catalog_technogym
 Excite+ Top,eqt_arm_ergometer,brand line,src_catalog_technogym
 Technogym Excite Top,eqt_arm_ergometer,brand line,src_catalog_technogym
+Excite+ Climb,eqt_stair_climber,brand line,src_catalog_technogym
+Technogym Excite Climb,eqt_stair_climber,brand line,src_catalog_technogym
 Insignia Series Dual Axis Chest Press,eqt_chest_press,brand line,src_catalog_life_fitness
 Insignia Dual Axis Chest Press,eqt_chest_press,brand line,src_catalog_life_fitness
 Life Fitness Insignia Dual Axis Chest Press,eqt_chest_press,brand line,src_catalog_life_fitness
@@ -557,8 +558,8 @@ Hammer Strength Plate Loaded Super Fly,eqt_pec_fly_rear_delt,brand line,src_cata
 Hammer Strength Plate Loaded Iso-Lateral Front Lat Pulldown,eqt_lat_pulldown,brand line,src_catalog_hammer_strength
 Hammer Strength Iso-Lateral Super Incline Press,eqt_chest_press_incline,brand line,src_catalog_hammer_strength
 Hammer Strength Plate Loaded Iso-Lateral Super Incline Press,eqt_chest_press_incline,brand line,src_catalog_hammer_strength
-Hammer Strength Iso-Lateral Bench Press,eqt_chest_press_lying,brand line,src_catalog_hammer_strength
-Hammer Strength Plate Loaded Iso-Lateral Bench Press,eqt_chest_press_lying,brand line,src_catalog_hammer_strength
+Hammer Strength Iso-Lateral Bench Press,eqt_chest_press,brand line,src_catalog_hammer_strength
+Hammer Strength Plate Loaded Iso-Lateral Bench Press,eqt_chest_press,brand line,src_catalog_hammer_strength
 Hammer Strength Plate Loaded Iso-Lateral Row,eqt_row_seated,brand line,src_catalog_hammer_strength
 Hammer Strength Seated Dip,eqt_dip_seated,brand line,src_catalog_hammer_strength
 Hammer Strength Plate Loaded Seated Dip,eqt_dip_seated,brand line,src_catalog_hammer_strength
@@ -1097,6 +1098,278 @@ Matrix Stepper,eqt_stepper_pedal,brand line,src_catalog_matrix
 Star Trac FreeRunner,eqt_treadmill,brand line,src_catalog_star_trac
 FreeRunner,eqt_treadmill,brand line,src_catalog_star_trac
 Star Trac Rear Drive Elliptical,eqt_elliptical,brand line,src_catalog_star_trac
+Technogym Standing Calf,eqt_calf_raise_standing,brand line,src_catalog_technogym
+Technogym Glute Press,eqt_glute_kickback,brand line,src_catalog_technogym
+Technogym Hip Thrust,eqt_hip_thrust,brand line,src_catalog_technogym
+Technogym Arm Extension,eqt_triceps_extension,brand line,src_catalog_technogym
+Technogym Adductor,eqt_hip_adduction,brand line,src_catalog_technogym
+Technogym Low Row,eqt_row_seated,brand line,src_catalog_technogym
+Technogym Lower Back,eqt_back_extension_seated,brand line,src_catalog_technogym
+Technogym Shoulder Press,eqt_shoulder_press,brand line,src_catalog_technogym
+Technogym Leg Extension,eqt_leg_extension,brand line,src_catalog_technogym
+Technogym Lat Machine,eqt_lat_pulldown,brand line,src_catalog_technogym
+Technogym Pectoral,eqt_pec_fly_rear_delt,brand line,src_catalog_technogym
+Technogym Rotary Torso,eqt_torso_rotation,brand line,src_catalog_technogym
+Technogym Pulley,eqt_row_seated_cable,brand line,src_catalog_technogym
+Technogym Vertical Traction,eqt_lat_pulldown,brand line,src_catalog_technogym
+Technogym Leg Press,eqt_leg_press_seated,brand line,src_catalog_technogym
+Technogym Prone Leg Curl,eqt_leg_curl_lying,brand line,src_catalog_technogym
+Technogym Delts Machine,eqt_lateral_raise,brand line,src_catalog_technogym
+Technogym Chest Press,eqt_chest_press,brand line,src_catalog_technogym
+Technogym Arm Curl,eqt_biceps_curl,brand line,src_catalog_technogym
+Technogym Abdominal Crunch,eqt_abdominal_crunch,brand line,src_catalog_technogym
+Technogym Reverse Fly,eqt_pec_fly_rear_delt,brand line,src_catalog_technogym
+Technogym Abductor,eqt_hip_abduction,brand line,src_catalog_technogym
+Technogym Linear Leg Press,eqt_leg_press_45_degree,brand line,src_catalog_technogym
+Technogym Hack Squat,eqt_squat_hack,brand line,src_catalog_technogym
+Technogym Belt Squat,eqt_squat_belt,brand line,src_catalog_technogym
+Technogym Row,eqt_row_seated,brand line,src_catalog_technogym
+Technogym Incline Chest Press,eqt_chest_press_incline,brand line,src_catalog_technogym
+Technogym Seated Calf,eqt_calf_raise_seated,brand line,src_catalog_technogym
+Technogym Biceps,eqt_biceps_curl,brand line,src_catalog_technogym
+Technogym Rear Kick,eqt_glute_kickback,brand line,src_catalog_technogym
+Technogym Pullover,eqt_pullover,brand line,src_catalog_technogym
+Technogym Seated Dip,eqt_dip_seated,brand line,src_catalog_technogym
+Technogym Standing Leg Curl,eqt_leg_curl_standing,brand line,src_catalog_technogym
+Technogym Standing Abductor,eqt_hip_abduction_standing,brand line,src_catalog_technogym
+Technogym Pulldown,eqt_lat_pulldown,brand line,src_catalog_technogym
+Technogym Wide Chest Press,eqt_chest_press,brand line,src_catalog_technogym
+Technogym Deadlift,eqt_deadlift_lever,brand line,src_catalog_technogym
+Technogym Lower Back Bench,eqt_back_extension_bench,brand line,src_catalog_technogym
+Technogym Skillrun,eqt_treadmill,brand line,src_catalog_technogym
+Technogym Skillmill,eqt_treadmill_curved,brand line,src_catalog_technogym
+Technogym Synchro,eqt_elliptical,brand line,src_catalog_technogym
+Technogym Recline,eqt_bike_recumbent,brand line,src_catalog_technogym
+Technogym Vario,eqt_elliptical,brand line,src_catalog_technogym
+Technogym Top,eqt_arm_ergometer,brand line,src_catalog_technogym
+Technogym Climb,eqt_stair_climber,brand line,src_catalog_technogym
+Life Fitness Dual Axis Chest Press,eqt_chest_press,brand line,src_catalog_life_fitness
+Life Fitness Assist Dip Chin,eqt_pull_up_dip_assisted,brand line,src_catalog_life_fitness
+Life Fitness Biceps Curl,eqt_biceps_curl,brand line,src_catalog_life_fitness
+Life Fitness Biceps Curl - Dependent,eqt_biceps_curl,brand line,src_catalog_life_fitness
+Life Fitness Chest Press,eqt_chest_press,brand line,src_catalog_life_fitness
+Life Fitness Dual Axis Pulldown,eqt_lat_pulldown,brand line,src_catalog_life_fitness
+Life Fitness Lateral Raise,eqt_lateral_raise,brand line,src_catalog_life_fitness
+Life Fitness Pectoral Fly/Rear Deltoid,eqt_pec_fly_rear_delt,brand line,src_catalog_life_fitness
+Life Fitness Pulldown,eqt_lat_pulldown,brand line,src_catalog_life_fitness
+Life Fitness Row,eqt_row_seated,brand line,src_catalog_life_fitness
+Life Fitness Shoulder Press,eqt_shoulder_press,brand line,src_catalog_life_fitness
+Life Fitness Triceps Extension,eqt_triceps_extension,brand line,src_catalog_life_fitness
+Life Fitness Abdominal,eqt_abdominal_crunch,brand line,src_catalog_life_fitness
+Life Fitness Torso Rotation,eqt_torso_rotation,brand line,src_catalog_life_fitness
+Life Fitness Abdominal Advanced,eqt_abdominal_crunch,brand line,src_catalog_life_fitness
+Life Fitness Back Extension,eqt_back_extension_seated,brand line,src_catalog_life_fitness
+Life Fitness Arc Leg Press,eqt_leg_press_seated,brand line,src_catalog_life_fitness
+Life Fitness Calf Extension,eqt_calf_raise_horizontal,brand line,src_catalog_life_fitness
+Life Fitness Glute,eqt_glute_kickback,brand line,src_catalog_life_fitness
+Life Fitness Glute Bridge,eqt_hip_thrust,brand line,src_catalog_life_fitness
+Life Fitness Hip Abductor / Adductor,eqt_hip_adduction_abduction_combo,brand line,src_catalog_life_fitness
+Life Fitness Hip Adduction,eqt_hip_adduction,brand line,src_catalog_life_fitness
+Life Fitness Leg Extension,eqt_leg_extension,brand line,src_catalog_life_fitness
+Life Fitness Seated Leg Curl,eqt_leg_curl_seated,brand line,src_catalog_life_fitness
+Life Fitness Biceps / Triceps,eqt_biceps_triceps_combo,brand line,src_catalog_life_fitness
+Life Fitness Dip/Leg Raise,eqt_knee_raise_dip_combo,brand line,src_catalog_life_fitness
+Life Fitness Lat Pulldown,eqt_lat_pulldown,brand line,src_catalog_life_fitness
+Life Fitness Lat Pulldown/Low Row,eqt_lat_pulldown_low_row_combo,brand line,src_catalog_life_fitness
+Life Fitness Multi-Press,eqt_chest_shoulder_press_combo,brand line,src_catalog_life_fitness
+Life Fitness Seated Row,eqt_row_seated,brand line,src_catalog_life_fitness
+Life Fitness Abdominal / Back Extension,eqt_abdominal_back_combo,brand line,src_catalog_life_fitness
+Life Fitness Abdominal Bench,eqt_bench_decline,brand line,src_catalog_life_fitness
+Life Fitness Dual Adjustable Pulley 2:1,eqt_dual_adjustable_pulley,brand line,src_catalog_life_fitness
+Life Fitness Leg Extension / Leg Curl,eqt_leg_extension_curl_combo,brand line,src_catalog_life_fitness
+Life Fitness Leg Press,eqt_leg_press_seated,brand line,src_catalog_life_fitness
+Life Fitness Seated Leg Curl / Extension,eqt_leg_extension_curl_combo,brand line,src_catalog_life_fitness
+Life Fitness Adjustable Bench,eqt_bench_adjustable,brand line,src_catalog_life_fitness
+Life Fitness Smith Rack,eqt_smith_machine,brand line,src_catalog_life_fitness
+Life Fitness Decline Chest Press,eqt_chest_press_decline,brand line,src_catalog_life_fitness
+Life Fitness Seated Dip,eqt_dip_seated,brand line,src_catalog_life_fitness
+Life Fitness Front Pulldown,eqt_lat_pulldown,brand line,src_catalog_life_fitness
+Life Fitness High Row,eqt_row_high,brand line,src_catalog_life_fitness
+Life Fitness Kneeling Leg Curl,eqt_leg_curl_kneeling,brand line,src_catalog_life_fitness
+Life Fitness Linear Leg Press,eqt_leg_press_45_degree,brand line,src_catalog_life_fitness
+Life Fitness Incline Press,eqt_chest_press_incline,brand line,src_catalog_life_fitness
+Life Fitness Smith Machine,eqt_smith_machine,brand line,src_catalog_life_fitness
+Hammer Strength Wide Pulldown,eqt_lat_pulldown,brand line,src_catalog_hammer_strength
+Hammer Strength Shoulder Press,eqt_shoulder_press,brand line,src_catalog_hammer_strength
+Hammer Strength Leg Extension,eqt_leg_extension,brand line,src_catalog_hammer_strength
+Hammer Strength Low Row,eqt_row_seated,brand line,src_catalog_hammer_strength
+Hammer Strength Chest / Back,eqt_chest_press_row_combo,brand line,src_catalog_hammer_strength
+Hammer Strength Incline Press,eqt_chest_press_incline,brand line,src_catalog_hammer_strength
+Hammer Strength Horizontal Bench Press,eqt_chest_press_lying,brand line,src_catalog_hammer_strength
+Hammer Strength Wide Chest,eqt_chest_press,brand line,src_catalog_hammer_strength
+Hammer Strength Decline Chest Press,eqt_chest_press_decline,brand line,src_catalog_hammer_strength
+Hammer Strength Front Lat Pulldown,eqt_lat_pulldown,brand line,src_catalog_hammer_strength
+Hammer Strength Super Incline Press,eqt_chest_press_incline,brand line,src_catalog_hammer_strength
+Hammer Strength Bench Press,eqt_chest_press,brand line,src_catalog_hammer_strength
+Hammer Strength Row,eqt_row_seated,brand line,src_catalog_hammer_strength
+Hammer Strength D.Y. Row,eqt_row_seated,brand line,src_catalog_hammer_strength
+Hammer Strength Assist Dip Chin,eqt_pull_up_dip_assisted,brand line,src_catalog_hammer_strength
+Hammer Strength Biceps Curl,eqt_biceps_curl,brand line,src_catalog_hammer_strength
+Hammer Strength Fixed Pulldown,eqt_lat_pulldown,brand line,src_catalog_hammer_strength
+Hammer Strength Lat Pulldown,eqt_lat_pulldown,brand line,src_catalog_hammer_strength
+Hammer Strength Seated Row,eqt_row_seated,brand line,src_catalog_hammer_strength
+Hammer Strength Pectoral Fly/Rear Deltoid,eqt_pec_fly_rear_delt,brand line,src_catalog_hammer_strength
+Hammer Strength Triceps Extension,eqt_triceps_extension,brand line,src_catalog_hammer_strength
+Hammer Strength Pectoral Fly,eqt_pec_fly_rear_delt,brand line,src_catalog_hammer_strength
+Hammer Strength Abdominal Crunch,eqt_abdominal_crunch,brand line,src_catalog_hammer_strength
+Hammer Strength Back Extension,eqt_back_extension_seated,brand line,src_catalog_hammer_strength
+Hammer Strength Hip Abduction,eqt_hip_abduction,brand line,src_catalog_hammer_strength
+Hammer Strength Hip Adduction,eqt_hip_adduction,brand line,src_catalog_hammer_strength
+Hammer Strength Horizontal Calf,eqt_calf_raise_horizontal,brand line,src_catalog_hammer_strength
+Hammer Strength Seated Leg Press,eqt_leg_press_seated,brand line,src_catalog_hammer_strength
+Hammer Strength Standing Calf,eqt_calf_raise_standing,brand line,src_catalog_hammer_strength
+Hammer Strength Seated Leg Curl,eqt_leg_curl_seated,brand line,src_catalog_hammer_strength
+Cybex Leg Press,eqt_leg_press_seated,brand line,src_catalog_cybex
+Cybex Hip Abduction Adduction,eqt_hip_adduction_abduction_combo,brand line,src_catalog_cybex
+Cybex Abdominal,eqt_abdominal_crunch,brand line,src_catalog_cybex
+Cybex Leg Extension,eqt_leg_extension,brand line,src_catalog_cybex
+Cybex Glute,eqt_glute_kickback,brand line,src_catalog_cybex
+Cybex Back Extension,eqt_back_extension_seated,brand line,src_catalog_cybex
+Matrix Chest Press,eqt_chest_press,brand line,src_catalog_matrix
+Matrix Pectoral Fly,eqt_pec_fly_rear_delt,brand line,src_catalog_matrix
+Matrix Converging Chest Press,eqt_chest_press,brand line,src_catalog_matrix
+Matrix Shoulder Press,eqt_shoulder_press,brand line,src_catalog_matrix
+Matrix Lateral Raise,eqt_lateral_raise,brand line,src_catalog_matrix
+Matrix Rear Delt / Pec Fly,eqt_pec_fly_rear_delt,brand line,src_catalog_matrix
+Matrix Converging Shoulder Press,eqt_shoulder_press,brand line,src_catalog_matrix
+Matrix Lat Pulldown,eqt_lat_pulldown,brand line,src_catalog_matrix
+Matrix Seated Row,eqt_row_seated,brand line,src_catalog_matrix
+Matrix Diverging Lat Pulldown,eqt_lat_pulldown,brand line,src_catalog_matrix
+Matrix Diverging Seated Row,eqt_row_seated,brand line,src_catalog_matrix
+Matrix Arm Curl,eqt_biceps_curl,brand line,src_catalog_matrix
+Matrix Tricep Extension,eqt_triceps_extension,brand line,src_catalog_matrix
+Matrix Abdominal Crunch,eqt_abdominal_crunch,brand line,src_catalog_matrix
+Matrix Back Extension,eqt_back_extension_seated,brand line,src_catalog_matrix
+Matrix Rotary Torso,eqt_torso_rotation,brand line,src_catalog_matrix
+Matrix Dip / Chin Assist,eqt_pull_up_dip_assisted,brand line,src_catalog_matrix
+Matrix Leg Press,eqt_leg_press_seated,brand line,src_catalog_matrix
+Matrix Leg Extension,eqt_leg_extension,brand line,src_catalog_matrix
+Matrix Seated Leg Curl,eqt_leg_curl_seated,brand line,src_catalog_matrix
+Matrix Prone Leg Curl,eqt_leg_curl_lying,brand line,src_catalog_matrix
+Matrix Hip Adductor,eqt_hip_adduction,brand line,src_catalog_matrix
+Matrix Hip Abductor,eqt_hip_abduction,brand line,src_catalog_matrix
+Matrix Adjustable Cable Crossover,eqt_cable_crossover,brand line,src_catalog_matrix
+Matrix Adjustable Pulley,eqt_single_cable_column,brand line,src_catalog_matrix
+Matrix Triceps Pressdown,eqt_triceps_pushdown,brand line,src_catalog_matrix
+Matrix Functional Trainer,eqt_dual_adjustable_pulley,brand line,src_catalog_matrix
+Matrix Vertical Bench Press,eqt_chest_press,brand line,src_catalog_matrix
+Matrix Supine Bench Press,eqt_chest_press_lying,brand line,src_catalog_matrix
+Matrix Incline Bench Press,eqt_chest_press_incline,brand line,src_catalog_matrix
+Matrix Vertical Decline Bench Press,eqt_chest_press_decline,brand line,src_catalog_matrix
+Matrix Seated Lateral Raise,eqt_lateral_raise,brand line,src_catalog_matrix
+Matrix Decline Pec Fly,eqt_pec_fly_rear_delt,brand line,src_catalog_matrix
+Matrix T-bar Row,eqt_row_t_bar,brand line,src_catalog_matrix
+Matrix Incline Lever Row,eqt_row_t_bar,brand line,src_catalog_matrix
+Matrix High Row,eqt_row_high,brand line,src_catalog_matrix
+Matrix Elevated Biceps Curl,eqt_biceps_curl,brand line,src_catalog_matrix
+Matrix Ab Crunch Bench,eqt_abdominal_crunch,brand line,src_catalog_matrix
+Matrix Smith Machine,eqt_smith_machine,brand line,src_catalog_matrix
+Matrix 45-degree Leg Press,eqt_leg_press_45_degree,brand line,src_catalog_matrix
+Matrix Hack Squat,eqt_squat_hack,brand line,src_catalog_matrix
+Matrix Kneeling Leg Curl,eqt_leg_curl_kneeling,brand line,src_catalog_matrix
+Matrix Reclining Leg Extension,eqt_leg_extension,brand line,src_catalog_matrix
+Matrix Standing Hip Abductor,eqt_hip_abduction_standing,brand line,src_catalog_matrix
+Matrix Standing Calf,eqt_calf_raise_standing,brand line,src_catalog_matrix
+Matrix Seated Calf,eqt_calf_raise_seated,brand line,src_catalog_matrix
+Matrix Adjustable Crossover,eqt_cable_crossover,brand line,src_catalog_matrix
+Matrix Triceps Pushdown,eqt_triceps_pushdown,brand line,src_catalog_matrix
+Matrix Lat Pulldown / Low Row,eqt_lat_pulldown_low_row_combo,brand line,src_catalog_matrix
+Matrix Treadmill,eqt_treadmill,brand line,src_catalog_matrix
+Matrix Recumbent Cycle,eqt_bike_recumbent,brand line,src_catalog_matrix
+Matrix Upright Cycle,eqt_bike_upright,brand line,src_catalog_matrix
+Matrix Lower Body Ascent Trainer,eqt_elliptical,brand line,src_catalog_matrix
+Matrix Elliptical,eqt_elliptical,brand line,src_catalog_matrix
+Precor Leg Press,eqt_leg_press_seated,brand line,src_catalog_precor
+Precor Chest Press,eqt_chest_press,brand line,src_catalog_precor
+Precor Biceps Curl,eqt_biceps_curl,brand line,src_catalog_precor
+Precor Leg Extension,eqt_leg_extension,brand line,src_catalog_precor
+Precor Multi-Press,eqt_chest_shoulder_press_combo,brand line,src_catalog_precor
+Precor Seated Leg Curl,eqt_leg_curl_seated,brand line,src_catalog_precor
+Precor Seated Pulldown Row,eqt_lat_pulldown_low_row_combo,brand line,src_catalog_precor
+Precor Smith Machine,eqt_smith_machine,brand line,src_catalog_precor
+Precor Hack Squat,eqt_squat_hack,brand line,src_catalog_precor
+Precor Angled Leg Press,eqt_leg_press_45_degree,brand line,src_catalog_precor
+Precor Squat Machine,eqt_squat_lever,brand line,src_catalog_precor
+Precor Shoulder Press,eqt_shoulder_press,brand line,src_catalog_precor
+Precor Decline Chest Press,eqt_chest_press_decline,brand line,src_catalog_precor
+Precor Incline Press,eqt_chest_press_incline,brand line,src_catalog_precor
+Precor Seated Dip,eqt_dip_seated,brand line,src_catalog_precor
+Precor Pulldown,eqt_lat_pulldown,brand line,src_catalog_precor
+Precor Seated Row,eqt_row_seated,brand line,src_catalog_precor
+Precor Incline Lever Row,eqt_row_t_bar,brand line,src_catalog_precor
+Nautilus Chest Press,eqt_chest_press,brand line,src_catalog_nautilus
+Nautilus Incline Press,eqt_chest_press_incline,brand line,src_catalog_nautilus
+Nautilus Decline Press,eqt_chest_press_decline,brand line,src_catalog_nautilus
+Nautilus Lat Pull Down,eqt_lat_pulldown,brand line,src_catalog_nautilus
+Nautilus High Row,eqt_row_high,brand line,src_catalog_nautilus
+Nautilus Low Row,eqt_row_seated,brand line,src_catalog_nautilus
+Nautilus Shoulder Press,eqt_shoulder_press,brand line,src_catalog_nautilus
+Nautilus Biceps Curl,eqt_biceps_curl,brand line,src_catalog_nautilus
+Nautilus Incline Lever Row,eqt_row_t_bar,brand line,src_catalog_nautilus
+Nautilus Abdominal Crunch,eqt_abdominal_crunch,brand line,src_catalog_nautilus
+Nautilus Deadlift Shrug,eqt_deadlift_lever,brand line,src_catalog_nautilus
+Nautilus Smith Machine,eqt_smith_machine,brand line,src_catalog_nautilus
+Nautilus Angled Leg Press,eqt_leg_press_45_degree,brand line,src_catalog_nautilus
+Nautilus Hack Squat,eqt_squat_hack,brand line,src_catalog_nautilus
+Nautilus Glute Drive,eqt_hip_thrust,brand line,src_catalog_nautilus
+Nautilus Standing Calf,eqt_calf_raise_standing,brand line,src_catalog_nautilus
+Nautilus 45 Degree Back Extension,eqt_back_extension_bench,brand line,src_catalog_nautilus
+Nautilus Ab Bench,eqt_bench_decline,brand line,src_catalog_nautilus
+Nautilus Adjustable Abdominal Decline Bench,eqt_bench_decline,brand line,src_catalog_nautilus
+Nautilus Dual Abdominal Lower Back,eqt_abdominal_back_combo,brand line,src_catalog_nautilus
+Nautilus Dual Adjustable Pulley,eqt_dual_adjustable_pulley,brand line,src_catalog_nautilus
+Nautilus Dual Biceps Curl Triceps Extension,eqt_biceps_triceps_combo,brand line,src_catalog_nautilus
+Nautilus Dual Inner Outer Thigh,eqt_hip_adduction_abduction_combo,brand line,src_catalog_nautilus
+Nautilus Dual Lat Pull Down Vertical Row,eqt_lat_pulldown_low_row_combo,brand line,src_catalog_nautilus
+Nautilus Dual Leg Extension Leg Curl,eqt_leg_extension_curl_combo,brand line,src_catalog_nautilus
+Nautilus Dual Pectoral Fly Rear Deltoid,eqt_pec_fly_rear_delt,brand line,src_catalog_nautilus
+Nautilus Glute Press,eqt_glute_kickback,brand line,src_catalog_nautilus
+Nautilus Multi-Adjustable Bench,eqt_bench_adjustable,brand line,src_catalog_nautilus
+Nautilus Rotary Torso,eqt_torso_rotation,brand line,src_catalog_nautilus
+Nautilus Dual Multi-Press,eqt_chest_shoulder_press_combo,brand line,src_catalog_nautilus
+Nautilus Vertical Row,eqt_row_seated,brand line,src_catalog_nautilus
+Nautilus Leg Press,eqt_leg_press_seated,brand line,src_catalog_nautilus
+Nautilus Abduction/ Adduction,eqt_hip_adduction_abduction_combo,brand line,src_catalog_nautilus
+Nautilus Pec Fly/Rear Deltoid,eqt_pec_fly_rear_delt,brand line,src_catalog_nautilus
+Nautilus Deltoid Raise,eqt_lateral_raise,brand line,src_catalog_nautilus
+Nautilus Bilateral Arm Curl,eqt_biceps_curl,brand line,src_catalog_nautilus
+Nautilus Triceps Extension,eqt_triceps_extension,brand line,src_catalog_nautilus
+Freemotion Abdominal,eqt_abdominal_crunch,brand line,src_catalog_freemotion
+Freemotion Biceps,eqt_biceps_curl,brand line,src_catalog_freemotion
+Freemotion Cable Column,eqt_single_cable_column,brand line,src_catalog_freemotion
+Freemotion Dual Cable Cross Lite,eqt_cable_crossover,brand line,src_catalog_freemotion
+Freemotion Multi-Plane Chest,eqt_chest_press,brand line,src_catalog_freemotion
+Freemotion Multi-Plane Shoulder,eqt_shoulder_press,brand line,src_catalog_freemotion
+Freemotion Total Glute / Hamstring,eqt_leg_curl_standing,brand line,src_catalog_freemotion
+Freemotion Triceps,eqt_triceps_extension,brand line,src_catalog_freemotion
+Freemotion Chest / Shoulder,eqt_chest_shoulder_press_combo,brand line,src_catalog_freemotion
+Freemotion Lat Pulldown / High Row,eqt_lat_pulldown_high_row_combo,brand line,src_catalog_freemotion
+Freemotion Quad / Hamstring,eqt_leg_extension_curl_combo,brand line,src_catalog_freemotion
+Freemotion Abdominal Crunch,eqt_abdominal_crunch,brand line,src_catalog_freemotion
+Freemotion Back Extension,eqt_back_extension_seated,brand line,src_catalog_freemotion
+Freemotion Biceps Curl,eqt_biceps_curl,brand line,src_catalog_freemotion
+Freemotion Calf Extension,eqt_calf_raise_horizontal,brand line,src_catalog_freemotion
+Freemotion Chest Press,eqt_chest_press,brand line,src_catalog_freemotion
+Freemotion Dip-Chin Assist,eqt_pull_up_dip_assisted,brand line,src_catalog_freemotion
+Freemotion Glute,eqt_glute_kickback,brand line,src_catalog_freemotion
+Freemotion Hip Adduction/Abduction,eqt_hip_adduction_abduction_combo,brand line,src_catalog_freemotion
+Freemotion Lateral Raise,eqt_lateral_raise,brand line,src_catalog_freemotion
+Freemotion Leg Curl,eqt_leg_curl_seated,brand line,src_catalog_freemotion
+Freemotion Leg Extension,eqt_leg_extension,brand line,src_catalog_freemotion
+Freemotion Leg Press,eqt_leg_press_seated,brand line,src_catalog_freemotion
+Freemotion Pec Fly/Rear Delt,eqt_pec_fly_rear_delt,brand line,src_catalog_freemotion
+Freemotion Prone Leg Curl,eqt_leg_curl_lying,brand line,src_catalog_freemotion
+Freemotion Seated Row,eqt_row_seated,brand line,src_catalog_freemotion
+Freemotion Shoulder Press,eqt_shoulder_press,brand line,src_catalog_freemotion
+Freemotion Torso Rotation,eqt_torso_rotation,brand line,src_catalog_freemotion
+Freemotion Triceps Extension,eqt_triceps_extension,brand line,src_catalog_freemotion
+Freemotion Belt Squat,eqt_squat_belt,brand line,src_catalog_freemotion
+Freemotion Hip Thrust,eqt_hip_thrust,brand line,src_catalog_freemotion
+Freemotion Incline Chest Press,eqt_chest_press_incline,brand line,src_catalog_freemotion
+Freemotion Lat Pull Down,eqt_lat_pulldown,brand line,src_catalog_freemotion
+Freemotion Low Row,eqt_row_seated,brand line,src_catalog_freemotion
+Freemotion Rear Kick,eqt_glute_kickback,brand line,src_catalog_freemotion
+Freemotion Seated Dip,eqt_dip_seated,brand line,src_catalog_freemotion
 horizontal leg press,eqt_leg_press_seated,common name,src_gym_atlas
 seated leg press machine,eqt_leg_press_seated,common name,src_gym_atlas
 leg press machine,eqt_leg_press_seated,common name,src_gym_atlas
@@ -1135,6 +1408,7 @@ standing calf machine,eqt_calf_raise_standing,common name,src_gym_atlas
 seated chest press,eqt_chest_press,common name,src_gym_atlas
 machine chest press,eqt_chest_press,common name,src_gym_atlas
 chest press station,eqt_chest_press,common name,src_gym_atlas
+iso lateral bench press,eqt_chest_press,common name,src_gym_atlas
 incline chest press,eqt_chest_press_incline,common name,src_gym_atlas
 incline press machine,eqt_chest_press_incline,common name,src_gym_atlas
 machine incline press,eqt_chest_press_incline,common name,src_gym_atlas
@@ -1264,7 +1538,6 @@ supine chest press,eqt_chest_press_lying,common name,src_gym_atlas
 horizontal bench press,eqt_chest_press_lying,common name,src_gym_atlas
 supine bench press,eqt_chest_press_lying,common name,src_gym_atlas
 lying press machine,eqt_chest_press_lying,common name,src_gym_atlas
-iso lateral bench press,eqt_chest_press_lying,common name,src_gym_atlas
 chest press row combo,eqt_chest_press_row_combo,common name,src_gym_atlas
 chest back machine,eqt_chest_press_row_combo,common name,src_gym_atlas
 chest/back,eqt_chest_press_row_combo,common name,src_gym_atlas
@@ -1319,6 +1592,7 @@ seated cable row machine,eqt_row_seated_cable,common name,src_gym_atlas
 low pulley row,eqt_row_seated_cable,common name,src_gym_atlas
 low row machine,eqt_row_seated_cable,common name,src_gym_atlas
 lat pulldown low row combo,eqt_lat_pulldown_low_row_combo,common name,src_gym_atlas
+lat pulldown low row,eqt_lat_pulldown_low_row_combo,common name,src_gym_atlas
 pulldown row combo,eqt_lat_pulldown_low_row_combo,common name,src_gym_atlas
 lat row combo,eqt_lat_pulldown_low_row_combo,common name,src_gym_atlas
 lat pulldown seated row combo,eqt_lat_pulldown_low_row_combo,common name,src_gym_atlas
