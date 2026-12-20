@@ -11,14 +11,15 @@ corner's Mercator y is turned into a latitude with the inverse Mercator formula,
 Web Mercator map draws every hex regular. Corners shrink toward the hex centre to leave a gap.
 
 Feature kinds (property kind):
-- body: one MultiPolygon per body and body part (rows without a muscle), layer none.
+- body: one MultiPolygon per body and body part (rows without a muscle), layer none, with
+  body_part.
 - muscle: one MultiPolygon per body, layer, muscle and side. Surface pieces come from the front
   and back views, deep pieces from deep_front and deep_back, for deep muscles only.
 - hex: one Polygon per hex of the front and back views (surface) and per deep-muscle hex of the
   deep views (deep), with hex_id and depth.
 - popout: each muscle piece scaled about its centroid (the mean of its hex centres).
 - shadow: the popout moved right and down by 0.03 Mercator degrees.
-- ghost: the outline hexes of each surface muscle, per body, for the deep layer.
+- ghost: the outline hexes of each surface muscle, per body and side, for the deep layer.
 - callout: a line from each left or right piece centroid to a label point at x -1.0 (front) or
   19.8 (back), at the centroid's height.
 """
@@ -104,6 +105,7 @@ def _sort_key(f):
         p["layer"],
         p["muscle_id"] or "",
         p["side"] or "",
+        p.get("body_part") or "",
         p.get("hex_id") or "",
     )
 
@@ -112,7 +114,7 @@ def build_features(hex_rows, muscles, shrink=0.9, pop=1.10):
     features = []
     pieces = defaultdict(list)  # (body, layer, muscle_id, side) -> [(cx, cy, ring)]
     body_parts = defaultdict(list)  # (body, body_part) -> [ring]
-    ghosts = defaultdict(list)  # (body, muscle_id) -> [ring]
+    ghosts = defaultdict(list)  # (body, muscle_id, side) -> [ring]
 
     for row in hex_rows:
         view, muscle_id = row["view"], row["muscle_id"]
@@ -135,13 +137,14 @@ def build_features(hex_rows, muscles, shrink=0.9, pop=1.10):
             pieces[(body, layer, muscle_id, row["side"])].append((cx, cy, ring))
             if (surface_view and row["is_outline"] == "true"
                     and muscles[muscle_id]["layer"] == "surface"):
-                ghosts[(body, muscle_id)].append(ring)
+                ghosts[(body, muscle_id, row["side"])].append(ring)
         elif surface_view:
             body_parts[(body, row["body_part"])].append(ring)
 
-    for (body, _part), rings in body_parts.items():
+    for (body, part), rings in body_parts.items():
         features.append(_feature("MultiPolygon", [[to_geo(g)] for g in rings], {
             "kind": "body", "body": body, "layer": "none", **_empty_owner(), "side": None,
+            "body_part": part,
         }))
 
     for (body, layer, muscle_id, side), hexes in pieces.items():
@@ -163,10 +166,10 @@ def build_features(hex_rows, muscles, shrink=0.9, pop=1.10):
                 "kind": "callout", **props, "label_lon": label[0], "label_lat": label[1],
             }))
 
-    for (body, muscle_id), rings in ghosts.items():
+    for (body, muscle_id, side), rings in ghosts.items():
         features.append(_feature("MultiPolygon", [[to_geo(g)] for g in rings], {
             "kind": "ghost", "body": body, "layer": "deep",
-            **_muscle_props(muscle_id, muscles), "side": None,
+            **_muscle_props(muscle_id, muscles), "side": side,
         }))
 
     features.sort(key=_sort_key)

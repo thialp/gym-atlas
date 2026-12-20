@@ -13,7 +13,7 @@ HEX_CSV = REPO_ROOT / "data" / "reference" / "dim_body_hex.csv"
 MUSCLE_CSV = REPO_ROOT / "data" / "reference" / "dim_muscle.csv"
 PROPERTIES = {
     "kind", "body", "layer", "muscle_id", "part_of_muscle_id", "muscle_group_id",
-    "side", "hex_id", "depth", "label_lon", "label_lat",
+    "side", "hex_id", "depth", "label_lon", "label_lat", "body_part",
 }
 KINDS = {"body", "muscle", "hex", "popout", "shadow", "ghost", "callout"}
 
@@ -146,12 +146,16 @@ def test_popout_shadow_callout_follow_pieces(features):
 def test_ghost_covers_surface_outlines(features, hex_rows, muscles):
     ghosts = _kind(features, "ghost")
     want = {
-        ("front" if r["view"] == "front" else "back", r["muscle_id"])
+        ("front" if r["view"] == "front" else "back", r["muscle_id"], r["side"])
         for r in hex_rows
         if r["view"] in ("front", "back") and r["muscle_id"]
         and muscles[r["muscle_id"]]["layer"] == "surface" and r["is_outline"] == "true"
     }
-    assert {(f["properties"]["body"], f["properties"]["muscle_id"]) for f in ghosts} == want
+    keys = [(f["properties"]["body"], f["properties"]["muscle_id"], f["properties"]["side"])
+            for f in ghosts]
+    assert len(keys) == len(set(keys))
+    assert set(keys) == want
+    assert {k[2] for k in keys} <= {"right", "left", "center"}
     assert all(f["properties"]["layer"] == "deep" for f in ghosts)
 
 
@@ -179,3 +183,17 @@ def test_only_body_columns(features):
             assert "hex_id" not in p and "depth" not in p
         if p["kind"] != "callout":
             assert "label_lon" not in p and "label_lat" not in p
+        if p["kind"] != "body":
+            assert "body_part" not in p
+        else:
+            assert p["body_part"]
+
+
+def test_body_parts_named(features, hex_rows):
+    want = {
+        ("front" if r["view"] == "front" else "back", r["body_part"])
+        for r in hex_rows if r["view"] in ("front", "back") and not r["muscle_id"]
+    }
+    got = [(f["properties"]["body"], f["properties"]["body_part"]) for f in _kind(features, "body")]
+    assert len(got) == len(set(got))
+    assert set(got) == want
