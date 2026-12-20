@@ -207,7 +207,7 @@ def test_only_body_columns(features):
         else:
             assert p["body_part"]
         carries = p["kind"] == "ghost" or (
-            p["kind"] in ("muscle", "popout") and p["layer"] == "surface")
+            p["kind"] in ("muscle", "popout", "shadow") and p["layer"] == "surface")
         if carries:
             assert isinstance(p["deep_pattern"], str)
         else:
@@ -259,3 +259,14 @@ def test_deep_patterns(features, muscles):
         if pat:
             assert re.fullmatch(r"\\\|\((mus_[a-z_]+)(\|mus_[a-z_]+)*\)\\\|", pat), pat
     assert any(pat == "" for pat in pattern.values())
+
+
+def test_shadow_pattern_matches_popout(features):
+    def patterns(kind):
+        return {
+            (p["body"], p["muscle_id"], p["side"]): p["deep_pattern"]
+            for p in (f["properties"] for f in _kind(features, kind))
+            if p["layer"] == "surface"
+        }
+    assert patterns("shadow") == patterns("popout")
+    assert len(patterns("shadow")) == 104

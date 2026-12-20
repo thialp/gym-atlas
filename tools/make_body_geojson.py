@@ -25,7 +25,7 @@ Feature kinds (property kind):
   (back). Labels start at the anchor's height; per body, sorted top to bottom, each label is
   pushed down until it sits at least LABEL_GAP Mercator degrees below the one above.
 
-Surface muscle, popout and ghost features carry deep_pattern: a regular expression such as
+Surface muscle, popout, shadow and ghost features carry deep_pattern: a regular expression such as
 \\|(mus_a|mus_b)\\| that matches the pick-string tokens of the deep muscles shown as this
 muscle (dim_muscle.shown_as_muscle_id; a shown_as parent without hexes resolves to its drawn
 parts, and a deep parent such as iliopsoas joins the pattern wherever its parts land). Empty
@@ -193,7 +193,7 @@ def build_features(hex_rows, muscles, shrink=0.9, pop=1.10):
                                  {"kind": "popout", **props, **extra}))
         features.append(_feature("MultiPolygon",
                                  [[to_geo(g, SHADOW_DX, SHADOW_DY)] for g in popped],
-                                 {"kind": "shadow", **props}))
+                                 {"kind": "shadow", **props, **extra}))
         if layer == "surface" and side in ("right", "center"):
             key = (body, muscle_id)
             if side == "right" or key not in anchors:
