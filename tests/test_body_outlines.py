@@ -1,5 +1,5 @@
 """The real drawing: data/reference/sources/body_outlines.json and the hex table built from it.
-Checks for the views drawn so far. The front view holds every front surface leaf muscle."""
+Checks for the views drawn so far. A surface view holds every surface leaf muscle of its side."""
 import csv
 import importlib.util
 import json
@@ -24,7 +24,11 @@ TWO_PIECE_MUSCLES = {"mus_brachialis"}
 MIN_PATCH_HEXES = 3
 # Muscles too thin to hold a hex with six neighbors of the same owner. None so far.
 NO_INTERIOR_HEX = set()
-FRONT_BODY_PARTS = {"body", "head", "neck", "hand", "foot", "knee", "elbow", "wrist", "ankle"}
+SURFACE_VIEWS = ("front", "back")
+BODY_PARTS = {
+    "front": {"body", "head", "neck", "hand", "foot", "knee", "elbow", "wrist", "ankle"},
+    "back": {"body", "head", "neck", "hand", "foot", "knee", "elbow", "wrist", "ankle", "spine"},
+}
 
 
 def _load_tool(name):
@@ -80,31 +84,33 @@ def hexes():
     return _read(HEX_CSV)
 
 
-@pytest.fixture(scope="module")
-def front(hexes):
-    return [h for h in hexes if h["view"] == "front"]
-
-
-def _front_leaves(muscles):
+def _surface_leaves(muscles, view):
     parents = {m["part_of_muscle_id"] for m in muscles.values() if m["part_of_muscle_id"]}
     return {mid for mid, m in muscles.items()
-            if m["layer"] == "surface" and m["view"] in ("front", "both") and mid not in parents}
+            if m["layer"] == "surface" and m["view"] in (view, "both") and mid not in parents}
 
 
 def test_outline_file_lists_only_drawn_views():
     views = json.loads(OUTLINES.read_text(encoding="utf-8"))["views"]
-    assert "front" in views
+    assert set(SURFACE_VIEWS) <= set(views)
     assert all(regions for regions in views.values())
 
 
-def test_front_draws_every_front_surface_leaf_and_nothing_else(front, muscles):
-    drawn = {h["muscle_id"] for h in front if h["muscle_id"]}
-    assert drawn == _front_leaves(muscles)
+@pytest.mark.parametrize("view", SURFACE_VIEWS)
+def test_surface_view_draws_every_surface_leaf_and_nothing_else(hexes, muscles, view):
+    drawn = {h["muscle_id"] for h in hexes if h["view"] == view and h["muscle_id"]}
+    assert drawn == _surface_leaves(muscles, view)
 
 
-def test_front_never_draws_a_muscle_that_has_parts(front, muscles):
+def test_a_muscle_that_has_parts_is_never_drawn(hexes, muscles):
     parents = {m["part_of_muscle_id"] for m in muscles.values() if m["part_of_muscle_id"]}
-    assert not {h["muscle_id"] for h in front} & parents
+    assert not {h["muscle_id"] for h in hexes} & parents
+
+
+def test_a_muscle_with_view_both_is_drawn_front_and_back(hexes, muscles):
+    for mid, m in muscles.items():
+        if m["layer"] == "surface" and m["view"] == "both" and mid in _surface_leaves(muscles, "front"):
+            assert {h["view"] for h in hexes if h["muscle_id"] == mid} >= set(SURFACE_VIEWS), mid
 
 
 def test_each_hex_has_one_muscle_or_one_body_part(hexes):
@@ -112,9 +118,17 @@ def test_each_hex_has_one_muscle_or_one_body_part(hexes):
         assert bool(h["muscle_id"]) != bool(h["body_part"]), h["hex_id"]
 
 
-def test_front_body_parts(front):
-    assert {h["body_part"] for h in front if h["body_part"]} == FRONT_BODY_PARTS
-    assert not [h for h in front if h["body_part"] == "spine"]
+@pytest.mark.parametrize("view", SURFACE_VIEWS)
+def test_body_parts_of_each_surface_view(hexes, view):
+    """The spine shows only from behind."""
+    assert {h["body_part"] for h in hexes if h["view"] == view and h["body_part"]} == BODY_PARTS[view]
+
+
+def test_front_and_back_share_one_silhouette(hexes):
+    """The back is the front outline seen from behind: the same cells are filled."""
+    cells = {view: {(int(h["col"]), int(h["row"])) for h in hexes if h["view"] == view}
+             for view in SURFACE_VIEWS}
+    assert cells["front"] == cells["back"]
 
 
 def test_each_view_has_3000_to_15000_hexes(hexes):
@@ -122,15 +136,15 @@ def test_each_view_has_3000_to_15000_hexes(hexes):
         assert 3000 <= n <= 15000, (view, n)
 
 
-def test_front_muscles_meet_the_minimum_size(front, muscles):
-    per_side = Counter((h["muscle_id"], h["side"]) for h in front if h["muscle_id"])
+def test_muscles_meet_the_minimum_size(hexes, muscles):
+    per_side = Counter((h["view"], h["muscle_id"], h["side"]) for h in hexes if h["muscle_id"])
     too_small = {}
-    for mid in {h["muscle_id"] for h in front if h["muscle_id"]}:
+    for view, mid in {(h["view"], h["muscle_id"]) for h in hexes if h["muscle_id"]}:
         small = mid in SMALL_MUSCLES or muscles[mid]["muscle_group_id"] == "grp_forearms"
         need = MIN_HEXES_PER_SIDE_SMALL if small else MIN_HEXES_PER_SIDE
         for side in ("left", "right"):
-            if per_side[(mid, side)] < need:
-                too_small[(mid, side)] = per_side[(mid, side)]
+            if per_side[(view, mid, side)] < need:
+                too_small[(view, mid, side)] = per_side[(view, mid, side)]
     assert not too_small
 
 
@@ -141,11 +155,12 @@ def test_left_and_right_counts_match_for_every_owner(hexes):
             assert per_side[(view, owner, "right")] == n, (view, owner)
 
 
-def test_front_arms_hang_clear_of_the_trunk(front, muscles):
+@pytest.mark.parametrize("view", SURFACE_VIEWS)
+def test_arms_hang_clear_of_the_trunk(hexes, muscles, view):
     """Below the armpit no arm hex touches a trunk or thigh hex."""
-    arm_groups = {"grp_biceps_front_arm", "grp_forearms"}
+    arm_groups = {"grp_biceps_front_arm", "grp_triceps", "grp_forearms"}
     arm_parts = {"elbow", "wrist", "hand"}
-    cells = {(int(h["col"]), int(h["row"])): h for h in front}
+    cells = {(int(h["col"]), int(h["row"])): h for h in hexes if h["view"] == view}
 
     def is_arm(h):
         return h["body_part"] in arm_parts or (
@@ -155,8 +170,9 @@ def test_front_arms_hang_clear_of_the_trunk(front, muscles):
         if h["body_part"]:
             return h["body_part"] == "body"
         return muscles[h["muscle_id"]]["muscle_group_id"] in {
-            "grp_core", "grp_glutes", "grp_front_thigh", "grp_inner_thigh"} or \
-            h["muscle_id"] == "mus_serratus_anterior"
+            "grp_core", "grp_glutes", "grp_front_thigh", "grp_inner_thigh", "grp_lower_back",
+            "grp_back_thigh"} or \
+            h["muscle_id"] in {"mus_serratus_anterior", "mus_latissimus_dorsi"}
 
     touching = []
     for (col, row), h in cells.items():
