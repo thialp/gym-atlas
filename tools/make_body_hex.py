@@ -86,8 +86,8 @@ def smooth_ring(ring, passes):
     edges, so the ring keeps its straight stretches and loses its sharp corners.
 
     The ring is one half of a mirrored shape, so the midline (x 0) is not a border. An edge that
-    runs along the midline is kept, and where the outline meets the midline it is cut as the
-    whole shape would be: the cut runs level to the midline instead of leaving a notch there."""
+    runs along the midline is kept, and where the outline meets the midline the cut runs level to
+    the midline instead of leaving a notch there."""
     ring = [tuple(p) for p in ring]
     for _ in range(passes):
         n, out = len(ring), []
@@ -258,7 +258,7 @@ def depths(cells):
                     todo.append(n)
         most = max(steps[c] for c in piece)
         for c in piece:
-            hundredths = (200 * steps[c] + most) // (2 * most)  # whole-number rounding, half up
+            hundredths = max(1, (200 * steps[c] + most) // (2 * most))  # rounded half up, never 0.00
             out[c] = f"{hundredths // 100}.{hundredths % 100:02d}"
     return out
 

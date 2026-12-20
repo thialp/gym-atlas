@@ -44,13 +44,14 @@ The hex body map starts from hand-drawn outlines in data/reference/sources/body_
 
 ## Curved borders
 
-- A region with "smooth" is rounded by Chaikin corner cutting. One pass replaces each corner by two points, a quarter of the way along each of its two edges. The straight stretches stay and the corners turn into short bevels; more passes make the bevels finer. Two passes are enough at the default hex size, and the script accepts up to four.
+- A region with "smooth" is rounded by corner cutting (Chaikin's method). One pass replaces each corner by two points, a quarter of the way along each of its two edges. The straight stretches stay and the corners turn into short bevels; more passes make the bevels finer. Two passes are enough at the default hex size, and the script accepts up to four.
 - Smoothing only cuts inside the drawn polygon, so a smoothed shape is a little smaller than its points. Draw the corners slightly outside where the curve should run.
 - Smoothing runs first. Every check above (the same z overlap, a hex outside the body, a region with no hexes) and the hex counts use the smoothed shape.
 - Neighbors that share a border should use the same points and the same smooth value along it. The cut points of an edge depend only on its two ends, so the two borders stay on top of each other and no gap opens. Where the shared stretch ends, the two corners are cut apart and a small gap can open; let one of the two shapes run under the other there, or leave the gap to the silhouette.
 - z still settles overlaps: where two smoothed shapes cover the same hex, the higher z keeps it.
-- The midline is not a corner. An edge drawn along x 0 stays on x 0, and where the outline meets the midline the cut runs level to it, as it would on the whole mirrored shape. A region drawn up to x 0 keeps the middle column.
+- The midline is not a corner. An edge drawn along x 0 stays on x 0, and where the outline meets the midline the cut runs level to the midline. A region drawn up to x 0 keeps the middle column.
 - The preview draws the smoothed polygons, so the overlay shows the shape that was filled.
+- The rings of the deep regions are not drawn by hand. tools/body/make_deep_rings.py builds them from the smoothed borders of the surface regions, so a deep muscle ends on the same line as the surface muscle beside it. After a change to a front or back region, run `python tools/body/make_deep_rings.py`; it rewrites the deep_front and deep_back views in body_outlines.json.
 
 ## Mirroring and sides
 

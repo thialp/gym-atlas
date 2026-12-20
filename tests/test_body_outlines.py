@@ -283,3 +283,12 @@ def test_each_muscle_has_an_interior_hex(hexes):
         missing += [(view, owner) for owner in set(cells.values())
                     if owner.startswith("mus_") and owner not in with_interior | NO_INTERIOR_HEX]
     assert not missing
+
+
+def test_deep_rings_tool_reproduces_the_outline_file(tmp_path):
+    """tools/body/make_deep_rings.py builds the deep views from the front and back views; the
+    committed file is its output, byte for byte."""
+    tool = _load_tool("body/make_deep_rings")
+    out = tmp_path / "body_outlines.json"
+    assert tool.main(["--outlines", str(OUTLINES), "--out", str(out)]) == 0
+    assert out.read_bytes() == OUTLINES.read_bytes()

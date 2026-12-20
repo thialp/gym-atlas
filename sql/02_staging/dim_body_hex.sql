@@ -3,7 +3,7 @@
 -- data/reference/sources/body_outlines.json. Each hex has one muscle_id (a
 -- drawn leaf muscle) or one body_part. Tableau draws a hex at
 -- x = col + 0.5 * (row % 2), y = -row * 0.866. depth runs from just above 0 at
--- the edge of a muscle or body part to 1 in its middle, for shading.
+-- the edge of a muscle or body part to 1 in its middle, so a map can shade it.
 create or replace table dim_body_hex as
 select *
 from read_csv(

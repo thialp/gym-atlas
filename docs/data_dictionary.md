@@ -58,7 +58,7 @@ Grain: One row per muscle or named part of a muscle (a head, a fiber group).
 
 ## dim_body_hex
 
-Layer: staging (sql/02_staging/dim_body_hex.sql). Rows in this build: 28608.
+Layer: staging (sql/02_staging/dim_body_hex.sql). Rows in this build: 28696.
 
 Grain: One row per hex of the hex body map in one view. Written by tools/make_body_hex.py from our own outlines in data/reference/sources/body_outlines.json (Gray's Anatomy 1918 as the reference). One grid of offset rows with pointy-top hexes, the same for all four views; odd rows are shifted half a hex to the right, so a hex sits at x = col + 0.5 * (row % 2), y = -row * 0.866.
 
