@@ -18,8 +18,15 @@ column 1 one slot below the longest column so it spans the panel under all three
 
 Columns: layer, list_column, slot, kind (group, parent, part, foot), select_id (group id or
 muscle_id; empty for foot), muscle_group_id, label (group name as stored, or the muscle's
-common_name), second_line ("under " + common name of shown_as_muscle_id, deep names only),
-indent (0 group, 1 name without a parent row, 2 part under its parent), shown_as_muscle_id.
+common_name), second_line (deep names only: "under " + common name of shown_as_muscle_id, or
+"shown as <common name> on this map" for the names in PLACED), indent (0 group, 1 name without a
+parent row, 2 part under its parent), shown_as_muscle_id.
+
+PLACED holds the deep muscles whose shown_as muscle does not lie over them in the body. The
+subscapularis sits on the front of the shoulder blade, behind the rib cage. The psoas and the
+iliacus sit against the spine and the inside of the pelvis, behind the abdominal wall. Each one
+lights the nearest drawn surface muscle in Surface mode, so its second line says "shown as" and
+not "under".
 """
 import argparse
 import csv
@@ -42,6 +49,7 @@ GROUP_COLUMNS = (
     ("grp_biceps_front_arm", "grp_triceps", "grp_forearms", "grp_core", "grp_glutes"),
     ("grp_front_thigh", "grp_back_thigh", "grp_inner_thigh", "grp_calves"),
 )
+PLACED = frozenset({"mus_subscapularis", "mus_iliopsoas", "mus_psoas_major", "mus_iliacus"})
 
 
 def _read(path):
@@ -84,6 +92,14 @@ def group_names(muscle_rows, muscles, drawn, group_id, layer):
     return listed
 
 
+def second_line(muscle_id, shown_as, muscles):
+    """The line under a deep name: the surface muscle that covers it, or the one that stands in."""
+    if not shown_as:
+        return ""
+    name = muscles[shown_as]["common_name"]
+    return f"shown as {name} on this map" if muscle_id in PLACED else f"under {name}"
+
+
 def build_rows(muscle_rows, group_rows, hex_rows):
     muscles = {m["muscle_id"]: m for m in muscle_rows}
     groups = {g["muscle_group_id"]: g for g in group_rows}
@@ -103,7 +119,7 @@ def build_rows(muscle_rows, group_rows, hex_rows):
                 for m, kind, indent in names:
                     slot += 1
                     shown_as = m["shown_as_muscle_id"] if layer == "deep" else ""
-                    second = "under " + muscles[shown_as]["common_name"] if shown_as else ""
+                    second = second_line(m["muscle_id"], shown_as, muscles)
                     out.append(_row(layer, col, slot, kind, m["muscle_id"], gid,
                                     m["common_name"], second, indent, shown_as))
             longest = max(longest, slot)

@@ -69,7 +69,7 @@ deep,1,7,part,mus_quadratus_lumborum,grp_lower_back,QL,under lower back muscles,
 deep,1,8,part,mus_multifidus,grp_lower_back,multifidus,under lower back muscles,1,mus_erector_spinae
 deep,1,9,group,grp_shoulders,grp_shoulders,shoulders,,0,
 deep,1,10,part,mus_supraspinatus,grp_shoulders,rotator cuff (supraspinatus),under traps,1,mus_trapezius
-deep,1,11,part,mus_subscapularis,grp_shoulders,rotator cuff (subscapularis),under serratus,1,mus_serratus_anterior
+deep,1,11,part,mus_subscapularis,grp_shoulders,rotator cuff (subscapularis),shown as serratus on this map,1,mus_serratus_anterior
 deep,2,1,group,grp_biceps_front_arm,grp_biceps_front_arm,biceps and front arm,,0,
 deep,2,2,part,mus_coracobrachialis,grp_biceps_front_arm,coracobrachialis,under biceps,1,mus_biceps_brachii
 deep,2,3,group,grp_core,grp_core,core,,0,
@@ -80,9 +80,9 @@ deep,2,7,part,mus_gluteus_minimus,grp_glutes,deep side glutes,under side glutes,
 deep,2,8,part,mus_piriformis,grp_glutes,piriformis,under glutes,1,mus_gluteus_maximus
 deep,3,1,group,grp_front_thigh,grp_front_thigh,front thigh,,0,
 deep,3,2,part,mus_vastus_intermedius,grp_front_thigh,deep quad,under quads (rectus femoris),1,mus_rectus_femoris
-deep,3,3,parent,mus_iliopsoas,grp_front_thigh,hip flexors,under sartorius,1,mus_sartorius
-deep,3,4,part,mus_psoas_major,grp_front_thigh,hip flexors (psoas),under sartorius,2,mus_sartorius
-deep,3,5,part,mus_iliacus,grp_front_thigh,hip flexors (iliacus),under sartorius,2,mus_sartorius
+deep,3,3,parent,mus_iliopsoas,grp_front_thigh,hip flexors,shown as sartorius on this map,1,mus_sartorius
+deep,3,4,part,mus_psoas_major,grp_front_thigh,hip flexors (psoas),shown as sartorius on this map,2,mus_sartorius
+deep,3,5,part,mus_iliacus,grp_front_thigh,hip flexors (iliacus),shown as sartorius on this map,2,mus_sartorius
 deep,3,6,group,grp_inner_thigh,grp_inner_thigh,inner thigh,,0,
 deep,3,7,part,mus_adductor_brevis,grp_inner_thigh,adductors (short),under adductors (long),1,mus_adductor_longus
 deep,3,8,group,grp_calves,grp_calves,calves,,0,

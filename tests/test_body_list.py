@@ -19,6 +19,12 @@ GROUP_COLUMNS = {
     "2": ["grp_biceps_front_arm", "grp_triceps", "grp_forearms", "grp_core", "grp_glutes"],
     "3": ["grp_front_thigh", "grp_back_thigh", "grp_inner_thigh", "grp_calves"],
 }
+DEEP_GROUP_COLUMNS = {
+    "1": ["grp_chest", "grp_upper_back", "grp_lower_back", "grp_shoulders"],
+    "2": ["grp_biceps_front_arm", "grp_core", "grp_glutes"],
+    "3": ["grp_front_thigh", "grp_inner_thigh", "grp_calves"],
+}
+PLACED = {"mus_subscapularis", "mus_iliopsoas", "mus_psoas_major", "mus_iliacus"}
 
 
 def _load(name):
@@ -86,9 +92,10 @@ def test_group_columns_4_5_4(rows):
     by_col = {c: [r["select_id"] for r in surface if r["list_column"] == c] for c in "123"}
     assert by_col == GROUP_COLUMNS
     deep = [r for r in _layer(rows, "deep") if r["kind"] == "group"]
-    for c, groups in GROUP_COLUMNS.items():
-        got = [r["select_id"] for r in deep if r["list_column"] == c]
-        assert got == [g for g in groups if g in got]
+    deep_by_col = {c: [r["select_id"] for r in deep if r["list_column"] == c] for c in "123"}
+    assert deep_by_col == DEEP_GROUP_COLUMNS
+    for c, groups in DEEP_GROUP_COLUMNS.items():
+        assert groups == [g for g in GROUP_COLUMNS[c] if g in groups]
 
 
 def test_surface_rows(rows):
@@ -128,9 +135,23 @@ def test_shown_as_lookup_complete(rows, muscles):
         sa = r["shown_as_muscle_id"]
         assert sa == muscles[r["select_id"]]["shown_as_muscle_id"]
         assert muscles[sa]["layer"] == "surface"
-        assert r["second_line"] == "under " + muscles[sa]["common_name"]
+        name = muscles[sa]["common_name"]
+        if r["select_id"] in PLACED:
+            assert r["second_line"] == f"shown as {name} on this map"
+        else:
+            assert r["second_line"] == "under " + name
     for r in _layer(rows, "surface"):
         assert r["second_line"] == "" and r["shown_as_muscle_id"] == ""
+
+
+def test_placed_second_lines(rows):
+    deep = {r["select_id"]: r["second_line"] for r in _layer(rows, "deep")}
+    assert deep["mus_subscapularis"] == "shown as serratus on this map"
+    for mid in ("mus_iliopsoas", "mus_psoas_major", "mus_iliacus"):
+        assert deep[mid] == "shown as sartorius on this map"
+    shown = {k for k, v in deep.items() if v.startswith("shown as ")}
+    assert shown == PLACED
+    assert all(v.startswith("under ") for k, v in deep.items() if v and k not in PLACED)
 
 
 def test_labels_and_indents(rows, muscles):
