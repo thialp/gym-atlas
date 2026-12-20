@@ -69,16 +69,34 @@ CLAIMS = [
         "select count(*) from dim_exercise where in_scope"]),
     (r"(\d+) readings", [f"select count(*) from read_csv('{EVIDENCE}')"]),
     (r"(\d+) cited papers", [f"select count(*) from ref_source where {STUDY}"]),
-    (r"(\d+) of them have EMG readings in the evidence file; the other (\d+) \(", [
+    (r"(\d+) of them have EMG readings in the evidence file, (\d+) \(Macintosh 1986, Neumann 2010\) are "
+     r"the source of muscle actions, and (\d+) are the source of program rules", [
         f"select count(distinct source_id) from read_csv('{EVIDENCE}') where source_id in "
         f"(select source_id from ref_source where {STUDY})",
         f"select count(*) from ref_source where {STUDY} and source_id not in "
-        f"(select source_id from read_csv('{EVIDENCE}') where source_id is not null)"]),
-    (r"(\d+) of them are the source of at least one exercise-to-muscle row; the readings of the other (\d+)", [
+        f"(select source_id from read_csv('{EVIDENCE}') where source_id is not null) "
+        f"and source_id not in (select source_id from ref_program_rule)",
+        f"select count(*) from ref_source where {STUDY} and source_id in "
+        f"(select source_id from ref_program_rule)"]),
+    (r"(\d+) of the papers with readings are the source of at least one exercise-to-muscle row; "
+     r"the readings of the other (\d+)", [
         f"select count(distinct source_id) from fact_exercise_muscle where source_id in "
         f"(select source_id from ref_source where {STUDY})",
-        f"select count(*) from ref_source where {STUDY} and source_id not in "
-        f"(select source_id from fact_exercise_muscle)"]),
+        f"select count(distinct source_id) from read_csv('{EVIDENCE}') where source_id in "
+        f"(select source_id from ref_source where {STUDY}) and source_id not in "
+        f"(select source_id from fact_exercise_muscle where source_id is not null)"]),
+    (r"(\d+) program rules \(ref_program_rule\)", ["select count(*) from ref_program_rule"]),
+    (r"(\d+) rows cite (\d+) sources \(ACSM position stands, the US physical activity guidelines, "
+     r"a meta-analysis and a review\), and (\d+) are stated Gym Atlas assumptions", [
+        "select count(*) from ref_program_rule where source_id <> 'src_gym_atlas'",
+        "select count(distinct source_id) from ref_program_rule where source_id <> 'src_gym_atlas'",
+        "select count(*) from ref_program_rule where source_id = 'src_gym_atlas'"]),
+    (r"(\d+) split templates that a source names \(dim_split_template\) and (\d+) schedules", [
+        "select count(distinct split_id) from dim_split_template",
+        "select count(*) from dim_schedule"]),
+    (r"\(int_gym_exercise_available\): (\d+) at Sample club A and (\d+) at Sample club B", [
+        "select count(*) from int_gym_exercise_available where gym_id = 'gym_sample_a'",
+        "select count(*) from int_gym_exercise_available where gym_id = 'gym_sample_b'"]),
     (r"(\d+) cardio MET values", ["select count(*) from ref_cardio_met"]),
     (r"for (\d+) of the (\d+) cardio machine types", [
         "select count(distinct equipment_type_id) from ref_cardio_met",

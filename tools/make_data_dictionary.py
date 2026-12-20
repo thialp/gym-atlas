@@ -313,6 +313,58 @@ TABLES = [
                                "different from equipment_type_id; the pair unique"),
         "source_id": SOURCE_ID,
     }),
+    ("ref_program_rule", "staging", "sql/02_staging/ref_program_rule.sql",
+     "One row per program parameter and source: sets per exercise, repetitions, rest, sessions per week "
+     "and aerobic minutes, with the value range as the source states it and where in the source it was "
+     "read. It holds parameters only, never advice text. Two rows are stated Gym Atlas assumptions "
+     "(source src_gym_atlas, note starting \"Assumption, no source found.\") for values no source gives: "
+     "changeover_seconds and seconds_per_rep. The three default_ rows are the one value the plan "
+     "generator uses, picked inside a cited range. What was looked for and not found is listed in "
+     "tools/make_program_rules.py (NO_SOURCE) and has no row. Written by tools/make_program_rules.py.", {
+        "rule_id": ("Rule key", "unique; rule_ and three digits"),
+        "parameter": ("What the row gives, in snake case (sets_per_exercise, rest_between_sets). Several "
+                      "sources may give the same parameter; the parameters the generator reads by name "
+                      "(changeover_seconds, seconds_per_rep, default_sets, default_reps, "
+                      "default_rest_seconds) have one row each", "never empty"),
+        "value_low": ("Lower end of the range, or the value when the source gives one number or a minimum",
+                      "empty on rows with unit rule and on rows where the source gives no value; not "
+                      "above value_high"),
+        "value_high": ("Upper end of the range", "empty when the source gives a minimum only or no value; "
+                       "equal to value_low on assumption and default rows"),
+        "unit": ("Unit of the values", "never empty; sets, repetitions, seconds, minutes, days per week, "
+                 "percent of 1RM and others; rule for an order or equipment rule with no number"),
+        "applies_to": ("Who the source gives the value for: novice for novice or untrained people, all "
+                       "for adults in general. The default_ rows are novice", "novice, all"),
+        "source_id": ("Source of the row; src_gym_atlas marks a stated assumption",
+                      "a ref_source.source_id"),
+        "location": ("Where in the source the value was read (abstract, page, table or section)",
+                     "never empty; \"Gym Atlas assumption\" on assumption rows"),
+        "note": ("Context for the value in our own words. Weekly sets per muscle group rows say "
+                 "\"Not beginner-specific.\"", ""),
+    }),
+    ("dim_split_template", "staging", "sql/02_staging/ref_program_rule.sql",
+     "One row per split template and day of its week, with the body focus of that day. Only splits a "
+     "source names: whole-body sessions on 2 or 3 days and an upper and lower body split on 4 days. "
+     "Push, pull and legs has no source and is left out. Written by tools/make_program_rules.py.", {
+        "split_id": ("Split key", "starts with split_; (split_id, day_number) unique"),
+        "days_per_week": ("Training days in the split's week", "integer"),
+        "day_number": ("Day of the split's week, in order; not a weekday", "1 to days_per_week"),
+        "focus": ("Body focus of the day", "full body, upper body, lower body"),
+        "applies_to": ("Who the source gives the split for", "novice, intermediate"),
+        "source_id": SOURCE_ID,
+        "location": ("Where in the source the split was read", ""),
+        "note": ("Context in our own words", ""),
+    }),
+    ("dim_schedule", "staging", "sql/02_staging/ref_program_rule.sql",
+     "One row per schedule a person can pick for a plan: days per week, strength minutes per day and "
+     "cardio minutes per day. The rows are choices, not facts, so the table has no source column. "
+     "Written by tools/make_program_rules.py.", {
+        "schedule_id": ("Schedule key that spells its values: sch_3d_45s_30c is 3 days, 45 strength "
+                        "minutes and 30 cardio minutes", "unique; sch_<days>d_<strength>s_<cardio>c"),
+        "days_per_week": ("Training days per week", "1 to 7"),
+        "strength_minutes": ("Minutes of strength work per day", "30, 45, 60, 90"),
+        "cardio_minutes": ("Minutes of cardio per day; 0 is a day with no cardio", "0, 15, 30, 45"),
+    }),
     ("raw_free_exercise_db", "raw", "sql/01_raw/free_exercise_db.sql",
      "One row per exercise in free-exercise-db dist/exercises.json, as loaded from the pinned commit.", {
         "id": ("free-exercise-db's own exercise id", "unique"),
@@ -385,6 +437,24 @@ TABLES = [
                  "(rectus femoris as vastus intermedius in deep_front). part: a "
                  "parent, as every region its parts light in the view",
                  "self, deep_self, shown_as, covered, part"),
+    }),
+    ("int_gym_exercise_available", "intermediate", "sql/03_intermediate/int_gym_exercise_available.sql",
+     "One row per gym and in-scope exercise that the gym's equipment allows. A type is at a gym when one "
+     "of the gym's equipment names matched it (int_gym_equipment_match) and that name has a quantity "
+     "above 0. An exercise is available when its primary type or one of its alternative types is at the "
+     "gym, and every also-needed type is at the gym itself or through one of its substitutes in "
+     "ref_equipment_substitute. A gym with no bench has no row for an exercise that needs one.", {
+        "gym_id": ("The gym", "an input_gym.gym_id; (gym_id, exercise_id) unique"),
+        "exercise_id": ("The exercise", "an in-scope dim_exercise.exercise_id"),
+        "primary_equipment_type_id": ("The exercise's primary equipment type, whether or not the gym has it",
+                                      "the primary bridge_exercise_equipment type of the exercise"),
+        "used_equipment_type_ids": ("The types the gym does the exercise with, sorted, joined by \"; \": "
+                                    "the primary and alternative types at the gym, plus each also-needed "
+                                    "type, or its substitutes at the gym when the type itself is missing",
+                                    "never empty; each a dim_equipment_type.equipment_type_id at the gym"),
+        "via": ("How the gym has the exercise: primary when the primary type is at the gym, else "
+                "alternative; \" and substitute\" is added when a substitute filled an also-needed type",
+                "primary, alternative, primary and substitute, alternative and substitute"),
     }),
     ("mart_match_report", "mart", "sql/04_marts/mart_match_report.sql",
      "One row per gym and match method; exported to marts/mart_match_report.csv.", {

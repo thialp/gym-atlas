@@ -1,0 +1,10 @@
+split_id,days_per_week,day_number,focus,applies_to,source_id,location,note
+split_full_body_2,2,1,full body,novice,src_acsm_2009_progression,Abstract; p. 693,Novice frequency of 2-3 whole-body sessions per week.
+split_full_body_2,2,2,full body,novice,src_acsm_2009_progression,Abstract; p. 693,Novice frequency of 2-3 whole-body sessions per week.
+split_full_body_3,3,1,full body,novice,src_acsm_2009_progression,Abstract; p. 693,Novice frequency of 2-3 whole-body sessions per week.
+split_full_body_3,3,2,full body,novice,src_acsm_2009_progression,Abstract; p. 693,Novice frequency of 2-3 whole-body sessions per week.
+split_full_body_3,3,3,full body,novice,src_acsm_2009_progression,Abstract; p. 693,Novice frequency of 2-3 whole-body sessions per week.
+split_upper_lower_4,4,1,upper body,intermediate,src_acsm_2009_progression,Abstract; p. 693,"Intermediate template, so each major muscle group is trained twice a week. The alternating day order is ours; the source does not fix it."
+split_upper_lower_4,4,2,lower body,intermediate,src_acsm_2009_progression,Abstract; p. 693,"Intermediate template, so each major muscle group is trained twice a week. The alternating day order is ours; the source does not fix it."
+split_upper_lower_4,4,3,upper body,intermediate,src_acsm_2009_progression,Abstract; p. 693,"Intermediate template, so each major muscle group is trained twice a week. The alternating day order is ours; the source does not fix it."
+split_upper_lower_4,4,4,lower body,intermediate,src_acsm_2009_progression,Abstract; p. 693,"Intermediate template, so each major muscle group is trained twice a week. The alternating day order is ours; the source does not fix it."

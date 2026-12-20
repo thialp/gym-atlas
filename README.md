@@ -21,10 +21,13 @@ It states facts and does not coach. There are no tips, no motivation lines and n
 - 185 exercises in the library's scope: 47 on guided machines, 61 on cable stations, 50 with dumbbells on a bench, 11 on bodyweight stations or lying or seated on a bench, and 16 on cardio machines. Each names its primary equipment type, any alternative type that does the same exercise, and any second item it also needs (the bench for dumbbell work). An adjustable bench stands in for a flat bench or an upright utility bench (ref_equipment_substitute); a utility bench, a seat with a fixed back, does not replace a flat bench. 158 come from free-exercise-db and 27 from manufacturer product names; 96 more free-exercise-db entries were judged and left out, each with the reason, and 49 variants (a grip, attachment or one-arm version) point to the exercise they belong to (ref_exercise_variant).
 - 1086 exercise-to-muscle rows (fact_exercise_muscle) for the 185 exercises: 420 prime mover, 557 synergist and 109 stabilizer rows. Involvement is 3 on 163 rows, 2 on 362 and 1 on 561. 461 rows rest on EMG (86 from systematic reviews and 375 from single studies) and 625 on anatomy; 139 of the 185 exercises have at least one EMG row.
 - 1070 readings in data/reference/sources/exercise_muscle_evidence.csv, the public file the exercise-to-muscle rows are worked out from. A reading is one exercise, muscle and source, with the number the source reports and our one-line finding.
-- 55 cited papers, each its own row in ref_source with a DOI or PubMed Central link. 53 of them have EMG readings in the evidence file; the other 2 (Macintosh 1986, Neumann 2010) are the source of muscle actions. 51 of them are the source of at least one exercise-to-muscle row; the readings of the other 4 lost to a stronger reading for the same exercise and muscle, and they stay in the evidence file.
+- 60 cited papers, each its own row in ref_source with a DOI or PubMed Central link. 53 of them have EMG readings in the evidence file, 2 (Macintosh 1986, Neumann 2010) are the source of muscle actions, and 5 are the source of program rules. 51 of the papers with readings are the source of at least one exercise-to-muscle row; the readings of the other 4 lost to a stronger reading for the same exercise and muscle, and they stay in the evidence file.
 - 49 cardio MET values from the 2024 Compendium of Physical Activities (ref_cardio_met) for 10 of the 15 cardio machine types, by speed, watts or effort, with each value exactly as published. The other 5 (recumbent bike, recumbent stepper, vertical climber, rope trainer, pedal stepper) have no Compendium row that names them.
 - 897 catalog exercises from free-exercise-db, as published.
 - 2 sample gyms, with their equipment types and counts.
+- 65 program rules (ref_program_rule) for the coming plan generator: sets, repetitions, rest, sessions per week and aerobic minutes, each with the range its source gives and where in the source it was read. 63 rows cite 6 sources (ACSM position stands, the US physical activity guidelines, a meta-analysis and a review), and 2 are stated Gym Atlas assumptions for values no source gives: the seconds a repetition takes and the changeover time between exercises. The table holds parameters, not advice.
+- 3 split templates that a source names (dim_split_template) and 112 schedules a person can pick (dim_schedule): days per week, strength minutes and cardio minutes per day.
+- The exercises each sample gym's equipment allows (int_gym_exercise_available): 77 at Sample club A and 52 at Sample club B. A gym with no bench gets no exercise that needs one.
 - A hex body map (dim_body_hex) in 4 views of 7174 hexes each, with 27 drawn muscles in front, 24 in back, 35 in deep_front and 32 in deep_back. mart_library_exercise_region has 2392 rows, one per exercise, view and drawn region it lights.
 - Three library marts for Tableau and the coming artifact, plus the body table: marts/mart_library_exercise_muscle.csv, marts/mart_library_coverage.csv, marts/mart_library_exercise_region.csv and data/reference/dim_body_hex.csv.
 
@@ -107,7 +110,7 @@ The library is a small data warehouse in DuckDB. Hand-authored CSVs and one pinn
 | macros | sql/00_macros.sql | normalize_name and singular_name, used by staging and matching |
 | raw | sql/01_raw/ | free-exercise-db exercises.json as loaded, at a pinned commit |
 | staging | sql/02_staging/ | reference tables from data/reference/, the cleaned catalog, the sample gyms from data/samples/ |
-| intermediate | sql/03_intermediate/ | int_gym_equipment_match: each sample gym name matched to an equipment type; int_muscle_region: the drawn regions each muscle lights in each body map view |
+| intermediate | sql/03_intermediate/ | int_gym_equipment_match: each sample gym name matched to an equipment type; int_muscle_region: the drawn regions each muscle lights in each body map view; int_gym_exercise_available: the exercises each sample gym's equipment allows |
 | marts | sql/04_marts/ | mart_library_exercise_muscle, mart_library_coverage, mart_library_exercise_region and mart_match_report, exported to marts/ |
 | tests | tests/sql/ | one SELECT per data rule; it returns the rows that break the rule, and zero rows is a pass |
 
@@ -126,11 +129,13 @@ Every table and column is described in [docs/data_dictionary.md](docs/data_dicti
 | fact_exercise_muscle | the muscles each exercise works, with role, involvement, evidence and source |
 | dim_body_hex | the hexes of the hex body map, each owned by one drawn muscle or one body part |
 | ref_cardio_met | cardio MET values from the 2024 Compendium of Physical Activities |
+| ref_program_rule | program parameters (sets, repetitions, rest, sessions per week, aerobic minutes) with the range each source gives |
+| dim_split_template, dim_schedule | the split templates a source names, and the schedules a person can pick for a plan |
 | ref_source | every source, with its license and how it is used |
 
 data/reference/sources/exercise_muscle_evidence.csv is the public source file for fact_exercise_muscle: one reading per exercise, muscle and source, with the %MVIC value or rank the source reports and our finding. It holds numbers, never levels.
 
-ref_source.csv and the evidence file are edited by hand. The muscle, movement, equipment, exercise, exercise-to-muscle and cardio MET CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py, make_exercises.py, make_exercise_muscle.py, make_cardio_met.py), the body map hexes by tools/make_body_hex.py from data/reference/sources/body_outlines.json, and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output, and that every count in this README equals the build.
+ref_source.csv and the evidence file are edited by hand. The muscle, movement, equipment, exercise, exercise-to-muscle, cardio MET and program rule CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py, make_exercises.py, make_exercise_muscle.py, make_cardio_met.py, make_program_rules.py), the body map hexes by tools/make_body_hex.py from data/reference/sources/body_outlines.json, and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output, and that every count in this README equals the build.
 
 ### How to build
 
@@ -160,7 +165,7 @@ An alias that points to two types would make matching ambiguous, so the build fa
 
 ### Sources and licenses
 
-There are 81 sources in ref_source: 3 copied, 74 facts cited and 4 studied only. The table lists them as data/reference/ref_source.csv has them. Each cited study has its own row, named src_ with the first author, year and topic, and a DOI or PubMed Central link; Gym Atlas cites its facts and copies none of its text. "Studied only" sources were read to check coverage and supply no rows, text or structure.
+There are 86 sources in ref_source: 3 copied, 79 facts cited and 4 studied only. The table lists them as data/reference/ref_source.csv has them. Each cited study has its own row, named src_ with the first author, year and topic, and a DOI or PubMed Central link; Gym Atlas cites its facts and copies none of its text. "Studied only" sources were read to check coverage and supply no rows, text or structure.
 
 | source_id | Source | License or terms | Use |
 |---|---|---|---|
@@ -168,7 +173,12 @@ There are 81 sources in ref_source: 3 copied, 74 facts cited and 4 studied only.
 | src_grays_anatomy_1918 | [Anatomy of the Human Body (Gray's Anatomy, 20th edition, 1918)](https://archive.org/details/anatomyofhumanbo1918gray) | Public domain in the US | facts cited |
 | src_uberon | [Uberon multi-species anatomy ontology](https://uberon.github.io/) | CC BY 3.0 (LICENSE file in github.com/obophenotype/uberon) | facts cited |
 | src_compendium_2024 | [2024 Compendium of Physical Activities](https://pacompendium.com/) | Free to use; MET values must not be changed; cite the Compendium website or publication | facts cited |
-| src_acsm_2026 | [ACSM 2026 position stand on resistance training prescription for healthy adults](https://acsm.org/resistance-training-guideline/) | (c) ACSM, all rights reserved; facts cited only | facts cited |
+| src_acsm_2026 | [American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews (Currier et al., 2026)](https://doi.org/10.1249/MSS.0000000000003897) | CC BY-NC-ND 4.0 (stated on the PubMed Central page); facts cited only | facts cited |
+| src_acsm_2009_progression | [American College of Sports Medicine position stand. Progression models in resistance training for healthy adults (ACSM, 2009)](https://doi.org/10.1249/MSS.0b013e3181915670) | not stated; facts cited | facts cited |
+| src_garber_2011_quantity_quality | [American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise (Garber et al., 2011)](https://doi.org/10.1249/MSS.0b013e318213fefb) | not stated; facts cited | facts cited |
+| src_hhs_2018_activity_guidelines | [Physical Activity Guidelines for Americans, 2nd edition (2018)](https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf) | not stated; facts cited | facts cited |
+| src_schoenfeld_2017_weekly_volume | [Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis (Schoenfeld et al., 2017)](https://doi.org/10.1080/02640414.2016.1210197) | not stated; facts cited | facts cited |
+| src_iversen_2021_time_efficient | [No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review (Iversen et al., 2021)](https://doi.org/10.1007/s40279-021-01490-1) | CC BY 4.0 | facts cited |
 | src_manufacturer_catalogs | Manufacturer product catalogs | Manufacturer copyright; product names used as facts only | facts cited |
 | src_sample_gym_survey | Sample gym equipment survey | CC BY 4.0 | copied |
 | src_gym_atlas | Gym Atlas authored rows | CC BY 4.0 | copied |

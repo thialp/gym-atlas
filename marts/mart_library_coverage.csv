@@ -374,8 +374,10 @@ muscle,mus_vastus_lateralis,vastus lateralis,exercises as stabilizer,1
 muscle,mus_vastus_medialis,vastus medialis,exercises as prime mover,19
 muscle,mus_vastus_medialis,vastus medialis,exercises as synergist,2
 muscle,mus_vastus_medialis,vastus medialis,exercises as stabilizer,1
-source,src_acsm_2026,ACSM 2026 position stand on resistance training prescription for healthy adults,exercise-muscle rows,0
-source,src_acsm_2026,ACSM 2026 position stand on resistance training prescription for healthy adults,other reference rows,0
+source,src_acsm_2009_progression,"American College of Sports Medicine position stand. Progression models in resistance training for healthy adults (ACSM, 2009)",exercise-muscle rows,0
+source,src_acsm_2009_progression,"American College of Sports Medicine position stand. Progression models in resistance training for healthy adults (ACSM, 2009)",other reference rows,30
+source,src_acsm_2026,"American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews (Currier et al., 2026)",exercise-muscle rows,0
+source,src_acsm_2026,"American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews (Currier et al., 2026)",other reference rows,12
 source,src_alizadehkhaiyat_2015_external_rotation,"Electromyographic Analysis of the Shoulder Girdle Musculature During External Rotation Exercises (Alizadehkhaiyat et al., 2015)",exercise-muscle rows,5
 source,src_alizadehkhaiyat_2015_external_rotation,"Electromyographic Analysis of the Shoulder Girdle Musculature During External Rotation Exercises (Alizadehkhaiyat et al., 2015)",other reference rows,0
 source,src_bergquist_2018_single_joint,"Muscle Activity in Upper-Body Single-Joint Resistance Exercises with Elastic Resistance Bands vs. Free Weights (Bergquist et al., 2018)",exercise-muscle rows,9
@@ -442,16 +444,22 @@ source,src_free_exercise_db,free-exercise-db: open public domain exercise datase
 source,src_free_exercise_db,free-exercise-db: open public domain exercise dataset,other reference rows,1200
 source,src_fujita_2022_seated_row,"The Pre-Exhaustion Method Does Not Increase Muscle Activity in Target Muscle During Strength Training in Untrained Individuals (Fujita et al., 2022)",exercise-muscle rows,9
 source,src_fujita_2022_seated_row,"The Pre-Exhaustion Method Does Not Increase Muscle Activity in Target Muscle During Strength Training in Untrained Individuals (Fujita et al., 2022)",other reference rows,0
+source,src_garber_2011_quantity_quality,"American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise (Garber et al., 2011)",exercise-muscle rows,0
+source,src_garber_2011_quantity_quality,"American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise (Garber et al., 2011)",other reference rows,19
 source,src_grays_anatomy_1918,"Anatomy of the Human Body (Gray's Anatomy, 20th edition, 1918)",exercise-muscle rows,603
 source,src_grays_anatomy_1918,"Anatomy of the Human Body (Gray's Anatomy, 20th edition, 1918)",other reference rows,203
 source,src_guruhan_2021_hamstring,"Muscle Activation Differences During Eccentric Hamstring Exercises (Guruhan et al., 2021)",exercise-muscle rows,2
 source,src_guruhan_2021_hamstring,"Muscle Activation Differences During Eccentric Hamstring Exercises (Guruhan et al., 2021)",other reference rows,0
 source,src_gym_atlas,Gym Atlas authored rows,exercise-muscle rows,0
-source,src_gym_atlas,Gym Atlas authored rows,other reference rows,696
+source,src_gym_atlas,Gym Atlas authored rows,other reference rows,698
+source,src_hhs_2018_activity_guidelines,"Physical Activity Guidelines for Americans, 2nd edition (2018)",exercise-muscle rows,0
+source,src_hhs_2018_activity_guidelines,"Physical Activity Guidelines for Americans, 2nd edition (2018)",other reference rows,4
 source,src_hussain_2020_triceps_pushdown,"Muscle Fatigue in the Three Heads of Triceps Brachii During Intensity and Speed Variations of Triceps Push-Down Exercise (Hussain et al., 2020)",exercise-muscle rows,0
 source,src_hussain_2020_triceps_pushdown,"Muscle Fatigue in the Three Heads of Triceps Brachii During Intensity and Speed Variations of Triceps Push-Down Exercise (Hussain et al., 2020)",other reference rows,0
 source,src_ikeda_2025_wrist,"Effects of forearm rotation on wrist flexor and extensor muscle activities (Ikeda et al., 2025)",exercise-muscle rows,5
 source,src_ikeda_2025_wrist,"Effects of forearm rotation on wrist flexor and extensor muscle activities (Ikeda et al., 2025)",other reference rows,0
+source,src_iversen_2021_time_efficient,"No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review (Iversen et al., 2021)",exercise-muscle rows,0
+source,src_iversen_2021_time_efficient,"No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review (Iversen et al., 2021)",other reference rows,6
 source,src_kholinne_2018_triceps,"The different role of each head of the triceps brachii muscle in elbow extension (Kholinne et al., 2018)",exercise-muscle rows,0
 source,src_kholinne_2018_triceps,"The different role of each head of the triceps brachii muscle in elbow extension (Kholinne et al., 2018)",other reference rows,0
 source,src_kovacs_2024_plantarflexion,"Knee position affects medial gastrocnemius and soleus activation during dynamic plantarflexion: no evidence for an inter-muscle compensation in healthy young adults (Kovács et al., 2024)",exercise-muscle rows,4
@@ -510,6 +518,8 @@ source,src_saeterbakken_2021_grip_width,"The Effect of Grip Width on Muscle Stre
 source,src_saeterbakken_2021_grip_width,"The Effect of Grip Width on Muscle Strength and Electromyographic Activity in Bench Press among Novice- and Resistance-Trained Men (Saeterbakken et al., 2021)",other reference rows,0
 source,src_sample_gym_survey,Sample gym equipment survey,exercise-muscle rows,0
 source,src_sample_gym_survey,Sample gym equipment survey,other reference rows,21
+source,src_schoenfeld_2017_weekly_volume,"Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis (Schoenfeld et al., 2017)",exercise-muscle rows,0
+source,src_schoenfeld_2017_weekly_volume,"Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis (Schoenfeld et al., 2017)",other reference rows,1
 source,src_schory_2016_scapular,"A Systematic Review of the Exercises that Produce Optimal Muscle Ratios of the Scapular Stabilizers in Normal Shoulders (Schory et al., 2016)",exercise-muscle rows,2
 source,src_schory_2016_scapular,"A Systematic Review of the Exercises that Produce Optimal Muscle Ratios of the Scapular Stabilizers in Normal Shoulders (Schory et al., 2016)",other reference rows,0
 source,src_seo_2008_wrist,"Wrist strength is dependent on simultaneous power grip intensity (Seo et al., 2008)",exercise-muscle rows,7

@@ -2,11 +2,11 @@
 
 Written by tools/make_data_dictionary.py from the built database (`python -m gym_atlas.build`); do not edit by hand. Column names, order, types and row counts come from DuckDB's information_schema and the tables themselves. Empty means NULL.
 
-Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_body_hex](#dim_body_hex), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_cardio_met](#ref_cardio_met), [ref_equipment_substitute](#ref_equipment_substitute), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [int_muscle_region](#int_muscle_region), [mart_match_report](#mart_match_report), [mart_library_exercise_muscle](#mart_library_exercise_muscle), [mart_library_coverage](#mart_library_coverage), [mart_library_exercise_region](#mart_library_exercise_region).
+Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_body_hex](#dim_body_hex), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_cardio_met](#ref_cardio_met), [ref_equipment_substitute](#ref_equipment_substitute), [ref_program_rule](#ref_program_rule), [dim_split_template](#dim_split_template), [dim_schedule](#dim_schedule), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [int_muscle_region](#int_muscle_region), [int_gym_exercise_available](#int_gym_exercise_available), [mart_match_report](#mart_match_report), [mart_library_exercise_muscle](#mart_library_exercise_muscle), [mart_library_coverage](#mart_library_coverage), [mart_library_exercise_region](#mart_library_exercise_region).
 
 ## ref_source
 
-Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 81.
+Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 86.
 
 Grain: One row per source of data, facts or study.
 
@@ -258,6 +258,54 @@ Grain: One row per equipment type and a type that can stand in for it when an ex
 | substitute_type_id | VARCHAR | Type that can stand in for it | a dim_equipment_type.equipment_type_id, different from equipment_type_id; the pair unique |
 | source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
 
+## ref_program_rule
+
+Layer: staging (sql/02_staging/ref_program_rule.sql). Rows in this build: 65.
+
+Grain: One row per program parameter and source: sets per exercise, repetitions, rest, sessions per week and aerobic minutes, with the value range as the source states it and where in the source it was read. It holds parameters only, never advice text. Two rows are stated Gym Atlas assumptions (source src_gym_atlas, note starting "Assumption, no source found.") for values no source gives: changeover_seconds and seconds_per_rep. The three default_ rows are the one value the plan generator uses, picked inside a cited range. What was looked for and not found is listed in tools/make_program_rules.py (NO_SOURCE) and has no row. Written by tools/make_program_rules.py.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| rule_id | VARCHAR | Rule key | unique; rule_ and three digits |
+| parameter | VARCHAR | What the row gives, in snake case (sets_per_exercise, rest_between_sets). Several sources may give the same parameter; the parameters the generator reads by name (changeover_seconds, seconds_per_rep, default_sets, default_reps, default_rest_seconds) have one row each | never empty |
+| value_low | DECIMAL(6,1) | Lower end of the range, or the value when the source gives one number or a minimum | empty on rows with unit rule and on rows where the source gives no value; not above value_high |
+| value_high | DECIMAL(6,1) | Upper end of the range | empty when the source gives a minimum only or no value; equal to value_low on assumption and default rows |
+| unit | VARCHAR | Unit of the values | never empty; sets, repetitions, seconds, minutes, days per week, percent of 1RM and others; rule for an order or equipment rule with no number |
+| applies_to | VARCHAR | Who the source gives the value for: novice for novice or untrained people, all for adults in general. The default_ rows are novice | novice, all |
+| source_id | VARCHAR | Source of the row; src_gym_atlas marks a stated assumption | a ref_source.source_id |
+| location | VARCHAR | Where in the source the value was read (abstract, page, table or section) | never empty; "Gym Atlas assumption" on assumption rows |
+| note | VARCHAR | Context for the value in our own words. Weekly sets per muscle group rows say "Not beginner-specific." |  |
+
+## dim_split_template
+
+Layer: staging (sql/02_staging/ref_program_rule.sql). Rows in this build: 9.
+
+Grain: One row per split template and day of its week, with the body focus of that day. Only splits a source names: whole-body sessions on 2 or 3 days and an upper and lower body split on 4 days. Push, pull and legs has no source and is left out. Written by tools/make_program_rules.py.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| split_id | VARCHAR | Split key | starts with split_; (split_id, day_number) unique |
+| days_per_week | INTEGER | Training days in the split's week | integer |
+| day_number | INTEGER | Day of the split's week, in order; not a weekday | 1 to days_per_week |
+| focus | VARCHAR | Body focus of the day | full body, upper body, lower body |
+| applies_to | VARCHAR | Who the source gives the split for | novice, intermediate |
+| source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
+| location | VARCHAR | Where in the source the split was read |  |
+| note | VARCHAR | Context in our own words |  |
+
+## dim_schedule
+
+Layer: staging (sql/02_staging/ref_program_rule.sql). Rows in this build: 112.
+
+Grain: One row per schedule a person can pick for a plan: days per week, strength minutes per day and cardio minutes per day. The rows are choices, not facts, so the table has no source column. Written by tools/make_program_rules.py.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| schedule_id | VARCHAR | Schedule key that spells its values: sch_3d_45s_30c is 3 days, 45 strength minutes and 30 cardio minutes | unique; sch_<days>d_<strength>s_<cardio>c |
+| days_per_week | INTEGER | Training days per week | 1 to 7 |
+| strength_minutes | INTEGER | Minutes of strength work per day | 30, 45, 60, 90 |
+| cardio_minutes | INTEGER | Minutes of cardio per day; 0 is a day with no cardio | 0, 15, 30, 45 |
+
 ## raw_free_exercise_db
 
 Layer: raw (sql/01_raw/free_exercise_db.sql). Rows in this build: 897.
@@ -349,6 +397,20 @@ Grain: One row per muscle, body map view and drawn region the muscle lights in t
 | region_muscle_id | VARCHAR | Drawn region the muscle lights | a leaf dim_muscle.muscle_id drawn in the view; a deep muscle only in a deep view; (muscle_id, view, region_muscle_id) unique |
 | rule | VARCHAR | Why the muscle lights the region. self: a surface leaf drawn in the view, as itself. deep_self: a deep leaf in its deep view, as itself. shown_as: a deep muscle in a surface view, as its shown_as_muscle_id, or that muscle's drawn parts when it has parts. covered: a surface leaf with no hexes in a deep view, because a deep muscle is drawn over all of it there, as the deep leaves whose shown_as_muscle_id is that leaf or its parent (rectus femoris as vastus intermedius in deep_front). part: a parent, as every region its parts light in the view | self, deep_self, shown_as, covered, part |
 
+## int_gym_exercise_available
+
+Layer: intermediate (sql/03_intermediate/int_gym_exercise_available.sql). Rows in this build: 129.
+
+Grain: One row per gym and in-scope exercise that the gym's equipment allows. A type is at a gym when one of the gym's equipment names matched it (int_gym_equipment_match) and that name has a quantity above 0. An exercise is available when its primary type or one of its alternative types is at the gym, and every also-needed type is at the gym itself or through one of its substitutes in ref_equipment_substitute. A gym with no bench has no row for an exercise that needs one.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| gym_id | VARCHAR | The gym | an input_gym.gym_id; (gym_id, exercise_id) unique |
+| exercise_id | VARCHAR | The exercise | an in-scope dim_exercise.exercise_id |
+| primary_equipment_type_id | VARCHAR | The exercise's primary equipment type, whether or not the gym has it | the primary bridge_exercise_equipment type of the exercise |
+| used_equipment_type_ids | VARCHAR | The types the gym does the exercise with, sorted, joined by "; ": the primary and alternative types at the gym, plus each also-needed type, or its substitutes at the gym when the type itself is missing | never empty; each a dim_equipment_type.equipment_type_id at the gym |
+| via | VARCHAR | How the gym has the exercise: primary when the primary type is at the gym, else alternative; " and substitute" is added when a substitute filled an also-needed type | primary, alternative, primary and substitute, alternative and substitute |
+
 ## mart_match_report
 
 Layer: mart (sql/04_marts/mart_match_report.sql). Rows in this build: 2.
@@ -400,7 +462,7 @@ Grain: One row per fact_exercise_muscle row (an in-scope exercise and a muscle i
 
 ## mart_library_coverage
 
-Layer: mart (sql/04_marts/mart_library_coverage.sql). Rows in this build: 537.
+Layer: mart (sql/04_marts/mart_library_coverage.sql). Rows in this build: 547.
 
 Grain: One row per subject and measure: every equipment type, every muscle (surface and deep) and every source, each with all of its measures, zero included; exported to marts/mart_library_coverage.csv.
 

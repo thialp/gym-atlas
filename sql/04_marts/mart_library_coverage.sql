@@ -62,6 +62,8 @@ reference_rows as (
     union all select source_id from dim_exercise
     union all select source_id from ref_exercise_variant
     union all select source_id from ref_cardio_met
+    union all select source_id from ref_program_rule
+    union all select source_id from dim_split_template
     union all select source_id from stg_free_exercise_db
 ),
 source as (
