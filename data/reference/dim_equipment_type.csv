@@ -24,20 +24,41 @@ eqt_dip_seated,seated dip machine,selectorized,true,A seated machine where you p
 eqt_abdominal_crunch,abdominal crunch machine,selectorized,true,A seated machine where you curl your upper body forward against pads or handles.,src_gym_atlas
 eqt_torso_rotation,torso rotation machine,selectorized,true,A seated machine where you turn your upper body to one side against resistance.,src_gym_atlas
 eqt_back_extension_seated,back extension machine,selectorized,true,A seated machine where you lean your upper body back against a pad behind your shoulders.,src_gym_atlas
+eqt_leg_extension_curl_combo,leg extension and leg curl machine,selectorized,true,A seated machine whose leg pad switches between straightening the knees and bending them.,src_gym_atlas
+eqt_calf_raise_horizontal,horizontal calf press,selectorized,true,A seated machine where your legs are almost straight and you push a foot plate away with the balls of your feet.,src_gym_atlas
+eqt_chest_shoulder_press_combo,chest and shoulder press machine,selectorized,true,A seated machine whose handles or seat switch between pressing forward from the chest and pressing overhead.,src_gym_atlas
+eqt_biceps_triceps_combo,biceps and triceps machine,selectorized,true,A seated machine with an arm pad whose handles switch between bending and straightening the elbows.,src_gym_atlas
+eqt_abdominal_back_combo,abdominal and back extension machine,selectorized,true,A seated machine whose pad switches between curling the upper body forward and leaning it back.,src_gym_atlas
+eqt_lat_pulldown_high_row_combo,lat pulldown and high row machine,selectorized,true,A seated machine whose handles switch between pulling straight down from overhead and pulling down and back.,src_gym_atlas
 eqt_leg_press_45_degree,45 degree leg press,plate-loaded,true,A plate-loaded machine where you lie back and push a sled up a rail set at an angle.,src_gym_atlas
 eqt_squat_hack,hack squat machine,plate-loaded,true,A machine where you stand on an angled foot plate with your back and shoulders against pads that slide on a rail as you squat.,src_gym_atlas
 eqt_squat_lever,lever squat machine,plate-loaded,true,A machine where shoulder pads on a swinging arm move in an arc as you squat.,src_gym_atlas
+eqt_squat_pendulum,pendulum squat machine,plate-loaded,true,A machine where your back rests on a pad that swings on a pendulum arm as you squat on a fixed foot plate.,src_gym_atlas
 eqt_squat_belt,belt squat machine,plate-loaded,true,A machine where the load hangs from a belt around your hips while you squat on a platform.,src_gym_atlas
 eqt_hip_thrust,hip thrust machine,plate-loaded,true,A machine where you sit with your upper back on a pad and push your hips up against a padded bar or belt.,src_gym_atlas
 eqt_calf_raise_seated,seated calf raise machine,plate-loaded,true,A seated machine where you rise onto the balls of your feet against pads on top of your knees.,src_gym_atlas
 eqt_row_t_bar,t-bar row machine,plate-loaded,true,A machine with a chest pad where you pull a lever arm with handles up toward your chest.,src_gym_atlas
 eqt_smith_machine,smith machine,plate-loaded,true,"A bar fixed to vertical rails so it only moves up and down, with hooks to rack it at many heights.",src_gym_atlas
+eqt_hip_abduction_standing,standing hip abductor,plate-loaded,true,A machine where you stand on one leg and push the other leg out to the side against a pad.,src_gym_atlas
+eqt_leg_curl_kneeling,kneeling leg curl,plate-loaded,true,A machine where you kneel on a pad and bend one knee at a time against a pad behind the ankle.,src_gym_atlas
+eqt_chest_press_lying,lying chest press machine,plate-loaded,true,A machine where you lie on your back on a bench and push handles straight up from your chest.,src_gym_atlas
+eqt_chest_press_row_combo,chest press and row machine,plate-loaded,true,A seated machine with lever arms that you push forward for a chest press or pull back for a row.,src_gym_atlas
+eqt_row_high,high row machine,plate-loaded,true,A seated machine where you pull handles from above and in front of you down and back toward your chest.,src_gym_atlas
+eqt_shrug,shrug machine,plate-loaded,true,A machine where you hold handles at your sides and lift your shoulders straight up toward your ears.,src_gym_atlas
+eqt_deadlift_lever,lever deadlift machine,plate-loaded,true,A machine where you stand on a platform and lift handles on a lever arm from near the floor to hip height.,src_gym_atlas
+eqt_neck_4_way,4-way neck machine,plate-loaded,true,"A seated machine with a head pad that you push forward, back or to either side with your neck.",src_gym_atlas
+eqt_tibialis_raise,tibialis raise machine,plate-loaded,true,A machine where you lift the tops of your feet against a pad by bending at the ankles.,src_gym_atlas
+eqt_nordic_curl,nordic hamstring curl machine,plate-loaded,true,"A machine where you kneel with your ankles held and lower your body forward from the knees, with a counterweight taking some of your weight.",src_gym_atlas
+eqt_reverse_hyper,reverse hyperextension machine,plate-loaded,true,A machine where you lie face down on a high pad and swing your legs up behind you against a loaded arm.,src_gym_atlas
+eqt_glute_ham_reverse_hyper_combo,glute ham and reverse hyper machine,plate-loaded,true,A machine that works as a glute ham bench on one side and a reverse hyperextension on the other.,src_gym_atlas
+eqt_grip,grip machine,plate-loaded,true,A seated machine where you squeeze handles together with your fingers against a loaded lever.,src_gym_atlas
 eqt_lat_pulldown,lat pulldown,cable,true,A seated station where you pull a bar or handles down from overhead toward your chest.,src_gym_atlas
 eqt_row_seated_cable,seated cable row,cable,true,A seated station with a foot rest where you pull a cable handle back toward your waist.,src_gym_atlas
 eqt_lat_pulldown_low_row_combo,lat pulldown and low row station,cable,true,A station with a high pulley for pulldowns and a low pulley and foot rest for seated rows.,src_gym_atlas
 eqt_cable_crossover,cable crossover,cable,true,"Two tall cable towers joined by a frame, each with a pulley you can set high or low.",src_gym_atlas
 eqt_dual_adjustable_pulley,dual adjustable pulley,cable,true,"A freestanding machine with two pulley arms that slide up and down, often with a pull-up bar.",src_gym_atlas
 eqt_single_cable_column,single cable column,cable,true,One cable tower with a pulley you can slide up and down to set the height.,src_gym_atlas
+eqt_triceps_pushdown,triceps pushdown station,cable,true,A standing cable station with a fixed high pulley where you push a bar or rope down by straightening your elbows.,src_gym_atlas
 eqt_treadmill,treadmill,cardio,true,A motorized belt you walk or run on in place.,src_gym_atlas
 eqt_treadmill_curved,curved treadmill,cardio,true,"A treadmill with a curved belt that you move with your own legs, with no motor.",src_gym_atlas
 eqt_elliptical,elliptical,cardio,true,A standing machine where your feet move in a smooth oval on pedals while your hands push and pull handles.,src_gym_atlas
@@ -52,6 +73,7 @@ eqt_bike_air,air bike,cardio,true,"A stationary bike with a fan wheel and moving
 eqt_recumbent_stepper,recumbent stepper,cardio,true,A seated machine where you push foot pedals and arm handles back and forth together.,src_gym_atlas
 eqt_arm_ergometer,arm ergometer,cardio,true,A machine where you turn hand pedals in circles with your arms.,src_gym_atlas
 eqt_rope_trainer,rope trainer,cardio,true,A machine with an endless rope that you pull hand over hand.,src_gym_atlas
+eqt_stepper_pedal,pedal stepper,cardio,true,A standing machine with two foot pedals that move up and down as you step in place.,src_gym_atlas
 eqt_dumbbells,dumbbells,free weight,false,"Hand weights in fixed or adjustable sizes, held one in each hand or one with both hands.",src_gym_atlas
 eqt_bench_adjustable,adjustable bench,bench or rack,false,"A weight bench whose back pad sets flat, inclined or upright.",src_gym_atlas
 eqt_bench_flat,flat bench,bench or rack,false,A weight bench with a fixed flat pad.,src_gym_atlas
@@ -65,3 +87,5 @@ eqt_back_extension_bench,back extension bench,bodyweight station,false,An angled
 eqt_glute_ham_developer,glute ham developer,bodyweight station,false,A bench with a knee pad and foot plates where you lower your body forward from the knees and pull back up.,src_gym_atlas
 eqt_pull_up_bar,pull-up bar,bodyweight station,false,A fixed overhead bar you hang from and pull yourself up to.,src_gym_atlas
 eqt_dip_station,dip station,bodyweight station,false,Two parallel handles at hip height where you lower and press your body up with your arms.,src_gym_atlas
+eqt_knee_raise_dip_combo,knee raise and dip station,bodyweight station,false,"A tall frame with a back pad and forearm rests for knee raises, and dip handles on the outside.",src_gym_atlas
+eqt_stretch_trainer,stretch trainer,bodyweight station,false,A frame with a seat or pads and handles that you hold and lean against to hold stretches.,src_gym_atlas

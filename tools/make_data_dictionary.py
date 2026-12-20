@@ -9,6 +9,7 @@ table or column in the database, so the dictionary cannot drift from the build.
     python tools/make_data_dictionary.py            (writes into the repo)
     python tools/make_data_dictionary.py <root>     (writes under another root)
 """
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -29,7 +30,7 @@ TABLES = [
         "title": ("Title of the source", ""),
         "publisher": ("Who publishes it", ""),
         "url": ("Where to read it", "required except for src_manufacturer_catalogs, src_sample_gym_survey, src_gym_atlas"),
-        "license": ("License or terms, as the source states them", "never empty"),
+        "license": ("License or terms, as the source states them; for a paper, the license on its article page", "never empty; \"not stated; facts cited\" for a paper whose page states no license"),
         "accessed_on": ("Day the source and its terms were read", "required except for the same three sources as url"),
         "use": ("How Gym Atlas uses it", "copied, facts cited, studied only (studied-only sources supply no rows)"),
     }),
@@ -49,12 +50,41 @@ TABLES = [
         "muscle_group_id": ("Group the muscle belongs to", "a dim_muscle_group.muscle_group_id"),
         "part_of_muscle_id": ("Parent muscle when the row is a named part", "a dim_muscle.muscle_id, or empty for a whole muscle"),
         "layer": ("Drawing layer", "surface, deep"),
-        "shown_as_muscle_id": ("For a deep muscle, the surface muscle it is drawn under", "empty for surface rows; a surface dim_muscle.muscle_id for deep rows"),
-        "view": ("Body view the muscle is seen from", "front, back, both"),
+        "shown_as_muscle_id": ("For a deep muscle, the surface muscle directly over it, which a body map lights up in its place", "empty for surface rows; a surface dim_muscle.muscle_id for deep rows"),
+        "view": ("Body view the muscle is seen from; for a deep muscle, with the surface muscle over it removed", "front, back, both"),
         "uberon_id": ("Uberon anatomy ontology id (see docs/sources/uberon_matches.md)", "UBERON:nnnnnnn, or empty when Uberon has no class"),
         "origin": ("Where the muscle starts, in our words from Gray's Anatomy 1918", ""),
         "insertion": ("Where the muscle attaches at its moving end, in our words from Gray's Anatomy 1918", ""),
-        "action": ("What the muscle does, in our words from Gray's Anatomy 1918", ""),
+        "action": ("What the muscle does, in our words from Gray's Anatomy 1918; a clause taken from a later "
+                   "study is cited on its bridge_movement_muscle row", ""),
+        "source_id": SOURCE_ID,
+    }),
+    ("dim_movement", "staging", "sql/02_staging/dim_movement.sql",
+     "One row per joint movement (shoulder flexion, knee extension).", {
+        "movement_id": ("Movement key, built as mov_<joint>_<action>",
+                        "unique; starts with mov_; lowercase words joined by single underscores"),
+        "joint": ("Joint or body part that moves", "shoulder, shoulder blade, elbow, forearm, wrist, fingers, "
+                  "trunk, hip, knee, ankle, foot"),
+        "action": ("Standard name of the movement at that joint", "(joint, action) unique"),
+        "plane": ("Plane the movement happens in, from the standing position: sagittal is forward and back, "
+                  "frontal is out to the side and back in, transverse is turning, or across the body at "
+                  "shoulder height", "sagittal, frontal, transverse"),
+        "source_id": SOURCE_ID,
+    }),
+    ("bridge_movement_muscle", "staging", "sql/02_staging/dim_movement.sql",
+     "One row per joint movement and muscle that produces it, for each joint movement the muscle's "
+     "dim_muscle.action states. A named part has a row for every movement its own action states; "
+     "a part's movements are its own rows plus all of its parent's rows, which are not repeated on the part. "
+     "Actions that are not joint movements (compressing the abdomen, steadying a joint) have no row. "
+     "Roles are position-neutral defaults for the movement alone; fact_exercise_muscle may raise a "
+     "muscle's role for a given exercise.", {
+        "movement_id": ("Movement", "a dim_movement.movement_id; every movement has at least one prime mover"),
+        "muscle_id": ("Muscle that produces it", "a dim_muscle.muscle_id; (movement_id, muscle_id) unique; "
+                      "a named part's own rows plus its parent's rows are at least one row"),
+        "role": ("Prime mover when Gray's Anatomy 1918 gives the movement to the muscle outright; synergist "
+                 "when it says the muscle helps, acts slightly, or joins in a movement led by another muscle; "
+                 "our judgment where Gray's states a movement for several muscles without ranking them",
+                 "prime mover, synergist"),
         "source_id": SOURCE_ID,
     }),
     ("dim_equipment_type", "staging", "sql/02_staging/dim_equipment_type.sql",
@@ -81,6 +111,17 @@ TABLES = [
         "alias_kind": ("Kind of name", "common name, brand line, placard text, function"),
         "source_id": SOURCE_ID,
     }),
+    ("ref_equipment_model", "staging", "sql/02_staging/ref_equipment_model.sql",
+     "One row per manufacturer product listed on a current catalog page, mapped to the equipment type "
+     "it is. Products whose name does not say which type they are have no row.", {
+        "manufacturer": ("Brand that sells the product (Technogym, Hammer Strength)", "never empty"),
+        "product_line": ("Line or series the catalog lists the product under (Selection 900, Insignia Series)", ""),
+        "product_name": ("Product name as the catalog lists it, without the line name",
+                         "never empty; (manufacturer, product_line, product_name) unique"),
+        "equipment_type_id": ("Type the product is", "a dim_equipment_type.equipment_type_id"),
+        "product_url": ("Catalog page the name was read from", "an http(s) address"),
+        "source_id": ("The manufacturer's catalog row in ref_source", "a ref_source.source_id starting with src_catalog_"),
+    }),
     ("ref_equipment_ambiguous", "staging", "sql/02_staging/ref_equipment_ambiguous.sql",
      "One row per name that could mean more than one equipment type, or none.", {
         "name": ("The name as written", ""),
@@ -92,6 +133,158 @@ TABLES = [
      "One row per pair of words whose swap changes the machine (abductor and adductor).", {
         "token_a": ("First word", "one lowercase word, letters and digits only"),
         "token_b": ("Second word", "one lowercase word, letters and digits only; differs from token_a; each pair entered once"),
+        "source_id": SOURCE_ID,
+    }),
+    ("dim_exercise", "staging", "sql/02_staging/dim_exercise.sql",
+     "One row per exercise considered for the library. In-scope rows are the catalog; out-of-scope rows "
+     "are free-exercise-db entries that were judged and left out, and carry only name, tier, scope_reason "
+     "and fedb_id. Written by tools/make_exercises.py; no exercise is invented: each row is a "
+     "free-exercise-db entry or a manufacturer's product name.", {
+        "exercise_id": ("Exercise key, built from the name", "unique; starts with ex_; lowercase words joined "
+                        "by single underscores"),
+        "name": ("Plain name of the exercise", "unique"),
+        "movement_id": ("Main joint movement of the exercise (the back extension bench leads with hip extension, "
+                        "the seated back extension machine with trunk extension, bikes with knee extension)",
+                        "a dim_movement.movement_id for in-scope rows; empty for out-of-scope rows"),
+        "laterality": ("Whether both sides work together or one side at a time",
+                       "both, one side; empty for out-of-scope rows"),
+        "start_position": ("Body and machine at the start of the lifting (concentric) phase, in our words; for an "
+                           "exercise done only as a lowering, the start of the lowering; for cardio, the start of "
+                           "one cycle. No cues", "at most 160 characters; required for in-scope rows"),
+        "end_position": ("Body and machine at the end of that phase (for cardio, the end of one cycle)",
+                         "at most 160 characters; required for in-scope rows"),
+        "tier": ("Kind of exercise, from the category of its primary equipment type (selectorized and "
+                 "plate-loaded give machine guided; a bench under a bodyweight move gives bodyweight station)",
+                 "machine guided, cable, basic free weight, bodyweight station, cardio"),
+        "in_scope": ("True when the exercise is in the library (design 13: a machine or cable guides the path, "
+                     "or a dumbbell, bodyweight-station or bodyweight move is done seated, lying on a bench or "
+                     "supported)",
+                     "true, false"),
+        "scope_reason": ("The scope clause that applied",
+                         "in-scope rows: in: machine guides the path; in: cable guides the path; in: dumbbell, "
+                         "seated; in: dumbbell, lying on a bench; in: dumbbell, supported; in: dumbbell, supported "
+                         "(upper back on a bench); in: bodyweight station, supported; in: bodyweight, lying on a "
+                         "bench; in: bodyweight, seated on a bench. Out-of-scope rows start with \"out: \""),
+        "fedb_id": ("free-exercise-db id the exercise was taken from; variants merged into this row are in "
+                    "ref_exercise_variant", "a stg_free_exercise_db.fedb_id, used once; empty for product-name rows"),
+        "source_id": ("Source of the exercise", "src_free_exercise_db when fedb_id is set, otherwise the "
+                      "manufacturer's src_catalog_ row"),
+    }),
+    ("bridge_exercise_equipment", "staging", "sql/02_staging/dim_exercise.sql",
+     "One row per in-scope exercise and equipment type it uses. An exercise is available at a gym when "
+     "the gym has its primary type or any alternative, and, for each also-needed type, that type or one of "
+     "its substitutes in ref_equipment_substitute. A bench is a primary type only for bodyweight moves done "
+     "lying or seated on it.", {
+        "exercise_id": ("Exercise", "an in-scope dim_exercise.exercise_id"),
+        "equipment_type_id": ("Equipment type", "a dim_equipment_type.equipment_type_id; "
+                              "(exercise_id, equipment_type_id) unique"),
+        "requirement": ("primary: the type the exercise is done on (exactly one per exercise); alternative: "
+                        "another type that performs the same exercise (a combo machine, another cable "
+                        "station); also needed: a second item the exercise needs (the bench for dumbbell "
+                        "work: the plainest bench that does the job, flat, upright utility, adjustable for an "
+                        "incline, decline); optional: an item that can be used but is not needed",
+                        "primary, alternative, also needed, optional"),
+    }),
+    ("ref_exercise_variant", "staging", "sql/02_staging/dim_exercise.sql",
+     "One row per free-exercise-db entry merged into another exercise as a variant (a grip that keeps the "
+     "main muscles, an attachment, a seat height, one arm at a time, a duplicate entry), so a person typing "
+     "the variant finds the base exercise. A variant may point to an out-of-scope base exercise (a chin-up "
+     "to the pull-up); the base row's out reason then applies to it. Written by tools/make_exercises.py.", {
+        "variant_name": ("The variant's name as free-exercise-db gives it",
+                         "unique; never equal to a dim_exercise.name"),
+        "fedb_id": ("free-exercise-db id of the variant", "a stg_free_exercise_db.fedb_id, unique; never the "
+                    "fedb_id of a dim_exercise row"),
+        "exercise_id": ("Exercise the variant belongs to", "a dim_exercise.exercise_id"),
+        "source_id": ("Source of the row", "src_free_exercise_db"),
+    }),
+    ("fact_exercise_muscle", "staging", "sql/02_staging/fact_exercise_muscle.sql",
+     "One row per in-scope exercise and muscle it works. Written by tools/make_exercise_muscle.py from "
+     "the readings in data/reference/sources/exercise_muscle_evidence.csv. A reading is one exercise, muscle "
+     "and source, and holds what the source reports, not a level: the %MVIC value (pct_mvic), or the muscle's "
+     "place in the source's ranking (rank), or neither when the source shows the muscle active without a "
+     "usable magnitude, plus our one-line finding. pct_mvic is the midpoint of a range and the mean of the "
+     "studies or conditions the finding names; when those studies disagree by a band or more and the source "
+     "itself ranks the muscle, the rank is filed instead (a muscle with one study's value is filed by the "
+     "source's ranking only where review of this table chose the rank; its finding states both). Every level is worked out by the script from those "
+     "numbers and the rules below. Two sources for the same exercise and muscle give one row: the stronger "
+     "evidence wins (emg review, then emg study, then anatomy derivation, then catalog), then the higher "
+     "level; a study of the loaded gym exercise outranks a review reading of an unloaded version. "
+     "Exercises that are the same movement on equivalent equipment (the script's consistency groups) "
+     "agree on the role and level of every muscle they share, taken from the stronger row: the flat, "
+     "seated, decline and cable chest presses follow a review that covers the flat barbell bench press; the "
+     "incline presses take triceps and anterior deltoid from that flat-press review and the pectoralis heads "
+     "from an incline study; the "
+     "cable crunches take the seated crunch machine study; the triceps extensions and pushdowns take the "
+     "measured lying triceps extension; flies, pec deck and cable crossovers share one group; dumbbell and "
+     "high rows take the seated row level for latissimus dorsi only, and guided squats the leg press "
+     "level for the two vasti only. An anatomy reading filed with twin_of (a muscle the study did not "
+     "record, beside a measured muscle that does the same work in the exercise: the other hamstrings, and "
+     "on the stair climber rectus femoris and vastus intermedius beside vastus lateralis) takes the "
+     "measured muscle's level when that is lower, never a higher one; it puts the twin prime movers of the "
+     "cable pull-through, elliptical, upright bike and indoor cycle at 1. Levels describe the loads the "
+     "studies used; they are not a measure for one person. A level comes from the readings cited for that "
+     "exercise and compares the muscles inside it; it is not a ranking across exercises. Two exercises "
+     "compare only when both rows rest on the same kind of evidence (the machine leg curls show the "
+     "hamstrings at 2 from a review of one muscle, the kickbacks biceps femoris at 3 from a study of "
+     "several muscles). The columns of the evidence file are listed under exercise_muscle_evidence.csv "
+     "below.", {
+        "exercise_id": ("Exercise", "an in-scope dim_exercise.exercise_id; every in-scope exercise has at "
+                        "least one prime mover"),
+        "muscle_id": ("Muscle or named part", "a dim_muscle.muscle_id that is surface or has a "
+                      "shown_as_muscle_id; (exercise_id, muscle_id) unique. A part (a deltoid or pectoralis "
+                      "head, a quadriceps muscle) is used when a study names it, otherwise the parent; an "
+                      "exercise never has a parent beside one of its parts"),
+        "role": ("The muscle's role in the exercise. A compound exercise lists prime movers for each main "
+                 "joint action (hip and knee extension in presses, squats, pedaling and rowing)",
+                 "prime mover, synergist, stabilizer"),
+        "involvement": ("How hard the muscle works: 1 low, 2 moderate, 3 high. From EMG, by the share of the "
+                        "muscle's maximal voluntary contraction: 60% or more is 3, 30 to 59% is 2, under 30% "
+                        "is 1. A source that only ranks muscles gives its top-ranked muscle 3, the second 2, "
+                        "the rest 1. A study that shows a muscle active without a usable magnitude gives the "
+                        "anatomy numbers. Lifts: the top-ranked prime mover of a loaded gym exercise (a "
+                        "repetition-maximum load, or 60% of 1RM and above) is 3, when the source recorded at "
+                        "least two muscles in the exercise; a study's top-ranked prime "
+                        "mover is at least 2 even at a light test load. Caps: a lab measurement of the joint "
+                        "movement (not a loaded gym exercise) and cardio machines at a light steady effort "
+                        "give at most 2; a study of the unassisted exercise used for an assisted machine is "
+                        "lowered one level; a stabilizer is always below the exercise's highest prime mover "
+                        "level, and never below 1",
+                        "1, 2, 3; anatomy derivation rows: prime mover at most 2, synergist and stabilizer "
+                        "1, and never above the highest emg row of the same exercise"),
+        "evidence": ("What kind of source set the row: a systematic review of EMG studies, a single EMG "
+                     "study (of the exercise, or of the same movement on equivalent equipment), or the "
+                     "muscle's anatomy in bridge_movement_muscle and dim_muscle",
+                     "emg review, emg study, anatomy derivation, catalog (no catalog rows in this release)"),
+        "source_id": ("Source of the row: the study for emg rows (each has a DOI or PubMed Central URL in "
+                      "ref_source); for anatomy derivation rows the source of the muscle's bridge row or "
+                      "muscle row", "a ref_source.source_id"),
+    }),
+    ("ref_cardio_met", "staging", "sql/02_staging/ref_cardio_met.sql",
+     "One row per cardio equipment type and 2024 Compendium of Physical Activities code; a type has "
+     "several rows for different speeds, watts or effort levels. A row is kept only when the Compendium "
+     "names the machine or the activity done on it; rows that do not (running by speed, stationary "
+     "bicycling given to a recumbent bike) are not attached. Cardio types with no such row are listed in "
+     "tools/make_cardio_met.py (NO_ENTRY). Written by tools/make_cardio_met.py.", {
+        "equipment_type_id": ("Cardio machine", "a dim_equipment_type.equipment_type_id with category cardio"),
+        "compendium_code": ("Compendium activity code", "5 digits, kept as text for the leading zero; "
+                            "(equipment_type_id, compendium_code) unique"),
+        "activity_description": ("The activity, its speed, watts or effort, in our own words", ""),
+        "met": ("MET value exactly as the Compendium publishes it (never changed, rounded or combined)",
+                "above 0, one decimal"),
+        "is_estimated": ("True when the Compendium shows the code in red, its mark for an estimated MET value "
+                         "(all others are supported by published literature); the value is unchanged",
+                         "true, false"),
+        "exercise_id": ("Cardio exercise the row is, when one plainly is", "a cardio dim_exercise.exercise_id "
+                        "whose primary equipment type is equipment_type_id, or empty"),
+        "source_id": ("Source of the row", "src_compendium_2024"),
+    }),
+    ("ref_equipment_substitute", "staging", "sql/02_staging/ref_equipment_substitute.sql",
+     "One row per equipment type and a type that can stand in for it when an exercise lists it as also "
+     "needed (an adjustable bench set flat replaces a flat bench; a utility bench, a seat with a fixed back, "
+     "does not). Written by tools/make_equipment.py.", {
+        "equipment_type_id": ("Type that is needed", "a dim_equipment_type.equipment_type_id"),
+        "substitute_type_id": ("Type that can stand in for it", "a dim_equipment_type.equipment_type_id, "
+                               "different from equipment_type_id; the pair unique"),
         "source_id": SOURCE_ID,
     }),
     ("raw_free_exercise_db", "raw", "sql/01_raw/free_exercise_db.sql",
@@ -154,7 +347,102 @@ TABLES = [
         "quantity": ("Units behind those names", "integer"),
         "share_of_rows": ("Share of the gym's names with this method", "0 to 1; sums to 1 per gym"),
     }),
+    ("mart_library_exercise_muscle", "mart", "sql/04_marts/mart_library_exercise_muscle.sql",
+     "One row per fact_exercise_muscle row (an in-scope exercise and a muscle it works), with the "
+     "exercise, its equipment and the muscle's place on the body map joined on; exported to "
+     "marts/mart_library_exercise_muscle.csv. The row carries the exercise's primary equipment type and "
+     "lists the alternatives and also-needed types in one column each, so it does not repeat per "
+     "equipment type and its row count equals fact_exercise_muscle. An exercise is available at a gym "
+     "under the rule in bridge_exercise_equipment.", {
+        "exercise_id": ("Exercise", "a dim_exercise.exercise_id; (exercise_id, muscle_id) unique"),
+        "exercise_name": ("dim_exercise.name", ""),
+        "movement_id": ("dim_exercise.movement_id, the exercise's main joint movement", "a dim_movement.movement_id"),
+        "laterality": ("dim_exercise.laterality", "both, one side"),
+        "tier": ("dim_exercise.tier", "machine guided, cable, basic free weight, bodyweight station, cardio"),
+        "primary_equipment_type_id": ("The exercise's primary equipment type in bridge_exercise_equipment",
+                                      "a dim_equipment_type.equipment_type_id; never empty"),
+        "primary_equipment_type_name": ("dim_equipment_type.name of the primary type", ""),
+        "category": ("dim_equipment_type.category of the primary type",
+                     "selectorized, plate-loaded, cable, cardio, free weight, bench or rack, bodyweight station"),
+        "alternative_count": ("Number of alternative equipment types for the exercise", "0 or more"),
+        "alternative_equipment_type_ids": ("The alternative types, sorted, joined by \"; \"",
+                                           "empty when alternative_count is 0"),
+        "also_needed_equipment_type_ids": ("The also-needed types, sorted, joined by \"; \" (a bench for "
+                                           "dumbbell work; its substitutes are in ref_equipment_substitute)",
+                                           "empty when the exercise needs no second item"),
+        "muscle_id": ("Muscle or named part", "a dim_muscle.muscle_id"),
+        "muscle_name": ("dim_muscle.name", ""),
+        "common_name": ("dim_muscle.common_name", ""),
+        "muscle_group_id": ("dim_muscle.muscle_group_id", "a dim_muscle_group.muscle_group_id"),
+        "muscle_group_name": ("dim_muscle_group.name", ""),
+        "region": ("dim_muscle_group.region", "upper body, lower body, core"),
+        "layer": ("dim_muscle.layer", "surface, deep"),
+        "part_of_muscle_id": ("dim_muscle.part_of_muscle_id, the parent of a named part", "empty for a whole muscle"),
+        "shown_as_muscle_id": ("dim_muscle.shown_as_muscle_id, the surface muscle over a deep muscle",
+                               "empty for surface rows"),
+        "map_muscle_id": ("The surface muscle a body map lights for the row: shown_as_muscle_id for a deep "
+                          "muscle, otherwise muscle_id", "a surface dim_muscle.muscle_id; never empty"),
+        "view": ("dim_muscle.view", "front, back, both"),
+        "role": ("fact_exercise_muscle.role", "prime mover, synergist, stabilizer"),
+        "involvement": ("fact_exercise_muscle.involvement", "1, 2, 3"),
+        "evidence": ("fact_exercise_muscle.evidence", "emg review, emg study, anatomy derivation, catalog"),
+        "source_id": ("fact_exercise_muscle.source_id", "a ref_source.source_id"),
+    }),
+    ("mart_library_coverage", "mart", "sql/04_marts/mart_library_coverage.sql",
+     "One row per subject and measure: every equipment type, every muscle (surface and deep) and every "
+     "source, each with all of its measures, zero included; exported to marts/mart_library_coverage.csv.", {
+        "subject": ("What the row counts for", "equipment type, muscle, source"),
+        "subject_id": ("Key of the subject", "a dim_equipment_type.equipment_type_id, dim_muscle.muscle_id "
+                       "or ref_source.source_id; (subject, subject_id, measure) unique"),
+        "subject_name": ("Name of the equipment type or muscle, or the title of the source", ""),
+        "measure": ("What is counted. equipment type: exercises done on it (it is the primary type or an "
+                    "alternative), exercises it is also needed for. muscle: exercises as prime mover, "
+                    "synergist, stabilizer (a deep muscle is counted under its own id). source: "
+                    "exercise-muscle rows (fact_exercise_muscle), other reference rows (every other "
+                    "reference table with a source_id, free-exercise-db's staged catalog included)",
+                    "exercises done on it, exercises it is also needed for, exercises as prime mover, "
+                    "exercises as synergist, exercises as stabilizer, exercise-muscle rows, other "
+                    "reference rows"),
+        "value": ("The count", "0 or more"),
+    }),
 ]
+
+# The hand-curated readings file that tools/make_exercise_muscle.py reads. Not a
+# database table; its column list is checked against the script's SOURCE_COLUMNS.
+EVIDENCE_FILE = "data/reference/sources/exercise_muscle_evidence.csv"
+EVIDENCE_GRAIN = ("One row per exercise, muscle and source: what the source reports, never a level. "
+                  "tools/make_exercise_muscle.py validates every row and works out the levels of "
+                  "fact_exercise_muscle from it; its docstring holds the full rules.")
+EVIDENCE_COLUMNS = {
+    "exercise_id": ("Exercise the reading is for", "an in-scope dim_exercise.exercise_id"),
+    "muscle_id": ("Muscle or named part", "a dim_muscle.muscle_id"),
+    "role": ("The muscle's role in the exercise", "prime mover, synergist, stabilizer"),
+    "evidence": ("Kind of source", "emg review, emg study, anatomy derivation"),
+    "source_id": ("The study, for emg rows", "a ref_source.source_id with a DOI or PubMed Central URL; "
+                  "empty on anatomy rows"),
+    "pct_mvic": ("Activity as a share of maximal voluntary contraction: the midpoint of a range, or the "
+                 "mean of the studies or conditions the finding names", "above 0 and under 150, with "
+                 "basis band only"),
+    "rank": ("The muscle's place in the source's own ranking, 1 = top", "a whole number from 1, with "
+             "basis rank only"),
+    "basis": ("What the level is worked out from", "band (pct_mvic), rank, no magnitude (the study shows "
+              "the muscle active without a usable number: anatomy numbers), anatomy, twin (anatomy, "
+              "capped by twin_of)"),
+    "match": ("How the study's task matches the exercise, on emg rows", "gym exercise, lab task, "
+              "unassisted version, light steady effort (every cardio machine reading and no other), "
+              "unloaded version (a review reading only); empty on anatomy rows"),
+    "top_at_heavy_load": ("The source reports the muscle as the top-ranked prime mover of the loaded gym "
+                          "exercise (a repetition-maximum load, or 60% of 1RM and above), which sets 3",
+                          "yes or empty; only on a gym exercise prime mover whose number alone gives "
+                          "less than 3"),
+    "muscles_recorded": ("How many muscles the source recorded in the exercise", "a whole number of 2 or "
+                         "more, given only with top_at_heavy_load"),
+    "twin_of": ("For a muscle the study did not record, the measured muscle of the same exercise whose "
+                "level it may not exceed", "a muscle_id with an emg row in the same exercise, with basis "
+                "twin only"),
+    "finding": ("Our one-line summary of what the source reports", "1 to 24 words on emg rows; empty on "
+                "anatomy rows"),
+}
 
 con = build_database()
 db_columns: dict[str, list[tuple[str, str]]] = {}
@@ -200,5 +488,25 @@ for table, layer, sql_file, grain, columns in TABLES:
         out.append(f"| {column} | {dtype} | {meaning} | {allowed} |")
     out.append("")
 con.close()
+
+_spec = importlib.util.spec_from_file_location("make_exercise_muscle", REPO / "tools" / "make_exercise_muscle.py")
+_mk = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_mk)
+if list(EVIDENCE_COLUMNS) != _mk.SOURCE_COLUMNS:
+    sys.exit(f"{EVIDENCE_FILE}: script columns {_mk.SOURCE_COLUMNS} differ from documented {list(EVIDENCE_COLUMNS)}")
+out += [
+    "## exercise_muscle_evidence.csv",
+    "",
+    f"Source file: {EVIDENCE_FILE}, curated by hand and read by tools/make_exercise_muscle.py. "
+    "Not loaded into the database.",
+    "",
+    f"Grain: {EVIDENCE_GRAIN}",
+    "",
+    "| column | meaning | allowed values |",
+    "|---|---|---|",
+]
+for column, (meaning, allowed) in EVIDENCE_COLUMNS.items():
+    out.append(f"| {column} | {meaning} | {allowed} |")
+out.append("")
 
 (root / "docs" / "data_dictionary.md").write_text("\n".join(out), encoding="utf-8", newline="\n")

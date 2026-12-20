@@ -6,24 +6,60 @@ Every machine, every muscle: an open library for gym beginners.
 
 Gym Atlas is an open, downloadable library of gym machines, the muscles of the body and the exercises that link them. It is for people starting at a gym who don't know how the machines work and are shy to ask.
 
-Today it is three things: the reference library (muscles, equipment types and their aliases, a catalog of exercises), the matching SQL that maps a gym's own equipment names to equipment types, and two sample gyms that the matching runs on. There is no app or page for it yet; you build it and read the CSVs.
+Today it is four things: the reference library (muscles, joint movements, equipment types with their aliases and products, a catalog of exercises), a table of which muscles each exercise works and how hard, the matching SQL that maps a gym's own equipment names to equipment types, and two sample gyms that the matching runs on. There is no app or page for it yet; you build it and read the CSVs.
 
 It states facts and does not coach. There are no tips, no motivation lines and no technique advice. It is not a substitute for a personal trainer, a physical therapist or a doctor.
 
-What is in it today:
+## What is in the library today
 
 - 13 muscle groups, such as chest, upper back, front thigh and calves.
-- 47 surface muscle entries: 39 whole muscles and 8 named parts (for example the three parts of the deltoid). Each has where it starts, where it attaches and what it does, in our own words from Gray's Anatomy (1918), and 42 of them carry an Uberon anatomy id. Muscle actions follow the 1918 text in modern words, and they get a read by someone outside the project before the first release.
-- 66 equipment types, from seated leg press to rowing machine, in 7 categories.
-- 431 aliases: the common names, brand lines and placard text that gyms use for those types.
-- 897 catalog exercises from free-exercise-db.
+- 65 muscle entries: 47 surface entries (39 whole muscles and 8 named parts, for example the three parts of the deltoid) and 18 deep entries (15 whole muscles and 3 named parts), such as the rotator cuff and the deep hip rotators. A body map cannot show a deep muscle, so each deep entry names the surface muscle over it, which the map lights in its place. Each entry has where the muscle starts, where it attaches and what it does, in our own words from Gray's Anatomy (1918), and 59 carry an Uberon anatomy id. Muscle actions follow the 1918 text in modern words, and they get a read by someone outside the project before the first release.
+- 41 joint movements, such as shoulder flexion and knee extension, and 141 movement-to-muscle rows that say which muscles produce each movement, as prime mover or synergist. A named part has the movements of its own rows and of its parent's rows.
+- 90 equipment types, from seated leg press to rowing machine, in 7 categories.
+- 1758 aliases: the common names, brand lines and placard text that gyms use for those types. Most brand lines are written without model numbers ("Selection Leg Press", "Insignia Chest Press", "Life Fitness Leg Press"), so a beginner can type what the placard says.
+- 469 manufacturer products from the current catalogs of 14 manufacturers (product and line names only), each mapped to its equipment type (ref_equipment_model).
+- 185 exercises in the library's scope: 47 on guided machines, 61 on cable stations, 50 with dumbbells on a bench, 11 on bodyweight stations or lying or seated on a bench, and 16 on cardio machines. Each names its primary equipment type, any alternative type that does the same exercise, and any second item it also needs (the bench for dumbbell work). An adjustable bench stands in for a flat bench or an upright utility bench (ref_equipment_substitute); a utility bench, a seat with a fixed back, does not replace a flat bench. 158 come from free-exercise-db and 27 from manufacturer product names; 96 more free-exercise-db entries were judged and left out, each with the reason, and 49 variants (a grip, attachment or one-arm version) point to the exercise they belong to (ref_exercise_variant).
+- 1086 exercise-to-muscle rows (fact_exercise_muscle) for the 185 exercises: 420 prime mover, 557 synergist and 109 stabilizer rows. Involvement is 3 on 163 rows, 2 on 362 and 1 on 561. 461 rows rest on EMG (86 from systematic reviews and 375 from single studies) and 625 on anatomy; 139 of the 185 exercises have at least one EMG row.
+- 1070 readings in data/reference/sources/exercise_muscle_evidence.csv, the public file the exercise-to-muscle rows are worked out from. A reading is one exercise, muscle and source, with the number the source reports and our one-line finding.
+- 55 cited papers, each its own row in ref_source with a DOI or PubMed Central link. 53 of them have EMG readings in the evidence file; the other 2 (Macintosh 1986, Neumann 2010) are the source of muscle actions. 51 of them are the source of at least one exercise-to-muscle row; the readings of the other 4 lost to a stronger reading for the same exercise and muscle, and they stay in the evidence file.
+- 49 cardio MET values from the 2024 Compendium of Physical Activities (ref_cardio_met) for 10 of the 15 cardio machine types, by speed, watts or effort, with each value exactly as published. The other 5 (recumbent bike, recumbent stepper, vertical climber, rope trainer, pedal stepper) have no Compendium row that names them.
+- 897 catalog exercises from free-exercise-db, as published.
 - 2 sample gyms, with their equipment types and counts.
+- Two library marts for Tableau and the coming artifact: marts/mart_library_exercise_muscle.csv and marts/mart_library_coverage.csv.
 
-What is coming:
+## How the exercise-to-muscle levels are derived
 
-- You write your gym's equipment in your own words, and the library tells you what each machine is.
-- A full table of which muscles each exercise works, and in what role.
-- A body map drawn as thousands of small hexagons, front and back, colored by muscle group.
+Each row of fact_exercise_muscle gives a muscle a role in an exercise (prime mover, synergist or stabilizer) and an involvement level: 1 low, 2 moderate, 3 high. The levels are never typed by hand. tools/make_exercise_muscle.py works them out from the readings in the evidence file, by these rules in this order.
+
+1. Bands. Most EMG studies report a muscle's activity as a share of its maximal voluntary contraction (%MVIC). 60% or more is level 3, 30 to 59% is level 2, under 30% is level 1. When a source gives a range, the reading holds the midpoint; when it pools several studies, the mean.
+2. Ranks. Some sources only rank the muscles they recorded. The top-ranked muscle gets 3, the second 2, the rest 1. When the studies in a review disagree by a band or more and the review ranks the muscle, the rank is used.
+3. Loaded lifts. The top-ranked prime mover of a loaded gym exercise (a repetition-maximum load, or 60% of one-repetition maximum and above) gets 3, when the source recorded at least two muscles. At a light test load, a study's top-ranked prime mover still gets at least 2.
+4. Caps. A lab measurement of the joint movement, and a cardio machine at a light steady effort, give at most 2. A study of an unassisted exercise used for an assisted machine drops one level, never below 1. A stabilizer always sits below the exercise's highest prime mover, and never below 1.
+5. Evidence order. When two sources cover the same exercise and muscle, the table keeps one row: a systematic review of EMG studies first, then a single EMG study, then anatomy. At equal evidence the higher level wins. A study of the loaded gym exercise outranks a review reading of an unloaded version.
+6. Parts. An exercise never lists a parent muscle beside one of its parts. A part (a deltoid head, one quadriceps muscle) is used when a study names it, otherwise the parent.
+7. Consistency groups. Exercises that are the same movement on equivalent equipment, such as the flat, seated, decline and cable chest presses, or the fly, pec deck and cable crossover, take the same role and level for every muscle they share, from the row with the stronger evidence. No muscle is added to an exercise this way.
+8. Anatomy. A muscle with no study for an exercise gets its role from the movement-to-muscle rows and at most level 2 as a prime mover and 1 as a synergist or stabilizer, never above the exercise's highest EMG level. Twins: when a study recorded one muscle of a pair that does the same work in the exercise and not the other, the other muscle keeps its anatomy role and is filed with twin_of naming the measured muscle. It takes the measured muscle's level when that is lower, and never a higher one. Twins are used for the hamstrings (semimembranosus beside a measured semitendinosus, and on the machine leg curls both beside a measured biceps femoris) and on the stair climber for rectus femoris and vastus intermedius beside a measured vastus lateralis. On the cable pull-through, the elliptical, the upright bike and the indoor cycle the measured hamstring is at 1, so the twin prime movers there are at 1 too, below the anatomy level of 2.
+
+The levels describe the loads the studies used. They are not a measure for one person, and they are not advice on what to train.
+
+A level comes from the readings cited for that exercise, so it compares the muscles inside one exercise. It is not a ranking across exercises. Two exercises compare only when both rows rest on the same kind of evidence: the machine leg curls show the hamstrings at 2 from a review of one muscle, while the kickbacks show biceps femoris at 3 from a study of several muscles, and that gap reflects the sources, not the exercises.
+
+## How to read a row
+
+This is one row of marts/mart_library_exercise_muscle.csv, cut to the main columns:
+
+| exercise_name | primary_equipment_type_name | muscle_name | muscle_group_name | role | involvement | evidence | source_id |
+|---|---|---|---|---|---|---|---|
+| Seated leg press | seated leg press | vastus lateralis | front thigh | prime mover | 3 | emg review | src_martin_fuentes_2020_leg_press |
+
+It reads: on the seated leg press, the vastus lateralis (the outer quad, a part of the quadriceps) is a prime mover at level 3 (high). A systematic review of leg press EMG studies set the level, and its DOI is in ref_source. The full row also has the alternative and also-needed equipment types, the muscle's layer and view, and map_muscle_id, the surface muscle a body map lights for the row. The exercise is available at a gym that has its primary type or any alternative, and every also-needed item or one of its substitutes.
+
+mart_library_coverage counts, for every equipment type, muscle and source, how many exercises or rows it has, zero included. A muscle with no exercise yet shows 0 in its three role rows.
+
+## What is coming
+
+- You write your gym's equipment in your own words, and the library tells you what each machine is and which exercises it does.
+- A hex body map: the body drawn as thousands of small hexagons, front and back, colored by muscle group and by how hard each exercise works each muscle.
 - A plan generator: pick days per week and session length, and get a weekly plan from the machines your gym has.
 - A Tableau Public How-To that teaches the hex body map.
 - A Claude artifact where anyone can build their own plan.
@@ -38,12 +74,28 @@ The library is a small data warehouse in DuckDB. Hand-authored CSVs and one pinn
 | raw | sql/01_raw/ | free-exercise-db exercises.json as loaded, at a pinned commit |
 | staging | sql/02_staging/ | reference tables from data/reference/, the cleaned catalog, the sample gyms from data/samples/ |
 | intermediate | sql/03_intermediate/ | int_gym_equipment_match: each sample gym name matched to an equipment type |
-| marts | sql/04_marts/ | mart_match_report, exported to marts/ |
+| marts | sql/04_marts/ | mart_library_exercise_muscle, mart_library_coverage and mart_match_report, exported to marts/ |
 | tests | tests/sql/ | one SELECT per data rule; it returns the rows that break the rule, and zero rows is a pass |
 
-Every table and column is described in [docs/data_dictionary.md](docs/data_dictionary.md).
+Every table and column is described in [docs/data_dictionary.md](docs/data_dictionary.md). The reference tables in data/reference/ are:
 
-ref_source.csv is edited by hand. The muscle and equipment CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py), and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output.
+| Table | What it holds |
+|---|---|
+| dim_muscle_group, dim_muscle | muscle groups, and the surface and deep muscles and their named parts |
+| dim_movement, bridge_movement_muscle | joint movements, and the muscles that produce each one |
+| dim_equipment_type, ref_equipment_alias | equipment types, and the names gyms and placards use for them |
+| ref_equipment_model | manufacturer products, each mapped to its equipment type |
+| ref_equipment_substitute | types that stand in for another when an exercise also needs it (an adjustable bench for a flat bench) |
+| ref_equipment_ambiguous, ref_match_contrast | names that could mean more than one type, and word pairs that change the machine |
+| dim_exercise, bridge_exercise_equipment | exercises in and out of scope, and the primary, alternative, also-needed and optional equipment of each |
+| ref_exercise_variant | free-exercise-db variants merged into a base exercise |
+| fact_exercise_muscle | the muscles each exercise works, with role, involvement, evidence and source |
+| ref_cardio_met | cardio MET values from the 2024 Compendium of Physical Activities |
+| ref_source | every source, with its license and how it is used |
+
+data/reference/sources/exercise_muscle_evidence.csv is the public source file for fact_exercise_muscle: one reading per exercise, muscle and source, with the %MVIC value or rank the source reports and our finding. It holds numbers, never levels.
+
+ref_source.csv and the evidence file are edited by hand. The muscle, movement, equipment, exercise, exercise-to-muscle and cardio MET CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py, make_exercises.py, make_exercise_muscle.py, make_cardio_met.py), and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output, and that every count in this README equals the build.
 
 ### How to build
 
@@ -73,7 +125,7 @@ An alias that points to two types would make matching ambiguous, so the build fa
 
 ### Sources and licenses
 
-From data/reference/ref_source.csv. "Studied only" sources were read to check coverage and supply no rows, text or structure.
+There are 81 sources in ref_source: 3 copied, 74 facts cited and 4 studied only. The table lists them as data/reference/ref_source.csv has them. Each cited study has its own row, named src_ with the first author, year and topic, and a DOI or PubMed Central link; Gym Atlas cites its facts and copies none of its text. "Studied only" sources were read to check coverage and supply no rows, text or structure.
 
 | source_id | Source | License or terms | Use |
 |---|---|---|---|
@@ -89,6 +141,75 @@ From data/reference/ref_source.csv. "Studied only" sources were read to check co
 | src_exrx | [ExRx.net exercise and muscle directory](https://exrx.net/Notes/Legal) | All rights reserved; no modification or republishing without written permission | studied only |
 | src_exercisedb | [ExerciseDB API](https://exercisedb.notion.site/ExerciseDB-API-Terms-of-Use-226983b728ca8090bf7be79564e4b356) | Proprietary API terms of use (terms page did not render); API code AGPL-3.0 (github.com/exercisedb/exercisedb-api) | studied only |
 | src_musclewiki | [MuscleWiki API](https://musclewiki.com/api-terms) | All rights reserved; limited revocable API license, no redistribution (api.musclewiki.com/api-terms) | studied only |
+| src_catalog_technogym | [Technogym product catalog: Selection 900, Biostrength, Pure Strength, cable stations, Skill and Excite+ lines](https://www.technogym.com/en-IN/category/selection-900/) | Product names cited as facts | facts cited |
+| src_catalog_life_fitness | [Life Fitness product catalog: Insignia, Axiom, plate-loaded and cardio lines](https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series) | Product names cited as facts | facts cited |
+| src_catalog_hammer_strength | [Hammer Strength product catalog: plate-loaded and Hammer Strength Select lines](https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded) | Product names cited as facts | facts cited |
+| src_catalog_cybex | [Cybex product catalog: Eagle NX and Arc Trainer](https://www.lifefitness.com/en-us/cybex) | Product names cited as facts | facts cited |
+| src_catalog_hoist | [Hoist Fitness product catalog: ROC-IT selectorized, ROC-IT plate loaded and HD dual lines](https://www.hoistfitness.com/collections/roc-it-selectorized) | Product names cited as facts | facts cited |
+| src_catalog_matrix | [Matrix Fitness product catalog: Aura, Magnum, Go, Versa and cardio lines](https://us.matrixfitness.com/eng/strength/catalog) | Product names cited as facts | facts cited |
+| src_catalog_precor | [Precor product catalog: Resolute, Vitality, Discovery, cable stations and cardio](https://www.precor.com/strength/selectorized) | Product names cited as facts | facts cited |
+| src_catalog_nautilus | [Nautilus product catalog: Leverage, Instinct, Inspiration and plate-loaded lines](https://corehandf.com/collections/strength-training) | Product names cited as facts | facts cited |
+| src_catalog_freemotion | [Freemotion product catalog: GENESIS, GENESIS DS, EPIC Selectorized and EPIC Plate Loaded](https://www.freemotionfitness.com/strength/) | Product names cited as facts | facts cited |
+| src_catalog_star_trac | [Star Trac product catalog: cardio](https://corehandf.com/collections/star-trac) | Product names cited as facts | facts cited |
+| src_macintosh_1986_multifidus | [The biomechanics of the lumbar multifidus (Macintosh and Bogduk, 1986)](https://doi.org/10.1016/0268-0033(86)90147-6) | not stated; facts cited | facts cited |
+| src_neumann_2010_hip | [Kinesiology of the hip: a focus on muscular actions (Neumann, 2010)](https://doi.org/10.2519/jospt.2010.3025) | not stated; facts cited | facts cited |
+| src_catalog_concept2 | [Concept2 product catalog: SkiErg](https://concept2.com/skierg/concept2-skierg) | Product names cited as facts | facts cited |
+| src_catalog_versaclimber | [VersaClimber product catalog: SM Sport Model](https://versaclimber.com/product/sm-sport-model) | Product names cited as facts | facts cited |
+| src_catalog_marpo | [Marpo Kinetics product catalog: VMX rope trainer](https://marpofitness.com/vmx) | Product names cited as facts | facts cited |
+| src_catalog_scifit | [SciFit product catalog: StepOne recumbent stepper](https://www.lifefitness.com/en-us/catalog/cardio/stair-climbers-stepper-machines/stepone-recumbent-stepper) | Product names cited as facts | facts cited |
+| src_alizadehkhaiyat_2015_external_rotation | [Electromyographic Analysis of the Shoulder Girdle Musculature During External Rotation Exercises (Alizadehkhaiyat et al., 2015)](https://doi.org/10.1177/2325967115613988) | CC BY-NC-ND 3.0 | facts cited |
+| src_bergquist_2018_single_joint | [Muscle Activity in Upper-Body Single-Joint Resistance Exercises with Elastic Resistance Bands vs. Free Weights (Bergquist et al., 2018)](https://doi.org/10.1515/hukin-2017-0137) | not stated; facts cited | facts cited |
+| src_bouillon_2016_stationary_devices | [Comparison of Trunk and Lower Extremity Muscle Activity among Four Stationary Equipment Devices: Upright Bike, Recumbent Bike, Treadmill, and ElliptiGO (Bouillon et al., 2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4827362/) | not stated; facts cited | facts cited |
+| src_brandt_2013_hip_machines | [Perceived loading and muscle activity during hip strengthening exercises: comparison of elastic resistance and machine exercises (Brandt et al., 2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3867074/) | not stated; facts cited | facts cited |
+| src_buonsenso_2025_lat_pulldown | [Electromyographic Analysis of Back Muscle Activation During Lat Pulldown Exercise: Effects of Grip Variations and Forearm Orientation (Buonsenso et al., 2025)](https://doi.org/10.3390/jfmk10030345) | CC BY 4.0 | facts cited |
+| src_campos_2017_pullover | [The use of barbell or dumbbell does not affect muscle activation during pullover exercise (Campos et al., 2017)](https://doi.org/10.1590/1517-869220172305166571) | CC BY 4.0 | facts cited |
+| src_campos_2020_deltoid | [Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals (Campos et al., 2020)](https://doi.org/10.2478/hukin-2020-0033) | CC BY-NC-ND 3.0 | facts cited |
+| src_coratella_2020_lateral_raise | [An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders (Coratella et al., 2020)](https://doi.org/10.3390/ijerph17176015) | CC BY 4.0 | facts cited |
+| src_coratella_2022_overhead_press | [Front vs Back and Barbell vs Machine Overhead Press: An Electromyographic Analysis and Implications For Resistance Training (Coratella et al., 2022)](https://doi.org/10.3389/fphys.2022.825880) | CC BY | facts cited |
+| src_coratella_2023_biceps_curl | [Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy (Coratella et al., 2023)](https://doi.org/10.3390/sports11030064) | CC BY 4.0 | facts cited |
+| src_date_2021_brachialis | [Brachialis Muscle Activity Can Be Measured With Surface Electromyography: A Comparative Study Using Surface and Fine-Wire Electrodes (Date et al., 2021)](https://doi.org/10.3389/fphys.2021.809422) | CC BY | facts cited |
+| src_de_ridder_2013_extension | [Posterior muscle chain activity during various extension exercises: an observational study (De Ridder et al., 2013)](https://doi.org/10.1186/1471-2474-14-204) | CC BY 2.0 | facts cited |
+| src_dicus_2018_overhead_press | [Stability of Resistance Training Implement alters EMG Activity during the Overhead Press (Dicus et al., 2018)](https://doi.org/10.70252/CUDK5288) | not stated; facts cited | facts cited |
+| src_dicus_2023_hinge | [A Comparison of Muscle Recruitment Across Three Straight-Legged, Hinge-Pattern Resistance Training Exercises (Dicus et al., 2023)](https://doi.org/10.70252/ZAOJ6139) | not stated; facts cited | facts cited |
+| src_fujita_2022_seated_row | [The Pre-Exhaustion Method Does Not Increase Muscle Activity in Target Muscle During Strength Training in Untrained Individuals (Fujita et al., 2022)](https://doi.org/10.2478/hukin-2022-0027) | CC BY-NC-ND 3.0 | facts cited |
+| src_guruhan_2021_hamstring | [Muscle Activation Differences During Eccentric Hamstring Exercises (Guruhan et al., 2021)](https://doi.org/10.1177/1941738120938649) | not stated; facts cited | facts cited |
+| src_hussain_2020_triceps_pushdown | [Muscle Fatigue in the Three Heads of Triceps Brachii During Intensity and Speed Variations of Triceps Push-Down Exercise (Hussain et al., 2020)](https://doi.org/10.3389/fphys.2020.00112) | CC BY | facts cited |
+| src_ikeda_2025_wrist | [Effects of forearm rotation on wrist flexor and extensor muscle activities (Ikeda et al., 2025)](https://doi.org/10.1186/s13018-024-05363-x) | CC BY-NC-ND 4.0 | facts cited |
+| src_kholinne_2018_triceps | [The different role of each head of the triceps brachii muscle in elbow extension (Kholinne et al., 2018)](https://doi.org/10.1016/j.aott.2018.02.005) | CC BY-NC-ND 4.0 | facts cited |
+| src_kovacs_2024_plantarflexion | [Knee position affects medial gastrocnemius and soleus activation during dynamic plantarflexion: no evidence for an inter-muscle compensation in healthy young adults (Kovács et al., 2024)](https://doi.org/10.1242/bio.061810) | CC BY 4.0 | facts cited |
+| src_lehman_2004_lat_exercises | [Variations in muscle activation levels during traditional latissimus dorsi weight training exercises: An experimental study (Lehman et al., 2004)](https://doi.org/10.1186/1476-5918-3-4) | BioMed Central open access: verbatim copying and redistribution permitted with the notice and URL kept | facts cited |
+| src_llurda_almuzara_2021_biceps_femoris | [Biceps Femoris Activation during Hamstring Strength Exercises: A Systematic Review (Llurda-Almuzara et al., 2021)](https://doi.org/10.3390/ijerph18168733) | CC BY 4.0 | facts cited |
+| src_lopes_2014_ergometer | [Electromyography during pedaling on upright and recumbent ergometer (Lopes et al., 2014)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3924611/) | not stated; facts cited | facts cited |
+| src_lu_2026_lat_pulldown | [Effects of Attachment Type on Phase-Specific Surface Electromyographic Amplitude During The Front Lat Pulldown: A Randomized Crossover Study (Lu et al., 2026)](https://doi.org/10.52082/jssm.2026.934) | not stated; facts cited | facts cited |
+| src_luczak_2013_dumbbell_press | [Shoulder Muscle Activation of Novice and Resistance Trained Women during Variations of Dumbbell Press Exercises (Luczak et al., 2013)](https://doi.org/10.1155/2013/612650) | CC BY | facts cited |
+| src_macadam_2015_hip_abduction | [An Examination of the Gluteal Muscle Activity Associated with Dynamic Hip Abduction and Hip External Rotation Exercise: A Systematic Review (Macadam et al., 2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4595911/) | not stated; facts cited | facts cited |
+| src_marcolin_2018_curl | [Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl (Marcolin et al., 2018)](https://doi.org/10.7717/peerj.5165) | CC BY 4.0 | facts cited |
+| src_marshall_2020_quadriceps | [Quadriceps muscle electromyography activity during physical activities and resistance exercise modes in younger and older adults (Marshall et al., 2020)](https://doi.org/10.1016/j.exger.2020.110965) | CC BY 4.0 | facts cited |
+| src_martin_fuentes_2020_deadlift | [Electromyographic activity in deadlift exercise and its variants. A systematic review (Martín-Fuentes et al., 2020)](https://doi.org/10.1371/journal.pone.0229507) | CC BY 4.0 | facts cited |
+| src_martin_fuentes_2020_leg_press | [Evaluation of the Lower Limb Muscles' Electromyographic Activity during the Leg Press Exercise and Its Variants: A Systematic Review (Martín-Fuentes et al., 2020)](https://doi.org/10.3390/ijerph17134626) | CC BY 4.0 | facts cited |
+| src_mckenzie_2022_dips | [Bench, Bar, and Ring Dips: Do Kinematics and Muscle Activity Differ? (McKenzie et al., 2022)](https://doi.org/10.3390/ijerph192013211) | CC BY 4.0 | facts cited |
+| src_muyor_2022_pullover | [Comparison of Electromyographic Activity during Barbell Pullover and Straight Arm Pulldown Exercises (Muyor et al., 2022)](https://doi.org/10.3390/app122111138) | CC BY 4.0 | facts cited |
+| src_muyor_2023_chest_press | [Comparison of Muscle Activity between the Horizontal Bench Press and the Seated Chest Press Exercises Using Several Grips (Muyor et al., 2023)](https://doi.org/10.5114/jhk/161468) | CC BY 4.0 | facts cited |
+| src_neto_2019_hip_thrust | [Barbell Hip Thrust, Muscular Activation and Performance: A Systematic Review (Neto et al., 2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6544005/) | not stated; facts cited | facts cited |
+| src_neto_2020_gluteus_maximus | [Gluteus Maximus Activation during Common Strength and Hypertrophy Exercises: A Systematic Review (Neto et al., 2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/) | not stated; facts cited | facts cited |
+| src_oliva_lozano_2020_core | [Core Muscle Activity During Physical Fitness Exercises: A Systematic Review (Oliva-Lozano and Muyor, 2020)](https://doi.org/10.3390/ijerph17124306) | CC BY 4.0 | facts cited |
+| src_oliveira_2009_dumbbell_curl | [Effect of the shoulder position on the biceps brachii emg in different dumbbell curls (Oliveira et al., 2009)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3737788/) | not stated; facts cited | facts cited |
+| src_padovan_2025_seated_row | [High-Density Surface Electromyography Excitation of Prime Movers Across Scapular Positions in the Seated Row (Padovan et al., 2025)](https://doi.org/10.3390/jfmk11010006) | CC BY 4.0 | facts cited |
+| src_prosser_2011_elliptical | [Comparison of elliptical training, stationary cycling, treadmill walking and overground walking. Electromyographic patterns (Prosser et al., 2011)](https://doi.org/10.1016/j.gaitpost.2010.11.013) | not stated; facts cited | facts cited |
+| src_rocha_junior_2007_pec_deck | [Comparison among the EMG activity of the pectoralis major, anterior deltoidis and triceps brachii during the bench press and peck deck exercises (Rocha Júnior et al., 2007)](https://doi.org/10.1590/S1517-86922007000100012) | CC BY-NC 4.0 | facts cited |
+| src_rodriguez_ridao_2020_bench_incline | [Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise (Rodríguez-Ridao et al., 2020)](https://doi.org/10.3390/ijerph17197339) | CC BY 4.0 | facts cited |
+| src_saeterbakken_2021_grip_width | [The Effect of Grip Width on Muscle Strength and Electromyographic Activity in Bench Press among Novice- and Resistance-Trained Men (Saeterbakken et al., 2021)](https://doi.org/10.3390/ijerph18126444) | CC BY 4.0 | facts cited |
+| src_schory_2016_scapular | [A Systematic Review of the Exercises that Produce Optimal Muscle Ratios of the Scapular Stabilizers in Normal Shoulders (Schory et al., 2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4886800/) | not stated; facts cited | facts cited |
+| src_seo_2008_wrist | [Wrist strength is dependent on simultaneous power grip intensity (Seo et al., 2008)](https://doi.org/10.1080/00140130802216925) | not stated; facts cited | facts cited |
+| src_sha_2026_rowing | [Surface Electromyography-Based Evaluation of Neuromuscular Recruitment Under Different Resistance Conditions During Water-Resistance Rowing (Sha and Chiu, 2026)](https://doi.org/10.3390/s26144546) | CC BY 4.0 | facts cited |
+| src_shaharudin_2014_rowing | [Muscle Synergies of Untrained Subjects during 6 min Maximal Rowing on Slides and Fixed Ergometer (Shaharudin et al., 2014)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4234948/) | not stated; facts cited | facts cited |
+| src_snarr_2017_pull_up | [Electromyographical Comparison of a Traditional, Suspension Device, and Towel Pull-Up (Snarr et al., 2017)](https://doi.org/10.1515/hukin-2017-0068) | not stated; facts cited | facts cited |
+| src_solstad_2020_dumbbell_fly | [A Comparison of Muscle Activation between Barbell Bench Press and Dumbbell Flyes in Resistance-Trained Males (Solstad et al., 2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7675616/) | not stated; facts cited | facts cited |
+| src_soncin_2014_exercise_order | [Influence of exercise order on electromyographic activity during upper body resistance training (Soncin et al., 2014)](https://doi.org/10.2478/hukin-2014-0127) | CC BY 3.0 | facts cited |
+| src_stastny_2017_bench_press | [A systematic review of surface electromyography analyses of the bench press movement task (Stastny et al., 2017)](https://doi.org/10.1371/journal.pone.0171632) | CC BY 4.0 | facts cited |
+| src_stien_2021_lower_limb | [Electromyographic Comparison of Five Lower-Limb Muscles between Single- and Multi-Joint Exercises among Trained Men (Stien et al., 2021)](https://doi.org/10.52082/jssm.2021.56) | not stated; facts cited | facts cited |
+| src_sundstrup_2012_crunch | [Swiss ball abdominal crunch with added elastic resistance is an effective alternative to training machines (Sundstrup et al., 2012)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3414069/) | not stated; facts cited | facts cited |
+| src_vinstrup_2015_core | [Core Muscle Activity, Exercise Preference, and Perceived Exertion during Core Exercise with Elastic Resistance versus Machine (Vinstrup et al., 2015)](https://doi.org/10.1155/2015/403068) | CC BY | facts cited |
 
 ### Sample gyms
 
@@ -100,7 +221,7 @@ Because the sample files use type names, every sample row matches by exact alias
 
 ### How to contribute
 
-Open a pull request. Every new row needs a source_id that is in ref_source, and that source needs a license; CI checks both and fails the build otherwise. A new alias must point to one equipment type only and must not be a name listed as ambiguous. For muscles and equipment, edit the lists in tools/make_muscles.py or tools/make_equipment.py and run the script; for a new source, add a row to data/reference/ref_source.csv. Then run the build and the tests, and run tools/make_data_dictionary.py if a table or column changed.
+Open a pull request. Every new row needs a source_id that is in ref_source, and that source needs a license; CI checks both and fails the build otherwise. A new alias must point to one equipment type only and must not be a name listed as ambiguous. For muscles, equipment and exercises, edit the lists in tools/make_muscles.py, tools/make_equipment.py or tools/make_exercises.py and run the script. For an exercise-to-muscle reading, add a row to data/reference/sources/exercise_muscle_evidence.csv with the number the study reports (never a level) and run tools/make_exercise_muscle.py. For a new source, add a row to data/reference/ref_source.csv. Then run the build and the tests, run tools/make_data_dictionary.py if a table or column changed, and update the counts in this README if the tests say they drifted.
 
 Maintainers also run tools/check_private_terms.py before every push. It reads a private list of words that must never be published (kept outside the repo, given with --terms or the GYM_ATLAS_PRIVATE_TERMS_FILE variable), scans every tracked file and every commit message, and prints only counts and file paths. Without a terms file it skips. The pinned upstream data/raw/free_exercise_db/exercises.json is passed with --exclude, because its ordinary English text contains one listed term inside a longer word; that file is pinned by sha256 and never edited here.
 

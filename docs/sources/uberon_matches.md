@@ -1,8 +1,8 @@
 # Uberon matches for dim_muscle
 
-Every id, Uberon label and EXACT synonym below was re-checked on 2026-12-19 against uberon-basic.obo from the latest Uberon release on GitHub (github.com/obophenotype/uberon, data-version uberon/releases/2026-11-05, CC BY 3.0): all 42 ids exist, none is obsolete, and every label and synonym is as listed. Re-check before each data release.
+Every id, Uberon label and EXACT synonym below was re-checked on 2026-12-19 against uberon-basic.obo from the latest Uberon release on GitHub (github.com/obophenotype/uberon, data-version uberon/releases/2026-11-05, CC BY 3.0): all 59 ids exist, none is obsolete, and every label and synonym is as listed. Re-check before each data release.
 
-Match type: label = our name is the Uberon label, with a trailing "muscle" or "muscle group" dropped; EXACT synonym = our name is an EXACT synonym of that class in Uberon. Rows with no id are named parts that have no Uberon class.
+Match type: label = our name is the Uberon label, with a trailing "muscle" or "muscle group" dropped; EXACT synonym = our name is an EXACT synonym of that class in Uberon; label, plural = our name is the plural of the label, for a class that covers both muscles of a pair. Rows with no id are named parts, or a muscle (multifidus), that have no Uberon class.
 
 | muscle_id | name | uberon_id | Uberon label | match type |
 |---|---|---|---|---|
@@ -53,3 +53,21 @@ Match type: label = our name is the Uberon label, with a trailing "muscle" or "m
 | mus_soleus | soleus | UBERON:0001389 | soleus muscle | label |
 | mus_tibialis_anterior | tibialis anterior | UBERON:0001385 | tibialis anterior | label |
 | mus_fibularis_longus | fibularis longus | UBERON:0001387 | fibularis longus | label |
+| mus_rhomboids | rhomboids | UBERON:0005621 | rhomboid | label, plural |
+| mus_levator_scapulae | levator scapulae | UBERON:0005461 | levator scapulae muscle | label |
+| mus_pectoralis_minor | pectoralis minor | UBERON:0001100 | pectoralis minor | label |
+| mus_supraspinatus | supraspinatus | UBERON:0002383 | supraspinatus muscle | label |
+| mus_subscapularis | subscapularis | UBERON:0001129 | subscapularis muscle | label |
+| mus_coracobrachialis | coracobrachialis | UBERON:0001505 | coracobrachialis muscle | label |
+| mus_internal_oblique | internal oblique | UBERON:0005454 | abdominal internal oblique muscle | EXACT synonym |
+| mus_transversus_abdominis | transversus abdominis | UBERON:0001221 | transversus abdominis muscle | label |
+| mus_quadratus_lumborum | quadratus lumborum | UBERON:0001220 | quadratus lumborum | label |
+| mus_multifidus | multifidus |  | no Uberon class | none |
+| mus_gluteus_minimus | gluteus minimus | UBERON:0008521 | gluteus minimus | label |
+| mus_piriformis | piriformis | UBERON:0008529 | piriformis muscle | label |
+| mus_vastus_intermedius | vastus intermedius | UBERON:0014847 | vastus intermedius | label |
+| mus_iliopsoas | iliopsoas | UBERON:0001999 | iliopsoas | label |
+| mus_psoas_major | psoas major | UBERON:0001298 | psoas major muscle | label |
+| mus_iliacus | iliacus | UBERON:0001369 | iliacus muscle | label |
+| mus_adductor_brevis | adductor brevis | UBERON:0000368 | adductor brevis | label |
+| mus_tibialis_posterior | tibialis posterior | UBERON:0001667 | tibialis posterior | label |

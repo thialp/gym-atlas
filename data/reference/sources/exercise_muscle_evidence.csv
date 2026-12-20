@@ -1,0 +1,1071 @@
+exercise_id,muscle_id,role,evidence,source_id,pct_mvic,rank,basis,match,top_at_heavy_load,muscles_recorded,twin_of,finding
+ex_seated_leg_press,mus_vastus_lateralis,prime mover,emg review,src_martin_fuentes_2020_leg_press,,1,rank,gym exercise,,,,"Across the reviewed leg press studies, the two vasti gave the highest activity of all muscles recorded."
+ex_seated_leg_press,mus_vastus_medialis,prime mover,emg review,src_martin_fuentes_2020_leg_press,,1,rank,gym exercise,,,,"Across the reviewed leg press studies, the two vasti gave the highest activity of all muscles recorded."
+ex_seated_leg_press,mus_rectus_femoris,prime mover,emg review,src_martin_fuentes_2020_leg_press,,2,rank,gym exercise,,,,Rectus femoris activity sat just under the vasti; reported values ran from 33 to 77 %MVIC.
+ex_seated_leg_press,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_leg_press,mus_gluteus_maximus,prime mover,emg study,src_stien_2021_lower_limb,88.0,,band,gym exercise,,,,Gluteus maximus reached 88 %MVIC in a one-leg 6RM press on a seated selectorized machine.
+ex_seated_leg_press,mus_biceps_femoris,synergist,emg study,src_stien_2021_lower_limb,30.6,,band,gym exercise,,,,"Biceps femoris averaged 31 %MVIC in a one-leg 6RM seated press, far below its level in a hip extension kickback."
+ex_seated_leg_press,mus_semitendinosus,synergist,emg review,src_martin_fuentes_2020_leg_press,15.5,,band,gym exercise,,,,Medial hamstring activity peaked at only 11 to 20 %MVIC across four foot positions at a 12RM load.
+ex_seated_leg_press,mus_gastrocnemius,synergist,emg review,src_martin_fuentes_2020_leg_press,18,,band,gym exercise,,,,Medial gastrocnemius peaked at 14 to 22 %MVIC across foot positions; its activity rises as the knee straightens.
+ex_seated_leg_press,mus_semimembranosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_leg_press,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_45_degree_leg_press,mus_vastus_lateralis,prime mover,emg review,src_martin_fuentes_2020_leg_press,,1,rank,gym exercise,,,,"Across the reviewed leg press studies, the two vasti gave the highest activity of all muscles recorded."
+ex_45_degree_leg_press,mus_vastus_medialis,prime mover,emg review,src_martin_fuentes_2020_leg_press,,1,rank,gym exercise,,,,"Across the reviewed leg press studies, the two vasti gave the highest activity of all muscles recorded."
+ex_45_degree_leg_press,mus_rectus_femoris,prime mover,emg review,src_martin_fuentes_2020_leg_press,,2,rank,gym exercise,,,,Rectus femoris activity sat just under the vasti; reported values ran from 33 to 77 %MVIC.
+ex_45_degree_leg_press,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_45_degree_leg_press,mus_gluteus_maximus,prime mover,emg review,src_martin_fuentes_2020_leg_press,,1,rank,gym exercise,,,,"On the 45 degree press at 80% of 1RM, gluteus maximus gave the highest reading of the muscles recorded."
+ex_45_degree_leg_press,mus_biceps_femoris,synergist,emg review,src_martin_fuentes_2020_leg_press,42,,band,gym exercise,,,,"Biceps femoris readings in leg presses ranged from 12 to 72 %MVIC, rising with load and as the knee straightens."
+ex_45_degree_leg_press,mus_semitendinosus,synergist,emg review,src_martin_fuentes_2020_leg_press,15.5,,band,gym exercise,,,,Medial hamstring activity peaked at only 11 to 20 %MVIC across four foot positions at a 12RM load.
+ex_45_degree_leg_press,mus_gastrocnemius,synergist,emg review,src_martin_fuentes_2020_leg_press,18,,band,gym exercise,,,,Medial gastrocnemius peaked at 14 to 22 %MVIC across foot positions; its activity rises as the knee straightens.
+ex_45_degree_leg_press,mus_semimembranosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_45_degree_leg_press,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_leg_extension,mus_rectus_femoris,prime mover,emg study,src_stien_2021_lower_limb,93.8,,band,gym exercise,,,,"Rectus femoris reached 94 %MVIC at a 6RM load, 24 points higher than in the leg press."
+ex_leg_extension,mus_vastus_lateralis,prime mover,emg study,src_stien_2021_lower_limb,87.9,,band,gym exercise,,,,Vastus lateralis reached 88 %MVIC at a 6RM load on a selectorized knee extension machine.
+ex_leg_extension,mus_vastus_medialis,prime mover,emg study,src_stien_2021_lower_limb,78.8,,band,gym exercise,,,,Vastus medialis reached 79 %MVIC at a 6RM load on a selectorized knee extension machine.
+ex_leg_extension,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_leg_curl,mus_biceps_femoris,prime mover,emg review,src_llurda_almuzara_2021_biceps_femoris,48.8,,band,gym exercise,,,,"Leg curl exercises as a group averaged 49 %MVIC for the biceps femoris long head, classed as high (41 to 60)."
+ex_seated_leg_curl,mus_semitendinosus,prime mover,anatomy derivation,,,,twin,,,,mus_biceps_femoris,
+ex_seated_leg_curl,mus_semimembranosus,prime mover,anatomy derivation,,,,twin,,,,mus_biceps_femoris,
+ex_seated_leg_curl,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_leg_curl,mus_gracilis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_leg_curl,mus_sartorius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lying_leg_curl,mus_biceps_femoris,prime mover,emg review,src_llurda_almuzara_2021_biceps_femoris,48.8,,band,gym exercise,,,,"Leg curl exercises as a group averaged 49 %MVIC for the biceps femoris long head, classed as high (41 to 60)."
+ex_lying_leg_curl,mus_semitendinosus,prime mover,anatomy derivation,,,,twin,,,,mus_biceps_femoris,
+ex_lying_leg_curl,mus_semimembranosus,prime mover,anatomy derivation,,,,twin,,,,mus_biceps_femoris,
+ex_lying_leg_curl,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lying_leg_curl,mus_gracilis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lying_leg_curl,mus_sartorius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_leg_curl,mus_biceps_femoris,prime mover,emg review,src_llurda_almuzara_2021_biceps_femoris,48.8,,band,gym exercise,,,,"Leg curl exercises as a group averaged 49 %MVIC for the biceps femoris long head, classed as high (41 to 60)."
+ex_standing_leg_curl,mus_semitendinosus,prime mover,anatomy derivation,,,,twin,,,,mus_biceps_femoris,
+ex_standing_leg_curl,mus_semimembranosus,prime mover,anatomy derivation,,,,twin,,,,mus_biceps_femoris,
+ex_standing_leg_curl,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_leg_curl,mus_gracilis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_leg_curl,mus_sartorius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_leg_curl,mus_biceps_femoris,prime mover,emg review,src_llurda_almuzara_2021_biceps_femoris,48.8,,band,gym exercise,,,,"Leg curl exercises as a group averaged 49 %MVIC for the biceps femoris long head, classed as high (41 to 60)."
+ex_kneeling_leg_curl,mus_semitendinosus,prime mover,anatomy derivation,,,,twin,,,,mus_biceps_femoris,
+ex_kneeling_leg_curl,mus_semimembranosus,prime mover,anatomy derivation,,,,twin,,,,mus_biceps_femoris,
+ex_kneeling_leg_curl,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_leg_curl,mus_gracilis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_leg_curl,mus_sartorius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_hip_abduction,mus_gluteus_medius,prime mover,emg review,src_macadam_2015_hip_abduction,67,,band,gym exercise,,,,"On a seated abduction machine gluteus medius peaked at 53 to 80 %MVIC from light to near-maximal load, 67 at heavy load."
+ex_seated_hip_abduction,mus_gluteus_maximus,synergist,emg review,src_macadam_2015_hip_abduction,67.5,,band,gym exercise,,,,On a seated abduction machine gluteus maximus peaked at 65 to 70 %MVIC at every load level.
+ex_seated_hip_abduction,mus_rectus_femoris,stabilizer,emg study,src_brandt_2013_hip_machines,49,,band,gym exercise,,,,Rectus femoris peaked at 49 %MVC at heavy load on a seated abduction machine.
+ex_seated_hip_abduction,mus_gluteus_minimus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_hip_abduction,mus_tensor_fasciae_latae,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_hip_abduction,mus_piriformis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_hip_abduction,mus_sartorius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_hip_adduction,mus_adductor_longus,prime mover,emg study,src_brandt_2013_hip_machines,63,,band,gym exercise,,,,"On a seated adduction machine adductor longus peaked at 46 to 82 %MVC from light to near-maximal load, 63 at heavy load."
+ex_seated_hip_adduction,mus_adductor_magnus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_hip_adduction,mus_adductor_brevis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_hip_adduction,mus_pectineus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_hip_adduction,mus_gracilis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_hip_abduction,mus_gluteus_medius,prime mover,emg review,src_macadam_2015_hip_abduction,70,,band,gym exercise,,,,Standing band hip abduction gave gluteus medius 53 %MVIC in one reviewed study and 73 to 101 in another.
+ex_standing_hip_abduction,mus_gluteus_maximus,synergist,emg review,src_macadam_2015_hip_abduction,41.5,,band,gym exercise,,,,Standing band hip abduction gave gluteus maximus 17 %MVIC in one reviewed study and 59 to 73 in another.
+ex_standing_hip_abduction,mus_rectus_femoris,stabilizer,emg study,src_brandt_2013_hip_machines,59,,band,gym exercise,,,,Rectus femoris peaked at 59 %MVC at heavy load in standing hip abduction against elastic tubing.
+ex_standing_hip_abduction,mus_gluteus_minimus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_hip_abduction,mus_tensor_fasciae_latae,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_hip_abduction,mus_piriformis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_hip_abduction,mus_sartorius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_extension,mus_gluteus_maximus,prime mover,emg study,src_stien_2021_lower_limb,77,,band,gym exercise,,,,Gluteus maximus reached 77 %MVIC in a standing one-leg machine kickback at a six-repetition-maximum load.
+ex_multi_hip_extension,mus_biceps_femoris,prime mover,emg study,src_stien_2021_lower_limb,107,,band,gym exercise,,,,Biceps femoris reached 107 %MVIC in a standing one-leg machine kickback at a six-repetition-maximum load.
+ex_multi_hip_extension,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_extension,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_extension,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_flexion,mus_iliopsoas,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_flexion,mus_rectus_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_flexion,mus_sartorius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_flexion,mus_pectineus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_flexion,mus_adductor_longus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_flexion,mus_adductor_brevis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_abduction,mus_gluteus_medius,prime mover,emg review,src_macadam_2015_hip_abduction,70,,band,gym exercise,,,,Standing band hip abduction gave gluteus medius 53 %MVIC in one reviewed study and 73 to 101 in another.
+ex_multi_hip_abduction,mus_gluteus_maximus,synergist,emg review,src_macadam_2015_hip_abduction,41.5,,band,gym exercise,,,,Standing band hip abduction gave gluteus maximus 17 %MVIC in one reviewed study and 59 to 73 in another.
+ex_multi_hip_abduction,mus_rectus_femoris,stabilizer,emg study,src_brandt_2013_hip_machines,59,,band,gym exercise,,,,Rectus femoris peaked at 59 %MVC at heavy load in standing hip abduction against elastic tubing.
+ex_multi_hip_abduction,mus_gluteus_minimus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_abduction,mus_tensor_fasciae_latae,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_abduction,mus_piriformis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_abduction,mus_sartorius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_adduction,mus_adductor_longus,prime mover,emg study,src_brandt_2013_hip_machines,61,,band,gym exercise,,,,In standing one-leg hip adduction against elastic tubing adductor longus peaked at 61 %MVC at heavy load.
+ex_multi_hip_adduction,mus_gluteus_medius,stabilizer,emg study,src_brandt_2013_hip_machines,47,,band,gym exercise,,,,Gluteus medius of the moving leg peaked at 47 %MVC at heavy load in standing elastic hip adduction.
+ex_multi_hip_adduction,mus_gluteus_maximus,stabilizer,emg study,src_brandt_2013_hip_machines,41,,band,gym exercise,,,,Gluteus maximus of the moving leg peaked at 41 %MVC at heavy load in standing elastic hip adduction.
+ex_multi_hip_adduction,mus_adductor_magnus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_adduction,mus_adductor_brevis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_adduction,mus_pectineus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_multi_hip_adduction,mus_gracilis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_machine_glute_kickback,mus_gluteus_maximus,prime mover,emg study,src_stien_2021_lower_limb,77,,band,gym exercise,,,,Gluteus maximus reached 77 %MVIC in a standing one-leg machine kickback at a six-repetition-maximum load.
+ex_machine_glute_kickback,mus_biceps_femoris,prime mover,emg study,src_stien_2021_lower_limb,107,,band,gym exercise,,,,Biceps femoris reached 107 %MVIC in a standing one-leg machine kickback at a six-repetition-maximum load.
+ex_machine_glute_kickback,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_machine_glute_kickback,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_machine_glute_kickback,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_glute_kickback,mus_quadriceps_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_hip_thrust,mus_gluteus_maximus,prime mover,emg review,src_neto_2020_gluteus_maximus,75.4,,band,gym exercise,,,,Barbell and band hip thrust variants pooled averaged 75 %MVIC for gluteus maximus; five of six sat above 60.
+ex_machine_hip_thrust,mus_erector_spinae,stabilizer,emg review,src_neto_2019_hip_thrust,88,,band,gym exercise,,,,Barbell hip thrust: one reviewed study measured erector spinae at 83 to 93 %MVIC; the review ranks it second.
+ex_machine_hip_thrust,mus_biceps_femoris,synergist,emg review,src_neto_2019_hip_thrust,,3,rank,gym exercise,,,,"Barbell hip thrust: biceps femoris read 41 %MVIC in two studies, 68 to 110 in a third; the review ranks it third."
+ex_machine_hip_thrust,mus_semitendinosus,synergist,emg review,src_neto_2019_hip_thrust,32,,band,gym exercise,,,,Barbell hip thrust: semitendinosus averaged 32 %MVIC in the one reviewed study that recorded it.
+ex_machine_hip_thrust,mus_semimembranosus,synergist,anatomy derivation,,,,twin,,,,mus_semitendinosus,
+ex_machine_hip_thrust,mus_vastus_lateralis,synergist,emg review,src_neto_2019_hip_thrust,,5,rank,gym exercise,,,,Barbell hip thrust: vastus lateralis read 27 and 99 %MVIC in two studies; the review ranks it fifth of eight muscles.
+ex_machine_hip_thrust,mus_vastus_medialis,synergist,emg review,src_neto_2019_hip_thrust,,7,rank,gym exercise,,,,Barbell hip thrust: vastus medialis read 35 %MVIC in one study; the review ranks it seventh of eight muscles.
+ex_machine_hip_thrust,mus_gluteus_medius,stabilizer,emg review,src_neto_2019_hip_thrust,47,,band,gym exercise,,,,Barbell hip thrust: gluteus medius averaged 47 %MVIC in the one reviewed study that recorded it.
+ex_machine_hip_thrust,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_hack_squat,mus_rectus_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_hack_squat,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_hack_squat,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_hack_squat,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_hack_squat,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_hack_squat,mus_biceps_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_hack_squat,mus_semitendinosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_hack_squat,mus_semimembranosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_hack_squat,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lever_squat,mus_rectus_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_lever_squat,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_lever_squat,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_lever_squat,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_lever_squat,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_lever_squat,mus_biceps_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lever_squat,mus_semitendinosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lever_squat,mus_semimembranosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lever_squat,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lever_squat,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_pendulum_squat,mus_rectus_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pendulum_squat,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pendulum_squat,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pendulum_squat,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pendulum_squat,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pendulum_squat,mus_biceps_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_pendulum_squat,mus_semitendinosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_pendulum_squat,mus_semimembranosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_pendulum_squat,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_belt_squat,mus_rectus_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_belt_squat,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_belt_squat,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_belt_squat,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_belt_squat,mus_gluteus_maximus,prime mover,emg review,src_neto_2020_gluteus_maximus,71.3,,band,gym exercise,,,,"Belt squat at a 5RM load gave 71 %MVIC for gluteus maximus, classed as very high (over 60)."
+ex_belt_squat,mus_biceps_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_belt_squat,mus_semitendinosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_belt_squat,mus_semimembranosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_belt_squat,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_belt_squat,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_lever_deadlift,mus_erector_spinae,stabilizer,emg review,src_martin_fuentes_2020_deadlift,,1,rank,gym exercise,,,,"In barbell and hex-bar deadlift studies, erector spinae and quadriceps worked harder than the glutes and hamstrings."
+ex_lever_deadlift,mus_multifidus,stabilizer,emg review,src_martin_fuentes_2020_deadlift,,1,rank,gym exercise,,,,"In two deadlift studies of the review, lumbar multifidus, like erector spinae, worked harder than the glutes and hamstrings."
+ex_lever_deadlift,mus_latissimus_dorsi,stabilizer,emg review,src_martin_fuentes_2020_deadlift,,3,rank,gym exercise,,,,"Where latissimus dorsi was recorded, erector spinae and biceps femoris were more active than it."
+ex_lever_deadlift,mus_quadriceps_femoris,prime mover,emg review,src_martin_fuentes_2020_deadlift,,1,rank,gym exercise,,,,"In barbell and hex-bar deadlift studies, quadriceps and erector spinae worked harder than the glutes and hamstrings."
+ex_lever_deadlift,mus_gluteus_maximus,prime mover,emg review,src_neto_2020_gluteus_maximus,64.5,,band,gym exercise,,,,"Conventional deadlift studies pooled averaged 65 %MVIC for gluteus maximus, classed as very high (over 60)."
+ex_lever_deadlift,mus_semitendinosus,prime mover,emg review,src_martin_fuentes_2020_deadlift,,2,rank,gym exercise,,,,"Among the hamstrings, semitendinosus ran a little higher than biceps femoris in deadlift studies."
+ex_lever_deadlift,mus_biceps_femoris,prime mover,emg review,src_martin_fuentes_2020_deadlift,,2,rank,gym exercise,,,,"In barbell and hex-bar deadlift studies, biceps femoris ranked below erector spinae and quadriceps."
+ex_lever_deadlift,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_lever_deadlift,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_calf_raise,mus_gastrocnemius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_calf_raise,mus_soleus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_calf_raise,mus_tibialis_posterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_calf_raise,mus_fibularis_longus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_calf_raise,mus_soleus,prime mover,emg study,src_kovacs_2024_plantarflexion,,,no magnitude,gym exercise,,,,"With the knee bent 90 degrees, soleus activity was 13 to 19% higher at slower speeds than with the knee straight."
+ex_seated_calf_raise,mus_gastrocnemius,synergist,emg study,src_kovacs_2024_plantarflexion,,,no magnitude,gym exercise,,,,Medial gastrocnemius activity was about 35% lower with the knee bent 90 degrees than with the knee straight.
+ex_seated_calf_raise,mus_tibialis_posterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_calf_raise,mus_fibularis_longus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_horizontal_calf_press,mus_gastrocnemius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_horizontal_calf_press,mus_soleus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_horizontal_calf_press,mus_tibialis_posterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_horizontal_calf_press,mus_fibularis_longus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_calf_press_on_the_leg_press,mus_gastrocnemius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_calf_press_on_the_leg_press,mus_soleus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_calf_press_on_the_leg_press,mus_tibialis_posterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_calf_press_on_the_leg_press,mus_fibularis_longus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_tibialis_raise,mus_tibialis_anterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_nordic_hamstring_curl,mus_biceps_femoris,prime mover,emg review,src_llurda_almuzara_2021_biceps_femoris,76.5,,band,unassisted version,,,,"Nordic hamstring exercises as a group averaged 77 %MVIC for the biceps femoris long head, classed as very high."
+ex_assisted_nordic_hamstring_curl,mus_semitendinosus,prime mover,emg study,src_guruhan_2021_hamstring,107.0,,band,unassisted version,,,,"Semitendinosus reached 107 %MVIC in the Nordic hamstring exercise, the highest of four exercises tested."
+ex_assisted_nordic_hamstring_curl,mus_semimembranosus,prime mover,emg study,src_guruhan_2021_hamstring,85.1,,band,unassisted version,,,,"Semimembranosus reached 85 %MVIC in the Nordic hamstring exercise, lower than biceps femoris and semitendinosus."
+ex_assisted_nordic_hamstring_curl,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_nordic_hamstring_curl,mus_gluteus_maximus,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_nordic_hamstring_curl,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_reverse_hyperextension,mus_gluteus_maximus,prime mover,emg study,src_dicus_2023_hinge,49,,band,gym exercise,,,,"Gluteus maximus averaged 49 %MVIC on a pendulum reverse hyperextension machine, above the Romanian deadlift at the same relative load."
+ex_reverse_hyperextension,mus_biceps_femoris,prime mover,emg study,src_dicus_2023_hinge,62,,band,gym exercise,,,,Biceps femoris averaged 62 %MVIC on a pendulum reverse hyperextension machine.
+ex_reverse_hyperextension,mus_semitendinosus,prime mover,emg study,src_dicus_2023_hinge,49,,band,gym exercise,,,,Semitendinosus averaged 49 %MVIC on a pendulum reverse hyperextension machine.
+ex_reverse_hyperextension,mus_semimembranosus,prime mover,anatomy derivation,,,,twin,,,,mus_semitendinosus,
+ex_reverse_hyperextension,mus_erector_spinae,synergist,emg study,src_dicus_2023_hinge,67,,band,gym exercise,,,,"Longissimus, a part of erector spinae, averaged 67 %MVIC on a pendulum reverse hyperextension machine."
+ex_reverse_hyperextension,mus_multifidus,synergist,emg study,src_dicus_2023_hinge,73,,band,gym exercise,,,,Lumbar multifidus averaged 73 %MVIC on a pendulum reverse hyperextension machine.
+ex_reverse_hyperextension,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_chest_press,mus_pectoralis_major_clavicular,prime mover,emg study,src_muyor_2023_chest_press,30,,band,gym exercise,,,,"Clavicular pectoralis reached about 30% MVIC in the seated machine press with neutral grip, above the lying barbell press."
+ex_machine_chest_press,mus_pectoralis_major_sternal,prime mover,emg study,src_muyor_2023_chest_press,,1,rank,gym exercise,,,,Sternal pectoralis was the most active muscle recorded in the seated machine press; portions did not differ significantly.
+ex_machine_chest_press,mus_deltoid_anterior,synergist,emg study,src_muyor_2023_chest_press,24,,band,gym exercise,,,,"Anterior deltoid stayed near 24% MVIC, with no difference between the seated machine press and the lying barbell press."
+ex_machine_chest_press,mus_triceps_brachii,synergist,emg study,src_muyor_2023_chest_press,14,,band,gym exercise,,,,"Triceps long head was the least active muscle recorded, roughly 12 to 16% MVIC across the press conditions."
+ex_machine_chest_press,mus_pectoralis_major,prime mover,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, pectoralis major amplitude matched triceps and exceeded anterior deltoid."
+ex_machine_chest_press,mus_triceps_brachii,synergist,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, triceps amplitude matched pectoralis major and exceeded anterior deltoid."
+ex_machine_chest_press,mus_deltoid_anterior,synergist,emg review,src_stastny_2017_bench_press,94.8,,band,gym exercise,,,,"Five anterior deltoid values the review reports for the barbell bench press run from 60 to 123 %MVIC, mean 95."
+ex_machine_incline_chest_press,mus_pectoralis_major_clavicular,prime mover,emg study,src_rodriguez_ridao_2020_bench_incline,30,,band,gym exercise,yes,5,,"In the barbell bench press at 60% of 1RM, clavicular pectoralis peaked at a 30 degree incline, about 30% MVIC."
+ex_machine_incline_chest_press,mus_deltoid_anterior,synergist,emg study,src_rodriguez_ridao_2020_bench_incline,33,,band,gym exercise,,,,"In the barbell press, anterior deltoid reached about 33% MVIC on the inclined bench and rose at steeper angles."
+ex_machine_incline_chest_press,mus_pectoralis_major_sternal,synergist,emg study,src_rodriguez_ridao_2020_bench_incline,27,,band,gym exercise,,,,"No incline value is given for middle and lower pectoralis; 27% MVIC is their flat barbell press peak, and both dropped on inclines."
+ex_machine_incline_chest_press,mus_triceps_brachii,synergist,emg study,src_rodriguez_ridao_2020_bench_incline,15,,band,gym exercise,,,,Triceps stayed near 15% MVIC at every bench angle of the barbell press.
+ex_machine_incline_chest_press,mus_triceps_brachii,synergist,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, triceps amplitude matched pectoralis major and exceeded anterior deltoid."
+ex_machine_incline_chest_press,mus_deltoid_anterior,synergist,emg review,src_stastny_2017_bench_press,94.8,,band,gym exercise,,,,"Five anterior deltoid values the review reports for the barbell bench press run from 60 to 123 %MVIC, mean 95."
+ex_machine_decline_chest_press,mus_pectoralis_major,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_machine_decline_chest_press,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_decline_chest_press,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_lying_chest_press,mus_pectoralis_major,prime mover,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, pectoralis major amplitude matched triceps and exceeded anterior deltoid."
+ex_machine_lying_chest_press,mus_triceps_brachii,synergist,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, triceps amplitude matched pectoralis major and exceeded anterior deltoid."
+ex_machine_lying_chest_press,mus_deltoid_anterior,synergist,emg review,src_stastny_2017_bench_press,94.8,,band,gym exercise,,,,"Five anterior deltoid values the review reports for the barbell bench press run from 60 to 123 %MVIC, mean 95."
+ex_machine_pec_fly,mus_pectoralis_major,prime mover,emg study,src_rocha_junior_2007_pec_deck,,1,rank,gym exercise,,,,"Pectoralis major and anterior deltoid were equally active on the pec deck, both far above triceps."
+ex_machine_pec_fly,mus_deltoid_anterior,synergist,emg study,src_rocha_junior_2007_pec_deck,,1,rank,gym exercise,,,,Anterior deltoid activity on the pec deck did not differ from pectoralis major.
+ex_machine_reverse_fly,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_machine_reverse_fly,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_reverse_fly,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_reverse_fly,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_reverse_fly,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_shoulder_press,mus_deltoid_anterior,prime mover,emg study,src_coratella_2022_overhead_press,,,no magnitude,gym exercise,,,,Anterior deltoid was recorded on the shoulder press machine and was less excited than in the barbell press.
+ex_machine_shoulder_press,mus_deltoid_lateral,synergist,emg study,src_coratella_2022_overhead_press,,,no magnitude,gym exercise,,,,Lateral deltoid was recorded on the shoulder press machine and was less excited than in the barbell press.
+ex_machine_shoulder_press,mus_triceps_brachii,synergist,emg study,src_coratella_2022_overhead_press,,,no magnitude,gym exercise,,,,Triceps excitation in the lifting phase did not differ between the machine and barbell presses.
+ex_machine_shoulder_press,mus_pectoralis_major,synergist,emg study,src_coratella_2022_overhead_press,,,no magnitude,gym exercise,,,,Pectoralis major was more excited with the machine handles in front than with the handles behind the head.
+ex_machine_shoulder_press,mus_trapezius,synergist,emg study,src_coratella_2022_overhead_press,,,no magnitude,gym exercise,,,,Upper trapezius excitation did not differ between the machine and barbell presses.
+ex_machine_shoulder_press,mus_deltoid_posterior,stabilizer,emg study,src_coratella_2022_overhead_press,,,no magnitude,gym exercise,,,,Posterior deltoid was least excited with the machine handles in front.
+ex_machine_lateral_raise,mus_deltoid_lateral,prime mover,emg study,src_coratella_2020_lateral_raise,55,,band,gym exercise,yes,6,,"Lateral deltoid worked at about 55% of maximum in the dumbbell lateral raise at 8RM, similar to posterior deltoid (52%)."
+ex_machine_lateral_raise,mus_deltoid_posterior,synergist,emg study,src_coratella_2020_lateral_raise,52,,band,gym exercise,,,,Posterior deltoid worked at about 52% of maximum in the neutral dumbbell lateral raise.
+ex_machine_lateral_raise,mus_deltoid_anterior,synergist,emg study,src_coratella_2020_lateral_raise,36,,band,gym exercise,,,,Anterior deltoid worked at about 36% of maximum in the neutral dumbbell lateral raise.
+ex_machine_lateral_raise,mus_trapezius,synergist,emg study,src_coratella_2020_lateral_raise,,,no magnitude,gym exercise,,,,Upper trapezius was recorded in the lateral raise and rose when the arm was turned inward.
+ex_machine_lateral_raise,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_pullover,mus_latissimus_dorsi,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_machine_pullover,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_machine_pullover,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_pullover,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_pullover,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_pullover,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_pullover,mus_pectoralis_major_sternal,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_machine_biceps_curl,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,65,,band,gym exercise,,,,"Biceps reached at least 50% of maximal RMS in the dumbbell preacher curl, up to 80% early in the lifting phase."
+ex_machine_biceps_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_machine_biceps_curl,mus_brachioradialis,synergist,emg study,src_marcolin_2018_curl,,2,rank,gym exercise,,,,"Brachioradialis was active with biceps in the dumbbell curl at 65% of 1RM, less than in the EZ barbell curl."
+ex_machine_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,All three triceps heads were active in elbow extension at every shoulder elevation from 0 to 180 degrees; the leading head changed with elevation.
+ex_machine_seated_dip,mus_triceps_brachii,prime mover,emg study,src_mckenzie_2022_dips,,,no magnitude,gym exercise,,,,"Triceps lateral head peak was 1.04 mV in the bar dip, above the bench dip (0.83 mV)."
+ex_machine_seated_dip,mus_deltoid_anterior,prime mover,emg study,src_mckenzie_2022_dips,,,no magnitude,gym exercise,,,,Anterior deltoid peak activation was significantly higher in the bar dip than in the bench dip.
+ex_machine_seated_dip,mus_pectoralis_major_clavicular,synergist,emg study,src_mckenzie_2022_dips,,,no magnitude,gym exercise,,,,Clavicular pectoralis major peak activation was significantly higher in the bar dip than in the bench dip.
+ex_machine_seated_dip,mus_serratus_anterior,stabilizer,emg study,src_mckenzie_2022_dips,,,no magnitude,gym exercise,,,,Serratus anterior peak activation was significantly higher in the bar dip than in the bench dip.
+ex_machine_seated_dip,mus_trapezius,stabilizer,emg study,src_mckenzie_2022_dips,,,no magnitude,gym exercise,,,,Upper trapezius peak was higher in the bar dip than the bench dip; lower trapezius did not differ.
+ex_machine_seated_dip,mus_latissimus_dorsi,stabilizer,emg study,src_mckenzie_2022_dips,,,no magnitude,gym exercise,,,,Latissimus dorsi peak activation was significantly higher in the bar dip than in the bench dip.
+ex_machine_shrug,mus_trapezius,prime mover,emg review,src_schory_2016_scapular,,1,rank,gym exercise,,,,In two included studies the shrug gave upper trapezius about 4.4 to 4.9 times serratus anterior activity.
+ex_machine_shrug,mus_levator_scapulae,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_machine_shrug,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lat_pulldown,mus_latissimus_dorsi,prime mover,emg study,src_buonsenso_2025_lat_pulldown,47.5,,band,gym exercise,yes,6,,"Latissimus dorsi worked at about 45-50% of maximum across seven grips at 70% 1RM, more than several other muscles recorded."
+ex_lat_pulldown,mus_biceps_brachii,synergist,emg study,src_lu_2026_lat_pulldown,17,,band,gym exercise,,,,Biceps brachii reached about 17% of maximum while pulling a straight bar down at 70% 1RM.
+ex_lat_pulldown,mus_trapezius,synergist,emg study,src_lu_2026_lat_pulldown,28,,band,gym exercise,,,,Middle trapezius reached about 27-29% of maximum with a straight bar at 70% 1RM.
+ex_lat_pulldown,mus_deltoid_posterior,synergist,emg study,src_lu_2026_lat_pulldown,18.5,,band,gym exercise,,,,Posterior deltoid reached about 16-21% of maximum with a straight bar at 70% 1RM.
+ex_lat_pulldown,mus_triceps_brachii,synergist,emg study,src_lu_2026_lat_pulldown,18,,band,gym exercise,,,,Triceps brachii reached about 18% of maximum with a straight bar at 70% 1RM.
+ex_lat_pulldown,mus_rhomboids,synergist,emg study,src_lehman_2004_lat_exercises,23,,band,gym exercise,,,,One electrode over middle trapezius and rhomboids read about 23% of maximum in a wide-grip pulldown hold.
+ex_lat_pulldown,mus_pectoralis_major_sternal,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lat_pulldown,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lat_pulldown,mus_coracobrachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lat_pulldown,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_lat_pulldown,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_lat_pulldown,mus_latissimus_dorsi,prime mover,emg study,src_buonsenso_2025_lat_pulldown,47.5,,band,gym exercise,yes,6,,"Latissimus dorsi worked at about 45-50% of maximum across seven grips at 70% 1RM, more than several other muscles recorded."
+ex_one_arm_lat_pulldown,mus_biceps_brachii,synergist,emg study,src_lu_2026_lat_pulldown,17,,band,gym exercise,,,,Biceps brachii reached about 17% of maximum while pulling a straight bar down at 70% 1RM.
+ex_one_arm_lat_pulldown,mus_trapezius,synergist,emg study,src_lu_2026_lat_pulldown,28,,band,gym exercise,,,,Middle trapezius reached about 27-29% of maximum with a straight bar at 70% 1RM.
+ex_one_arm_lat_pulldown,mus_deltoid_posterior,synergist,emg study,src_lu_2026_lat_pulldown,18.5,,band,gym exercise,,,,Posterior deltoid reached about 16-21% of maximum with a straight bar at 70% 1RM.
+ex_one_arm_lat_pulldown,mus_triceps_brachii,synergist,emg study,src_lu_2026_lat_pulldown,18,,band,gym exercise,,,,Triceps brachii reached about 18% of maximum with a straight bar at 70% 1RM.
+ex_one_arm_lat_pulldown,mus_rhomboids,synergist,emg study,src_lehman_2004_lat_exercises,23,,band,gym exercise,,,,One electrode over middle trapezius and rhomboids read about 23% of maximum in a wide-grip pulldown hold.
+ex_one_arm_lat_pulldown,mus_pectoralis_major_sternal,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_lat_pulldown,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_lat_pulldown,mus_coracobrachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_lat_pulldown,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_lat_pulldown,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row,mus_latissimus_dorsi,prime mover,emg study,src_fujita_2022_seated_row,69,,band,gym exercise,,,,Latissimus dorsi reached about 69% of maximum in a seated machine row at 70% 1RM.
+ex_seated_cable_row,mus_trapezius,synergist,emg study,src_lehman_2004_lat_exercises,33,,band,gym exercise,,,,Middle trapezius and rhomboids site read about 30-36% of maximum in seated cable row holds.
+ex_seated_cable_row,mus_rhomboids,synergist,emg study,src_lehman_2004_lat_exercises,33,,band,gym exercise,,,,Middle trapezius and rhomboids site read about 30-36% of maximum in seated cable row holds.
+ex_seated_cable_row,mus_biceps_brachii,synergist,emg study,src_lehman_2004_lat_exercises,19,,band,gym exercise,,,,Biceps brachii read about 18-20% of maximum in seated cable row holds.
+ex_seated_cable_row,mus_erector_spinae,stabilizer,emg study,src_padovan_2025_seated_row,,,no magnitude,gym exercise,,,,"Erector spinae was recorded as active during seated rows at 8RM, with no difference between scapular techniques."
+ex_seated_cable_row,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_seated_cable_row,mus_latissimus_dorsi,prime mover,emg study,src_fujita_2022_seated_row,69,,band,gym exercise,,,,Latissimus dorsi reached about 69% of maximum in a seated machine row at 70% 1RM.
+ex_one_arm_seated_cable_row,mus_trapezius,synergist,emg study,src_lehman_2004_lat_exercises,33,,band,gym exercise,,,,Middle trapezius and rhomboids site read about 30-36% of maximum in seated cable row holds.
+ex_one_arm_seated_cable_row,mus_rhomboids,synergist,emg study,src_lehman_2004_lat_exercises,33,,band,gym exercise,,,,Middle trapezius and rhomboids site read about 30-36% of maximum in seated cable row holds.
+ex_one_arm_seated_cable_row,mus_biceps_brachii,synergist,emg study,src_lehman_2004_lat_exercises,19,,band,gym exercise,,,,Biceps brachii read about 18-20% of maximum in seated cable row holds.
+ex_one_arm_seated_cable_row,mus_erector_spinae,stabilizer,emg study,src_padovan_2025_seated_row,,,no magnitude,gym exercise,,,,"Erector spinae was recorded as active during seated rows at 8RM, with no difference between scapular techniques."
+ex_one_arm_seated_cable_row,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_seated_cable_row,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_seated_cable_row,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_seated_cable_row,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_seated_cable_row,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_seated_cable_row,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_seated_cable_row,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row_to_neck,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row_to_neck,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row_to_neck,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row_to_neck,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row_to_neck,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row_to_neck,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row_to_neck,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_row_to_neck,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_machine_row,mus_latissimus_dorsi,prime mover,emg study,src_fujita_2022_seated_row,69,,band,gym exercise,,,,Latissimus dorsi reached about 69% of maximum in a seated machine row at 70% 1RM.
+ex_seated_machine_row,mus_trapezius,synergist,emg study,src_lehman_2004_lat_exercises,33,,band,gym exercise,,,,Middle trapezius and rhomboids site read about 30-36% of maximum in seated cable row holds.
+ex_seated_machine_row,mus_rhomboids,synergist,emg study,src_lehman_2004_lat_exercises,33,,band,gym exercise,,,,Middle trapezius and rhomboids site read about 30-36% of maximum in seated cable row holds.
+ex_seated_machine_row,mus_biceps_brachii,synergist,emg study,src_lehman_2004_lat_exercises,19,,band,gym exercise,,,,Biceps brachii read about 18-20% of maximum in seated cable row holds.
+ex_seated_machine_row,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_machine_row,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_machine_row,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_machine_row,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_machine_row,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_machine_row,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_machine_row,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_latissimus_dorsi,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_high_row_machine,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_t_bar_row,mus_latissimus_dorsi,prime mover,emg study,src_fujita_2022_seated_row,69,,band,gym exercise,,,,Latissimus dorsi reached about 69% of maximum in a seated machine row at 70% 1RM.
+ex_chest_supported_t_bar_row,mus_trapezius,synergist,emg study,src_lehman_2004_lat_exercises,33,,band,gym exercise,,,,Middle trapezius and rhomboids site read about 30-36% of maximum in seated cable row holds.
+ex_chest_supported_t_bar_row,mus_rhomboids,synergist,emg study,src_lehman_2004_lat_exercises,33,,band,gym exercise,,,,Middle trapezius and rhomboids site read about 30-36% of maximum in seated cable row holds.
+ex_chest_supported_t_bar_row,mus_biceps_brachii,synergist,emg study,src_lehman_2004_lat_exercises,19,,band,gym exercise,,,,Biceps brachii read about 18-20% of maximum in seated cable row holds.
+ex_chest_supported_t_bar_row,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_t_bar_row,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_t_bar_row,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_t_bar_row,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_t_bar_row,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_t_bar_row,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_t_bar_row,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_back_extension_machine,mus_erector_spinae,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_back_extension_machine,mus_multifidus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_back_extension_machine,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_back_extension_machine,mus_biceps_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_back_extension_machine,mus_semitendinosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_back_extension_machine,mus_semimembranosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_back_extension_machine,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_back_extension_on_bench,mus_erector_spinae,prime mover,emg review,src_oliva_lozano_2020_core,56,,band,unloaded version,,,,Erector spinae averaged about 56% of maximum in back extensions done on a bench.
+ex_back_extension_on_bench,mus_multifidus,synergist,emg study,src_de_ridder_2013_extension,78.7,,band,gym exercise,,,,Lumbar multifidus reached about 79% of maximum lifting and 62% lowering in trunk extension.
+ex_back_extension_on_bench,mus_gluteus_maximus,prime mover,emg study,src_de_ridder_2013_extension,44.9,,band,gym exercise,,,,Gluteus maximus reached about 45% of maximum lifting and 33% lowering in trunk extension.
+ex_back_extension_on_bench,mus_latissimus_dorsi,stabilizer,emg study,src_de_ridder_2013_extension,27.4,,band,gym exercise,,,,Latissimus dorsi stayed near 27% of maximum throughout trunk extension.
+ex_back_extension_on_bench,mus_biceps_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_back_extension_on_bench,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_back_extension_on_bench,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_back_extension_on_bench,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_back_extension_on_bench,mus_erector_spinae,prime mover,emg study,src_de_ridder_2013_extension,80.9,,band,gym exercise,,,,Four longissimus and iliocostalis sites read 64 to 91% of maximum in the lifting phase of trunk extension at 60% of a repetition maximum.
+ex_glute_ham_raise,mus_biceps_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_glute_ham_raise,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_glute_ham_raise,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_glute_ham_raise,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_glute_ham_raise,mus_gracilis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_glute_ham_raise,mus_sartorius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_glute_ham_raise,mus_gluteus_maximus,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_glute_ham_raise,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_pull_up,mus_latissimus_dorsi,prime mover,emg study,src_snarr_2017_pull_up,80,,band,unassisted version,,,,Latissimus dorsi averaged about 80% of maximum during standard pull-ups.
+ex_assisted_pull_up,mus_deltoid_posterior,synergist,emg study,src_snarr_2017_pull_up,106,,band,unassisted version,,,,Posterior deltoid averaged about 106% of its maximal isometric reference during standard pull-ups.
+ex_assisted_pull_up,mus_trapezius,synergist,emg study,src_snarr_2017_pull_up,61,,band,unassisted version,,,,Middle trapezius averaged about 61% of maximum during standard pull-ups.
+ex_assisted_pull_up,mus_biceps_brachii,synergist,emg study,src_snarr_2017_pull_up,44,,band,unassisted version,,,,Biceps brachii averaged about 44% of maximum during standard pull-ups.
+ex_assisted_pull_up,mus_pectoralis_major_sternal,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_pull_up,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_pull_up,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_pull_up,mus_coracobrachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_pull_up,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_pull_up,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_pull_up,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_assisted_dip,mus_triceps_brachii,prime mover,emg study,src_mckenzie_2022_dips,,,no magnitude,unassisted version,,,,"Triceps lateral head peak was 1.04 mV in the bar dip, above the bench dip (0.83 mV)."
+ex_assisted_dip,mus_deltoid_anterior,prime mover,emg study,src_mckenzie_2022_dips,,,no magnitude,unassisted version,,,,Anterior deltoid peak activation was significantly higher in the bar dip than in the bench dip.
+ex_assisted_dip,mus_pectoralis_major_clavicular,synergist,emg study,src_mckenzie_2022_dips,,,no magnitude,unassisted version,,,,Clavicular pectoralis major peak activation was significantly higher in the bar dip than in the bench dip.
+ex_assisted_dip,mus_serratus_anterior,stabilizer,emg study,src_mckenzie_2022_dips,,,no magnitude,unassisted version,,,,Serratus anterior peak activation was significantly higher in the bar dip than in the bench dip.
+ex_assisted_dip,mus_trapezius,stabilizer,emg study,src_mckenzie_2022_dips,,,no magnitude,unassisted version,,,,Upper trapezius peak was higher in the bar dip than the bench dip; lower trapezius did not differ.
+ex_assisted_dip,mus_latissimus_dorsi,stabilizer,emg study,src_mckenzie_2022_dips,,,no magnitude,unassisted version,,,,Latissimus dorsi peak activation was significantly higher in the bar dip than in the bench dip.
+ex_vertical_knee_raise,mus_iliopsoas,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_knee_raise,mus_rectus_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_knee_raise,mus_sartorius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_knee_raise,mus_pectineus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_knee_raise,mus_adductor_longus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_knee_raise,mus_adductor_brevis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_knee_raise,mus_rectus_abdominis,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_knee_raise,mus_external_oblique,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_torso_rotation_machine,mus_external_oblique,prime mover,emg study,src_vinstrup_2015_core,77,,band,gym exercise,,,,External oblique on the side opposite the turn reached about 77% of maximal EMG; the other side about 41%.
+ex_torso_rotation_machine,mus_erector_spinae,stabilizer,emg study,src_vinstrup_2015_core,32,,band,gym exercise,,,,Erector spinae on the side of the turn was about 32% of maximal EMG; the other side about 18%.
+ex_torso_rotation_machine,mus_internal_oblique,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_torso_rotation_machine,mus_multifidus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_abdominal_crunch_machine,mus_rectus_abdominis,prime mover,emg study,src_sundstrup_2012_crunch,84,,band,gym exercise,,,,Rectus abdominis reached about 84% of maximal EMG on the seated crunch machine at a 10RM load.
+ex_abdominal_crunch_machine,mus_external_oblique,synergist,emg study,src_sundstrup_2012_crunch,75,,band,gym exercise,,,,External oblique reached about 79% (left) and 71% (right) of maximal EMG on the seated crunch machine.
+ex_abdominal_crunch_machine,mus_rectus_femoris,synergist,emg study,src_sundstrup_2012_crunch,65,,band,gym exercise,,,,"Rectus femoris reached about 65% of maximal EMG on the machine, far above the 27% of the ball crunch."
+ex_abdominal_crunch_machine,mus_vastus_medialis,stabilizer,emg study,src_sundstrup_2012_crunch,25,,band,gym exercise,,,,Vastus medialis was about 25% of maximal EMG on the seated crunch machine.
+ex_abdominal_crunch_machine,mus_vastus_lateralis,stabilizer,emg study,src_sundstrup_2012_crunch,23,,band,gym exercise,,,,Vastus lateralis was about 23% of maximal EMG on the seated crunch machine.
+ex_abdominal_crunch_machine,mus_internal_oblique,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_abdominal_crunch_machine,mus_psoas_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_biceps_curl,mus_biceps_brachii,prime mover,emg study,src_coratella_2023_biceps_curl,,1,rank,gym exercise,,,,Supinated bar grip gave the highest biceps excitation of three grips in the lifting phase of a cable curl at 8RM load.
+ex_standing_cable_biceps_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_standing_cable_biceps_curl,mus_brachioradialis,synergist,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,Brachioradialis was active in all grips and highest with the supinated grip in the lifting phase.
+ex_standing_cable_biceps_curl,mus_deltoid_anterior,stabilizer,emg study,src_coratella_2023_biceps_curl,,3,rank,gym exercise,,,,"Anterior deltoid was recorded as active in the cable curl, lowest with the supinated grip."
+ex_standing_one_arm_cable_curl,mus_biceps_brachii,prime mover,emg study,src_coratella_2023_biceps_curl,,1,rank,gym exercise,,,,Supinated bar grip gave the highest biceps excitation of three grips in the lifting phase of a cable curl at 8RM load.
+ex_standing_one_arm_cable_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_standing_one_arm_cable_curl,mus_brachioradialis,synergist,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,Brachioradialis was active in all grips and highest with the supinated grip in the lifting phase.
+ex_standing_one_arm_cable_curl,mus_deltoid_anterior,stabilizer,emg study,src_coratella_2023_biceps_curl,,3,rank,gym exercise,,,,"Anterior deltoid was recorded as active in the cable curl, lowest with the supinated grip."
+ex_cable_hammer_curl_with_rope,mus_biceps_brachii,prime mover,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,"With a neutral rope grip, lifting-phase biceps excitation sat 12 points below supinated and 7 above pronated."
+ex_cable_hammer_curl_with_rope,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_cable_hammer_curl_with_rope,mus_brachioradialis,synergist,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,Brachioradialis lifting-phase excitation with the neutral rope grip was 6 points below supinated and similar to pronated.
+ex_cable_hammer_curl_with_rope,mus_deltoid_anterior,stabilizer,emg study,src_coratella_2023_biceps_curl,,3,rank,gym exercise,,,,Anterior deltoid lifting-phase excitation was 9 points higher with the neutral grip than with supinated.
+ex_reverse_cable_curl,mus_biceps_brachii,prime mover,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,"Pronated grip gave the lowest lifting-phase biceps excitation, 19 points of maximal isometric RMS below supinated."
+ex_reverse_cable_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_reverse_cable_curl,mus_brachioradialis,synergist,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,Brachioradialis lifting-phase excitation with the pronated grip was 5 points below supinated and similar to neutral.
+ex_reverse_cable_curl,mus_deltoid_anterior,stabilizer,emg study,src_coratella_2023_biceps_curl,,3,rank,gym exercise,,,,Anterior deltoid excitation was 6 points higher with the pronated grip than with supinated while lifting.
+ex_high_cable_curl,mus_biceps_brachii,prime mover,emg study,src_coratella_2023_biceps_curl,,1,rank,gym exercise,,,,Supinated bar grip gave the highest biceps excitation of three grips in the lifting phase of a cable curl at 8RM load.
+ex_high_cable_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_high_cable_curl,mus_brachioradialis,synergist,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,Brachioradialis was active in all grips and highest with the supinated grip in the lifting phase.
+ex_cable_preacher_curl,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,65,,band,gym exercise,,,,"Biceps reached at least 50% of maximal RMS in the dumbbell preacher curl, up to 80% early in the lifting phase."
+ex_cable_preacher_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_cable_preacher_curl,mus_brachioradialis,synergist,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,Brachioradialis was active in all grips and highest with the supinated grip in the lifting phase.
+ex_lying_cable_curl,mus_biceps_brachii,prime mover,emg study,src_coratella_2023_biceps_curl,,1,rank,gym exercise,,,,Supinated bar grip gave the highest biceps excitation of three grips in the lifting phase of a cable curl at 8RM load.
+ex_lying_cable_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_lying_cable_curl,mus_brachioradialis,synergist,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,Brachioradialis was active in all grips and highest with the supinated grip in the lifting phase.
+ex_lying_high_pulley_cable_curl,mus_biceps_brachii,prime mover,emg study,src_coratella_2023_biceps_curl,,1,rank,gym exercise,,,,Supinated bar grip gave the highest biceps excitation of three grips in the lifting phase of a cable curl at 8RM load.
+ex_lying_high_pulley_cable_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_lying_high_pulley_cable_curl,mus_brachioradialis,synergist,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,Brachioradialis was active in all grips and highest with the supinated grip in the lifting phase.
+ex_triceps_pushdown,mus_triceps_brachii,prime mover,emg study,src_hussain_2020_triceps_pushdown,,,no magnitude,gym exercise,,,,All three triceps heads were recorded as active in straight-bar push-downs at 30 to 60% 1RM; the heads fatigued differently.
+ex_one_arm_cable_triceps_pushdown,mus_triceps_brachii,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_rope_overhead_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm raised 90 degrees or more, all three triceps heads were active and the medial head led."
+ex_standing_one_arm_low_pulley_overhead_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm raised 90 degrees or more, all three triceps heads were active and the medial head led."
+ex_lying_cable_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm raised 90 degrees or more, all three triceps heads were active and the medial head led."
+ex_incline_cable_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm raised 90 degrees or more, all three triceps heads were active and the medial head led."
+ex_kneeling_cable_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm raised 90 degrees or more, all three triceps heads were active and the medial head led."
+ex_cable_crossover,mus_pectoralis_major,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_crossover,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_low_cable_crossover,mus_pectoralis_major,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_low_cable_crossover,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_single_arm_cable_crossover,mus_pectoralis_major,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_single_arm_cable_crossover,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_flat_bench_cable_fly,mus_pectoralis_major,prime mover,emg study,src_soncin_2014_exercise_order,90.8,,band,gym exercise,,,,Sternal pectoralis worked at 81 to 100% MVIC in the free weight chest fly at an 8RM load.
+ex_flat_bench_cable_fly,mus_deltoid_anterior,synergist,emg study,src_soncin_2014_exercise_order,76.5,,band,gym exercise,,,,Anterior deltoid worked at 66 to 87% MVIC in the free weight chest fly at an 8RM load.
+ex_flat_bench_cable_fly,mus_triceps_brachii,stabilizer,emg study,src_soncin_2014_exercise_order,34.1,,band,gym exercise,,,,Triceps long head worked at 29 to 39% MVIC in the free weight chest fly.
+ex_flat_bench_cable_fly,mus_biceps_brachii,stabilizer,emg study,src_solstad_2020_dumbbell_fly,,,no magnitude,gym exercise,,,,Biceps was 76% more active in dumbbell flyes than in the barbell bench press; amplitudes were not normalized.
+ex_incline_cable_fly,mus_pectoralis_major,prime mover,emg study,src_soncin_2014_exercise_order,90.8,,band,gym exercise,,,,Sternal pectoralis worked at 81 to 100% MVIC in the free weight chest fly at an 8RM load.
+ex_incline_cable_fly,mus_deltoid_anterior,synergist,emg study,src_soncin_2014_exercise_order,76.5,,band,gym exercise,,,,Anterior deltoid worked at 66 to 87% MVIC in the free weight chest fly at an 8RM load.
+ex_incline_cable_fly,mus_triceps_brachii,stabilizer,emg study,src_soncin_2014_exercise_order,34.1,,band,gym exercise,,,,Triceps long head worked at 29 to 39% MVIC in the free weight chest fly.
+ex_incline_cable_fly,mus_biceps_brachii,stabilizer,emg study,src_solstad_2020_dumbbell_fly,,,no magnitude,gym exercise,,,,Biceps was 76% more active in dumbbell flyes than in the barbell bench press; amplitudes were not normalized.
+ex_standing_cable_chest_press,mus_pectoralis_major,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_chest_press,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_chest_press,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_chest_press,mus_pectoralis_major,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_chest_press,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_chest_press,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_incline_cable_chest_press,mus_pectoralis_major,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_incline_cable_chest_press,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_incline_cable_chest_press,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_incline_cable_chest_press,mus_pectoralis_major_clavicular,prime mover,emg study,src_rodriguez_ridao_2020_bench_incline,30,,band,gym exercise,yes,5,,"In the barbell bench press at 60% of 1RM, clavicular pectoralis peaked at a 30 degree incline, about 30% MVIC."
+ex_incline_cable_chest_press,mus_pectoralis_major_sternal,synergist,emg study,src_rodriguez_ridao_2020_bench_incline,27,,band,gym exercise,,,,"No incline value is given for middle and lower pectoralis; 27% MVIC is their flat barbell press peak, and both dropped on inclines."
+ex_incline_cable_chest_press,mus_triceps_brachii,synergist,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, triceps amplitude matched pectoralis major and exceeded anterior deltoid."
+ex_incline_cable_chest_press,mus_deltoid_anterior,synergist,emg review,src_stastny_2017_bench_press,94.8,,band,gym exercise,,,,"Five anterior deltoid values the review reports for the barbell bench press run from 60 to 123 %MVIC, mean 95."
+ex_cable_iron_cross,mus_latissimus_dorsi,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_iron_cross,mus_pectoralis_major,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_iron_cross,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_iron_cross,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_iron_cross,mus_coracobrachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_shoulder_press,mus_deltoid,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_shoulder_press,mus_deltoid_lateral,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_shoulder_press,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_shoulder_press,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_shoulder_press,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_shoulder_press,mus_serratus_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_shoulder_press,mus_deltoid,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_shoulder_press,mus_deltoid_lateral,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_shoulder_press,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_shoulder_press,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_shoulder_press,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_shoulder_press,mus_serratus_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_front_cable_raise,mus_deltoid_anterior,prime mover,emg study,src_coratella_2020_lateral_raise,,,no magnitude,gym exercise,yes,6,,Anterior deltoid was more active in the front raise than in any lateral raise variation.
+ex_front_cable_raise,mus_pectoralis_major_clavicular,synergist,emg study,src_coratella_2020_lateral_raise,,2,rank,gym exercise,,,,Pectoralis major was more active in the front raise than in any lateral raise; authors point to the clavicular head.
+ex_front_cable_raise,mus_trapezius,synergist,emg study,src_coratella_2020_lateral_raise,,,no magnitude,gym exercise,,,,Upper trapezius was recorded in the front raise at a lower level than in the inward-turned lateral raise.
+ex_front_cable_raise,mus_coracobrachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_front_cable_raise,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_lateral_raise,mus_deltoid_lateral,prime mover,emg study,src_coratella_2020_lateral_raise,55,,band,gym exercise,yes,6,,"Lateral deltoid worked at about 55% of maximum in the dumbbell lateral raise at 8RM, similar to posterior deltoid (52%)."
+ex_standing_cable_lateral_raise,mus_deltoid_posterior,synergist,emg study,src_coratella_2020_lateral_raise,52,,band,gym exercise,,,,Posterior deltoid worked at about 52% of maximum in the neutral dumbbell lateral raise.
+ex_standing_cable_lateral_raise,mus_deltoid_anterior,synergist,emg study,src_coratella_2020_lateral_raise,36,,band,gym exercise,,,,Anterior deltoid worked at about 36% of maximum in the neutral dumbbell lateral raise.
+ex_standing_cable_lateral_raise,mus_trapezius,synergist,emg study,src_coratella_2020_lateral_raise,,,no magnitude,gym exercise,,,,Upper trapezius was recorded in the lateral raise and rose when the arm was turned inward.
+ex_standing_cable_lateral_raise,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_bent_over_cable_lateral_raise,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_bent_over_cable_lateral_raise,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_bent_over_cable_lateral_raise,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_bent_over_cable_lateral_raise,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_bent_over_cable_lateral_raise,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_bent_over_low_pulley_lateral_raise,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_bent_over_low_pulley_lateral_raise,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_bent_over_low_pulley_lateral_raise,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_bent_over_low_pulley_lateral_raise,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_bent_over_low_pulley_lateral_raise,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_rear_delt_fly,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_rear_delt_fly,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_rear_delt_fly,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_rear_delt_fly,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_rear_delt_fly,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_face_pull,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_face_pull,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_face_pull,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_face_pull,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_face_pull,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_face_pull,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_face_pull,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_external_rotation,mus_infraspinatus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_external_rotation,mus_teres_minor,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_internal_rotation,mus_subscapularis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_internal_rotation,mus_latissimus_dorsi,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_internal_rotation,mus_pectoralis_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_internal_rotation,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_upright_cable_row,mus_deltoid_lateral,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_upright_cable_row,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_upright_cable_row,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_upright_cable_row,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_upright_cable_row,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_shrug,mus_trapezius,prime mover,emg review,src_schory_2016_scapular,,1,rank,gym exercise,,,,In two included studies the shrug gave upper trapezius about 4.4 to 4.9 times serratus anterior activity.
+ex_cable_shrug,mus_levator_scapulae,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_shrug,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_straight_arm_pulldown,mus_latissimus_dorsi,prime mover,emg study,src_muyor_2022_pullover,18,,band,gym exercise,,,,"Latissimus dorsi and triceps led the straight-arm pulldown, at about 18% and 19% of maximum."
+ex_straight_arm_pulldown,mus_triceps_brachii,synergist,emg study,src_muyor_2022_pullover,19,,band,gym exercise,,,,"Latissimus dorsi and triceps led the straight-arm pulldown, at about 18% and 19% of maximum."
+ex_straight_arm_pulldown,mus_pectoralis_major_sternal,synergist,emg study,src_muyor_2022_pullover,,3,rank,gym exercise,,,,Pectoralis major was less active in the straight-arm pulldown than in the barbell pullover.
+ex_straight_arm_pulldown,mus_rectus_abdominis,stabilizer,emg study,src_muyor_2022_pullover,,3,rank,gym exercise,,,,Rectus abdominis was less active in the straight-arm pulldown than in the barbell pullover.
+ex_straight_arm_pulldown,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_straight_arm_pulldown,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_straight_arm_pulldown,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_straight_arm_pulldown,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_incline_straight_arm_cable_pulldown,mus_latissimus_dorsi,prime mover,emg study,src_muyor_2022_pullover,18,,band,gym exercise,,,,"Latissimus dorsi and triceps led the straight-arm pulldown, at about 18% and 19% of maximum."
+ex_incline_straight_arm_cable_pulldown,mus_triceps_brachii,synergist,emg study,src_muyor_2022_pullover,19,,band,gym exercise,,,,"Latissimus dorsi and triceps led the straight-arm pulldown, at about 18% and 19% of maximum."
+ex_incline_straight_arm_cable_pulldown,mus_pectoralis_major_sternal,synergist,emg study,src_muyor_2022_pullover,,3,rank,gym exercise,,,,Pectoralis major was less active in the straight-arm pulldown than in the barbell pullover.
+ex_incline_straight_arm_cable_pulldown,mus_rectus_abdominis,stabilizer,emg study,src_muyor_2022_pullover,,3,rank,gym exercise,,,,Rectus abdominis was less active in the straight-arm pulldown than in the barbell pullover.
+ex_incline_straight_arm_cable_pulldown,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_incline_straight_arm_cable_pulldown,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_incline_straight_arm_cable_pulldown,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_incline_straight_arm_cable_pulldown,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_high_pulley_row,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_high_pulley_row,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_high_pulley_row,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_high_pulley_row,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_high_pulley_row,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_high_pulley_row,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_high_pulley_row,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_high_pulley_row,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_latissimus_dorsi,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_single_arm_high_pulley_row,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_one_arm_low_cable_row,mus_latissimus_dorsi,prime mover,emg study,src_fujita_2022_seated_row,69,,band,gym exercise,,,,Latissimus dorsi reached about 69% of maximum in a seated machine row at 70% 1RM.
+ex_standing_one_arm_low_cable_row,mus_trapezius,synergist,emg study,src_lehman_2004_lat_exercises,33,,band,gym exercise,,,,Middle trapezius and rhomboids site read about 30-36% of maximum in seated cable row holds.
+ex_standing_one_arm_low_cable_row,mus_rhomboids,synergist,emg study,src_lehman_2004_lat_exercises,33,,band,gym exercise,,,,Middle trapezius and rhomboids site read about 30-36% of maximum in seated cable row holds.
+ex_standing_one_arm_low_cable_row,mus_biceps_brachii,synergist,emg study,src_lehman_2004_lat_exercises,19,,band,gym exercise,,,,Biceps brachii read about 18-20% of maximum in seated cable row holds.
+ex_standing_one_arm_low_cable_row,mus_erector_spinae,stabilizer,emg study,src_padovan_2025_seated_row,,,no magnitude,gym exercise,,,,"Erector spinae was recorded as active during seated rows at 8RM, with no difference between scapular techniques."
+ex_standing_one_arm_low_cable_row,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_one_arm_low_cable_row,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_one_arm_low_cable_row,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_one_arm_low_cable_row,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_one_arm_low_cable_row,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_one_arm_low_cable_row,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_one_arm_low_cable_row,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cross_cable_lat_pulldown,mus_latissimus_dorsi,prime mover,emg study,src_buonsenso_2025_lat_pulldown,47.5,,band,gym exercise,yes,6,,"Latissimus dorsi worked at about 45-50% of maximum across seven grips at 70% 1RM, more than several other muscles recorded."
+ex_cross_cable_lat_pulldown,mus_biceps_brachii,synergist,emg study,src_lu_2026_lat_pulldown,17,,band,gym exercise,,,,Biceps brachii reached about 17% of maximum while pulling a straight bar down at 70% 1RM.
+ex_cross_cable_lat_pulldown,mus_trapezius,synergist,emg study,src_lu_2026_lat_pulldown,28,,band,gym exercise,,,,Middle trapezius reached about 27-29% of maximum with a straight bar at 70% 1RM.
+ex_cross_cable_lat_pulldown,mus_deltoid_posterior,synergist,emg study,src_lu_2026_lat_pulldown,18.5,,band,gym exercise,,,,Posterior deltoid reached about 16-21% of maximum with a straight bar at 70% 1RM.
+ex_cross_cable_lat_pulldown,mus_triceps_brachii,synergist,emg study,src_lu_2026_lat_pulldown,18,,band,gym exercise,,,,Triceps brachii reached about 18% of maximum with a straight bar at 70% 1RM.
+ex_cross_cable_lat_pulldown,mus_rhomboids,synergist,emg study,src_lehman_2004_lat_exercises,23,,band,gym exercise,,,,One electrode over middle trapezius and rhomboids read about 23% of maximum in a wide-grip pulldown hold.
+ex_cross_cable_lat_pulldown,mus_pectoralis_major_sternal,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cross_cable_lat_pulldown,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cross_cable_lat_pulldown,mus_coracobrachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cross_cable_lat_pulldown,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cross_cable_lat_pulldown,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_cable_crunch,mus_rectus_abdominis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_cable_crunch,mus_external_oblique,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_cable_crunch,mus_internal_oblique,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_cable_crunch,mus_psoas_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_cable_crunch_with_alternating_twists,mus_rectus_abdominis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_cable_crunch_with_alternating_twists,mus_external_oblique,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_cable_crunch_with_alternating_twists,mus_internal_oblique,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_cable_crunch_with_alternating_twists,mus_psoas_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_kneeling_cable_crunch_with_alternating_twists,mus_multifidus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_crunch,mus_rectus_abdominis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_crunch,mus_external_oblique,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_crunch,mus_internal_oblique,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_crunch,mus_psoas_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_rope_crunch,mus_rectus_abdominis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_rope_crunch,mus_external_oblique,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_rope_crunch,mus_internal_oblique,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_rope_crunch,mus_psoas_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_reverse_crunch,mus_rectus_abdominis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_reverse_crunch,mus_external_oblique,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_reverse_crunch,mus_internal_oblique,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_reverse_crunch,mus_iliopsoas,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_reverse_crunch,mus_rectus_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_high_pulley_cable_side_bend,mus_external_oblique,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_high_pulley_cable_side_bend,mus_internal_oblique,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_high_pulley_cable_side_bend,mus_quadratus_lumborum,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_high_pulley_cable_side_bend,mus_erector_spinae,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_high_pulley_cable_side_bend,mus_psoas_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_wood_chop,mus_external_oblique,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_wood_chop,mus_internal_oblique,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_wood_chop,mus_multifidus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_wood_chop,mus_rectus_abdominis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_lift,mus_external_oblique,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_lift,mus_internal_oblique,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_lift,mus_multifidus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_standing_cable_lift,mus_erector_spinae,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_pallof_press_with_rotation,mus_external_oblique,prime mover,emg study,src_vinstrup_2015_core,54,,band,gym exercise,,,,"In a standing straight-arm torso twist against elastic, external oblique was about 54% (side opposite the turn) and 47% of maximal EMG."
+ex_pallof_press_with_rotation,mus_erector_spinae,stabilizer,emg study,src_vinstrup_2015_core,50,,band,gym exercise,,,,"In the standing elastic torso twist, erector spinae on the side of the turn was about 50% of maximal EMG; the other side 24%."
+ex_pallof_press_with_rotation,mus_internal_oblique,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pallof_press_with_rotation,mus_multifidus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_leg_cable_kickback,mus_gluteus_maximus,prime mover,emg study,src_stien_2021_lower_limb,77,,band,gym exercise,,,,Gluteus maximus reached 77 %MVIC in a standing one-leg machine kickback at a six-repetition-maximum load.
+ex_one_leg_cable_kickback,mus_biceps_femoris,prime mover,emg study,src_stien_2021_lower_limb,107,,band,gym exercise,,,,Biceps femoris reached 107 %MVIC in a standing one-leg machine kickback at a six-repetition-maximum load.
+ex_one_leg_cable_kickback,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_one_leg_cable_kickback,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_one_leg_cable_kickback,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_hip_adduction,mus_adductor_longus,prime mover,emg study,src_brandt_2013_hip_machines,61,,band,gym exercise,,,,In standing one-leg hip adduction against elastic tubing adductor longus peaked at 61 %MVC at heavy load.
+ex_cable_hip_adduction,mus_gluteus_medius,stabilizer,emg study,src_brandt_2013_hip_machines,47,,band,gym exercise,,,,Gluteus medius of the moving leg peaked at 47 %MVC at heavy load in standing elastic hip adduction.
+ex_cable_hip_adduction,mus_gluteus_maximus,stabilizer,emg study,src_brandt_2013_hip_machines,41,,band,gym exercise,,,,Gluteus maximus of the moving leg peaked at 41 %MVC at heavy load in standing elastic hip adduction.
+ex_cable_hip_adduction,mus_adductor_magnus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_hip_adduction,mus_adductor_brevis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_hip_adduction,mus_pectineus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_hip_adduction,mus_gracilis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_pull_through,mus_gluteus_maximus,prime mover,emg study,src_dicus_2023_hinge,29,,band,gym exercise,,,,"Gluteus maximus averaged 29 %MVIC in the cable pull-through, about the same as the Romanian deadlift at that load."
+ex_cable_pull_through,mus_biceps_femoris,prime mover,emg study,src_dicus_2023_hinge,21,,band,gym exercise,,,,"Biceps femoris averaged 21 %MVIC in the cable pull-through, lower than in the Romanian deadlift."
+ex_cable_pull_through,mus_semitendinosus,prime mover,emg study,src_dicus_2023_hinge,24,,band,gym exercise,,,,"Semitendinosus averaged 24 %MVIC in the cable pull-through, lower than in the Romanian deadlift."
+ex_cable_pull_through,mus_semimembranosus,prime mover,anatomy derivation,,,,twin,,,,mus_semitendinosus,
+ex_cable_pull_through,mus_erector_spinae,stabilizer,emg study,src_dicus_2023_hinge,46,,band,gym exercise,,,,"Longissimus, a part of erector spinae, averaged 46 %MVIC in the cable pull-through."
+ex_cable_pull_through,mus_multifidus,stabilizer,emg study,src_dicus_2023_hinge,47,,band,gym exercise,,,,Lumbar multifidus averaged 47 %MVIC in the cable pull-through.
+ex_cable_pull_through,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_cable_deadlift,mus_erector_spinae,stabilizer,emg review,src_martin_fuentes_2020_deadlift,,1,rank,gym exercise,,,,"In barbell and hex-bar deadlift studies, erector spinae and quadriceps worked harder than the glutes and hamstrings."
+ex_cable_deadlift,mus_multifidus,stabilizer,emg review,src_martin_fuentes_2020_deadlift,,1,rank,gym exercise,,,,"In two deadlift studies of the review, lumbar multifidus, like erector spinae, worked harder than the glutes and hamstrings."
+ex_cable_deadlift,mus_latissimus_dorsi,stabilizer,emg review,src_martin_fuentes_2020_deadlift,,3,rank,gym exercise,,,,"Where latissimus dorsi was recorded, erector spinae and biceps femoris were more active than it."
+ex_cable_deadlift,mus_quadriceps_femoris,prime mover,emg review,src_martin_fuentes_2020_deadlift,,1,rank,gym exercise,,,,"In barbell and hex-bar deadlift studies, quadriceps and erector spinae worked harder than the glutes and hamstrings."
+ex_cable_deadlift,mus_gluteus_maximus,prime mover,emg review,src_neto_2020_gluteus_maximus,64.5,,band,gym exercise,,,,"Conventional deadlift studies pooled averaged 65 %MVIC for gluteus maximus, classed as very high (over 60)."
+ex_cable_deadlift,mus_semitendinosus,prime mover,emg review,src_martin_fuentes_2020_deadlift,,2,rank,gym exercise,,,,"Among the hamstrings, semitendinosus ran a little higher than biceps femoris in deadlift studies."
+ex_cable_deadlift,mus_biceps_femoris,prime mover,emg review,src_martin_fuentes_2020_deadlift,,2,rank,gym exercise,,,,"In barbell and hex-bar deadlift studies, biceps femoris ranked below erector spinae and quadriceps."
+ex_cable_deadlift,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_cable_deadlift,mus_adductor_magnus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_cable_wrist_curl,mus_flexor_carpi_radialis,prime mover,emg study,src_seo_2008_wrist,76,,band,lab task,,,,Flexor carpi radialis reached 68 to 84% MVC in maximal isometric wrist flexion; the wrist extensor stayed near 11 to 13%.
+ex_seated_cable_wrist_curl,mus_flexor_carpi_ulnaris,prime mover,emg study,src_ikeda_2025_wrist,,,no magnitude,lab task,,,,Flexor carpi ulnaris was active in isometric wrist flexion at 75% of maximum; lower with the forearm pronated than neutral.
+ex_seated_cable_wrist_curl,mus_palmaris_longus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_dumbbell_bench_press,mus_pectoralis_major,prime mover,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, pectoralis major amplitude matched triceps and exceeded anterior deltoid."
+ex_dumbbell_bench_press,mus_triceps_brachii,synergist,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, triceps amplitude matched pectoralis major and exceeded anterior deltoid."
+ex_dumbbell_bench_press,mus_deltoid_anterior,synergist,emg review,src_stastny_2017_bench_press,94.8,,band,gym exercise,,,,"Five anterior deltoid values the review reports for the barbell bench press run from 60 to 123 %MVIC, mean 95."
+ex_incline_dumbbell_press,mus_pectoralis_major_clavicular,prime mover,emg study,src_rodriguez_ridao_2020_bench_incline,30,,band,gym exercise,yes,5,,"In the barbell bench press at 60% of 1RM, clavicular pectoralis peaked at a 30 degree incline, about 30% MVIC."
+ex_incline_dumbbell_press,mus_deltoid_anterior,synergist,emg study,src_rodriguez_ridao_2020_bench_incline,33,,band,gym exercise,,,,"In the barbell press, anterior deltoid reached about 33% MVIC on the inclined bench and rose at steeper angles."
+ex_incline_dumbbell_press,mus_pectoralis_major_sternal,synergist,emg study,src_rodriguez_ridao_2020_bench_incline,27,,band,gym exercise,,,,"No incline value is given for middle and lower pectoralis; 27% MVIC is their flat barbell press peak, and both dropped on inclines."
+ex_incline_dumbbell_press,mus_triceps_brachii,synergist,emg study,src_rodriguez_ridao_2020_bench_incline,15,,band,gym exercise,,,,Triceps stayed near 15% MVIC at every bench angle of the barbell press.
+ex_incline_dumbbell_press,mus_triceps_brachii,synergist,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, triceps amplitude matched pectoralis major and exceeded anterior deltoid."
+ex_incline_dumbbell_press,mus_deltoid_anterior,synergist,emg review,src_stastny_2017_bench_press,94.8,,band,gym exercise,,,,"Five anterior deltoid values the review reports for the barbell bench press run from 60 to 123 %MVIC, mean 95."
+ex_decline_dumbbell_bench_press,mus_pectoralis_major,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_decline_dumbbell_bench_press,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_decline_dumbbell_bench_press,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_bench_press,mus_pectoralis_major,prime mover,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, pectoralis major amplitude matched triceps and exceeded anterior deltoid."
+ex_one_arm_dumbbell_bench_press,mus_triceps_brachii,synergist,emg review,src_stastny_2017_bench_press,,1,rank,gym exercise,,,,"Across barbell bench press studies, triceps amplitude matched pectoralis major and exceeded anterior deltoid."
+ex_one_arm_dumbbell_bench_press,mus_deltoid_anterior,synergist,emg review,src_stastny_2017_bench_press,94.8,,band,gym exercise,,,,"Five anterior deltoid values the review reports for the barbell bench press run from 60 to 123 %MVIC, mean 95."
+ex_dumbbell_fly,mus_pectoralis_major,prime mover,emg study,src_soncin_2014_exercise_order,90.8,,band,gym exercise,,,,Sternal pectoralis worked at 81 to 100% MVIC in the free weight chest fly at an 8RM load.
+ex_dumbbell_fly,mus_deltoid_anterior,synergist,emg study,src_soncin_2014_exercise_order,76.5,,band,gym exercise,,,,Anterior deltoid worked at 66 to 87% MVIC in the free weight chest fly at an 8RM load.
+ex_dumbbell_fly,mus_triceps_brachii,stabilizer,emg study,src_soncin_2014_exercise_order,34.1,,band,gym exercise,,,,Triceps long head worked at 29 to 39% MVIC in the free weight chest fly.
+ex_dumbbell_fly,mus_biceps_brachii,stabilizer,emg study,src_solstad_2020_dumbbell_fly,,,no magnitude,gym exercise,,,,Biceps was 76% more active in dumbbell flyes than in the barbell bench press; amplitudes were not normalized.
+ex_incline_dumbbell_fly,mus_pectoralis_major,prime mover,emg study,src_soncin_2014_exercise_order,90.8,,band,gym exercise,,,,Sternal pectoralis worked at 81 to 100% MVIC in the free weight chest fly at an 8RM load.
+ex_incline_dumbbell_fly,mus_deltoid_anterior,synergist,emg study,src_soncin_2014_exercise_order,76.5,,band,gym exercise,,,,Anterior deltoid worked at 66 to 87% MVIC in the free weight chest fly at an 8RM load.
+ex_incline_dumbbell_fly,mus_triceps_brachii,stabilizer,emg study,src_soncin_2014_exercise_order,34.1,,band,gym exercise,,,,Triceps long head worked at 29 to 39% MVIC in the free weight chest fly.
+ex_incline_dumbbell_fly,mus_biceps_brachii,stabilizer,emg study,src_solstad_2020_dumbbell_fly,,,no magnitude,gym exercise,,,,Biceps was 76% more active in dumbbell flyes than in the barbell bench press; amplitudes were not normalized.
+ex_decline_dumbbell_fly,mus_pectoralis_major,prime mover,emg study,src_soncin_2014_exercise_order,90.8,,band,gym exercise,,,,Sternal pectoralis worked at 81 to 100% MVIC in the free weight chest fly at an 8RM load.
+ex_decline_dumbbell_fly,mus_deltoid_anterior,synergist,emg study,src_soncin_2014_exercise_order,76.5,,band,gym exercise,,,,Anterior deltoid worked at 66 to 87% MVIC in the free weight chest fly at an 8RM load.
+ex_decline_dumbbell_fly,mus_triceps_brachii,stabilizer,emg study,src_soncin_2014_exercise_order,34.1,,band,gym exercise,,,,Triceps long head worked at 29 to 39% MVIC in the free weight chest fly.
+ex_decline_dumbbell_fly,mus_biceps_brachii,stabilizer,emg study,src_solstad_2020_dumbbell_fly,,,no magnitude,gym exercise,,,,Biceps was 76% more active in dumbbell flyes than in the barbell bench press; amplitudes were not normalized.
+ex_one_arm_dumbbell_fly,mus_pectoralis_major,prime mover,emg study,src_soncin_2014_exercise_order,90.8,,band,gym exercise,,,,Sternal pectoralis worked at 81 to 100% MVIC in the free weight chest fly at an 8RM load.
+ex_one_arm_dumbbell_fly,mus_deltoid_anterior,synergist,emg study,src_soncin_2014_exercise_order,76.5,,band,gym exercise,,,,Anterior deltoid worked at 66 to 87% MVIC in the free weight chest fly at an 8RM load.
+ex_one_arm_dumbbell_fly,mus_triceps_brachii,stabilizer,emg study,src_soncin_2014_exercise_order,34.1,,band,gym exercise,,,,Triceps long head worked at 29 to 39% MVIC in the free weight chest fly.
+ex_one_arm_dumbbell_fly,mus_biceps_brachii,stabilizer,emg study,src_solstad_2020_dumbbell_fly,,,no magnitude,gym exercise,,,,Biceps was 76% more active in dumbbell flyes than in the barbell bench press; amplitudes were not normalized.
+ex_dumbbell_pullover,mus_pectoralis_major,prime mover,emg study,src_campos_2017_pullover,,,no magnitude,gym exercise,,,,"Pectoralis major was more active than latissimus dorsi in the pullover, with barbell and dumbbell alike."
+ex_dumbbell_pullover,mus_triceps_brachii,synergist,emg study,src_campos_2017_pullover,,2,rank,gym exercise,,,,Triceps long head was highly active in the pullover with either implement.
+ex_dumbbell_pullover,mus_latissimus_dorsi,synergist,emg study,src_campos_2017_pullover,,,no magnitude,gym exercise,,,,Latissimus dorsi activity in the pullover was lower than pectoralis major and triceps.
+ex_dumbbell_pullover,mus_deltoid_posterior,synergist,emg study,src_campos_2017_pullover,,,no magnitude,gym exercise,,,,Posterior deltoid showed low activity in the pullover.
+ex_dumbbell_pullover,mus_serratus_anterior,stabilizer,emg study,src_campos_2017_pullover,,,no magnitude,gym exercise,,,,Serratus anterior was recorded in the pullover and did not differ between barbell and dumbbell.
+ex_dumbbell_pullover,mus_rectus_abdominis,stabilizer,emg study,src_muyor_2022_pullover,18,,band,gym exercise,,,,"Rectus abdominis reached about 18% MVIC in the barbell pullover, similar to triceps and the lower pectoralis."
+ex_dumbbell_pullover,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_dumbbell_pullover,mus_pectoralis_major_sternal,prime mover,emg study,src_muyor_2022_pullover,18,,band,gym exercise,,,,"Pectoralis major, triceps and rectus abdominis led the barbell pullover; the highest level was about 18% of maximum."
+ex_dumbbell_pullover,mus_pectoralis_major_clavicular,synergist,emg study,src_muyor_2022_pullover,18,,band,gym exercise,,,,"Pectoralis major, triceps and rectus abdominis led the barbell pullover; the highest level was about 18% of maximum."
+ex_dumbbell_pullover,mus_triceps_brachii,synergist,emg study,src_muyor_2022_pullover,18,,band,gym exercise,,,,"Pectoralis major, triceps and rectus abdominis led the barbell pullover; the highest level was about 18% of maximum."
+ex_dumbbell_pullover,mus_latissimus_dorsi,synergist,emg study,src_muyor_2022_pullover,,3,rank,gym exercise,,,,Latissimus dorsi was far less active in the barbell pullover than in the straight-arm pulldown.
+ex_dumbbell_pullover,mus_deltoid_anterior,synergist,emg study,src_muyor_2022_pullover,,3,rank,gym exercise,,,,Anterior deltoid was the least active of the muscles recorded in the barbell pullover.
+ex_close_grip_dumbbell_press,mus_triceps_brachii,prime mover,emg study,src_saeterbakken_2021_grip_width,70.3,,band,gym exercise,,,,"Triceps reached 70.3% MVIC in the barbell bench press with a narrow grip, higher than with the wide grip."
+ex_close_grip_dumbbell_press,mus_pectoralis_major_sternal,prime mover,emg study,src_saeterbakken_2021_grip_width,100,,band,gym exercise,,,,"Sternal pectoralis major reached about 100% MVIC in the narrow-grip barbell bench press, similar across grip widths."
+ex_close_grip_dumbbell_press,mus_pectoralis_major_clavicular,synergist,emg study,src_saeterbakken_2021_grip_width,88.0,,band,gym exercise,,,,"Clavicular pectoralis major reached 88.0% MVIC in the narrow-grip barbell bench press, similar across grip widths."
+ex_close_grip_dumbbell_press,mus_deltoid_anterior,synergist,emg study,src_saeterbakken_2021_grip_width,90.0,,band,gym exercise,,,,"Anterior deltoid reached 90.0% MVIC in the narrow-grip barbell bench press, lower than with the medium grip."
+ex_close_grip_dumbbell_press,mus_deltoid_lateral,stabilizer,emg study,src_saeterbakken_2021_grip_width,29.4,,band,gym exercise,,,,Medial deltoid reached 29.4% MVIC in the narrow-grip barbell bench press.
+ex_close_grip_dumbbell_press,mus_deltoid_anterior,synergist,emg review,src_stastny_2017_bench_press,94.8,,band,gym exercise,,,,"Five anterior deltoid values the review reports for the barbell bench press run from 60 to 123 %MVIC, mean 95."
+ex_around_the_worlds,mus_deltoid,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_around_the_worlds,mus_deltoid_lateral,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_around_the_worlds,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_dumbbell_shoulder_press,mus_deltoid_anterior,prime mover,emg study,src_dicus_2018_overhead_press,63.3,,band,gym exercise,,,,Anterior deltoid averaged 63% MVIC in the one-arm dumbbell overhead press.
+ex_seated_dumbbell_shoulder_press,mus_deltoid_lateral,synergist,emg study,src_campos_2020_deltoid,27.9,,band,gym exercise,,,,Lateral deltoid reached 27.9% MVIC in the seated barbell shoulder press at 60% of 1RM.
+ex_seated_dumbbell_shoulder_press,mus_triceps_brachii,synergist,emg study,src_soncin_2014_exercise_order,45.5,,band,gym exercise,,,,Triceps long head worked at 39 to 52% MVIC in the free weight shoulder press at an 8RM load.
+ex_seated_dumbbell_shoulder_press,mus_pectoralis_major,synergist,emg study,src_dicus_2018_overhead_press,31,,band,gym exercise,,,,Pectoralis major averaged 31% MVIC in the one-arm dumbbell overhead press.
+ex_seated_dumbbell_shoulder_press,mus_deltoid_posterior,stabilizer,emg study,src_campos_2020_deltoid,11.4,,band,gym exercise,,,,Posterior deltoid reached 11.4% MVIC in the seated barbell shoulder press at 60% of 1RM.
+ex_seated_dumbbell_shoulder_press,mus_trapezius,synergist,emg study,src_luczak_2013_dumbbell_press,,,no magnitude,gym exercise,,,,Upper trapezius was far more active in the dumbbell shoulder press than in bench or incline presses.
+ex_seated_dumbbell_shoulder_press,mus_serratus_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_dumbbell_shoulder_press,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_arnold_press,mus_deltoid_anterior,prime mover,emg study,src_dicus_2018_overhead_press,63.3,,band,gym exercise,,,,Anterior deltoid averaged 63% MVIC in the one-arm dumbbell overhead press.
+ex_seated_arnold_press,mus_deltoid_lateral,synergist,emg study,src_campos_2020_deltoid,27.9,,band,gym exercise,,,,Lateral deltoid reached 27.9% MVIC in the seated barbell shoulder press at 60% of 1RM.
+ex_seated_arnold_press,mus_triceps_brachii,synergist,emg study,src_soncin_2014_exercise_order,45.5,,band,gym exercise,,,,Triceps long head worked at 39 to 52% MVIC in the free weight shoulder press at an 8RM load.
+ex_seated_arnold_press,mus_pectoralis_major,synergist,emg study,src_dicus_2018_overhead_press,31,,band,gym exercise,,,,Pectoralis major averaged 31% MVIC in the one-arm dumbbell overhead press.
+ex_seated_arnold_press,mus_deltoid_posterior,stabilizer,emg study,src_campos_2020_deltoid,11.4,,band,gym exercise,,,,Posterior deltoid reached 11.4% MVIC in the seated barbell shoulder press at 60% of 1RM.
+ex_seated_arnold_press,mus_trapezius,synergist,emg study,src_luczak_2013_dumbbell_press,,,no magnitude,gym exercise,,,,Upper trapezius was far more active in the dumbbell shoulder press than in bench or incline presses.
+ex_seated_arnold_press,mus_serratus_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_arnold_press,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_one_arm_dumbbell_shoulder_press,mus_deltoid_anterior,prime mover,emg study,src_dicus_2018_overhead_press,63.3,,band,gym exercise,,,,Anterior deltoid averaged 63% MVIC in the one-arm dumbbell overhead press.
+ex_seated_one_arm_dumbbell_shoulder_press,mus_deltoid_lateral,synergist,emg study,src_campos_2020_deltoid,27.9,,band,gym exercise,,,,Lateral deltoid reached 27.9% MVIC in the seated barbell shoulder press at 60% of 1RM.
+ex_seated_one_arm_dumbbell_shoulder_press,mus_triceps_brachii,synergist,emg study,src_soncin_2014_exercise_order,45.5,,band,gym exercise,,,,Triceps long head worked at 39 to 52% MVIC in the free weight shoulder press at an 8RM load.
+ex_seated_one_arm_dumbbell_shoulder_press,mus_pectoralis_major,synergist,emg study,src_dicus_2018_overhead_press,31,,band,gym exercise,,,,Pectoralis major averaged 31% MVIC in the one-arm dumbbell overhead press.
+ex_seated_one_arm_dumbbell_shoulder_press,mus_deltoid_posterior,stabilizer,emg study,src_campos_2020_deltoid,11.4,,band,gym exercise,,,,Posterior deltoid reached 11.4% MVIC in the seated barbell shoulder press at 60% of 1RM.
+ex_seated_one_arm_dumbbell_shoulder_press,mus_trapezius,synergist,emg study,src_luczak_2013_dumbbell_press,,,no magnitude,gym exercise,,,,Upper trapezius was far more active in the dumbbell shoulder press than in bench or incline presses.
+ex_seated_one_arm_dumbbell_shoulder_press,mus_serratus_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_one_arm_dumbbell_shoulder_press,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_dumbbell_lateral_raise,mus_deltoid_lateral,prime mover,emg study,src_coratella_2020_lateral_raise,55,,band,gym exercise,yes,6,,"Lateral deltoid worked at about 55% of maximum in the dumbbell lateral raise at 8RM, similar to posterior deltoid (52%)."
+ex_seated_dumbbell_lateral_raise,mus_deltoid_posterior,synergist,emg study,src_coratella_2020_lateral_raise,52,,band,gym exercise,,,,Posterior deltoid worked at about 52% of maximum in the neutral dumbbell lateral raise.
+ex_seated_dumbbell_lateral_raise,mus_deltoid_anterior,synergist,emg study,src_coratella_2020_lateral_raise,36,,band,gym exercise,,,,Anterior deltoid worked at about 36% of maximum in the neutral dumbbell lateral raise.
+ex_seated_dumbbell_lateral_raise,mus_trapezius,synergist,emg study,src_coratella_2020_lateral_raise,,,no magnitude,gym exercise,,,,Upper trapezius was recorded in the lateral raise and rose when the arm was turned inward.
+ex_seated_dumbbell_lateral_raise,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_bent_over_rear_delt_raise,mus_deltoid_posterior,prime mover,emg study,src_bergquist_2018_single_joint,,,no magnitude,gym exercise,,,,Posterior deltoid was the target muscle of the dumbbell reverse fly and was more active with dumbbells than with bands.
+ex_seated_bent_over_rear_delt_raise,mus_trapezius,synergist,emg study,src_bergquist_2018_single_joint,,,no magnitude,gym exercise,,,,"Upper trapezius was active in the dumbbell reverse fly, less than with elastic bands."
+ex_seated_bent_over_rear_delt_raise,mus_deltoid_lateral,synergist,emg study,src_bergquist_2018_single_joint,,,no magnitude,gym exercise,,,,"Lateral deltoid was active in the dumbbell reverse fly, less than with elastic bands."
+ex_seated_bent_over_rear_delt_raise,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_bent_over_rear_delt_raise,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_bent_over_rear_delt_raise,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_rear_delt_raise,mus_deltoid_posterior,prime mover,emg study,src_bergquist_2018_single_joint,,,no magnitude,gym exercise,,,,Posterior deltoid was the target muscle of the dumbbell reverse fly and was more active with dumbbells than with bands.
+ex_chest_supported_rear_delt_raise,mus_trapezius,synergist,emg study,src_bergquist_2018_single_joint,,,no magnitude,gym exercise,,,,"Upper trapezius was active in the dumbbell reverse fly, less than with elastic bands."
+ex_chest_supported_rear_delt_raise,mus_deltoid_lateral,synergist,emg study,src_bergquist_2018_single_joint,,,no magnitude,gym exercise,,,,"Lateral deltoid was active in the dumbbell reverse fly, less than with elastic bands."
+ex_chest_supported_rear_delt_raise,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_rear_delt_raise,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_rear_delt_raise,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_chest_supported_rear_delt_raise,mus_deltoid_posterior,prime mover,emg study,src_bergquist_2018_single_joint,,,no magnitude,gym exercise,,,,Posterior deltoid was the target muscle of the dumbbell reverse fly and was more active with dumbbells than with bands.
+ex_one_arm_chest_supported_rear_delt_raise,mus_trapezius,synergist,emg study,src_bergquist_2018_single_joint,,,no magnitude,gym exercise,,,,"Upper trapezius was active in the dumbbell reverse fly, less than with elastic bands."
+ex_one_arm_chest_supported_rear_delt_raise,mus_deltoid_lateral,synergist,emg study,src_bergquist_2018_single_joint,,,no magnitude,gym exercise,,,,"Lateral deltoid was active in the dumbbell reverse fly, less than with elastic bands."
+ex_one_arm_chest_supported_rear_delt_raise,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_chest_supported_rear_delt_raise,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_chest_supported_rear_delt_raise,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_incline_dumbbell_front_raise,mus_deltoid_anterior,prime mover,emg study,src_coratella_2020_lateral_raise,,,no magnitude,gym exercise,yes,6,,Anterior deltoid was more active in the front raise than in any lateral raise variation.
+ex_incline_dumbbell_front_raise,mus_pectoralis_major_clavicular,synergist,emg study,src_coratella_2020_lateral_raise,,2,rank,gym exercise,,,,Pectoralis major was more active in the front raise than in any lateral raise; authors point to the clavicular head.
+ex_incline_dumbbell_front_raise,mus_trapezius,synergist,emg study,src_coratella_2020_lateral_raise,,,no magnitude,gym exercise,,,,Upper trapezius was recorded in the front raise at a lower level than in the inward-turned lateral raise.
+ex_incline_dumbbell_front_raise,mus_coracobrachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_incline_dumbbell_front_raise,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_side_lying_incline_lateral_raise,mus_deltoid_lateral,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_side_lying_incline_lateral_raise,mus_supraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_side_lying_dumbbell_external_rotation,mus_infraspinatus,prime mover,emg study,src_alizadehkhaiyat_2015_external_rotation,,,no magnitude,gym exercise,,,,"Infraspinatus activity was similar across the five external rotation exercises, about 30% of the reference effort side-lying."
+ex_side_lying_dumbbell_external_rotation,mus_teres_minor,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_side_lying_dumbbell_external_rotation,mus_deltoid_posterior,synergist,emg study,src_alizadehkhaiyat_2015_external_rotation,,,no magnitude,gym exercise,,,,Posterior deltoid was more active side-lying than in standing external rotation with the arm at the side.
+ex_side_lying_dumbbell_external_rotation,mus_supraspinatus,stabilizer,emg study,src_alizadehkhaiyat_2015_external_rotation,,,no magnitude,gym exercise,,,,"Supraspinatus was active side-lying, about 40% of the reference effort."
+ex_side_lying_dumbbell_external_rotation,mus_trapezius,stabilizer,emg study,src_alizadehkhaiyat_2015_external_rotation,,,no magnitude,gym exercise,,,,Middle trapezius was most active in the side-lying exercise among the five tested.
+ex_side_lying_dumbbell_external_rotation,mus_rhomboids,stabilizer,emg study,src_alizadehkhaiyat_2015_external_rotation,,,no magnitude,gym exercise,,,,"Rhomboid major, recorded with fine wire, was most active in the side-lying exercise among the five tested."
+ex_incline_dumbbell_shoulder_blade_raise,mus_serratus_anterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_shoulder_blade_squeeze,mus_trapezius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_shoulder_blade_squeeze,mus_rhomboids,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_latissimus_dorsi,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row_elbows_out,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row_elbows_out,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row_elbows_out,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row_elbows_out,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row_elbows_out,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row_elbows_out,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row_elbows_out,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_chest_supported_dumbbell_row_elbows_out,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_latissimus_dorsi,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_infraspinatus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_teres_minor,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_one_arm_dumbbell_row,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_dumbbell_curl,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,72.5,,band,gym exercise,,,,"Biceps reached at least 50% of maximal RMS in the standard dumbbell curl, up to 95% late in the lifting phase."
+ex_seated_dumbbell_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_seated_dumbbell_curl,mus_brachioradialis,synergist,emg study,src_marcolin_2018_curl,,2,rank,gym exercise,,,,"Brachioradialis was active with biceps in the dumbbell curl at 65% of 1RM, less than in the EZ barbell curl."
+ex_incline_dumbbell_curl,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,72.5,,band,gym exercise,,,,"Biceps reached at least 50% of maximal RMS in the incline dumbbell curl, up to 95% late in the lifting phase."
+ex_incline_dumbbell_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_incline_dumbbell_curl,mus_brachioradialis,synergist,emg study,src_marcolin_2018_curl,,2,rank,gym exercise,,,,"Brachioradialis was active with biceps in the dumbbell curl at 65% of 1RM, less than in the EZ barbell curl."
+ex_incline_dumbbell_hammer_curl,mus_biceps_brachii,prime mover,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,"With a neutral rope grip, lifting-phase biceps excitation sat 12 points below supinated and 7 above pronated."
+ex_incline_dumbbell_hammer_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_incline_dumbbell_hammer_curl,mus_brachioradialis,synergist,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,Brachioradialis lifting-phase excitation with the neutral rope grip was 6 points below supinated and similar to pronated.
+ex_concentration_curl,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,65,,band,gym exercise,,,,"Across three dumbbell curls, biceps ran from about 50% of maximal RMS to peaks of 80 to 95% at a 40% MVC load."
+ex_concentration_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_concentration_curl,mus_brachioradialis,synergist,emg study,src_marcolin_2018_curl,,2,rank,gym exercise,,,,"Brachioradialis was active with biceps in the dumbbell curl at 65% of 1RM, less than in the EZ barbell curl."
+ex_dumbbell_preacher_curl,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,65,,band,gym exercise,,,,"Biceps reached at least 50% of maximal RMS in the dumbbell preacher curl, up to 80% early in the lifting phase."
+ex_dumbbell_preacher_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_dumbbell_preacher_curl,mus_brachioradialis,synergist,emg study,src_marcolin_2018_curl,,2,rank,gym exercise,,,,"Brachioradialis was active with biceps in the dumbbell curl at 65% of 1RM, less than in the EZ barbell curl."
+ex_one_arm_dumbbell_preacher_curl,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,65,,band,gym exercise,,,,"Biceps reached at least 50% of maximal RMS in the dumbbell preacher curl, up to 80% early in the lifting phase."
+ex_one_arm_dumbbell_preacher_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_one_arm_dumbbell_preacher_curl,mus_brachioradialis,synergist,emg study,src_marcolin_2018_curl,,2,rank,gym exercise,,,,"Brachioradialis was active with biceps in the dumbbell curl at 65% of 1RM, less than in the EZ barbell curl."
+ex_dumbbell_preacher_hammer_curl,mus_biceps_brachii,prime mover,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,"With a neutral rope grip, lifting-phase biceps excitation sat 12 points below supinated and 7 above pronated."
+ex_dumbbell_preacher_hammer_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_dumbbell_preacher_hammer_curl,mus_brachioradialis,synergist,emg study,src_coratella_2023_biceps_curl,,2,rank,gym exercise,,,,Brachioradialis lifting-phase excitation with the neutral rope grip was 6 points below supinated and similar to pronated.
+ex_zottman_preacher_curl,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,65,,band,gym exercise,,,,"Biceps reached at least 50% of maximal RMS in the dumbbell preacher curl, up to 80% early in the lifting phase."
+ex_zottman_preacher_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_zottman_preacher_curl,mus_brachioradialis,synergist,emg study,src_marcolin_2018_curl,,2,rank,gym exercise,,,,"Brachioradialis was active with biceps in the dumbbell curl at 65% of 1RM, less than in the EZ barbell curl."
+ex_chest_supported_incline_dumbbell_curl,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,65,,band,gym exercise,,,,"Across three dumbbell curls, biceps ran from about 50% of maximal RMS to peaks of 80 to 95% at a 40% MVC load."
+ex_chest_supported_incline_dumbbell_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_chest_supported_incline_dumbbell_curl,mus_brachioradialis,synergist,emg study,src_marcolin_2018_curl,,2,rank,gym exercise,,,,"Brachioradialis was active with biceps in the dumbbell curl at 65% of 1RM, less than in the EZ barbell curl."
+ex_lying_dumbbell_curl,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,72.5,,band,gym exercise,,,,"Biceps reached at least 50% of maximal RMS in the incline dumbbell curl, up to 95% late in the lifting phase."
+ex_lying_dumbbell_curl,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_lying_dumbbell_curl,mus_brachioradialis,synergist,emg study,src_marcolin_2018_curl,,2,rank,gym exercise,,,,"Brachioradialis was active with biceps in the dumbbell curl at 65% of 1RM, less than in the EZ barbell curl."
+ex_one_arm_dumbbell_curl_over_incline_bench,mus_biceps_brachii,prime mover,emg study,src_oliveira_2009_dumbbell_curl,65,,band,gym exercise,,,,"Biceps reached at least 50% of maximal RMS in the dumbbell preacher curl, up to 80% early in the lifting phase."
+ex_one_arm_dumbbell_curl_over_incline_bench,mus_brachialis,prime mover,emg study,src_date_2021_brachialis,,,no magnitude,lab task,,,,"Surface and fine-wire recordings showed brachialis active through elbow flexion in supinated, neutral and pronated forearm positions, peaking late in the range."
+ex_one_arm_dumbbell_curl_over_incline_bench,mus_brachioradialis,synergist,emg study,src_marcolin_2018_curl,,2,rank,gym exercise,,,,"Brachioradialis was active with biceps in the dumbbell curl at 65% of 1RM, less than in the EZ barbell curl."
+ex_lying_dumbbell_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm raised 90 degrees or more, all three triceps heads were active and the medial head led."
+ex_lying_dumbbell_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_soncin_2014_exercise_order,83.3,,band,gym exercise,,,,Triceps long head averaged 83 %MVIC in the free weight lying triceps extension at an 8RM load.
+ex_decline_dumbbell_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm raised 90 degrees or more, all three triceps heads were active and the medial head led."
+ex_one_arm_lying_dumbbell_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm raised 90 degrees or more, all three triceps heads were active and the medial head led."
+ex_tate_press,mus_triceps_brachii,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_overhead_dumbbell_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm raised 90 degrees or more, all three triceps heads were active and the medial head led."
+ex_seated_one_arm_overhead_dumbbell_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm raised 90 degrees or more, all three triceps heads were active and the medial head led."
+ex_seated_bent_over_dumbbell_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm at the side, all three triceps heads were active and the long head led."
+ex_seated_bent_over_one_arm_dumbbell_triceps_extension,mus_triceps_brachii,prime mover,emg study,src_kholinne_2018_triceps,,,no magnitude,lab task,,,,"During elbow extension with the arm at the side, all three triceps heads were active and the long head led."
+ex_seated_dumbbell_wrist_curl_palms_up,mus_flexor_carpi_radialis,prime mover,emg study,src_seo_2008_wrist,76,,band,lab task,,,,Flexor carpi radialis reached 68 to 84% MVC in maximal isometric wrist flexion; the wrist extensor stayed near 11 to 13%.
+ex_seated_dumbbell_wrist_curl_palms_up,mus_flexor_carpi_ulnaris,prime mover,emg study,src_ikeda_2025_wrist,,,no magnitude,lab task,,,,Flexor carpi ulnaris was active in isometric wrist flexion at 75% of maximum; lower with the forearm pronated than neutral.
+ex_seated_dumbbell_wrist_curl_palms_up,mus_palmaris_longus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_dumbbell_wrist_curl_palms_down,mus_extensor_carpi_radialis_longus,prime mover,emg study,src_seo_2008_wrist,78,,band,lab task,,,,Extensor carpi radialis reached 71 to 85% MVC in maximal isometric wrist extension; the wrist flexor stayed at 10 to 23%.
+ex_seated_dumbbell_wrist_curl_palms_down,mus_extensor_carpi_radialis_brevis,prime mover,emg study,src_seo_2008_wrist,78,,band,lab task,,,,Extensor carpi radialis reached 71 to 85% MVC in maximal isometric wrist extension; the wrist flexor stayed at 10 to 23%.
+ex_seated_dumbbell_wrist_curl_palms_down,mus_extensor_carpi_ulnaris,prime mover,emg study,src_ikeda_2025_wrist,,,no magnitude,lab task,,,,Extensor carpi ulnaris was active in isometric wrist extension at 75% of maximum and did not change with forearm rotation.
+ex_seated_dumbbell_wrist_curl_palms_down,mus_extensor_digitorum,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_one_arm_dumbbell_wrist_curl_palms_up,mus_flexor_carpi_radialis,prime mover,emg study,src_seo_2008_wrist,76,,band,lab task,,,,Flexor carpi radialis reached 68 to 84% MVC in maximal isometric wrist flexion; the wrist extensor stayed near 11 to 13%.
+ex_seated_one_arm_dumbbell_wrist_curl_palms_up,mus_flexor_carpi_ulnaris,prime mover,emg study,src_ikeda_2025_wrist,,,no magnitude,lab task,,,,Flexor carpi ulnaris was active in isometric wrist flexion at 75% of maximum; lower with the forearm pronated than neutral.
+ex_seated_one_arm_dumbbell_wrist_curl_palms_up,mus_palmaris_longus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_seated_one_arm_dumbbell_wrist_curl_palms_down,mus_extensor_carpi_radialis_longus,prime mover,emg study,src_seo_2008_wrist,78,,band,lab task,,,,Extensor carpi radialis reached 71 to 85% MVC in maximal isometric wrist extension; the wrist flexor stayed at 10 to 23%.
+ex_seated_one_arm_dumbbell_wrist_curl_palms_down,mus_extensor_carpi_radialis_brevis,prime mover,emg study,src_seo_2008_wrist,78,,band,lab task,,,,Extensor carpi radialis reached 71 to 85% MVC in maximal isometric wrist extension; the wrist flexor stayed at 10 to 23%.
+ex_seated_one_arm_dumbbell_wrist_curl_palms_down,mus_extensor_carpi_ulnaris,prime mover,emg study,src_ikeda_2025_wrist,,,no magnitude,lab task,,,,Extensor carpi ulnaris was active in isometric wrist extension at 75% of maximum and did not change with forearm rotation.
+ex_seated_one_arm_dumbbell_wrist_curl_palms_down,mus_extensor_digitorum,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_one_leg_dumbbell_calf_raise,mus_soleus,prime mover,emg study,src_kovacs_2024_plantarflexion,,,no magnitude,gym exercise,,,,"With the knee bent 90 degrees, soleus activity was 13 to 19% higher at slower speeds than with the knee straight."
+ex_seated_one_leg_dumbbell_calf_raise,mus_gastrocnemius,synergist,emg study,src_kovacs_2024_plantarflexion,,,no magnitude,gym exercise,,,,Medial gastrocnemius activity was about 35% lower with the knee bent 90 degrees than with the knee straight.
+ex_seated_one_leg_dumbbell_calf_raise,mus_tibialis_posterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_seated_one_leg_dumbbell_calf_raise,mus_fibularis_longus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_walking,mus_gluteus_maximus,prime mover,emg study,src_bouillon_2016_stationary_devices,25,,band,light steady effort,,,,Gluteus maximus averaged 25 %MVIC during treadmill walking at 40 to 50% of heart rate reserve.
+ex_treadmill_walking,mus_biceps_femoris,prime mover,emg study,src_bouillon_2016_stationary_devices,37,,band,light steady effort,,,,Biceps femoris averaged 37 %MVIC during treadmill walking at 40 to 50% of heart rate reserve.
+ex_treadmill_walking,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_walking,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_walking,mus_gastrocnemius,synergist,emg study,src_bouillon_2016_stationary_devices,58,,band,light steady effort,,,,Lateral gastrocnemius averaged 58 %MVIC during treadmill walking at 40 to 50% of heart rate reserve.
+ex_treadmill_walking,mus_tibialis_anterior,synergist,emg study,src_bouillon_2016_stationary_devices,43,,band,light steady effort,,,,Tibialis anterior averaged 43 %MVIC during treadmill walking at 40 to 50% of heart rate reserve.
+ex_treadmill_walking,mus_rectus_femoris,synergist,emg study,src_bouillon_2016_stationary_devices,29.9,,band,light steady effort,,,,"Rectus femoris averaged 29.9 %MVIC, just under 30, during treadmill walking at 40 to 50% of heart rate reserve."
+ex_treadmill_walking,mus_vastus_lateralis,synergist,emg study,src_marshall_2020_quadriceps,6.7,,band,light steady effort,,,,Combined vastus lateralis and medialis activity in level walking was about 2% of maximum in younger and 11% in older adults.
+ex_treadmill_walking,mus_vastus_medialis,synergist,emg study,src_marshall_2020_quadriceps,6.7,,band,light steady effort,,,,Combined vastus lateralis and medialis activity in level walking was about 2% of maximum in younger and 11% in older adults.
+ex_treadmill_walking,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_walking,mus_iliopsoas,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_walking,mus_gluteus_medius,stabilizer,emg study,src_bouillon_2016_stationary_devices,22,,band,light steady effort,,,,Gluteus medius averaged 22 %MVIC during treadmill walking at 40 to 50% of heart rate reserve.
+ex_treadmill_walking,mus_erector_spinae,stabilizer,emg study,src_bouillon_2016_stationary_devices,45,,band,light steady effort,,,,Lumbar erector spinae averaged 45 %MVIC during treadmill walking at 40 to 50% of heart rate reserve.
+ex_treadmill_walking,mus_rectus_abdominis,stabilizer,emg study,src_bouillon_2016_stationary_devices,58,,band,light steady effort,,,,Rectus abdominis averaged 58 %MVIC during treadmill walking at 40 to 50% of heart rate reserve.
+ex_treadmill_running,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_biceps_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_rectus_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_tibialis_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_iliopsoas,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_gluteus_medius,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_treadmill_running,mus_rectus_abdominis,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_biceps_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_rectus_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_tibialis_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_iliopsoas,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_gluteus_medius,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_curved_treadmill_running,mus_rectus_abdominis,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_elliptical,mus_rectus_femoris,prime mover,emg study,src_prosser_2011_elliptical,,,no magnitude,light steady effort,,,,Rectus femoris was active for more of the cycle and at a higher amplitude on the elliptical than in walking or cycling.
+ex_elliptical,mus_semitendinosus,prime mover,emg study,src_prosser_2011_elliptical,,3,rank,light steady effort,,,,Semitendinosus amplitude on the elliptical was about the same as in overground walking (peak ratio 0.8).
+ex_elliptical,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_elliptical,mus_biceps_femoris,prime mover,anatomy derivation,,,,twin,,,,mus_semitendinosus,
+ex_elliptical,mus_semimembranosus,prime mover,anatomy derivation,,,,twin,,,,mus_semitendinosus,
+ex_elliptical,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_elliptical,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_elliptical,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_elliptical,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_elliptical,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_elliptical,mus_gluteus_medius,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_elliptical,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_rowing_machine,mus_rectus_femoris,prime mover,emg study,src_sha_2026_rowing,12,,band,light steady effort,,,,Rectus femoris stayed at 10 to 14 %MVIC in the drive phase across four water resistance levels at 40 strokes per minute.
+ex_rowing_machine,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_rowing_machine,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_rowing_machine,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_rowing_machine,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_rowing_machine,mus_biceps_femoris,synergist,emg study,src_shaharudin_2014_rowing,,,no magnitude,light steady effort,,,,"Biceps femoris and rectus femoris formed one muscle synergy, active late in recovery and at the start of the drive."
+ex_rowing_machine,mus_semitendinosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rowing_machine,mus_semimembranosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rowing_machine,mus_erector_spinae,prime mover,emg study,src_shaharudin_2014_rowing,,,no magnitude,light steady effort,,,,"Erector spinae, latissimus dorsi, triceps and lateral gastrocnemius formed the synergy active in the first half of the drive."
+ex_rowing_machine,mus_latissimus_dorsi,prime mover,emg study,src_sha_2026_rowing,22.5,,band,light steady effort,,,,Latissimus dorsi stayed at 20 to 25 %MVIC in the drive phase across four water resistance levels at 40 strokes per minute.
+ex_rowing_machine,mus_biceps_brachii,synergist,emg study,src_sha_2026_rowing,31.5,,band,light steady effort,,,,"Biceps brachii rose from 24 to 39 %MVIC from the lowest to the highest water resistance, the highest of six muscles."
+ex_rowing_machine,mus_deltoid,synergist,emg study,src_sha_2026_rowing,12,,band,light steady effort,,,,Deltoid stayed at 10 to 14 %MVIC in the drive phase across four water resistance levels at 40 strokes per minute.
+ex_rowing_machine,mus_triceps_brachii,synergist,emg study,src_sha_2026_rowing,10.5,,band,light steady effort,,,,Triceps brachii stayed at 8 to 13 %MVIC in the drive phase across four water resistance levels at 40 strokes per minute.
+ex_rowing_machine,mus_tibialis_anterior,synergist,emg study,src_sha_2026_rowing,18,,band,light steady effort,,,,Tibialis anterior stayed at 16 to 20 %MVIC in the drive phase across four water resistance levels at 40 strokes per minute.
+ex_rowing_machine,mus_brachioradialis,synergist,emg study,src_shaharudin_2014_rowing,,,no magnitude,light steady effort,,,,Brachioradialis and the middle deltoid formed the synergy active in the second half of the drive.
+ex_rowing_machine,mus_gastrocnemius,synergist,emg study,src_shaharudin_2014_rowing,,,no magnitude,light steady effort,,,,"Erector spinae, latissimus dorsi, triceps and lateral gastrocnemius formed the synergy active in the first half of the drive."
+ex_rowing_machine,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rowing_machine,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rowing_machine,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_ski_erg,mus_latissimus_dorsi,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_ski_erg,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_ski_erg,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_ski_erg,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_ski_erg,mus_rectus_abdominis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_ski_erg,mus_external_oblique,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_ski_erg,mus_iliopsoas,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_ski_erg,mus_gluteus_maximus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_ski_erg,mus_erector_spinae,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_stair_climber,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_stair_climber,mus_biceps_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_stair_climber,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_stair_climber,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_stair_climber,mus_vastus_lateralis,prime mover,emg study,src_marshall_2020_quadriceps,13.6,,band,light steady effort,,,,Combined vastus lateralis and medialis activity in stair ascent was about 6% of maximum in younger and 21% in older adults.
+ex_stair_climber,mus_vastus_medialis,prime mover,emg study,src_marshall_2020_quadriceps,13.6,,band,light steady effort,,,,Combined vastus lateralis and medialis activity in stair ascent was about 6% of maximum in younger and 21% in older adults.
+ex_stair_climber,mus_rectus_femoris,prime mover,anatomy derivation,,,,twin,,,,mus_vastus_lateralis,
+ex_stair_climber,mus_vastus_intermedius,prime mover,anatomy derivation,,,,twin,,,,mus_vastus_lateralis,
+ex_stair_climber,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_stair_climber,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_stair_climber,mus_iliopsoas,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_stair_climber,mus_gluteus_medius,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_stair_climber,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_biceps_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_rectus_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_gluteus_medius,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_pedal_stepper,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_biceps_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_rectus_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_latissimus_dorsi,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_rectus_abdominis,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_external_oblique,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_vertical_climber,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_upright_bike,mus_gluteus_maximus,prime mover,emg study,src_bouillon_2016_stationary_devices,18,,band,light steady effort,,,,Gluteus maximus averaged 18 %MVIC on the upright bike at 40 to 50% of heart rate reserve.
+ex_upright_bike,mus_biceps_femoris,prime mover,emg study,src_bouillon_2016_stationary_devices,33,,band,light steady effort,,,,Biceps femoris averaged 33 %MVIC on the upright bike at 40 to 50% of heart rate reserve.
+ex_upright_bike,mus_semitendinosus,prime mover,emg study,src_lopes_2014_ergometer,22,,band,light steady effort,,,,Semitendinosus peaked at 22 %MVIC on the upright ergometer at 100 W and 80 rpm.
+ex_upright_bike,mus_rectus_femoris,synergist,emg study,src_bouillon_2016_stationary_devices,26.65,,band,light steady effort,,,,Rectus femoris averaged 30 %MVIC on the upright bike; a second study found a 23 %MVIC peak.
+ex_upright_bike,mus_gastrocnemius,synergist,emg study,src_bouillon_2016_stationary_devices,52.65,,band,light steady effort,,,,Lateral gastrocnemius averaged 71 %MVIC on the upright bike; a second study found a 34 %MVIC peak (medial head).
+ex_upright_bike,mus_tibialis_anterior,synergist,emg study,src_bouillon_2016_stationary_devices,26.05,,band,light steady effort,,,,Tibialis anterior averaged 30 %MVIC on the upright bike; a second study found a 22 %MVIC peak.
+ex_upright_bike,mus_gluteus_medius,stabilizer,emg study,src_bouillon_2016_stationary_devices,24,,band,light steady effort,,,,Gluteus medius averaged 24 %MVIC on the upright bike at 40 to 50% of heart rate reserve.
+ex_upright_bike,mus_erector_spinae,stabilizer,emg study,src_bouillon_2016_stationary_devices,37,,band,light steady effort,,,,Lumbar erector spinae averaged 37 %MVIC on the upright bike at 40 to 50% of heart rate reserve.
+ex_upright_bike,mus_rectus_abdominis,stabilizer,emg study,src_bouillon_2016_stationary_devices,55,,band,light steady effort,,,,Rectus abdominis averaged 55 %MVIC on the upright bike at 40 to 50% of heart rate reserve.
+ex_upright_bike,mus_semimembranosus,prime mover,anatomy derivation,,,,twin,,,,mus_semitendinosus,
+ex_upright_bike,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_upright_bike,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_upright_bike,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_upright_bike,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_bike,mus_gluteus_maximus,prime mover,emg study,src_bouillon_2016_stationary_devices,15,,band,light steady effort,,,,Gluteus maximus averaged 15 %MVIC on the recumbent bike at 40 to 50% of heart rate reserve.
+ex_recumbent_bike,mus_biceps_femoris,prime mover,emg study,src_bouillon_2016_stationary_devices,18,,band,light steady effort,,,,Biceps femoris averaged 18 %MVIC on the recumbent bike at 40 to 50% of heart rate reserve.
+ex_recumbent_bike,mus_semitendinosus,prime mover,emg study,src_lopes_2014_ergometer,29.9,,band,light steady effort,,,,"Semitendinosus peaked at 29.9 %MVIC, just under 30, on the recumbent ergometer at 100 W and 80 rpm."
+ex_recumbent_bike,mus_rectus_femoris,synergist,emg study,src_bouillon_2016_stationary_devices,18.1,,band,light steady effort,,,,Rectus femoris averaged 16 %MVIC on the recumbent bike; a second study found a 20 %MVIC peak.
+ex_recumbent_bike,mus_gastrocnemius,synergist,emg study,src_bouillon_2016_stationary_devices,33.7,,band,light steady effort,,,,Lateral gastrocnemius averaged 33 %MVIC on the recumbent bike; a second study found a 34 %MVIC peak (medial head).
+ex_recumbent_bike,mus_tibialis_anterior,synergist,emg study,src_bouillon_2016_stationary_devices,23.0,,band,light steady effort,,,,Tibialis anterior averaged 19 %MVIC on the recumbent bike; a second study found a 27 %MVIC peak.
+ex_recumbent_bike,mus_gluteus_medius,stabilizer,emg study,src_bouillon_2016_stationary_devices,17,,band,light steady effort,,,,Gluteus medius averaged 17 %MVIC on the recumbent bike at 40 to 50% of heart rate reserve.
+ex_recumbent_bike,mus_erector_spinae,stabilizer,emg study,src_bouillon_2016_stationary_devices,20,,band,light steady effort,,,,Lumbar erector spinae averaged 20 %MVIC on the recumbent bike at 40 to 50% of heart rate reserve.
+ex_recumbent_bike,mus_rectus_abdominis,stabilizer,emg study,src_bouillon_2016_stationary_devices,42,,band,light steady effort,,,,Rectus abdominis averaged 42 %MVIC on the recumbent bike at 40 to 50% of heart rate reserve.
+ex_recumbent_bike,mus_semimembranosus,prime mover,anatomy derivation,,,,twin,,,,mus_semitendinosus,
+ex_recumbent_bike,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_bike,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_bike,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_bike,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_indoor_cycle,mus_gluteus_maximus,prime mover,emg study,src_bouillon_2016_stationary_devices,18,,band,light steady effort,,,,Gluteus maximus averaged 18 %MVIC on the upright bike at 40 to 50% of heart rate reserve.
+ex_indoor_cycle,mus_biceps_femoris,prime mover,emg study,src_bouillon_2016_stationary_devices,33,,band,light steady effort,,,,Biceps femoris averaged 33 %MVIC on the upright bike at 40 to 50% of heart rate reserve.
+ex_indoor_cycle,mus_semitendinosus,prime mover,emg study,src_lopes_2014_ergometer,22,,band,light steady effort,,,,Semitendinosus peaked at 22 %MVIC on the upright ergometer at 100 W and 80 rpm.
+ex_indoor_cycle,mus_rectus_femoris,synergist,emg study,src_bouillon_2016_stationary_devices,26.65,,band,light steady effort,,,,Rectus femoris averaged 30 %MVIC on the upright bike; a second study found a 23 %MVIC peak.
+ex_indoor_cycle,mus_gastrocnemius,synergist,emg study,src_bouillon_2016_stationary_devices,52.65,,band,light steady effort,,,,Lateral gastrocnemius averaged 71 %MVIC on the upright bike; a second study found a 34 %MVIC peak (medial head).
+ex_indoor_cycle,mus_tibialis_anterior,synergist,emg study,src_bouillon_2016_stationary_devices,26.05,,band,light steady effort,,,,Tibialis anterior averaged 30 %MVIC on the upright bike; a second study found a 22 %MVIC peak.
+ex_indoor_cycle,mus_gluteus_medius,stabilizer,emg study,src_bouillon_2016_stationary_devices,24,,band,light steady effort,,,,Gluteus medius averaged 24 %MVIC on the upright bike at 40 to 50% of heart rate reserve.
+ex_indoor_cycle,mus_erector_spinae,stabilizer,emg study,src_bouillon_2016_stationary_devices,37,,band,light steady effort,,,,Lumbar erector spinae averaged 37 %MVIC on the upright bike at 40 to 50% of heart rate reserve.
+ex_indoor_cycle,mus_rectus_abdominis,stabilizer,emg study,src_bouillon_2016_stationary_devices,55,,band,light steady effort,,,,Rectus abdominis averaged 55 %MVIC on the upright bike at 40 to 50% of heart rate reserve.
+ex_indoor_cycle,mus_semimembranosus,prime mover,anatomy derivation,,,,twin,,,,mus_semitendinosus,
+ex_indoor_cycle,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_indoor_cycle,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_indoor_cycle,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_indoor_cycle,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_biceps_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_semitendinosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_semimembranosus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_rectus_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_pectoralis_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_latissimus_dorsi,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_deltoid_posterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_air_bike,mus_rectus_abdominis,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_rectus_femoris,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_vastus_lateralis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_vastus_medialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_vastus_intermedius,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_gluteus_maximus,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_biceps_femoris,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_semitendinosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_semimembranosus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_gastrocnemius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_soleus,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_deltoid_anterior,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_latissimus_dorsi,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_recumbent_stepper,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_triceps_brachii,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_biceps_brachii,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_brachialis,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_deltoid_anterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_pectoralis_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_latissimus_dorsi,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_rectus_abdominis,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_external_oblique,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_arm_ergometer,mus_erector_spinae,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_latissimus_dorsi,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_deltoid_posterior,prime mover,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_teres_major,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_triceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_biceps_brachii,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_brachialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_brachioradialis,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_trapezius,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_rhomboids,synergist,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_flexor_carpi_radialis,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_flexor_carpi_ulnaris,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_rectus_abdominis,stabilizer,anatomy derivation,,,,anatomy,,,,,
+ex_rope_trainer,mus_external_oblique,stabilizer,anatomy derivation,,,,anatomy,,,,,

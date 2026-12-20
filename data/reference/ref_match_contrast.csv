@@ -31,3 +31,10 @@ hack,hip,src_gym_atlas
 calf,chest,src_gym_atlas
 cable,bench,src_gym_atlas
 bike,trainer,src_gym_atlas
+kneeling,lying,src_gym_atlas
+kneeling,seated,src_gym_atlas
+kneeling,standing,src_gym_atlas
+kneeling,prone,src_gym_atlas
+pushdown,pulldown,src_gym_atlas
+pendulum,hack,src_gym_atlas
+press,pressdown,src_gym_atlas

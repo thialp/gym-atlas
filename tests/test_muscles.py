@@ -36,9 +36,12 @@ def test_named_parts_point_to_parents(con):
         ("mus_deltoid_anterior", "mus_deltoid"),
         ("mus_deltoid_lateral", "mus_deltoid"),
         ("mus_deltoid_posterior", "mus_deltoid"),
+        ("mus_iliacus", "mus_iliopsoas"),
         ("mus_pectoralis_major_clavicular", "mus_pectoralis_major"),
         ("mus_pectoralis_major_sternal", "mus_pectoralis_major"),
+        ("mus_psoas_major", "mus_iliopsoas"),
         ("mus_rectus_femoris", "mus_quadriceps_femoris"),
+        ("mus_vastus_intermedius", "mus_quadriceps_femoris"),
         ("mus_vastus_lateralis", "mus_quadriceps_femoris"),
         ("mus_vastus_medialis", "mus_quadriceps_femoris"),
     ]

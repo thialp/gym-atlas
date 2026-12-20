@@ -1,0 +1,138 @@
+"""Every count in the README equals the build (plan 02 review focus 5).
+
+Each claim is a pattern in README.md with one number group per count, and one
+SQL query per group. A claim must appear exactly once. In the "What is in it
+today" section every number must belong to a claim, so a count added to that
+section without a claim here fails the test instead of drifting."""
+import re
+
+import pytest
+from gym_atlas.build import REPO_ROOT
+
+README = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+EVIDENCE = (REPO_ROOT / "data" / "reference" / "sources" / "exercise_muscle_evidence.csv").as_posix()
+STUDY = "(url like '%doi.org%' or url like '%pmc.ncbi.nlm.nih.gov%')"
+IN_SCOPE = "select count(*) from dim_exercise where in_scope and tier = '{}'"
+ROLE = "select count(*) from fact_exercise_muscle where role = '{}'"
+INVOLVEMENT = "select count(*) from fact_exercise_muscle where involvement = {}"
+EMG = "evidence in ('emg review', 'emg study')"
+MUSCLE = "select count(*) from dim_muscle where layer = '{}' and part_of_muscle_id is {} null"
+GYM = "select {} from input_gym_equipment where gym_id = '{}'"
+
+CLAIMS = [
+    (r"(\d+) muscle groups", ["select count(*) from dim_muscle_group"]),
+    (r"(\d+) muscle entries: (\d+) surface entries \((\d+) whole muscles and (\d+) named parts", [
+        "select count(*) from dim_muscle",
+        "select count(*) from dim_muscle where layer = 'surface'",
+        MUSCLE.format("surface", ""), MUSCLE.format("surface", "not")]),
+    (r"(\d+) deep entries \((\d+) whole muscles and (\d+) named parts\)", [
+        "select count(*) from dim_muscle where layer = 'deep'",
+        MUSCLE.format("deep", ""), MUSCLE.format("deep", "not")]),
+    (r"(\d+) carry an Uberon anatomy id", ["select count(uberon_id) from dim_muscle"]),
+    (r"(\d+) joint movements", ["select count(*) from dim_movement"]),
+    (r"(\d+) movement-to-muscle rows", ["select count(*) from bridge_movement_muscle"]),
+    (r"(\d+) equipment types, from seated leg press to rowing machine, in (\d+) categories", [
+        "select count(*) from dim_equipment_type",
+        "select count(distinct category) from dim_equipment_type"]),
+    (r"(\d+) aliases", ["select count(*) from ref_equipment_alias"]),
+    (r"(\d+) manufacturer products from the current catalogs of (\d+) manufacturers", [
+        "select count(*) from ref_equipment_model",
+        "select count(distinct manufacturer) from ref_equipment_model"]),
+    (r"(\d+) exercises in the library's scope: (\d+) on guided machines, (\d+) on cable stations, "
+     r"(\d+) with dumbbells on a bench, (\d+) on bodyweight stations or lying or seated on a bench, "
+     r"and (\d+) on cardio machines", [
+        "select count(*) from dim_exercise where in_scope",
+        IN_SCOPE.format("machine guided"), IN_SCOPE.format("cable"),
+        IN_SCOPE.format("basic free weight"), IN_SCOPE.format("bodyweight station"),
+        IN_SCOPE.format("cardio")]),
+    (r"(\d+) come from free-exercise-db and (\d+) from manufacturer product names; (\d+) more", [
+        "select count(*) from dim_exercise where in_scope and fedb_id is not null",
+        "select count(*) from dim_exercise where in_scope and fedb_id is null",
+        "select count(*) from dim_exercise where not in_scope"]),
+    (r"(\d+) variants", ["select count(*) from ref_exercise_variant"]),
+    (r"(\d+) exercise-to-muscle rows \(fact_exercise_muscle\) for the (\d+) exercises: "
+     r"(\d+) prime mover, (\d+) synergist and (\d+) stabilizer rows", [
+        "select count(*) from fact_exercise_muscle",
+        "select count(distinct exercise_id) from fact_exercise_muscle",
+        ROLE.format("prime mover"), ROLE.format("synergist"), ROLE.format("stabilizer")]),
+    (r"Involvement is 3 on (\d+) rows, 2 on (\d+) and 1 on (\d+)", [
+        INVOLVEMENT.format(3), INVOLVEMENT.format(2), INVOLVEMENT.format(1)]),
+    (r"(\d+) rows rest on EMG \((\d+) from systematic reviews and (\d+) from single studies\) "
+     r"and (\d+) on anatomy", [
+        f"select count(*) from fact_exercise_muscle where {EMG}",
+        "select count(*) from fact_exercise_muscle where evidence = 'emg review'",
+        "select count(*) from fact_exercise_muscle where evidence = 'emg study'",
+        "select count(*) from fact_exercise_muscle where evidence = 'anatomy derivation'"]),
+    (r"(\d+) of the (\d+) exercises have at least one EMG row", [
+        f"select count(distinct exercise_id) from fact_exercise_muscle where {EMG}",
+        "select count(*) from dim_exercise where in_scope"]),
+    (r"(\d+) readings", [f"select count(*) from read_csv('{EVIDENCE}')"]),
+    (r"(\d+) cited papers", [f"select count(*) from ref_source where {STUDY}"]),
+    (r"(\d+) of them have EMG readings in the evidence file; the other (\d+) \(", [
+        f"select count(distinct source_id) from read_csv('{EVIDENCE}') where source_id in "
+        f"(select source_id from ref_source where {STUDY})",
+        f"select count(*) from ref_source where {STUDY} and source_id not in "
+        f"(select source_id from read_csv('{EVIDENCE}') where source_id is not null)"]),
+    (r"(\d+) of them are the source of at least one exercise-to-muscle row; the readings of the other (\d+)", [
+        f"select count(distinct source_id) from fact_exercise_muscle where source_id in "
+        f"(select source_id from ref_source where {STUDY})",
+        f"select count(*) from ref_source where {STUDY} and source_id not in "
+        f"(select source_id from fact_exercise_muscle)"]),
+    (r"(\d+) cardio MET values", ["select count(*) from ref_cardio_met"]),
+    (r"for (\d+) of the (\d+) cardio machine types", [
+        "select count(distinct equipment_type_id) from ref_cardio_met",
+        "select count(*) from dim_equipment_type where category = 'cardio'"]),
+    (r"The other (\d+) \(", [
+        "select count(*) from dim_equipment_type where category = 'cardio' and equipment_type_id "
+        "not in (select equipment_type_id from ref_cardio_met)"]),
+    (r"(\d+) catalog exercises from free-exercise-db", ["select count(*) from stg_free_exercise_db"]),
+    (r"(\d+) sample gyms", ["select count(*) from input_gym where kind = 'sample real'"]),
+    (r"(\d+) sources in ref_source: (\d+) copied, (\d+) facts cited and (\d+) studied only", [
+        "select count(*) from ref_source",
+        "select count(*) from ref_source where use = 'copied'",
+        "select count(*) from ref_source where use = 'facts cited'",
+        "select count(*) from ref_source where use = 'studied only'"]),
+    (r"Sample club A has (\d+) equipment types and (\d+) units, Sample club B has (\d+) types "
+     r"and (\d+) units", [
+        GYM.format("count(*)", "gym_sample_a"), GYM.format("sum(quantity)", "gym_sample_a"),
+        GYM.format("count(*)", "gym_sample_b"), GYM.format("sum(quantity)", "gym_sample_b")]),
+]
+
+# Numbers in the "## What is in the library today" section that are not counts (years).
+NOT_COUNTS = {"1918", "2024", "1986", "2010"}  # years
+
+
+def _section(heading):
+    start = README.index(heading)
+    end = README.find("\n#", start + len(heading))
+    return README[start:end if end != -1 else len(README)]
+
+
+@pytest.mark.parametrize("pattern, queries", CLAIMS, ids=[c[0][:40] for c in CLAIMS])
+def test_readme_count_equals_build(con, pattern, queries):
+    found = list(re.finditer(pattern, README))
+    assert len(found) == 1, f"claim found {len(found)} times: {pattern}"
+    numbers = [int(g) for g in found[0].groups()]
+    expected = [con.execute(q).fetchone()[0] for q in queries]
+    assert numbers == expected, pattern
+
+
+def test_every_number_in_the_library_section_is_a_checked_claim():
+    section = _section("## What is in the library today")
+    offset = README.index(section)
+    # A number inside a claim's match is either a checked group or fixed text of
+    # the pattern itself (the levels 3, 2 and 1 in the involvement claim).
+    spans = [m.span() for pattern, _ in CLAIMS for m in re.finditer(pattern, README)]
+    loose = [m.group() for m in re.finditer(r"\d+", section)
+             if not any(a <= offset + m.start() < b for a, b in spans)
+             and m.group() not in NOT_COUNTS]
+    assert loose == []
+
+
+def test_roadmap_lists_the_four_items_without_dates():
+    roadmap = _section("## What is coming")
+    for item in ["hex body map", "plan generator", "Tableau Public How-To", "Claude artifact"]:
+        assert item in roadmap, item
+    assert not re.search(r"\b(19|20)\d\d\b", roadmap)
+    months = r"\b(January|February|March|April|May|June|July|August|September|October|November|December|Q[1-4])\b"
+    assert not re.search(months, roadmap)

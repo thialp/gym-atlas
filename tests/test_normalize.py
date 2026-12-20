@@ -21,6 +21,12 @@ def test_normalize_name(raw, expected):
     ("abs bench", "abs bench"),
     ("dips", "dip"),
     ("selection 900 adductors", "selection 900 adductor"),
+    # -es plurals after ss, x, ch, sh drop "es", so they meet the singular of the base word
+    ("triceps presses", "tricep pres"),
+    ("triceps press", "tricep pres"),
+    ("benches", "bench"),
+    ("boxes", "box"),
+    ("raises", "raise"),
 ])
 def test_singular_name(raw, expected):
     con = build_database()

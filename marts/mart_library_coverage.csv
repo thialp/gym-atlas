@@ -1,0 +1,538 @@
+subject,subject_id,subject_name,measure,value
+equipment type,eqt_abdominal_back_combo,abdominal and back extension machine,exercises done on it,2
+equipment type,eqt_abdominal_back_combo,abdominal and back extension machine,exercises it is also needed for,0
+equipment type,eqt_abdominal_crunch,abdominal crunch machine,exercises done on it,1
+equipment type,eqt_abdominal_crunch,abdominal crunch machine,exercises it is also needed for,0
+equipment type,eqt_arm_ergometer,arm ergometer,exercises done on it,1
+equipment type,eqt_arm_ergometer,arm ergometer,exercises it is also needed for,0
+equipment type,eqt_back_extension_bench,back extension bench,exercises done on it,1
+equipment type,eqt_back_extension_bench,back extension bench,exercises it is also needed for,0
+equipment type,eqt_back_extension_seated,back extension machine,exercises done on it,1
+equipment type,eqt_back_extension_seated,back extension machine,exercises it is also needed for,0
+equipment type,eqt_bench_adjustable,adjustable bench,exercises done on it,3
+equipment type,eqt_bench_adjustable,adjustable bench,exercises it is also needed for,18
+equipment type,eqt_bench_decline,decline bench,exercises done on it,3
+equipment type,eqt_bench_decline,decline bench,exercises it is also needed for,3
+equipment type,eqt_bench_flat,flat bench,exercises done on it,3
+equipment type,eqt_bench_flat,flat bench,exercises it is also needed for,31
+equipment type,eqt_bench_utility,upright utility bench,exercises done on it,0
+equipment type,eqt_bench_utility,upright utility bench,exercises it is also needed for,7
+equipment type,eqt_biceps_curl,biceps curl machine,exercises done on it,1
+equipment type,eqt_biceps_curl,biceps curl machine,exercises it is also needed for,0
+equipment type,eqt_biceps_triceps_combo,biceps and triceps machine,exercises done on it,2
+equipment type,eqt_biceps_triceps_combo,biceps and triceps machine,exercises it is also needed for,0
+equipment type,eqt_bike_air,air bike,exercises done on it,1
+equipment type,eqt_bike_air,air bike,exercises it is also needed for,0
+equipment type,eqt_bike_indoor_cycle,indoor cycle,exercises done on it,1
+equipment type,eqt_bike_indoor_cycle,indoor cycle,exercises it is also needed for,0
+equipment type,eqt_bike_recumbent,recumbent bike,exercises done on it,1
+equipment type,eqt_bike_recumbent,recumbent bike,exercises it is also needed for,0
+equipment type,eqt_bike_upright,upright bike,exercises done on it,1
+equipment type,eqt_bike_upright,upright bike,exercises it is also needed for,0
+equipment type,eqt_cable_crossover,cable crossover,exercises done on it,56
+equipment type,eqt_cable_crossover,cable crossover,exercises it is also needed for,0
+equipment type,eqt_calf_raise_horizontal,horizontal calf press,exercises done on it,1
+equipment type,eqt_calf_raise_horizontal,horizontal calf press,exercises it is also needed for,0
+equipment type,eqt_calf_raise_seated,seated calf raise machine,exercises done on it,1
+equipment type,eqt_calf_raise_seated,seated calf raise machine,exercises it is also needed for,0
+equipment type,eqt_calf_raise_standing,standing calf raise machine,exercises done on it,1
+equipment type,eqt_calf_raise_standing,standing calf raise machine,exercises it is also needed for,0
+equipment type,eqt_chest_press,chest press machine,exercises done on it,1
+equipment type,eqt_chest_press,chest press machine,exercises it is also needed for,0
+equipment type,eqt_chest_press_decline,decline chest press machine,exercises done on it,1
+equipment type,eqt_chest_press_decline,decline chest press machine,exercises it is also needed for,0
+equipment type,eqt_chest_press_incline,incline chest press machine,exercises done on it,1
+equipment type,eqt_chest_press_incline,incline chest press machine,exercises it is also needed for,0
+equipment type,eqt_chest_press_lying,lying chest press machine,exercises done on it,1
+equipment type,eqt_chest_press_lying,lying chest press machine,exercises it is also needed for,0
+equipment type,eqt_chest_press_row_combo,chest press and row machine,exercises done on it,2
+equipment type,eqt_chest_press_row_combo,chest press and row machine,exercises it is also needed for,0
+equipment type,eqt_chest_shoulder_press_combo,chest and shoulder press machine,exercises done on it,2
+equipment type,eqt_chest_shoulder_press_combo,chest and shoulder press machine,exercises it is also needed for,0
+equipment type,eqt_deadlift_lever,lever deadlift machine,exercises done on it,1
+equipment type,eqt_deadlift_lever,lever deadlift machine,exercises it is also needed for,0
+equipment type,eqt_dip_seated,seated dip machine,exercises done on it,1
+equipment type,eqt_dip_seated,seated dip machine,exercises it is also needed for,0
+equipment type,eqt_dip_station,dip station,exercises done on it,0
+equipment type,eqt_dip_station,dip station,exercises it is also needed for,0
+equipment type,eqt_dual_adjustable_pulley,dual adjustable pulley,exercises done on it,56
+equipment type,eqt_dual_adjustable_pulley,dual adjustable pulley,exercises it is also needed for,0
+equipment type,eqt_dumbbells,dumbbells,exercises done on it,50
+equipment type,eqt_dumbbells,dumbbells,exercises it is also needed for,0
+equipment type,eqt_elliptical,elliptical,exercises done on it,1
+equipment type,eqt_elliptical,elliptical,exercises it is also needed for,0
+equipment type,eqt_glute_ham_developer,glute ham developer,exercises done on it,2
+equipment type,eqt_glute_ham_developer,glute ham developer,exercises it is also needed for,0
+equipment type,eqt_glute_ham_reverse_hyper_combo,glute ham and reverse hyper machine,exercises done on it,3
+equipment type,eqt_glute_ham_reverse_hyper_combo,glute ham and reverse hyper machine,exercises it is also needed for,0
+equipment type,eqt_glute_kickback,glute kickback machine,exercises done on it,1
+equipment type,eqt_glute_kickback,glute kickback machine,exercises it is also needed for,0
+equipment type,eqt_grip,grip machine,exercises done on it,0
+equipment type,eqt_grip,grip machine,exercises it is also needed for,0
+equipment type,eqt_hip_abduction,hip abduction machine,exercises done on it,1
+equipment type,eqt_hip_abduction,hip abduction machine,exercises it is also needed for,0
+equipment type,eqt_hip_abduction_standing,standing hip abductor,exercises done on it,1
+equipment type,eqt_hip_abduction_standing,standing hip abductor,exercises it is also needed for,0
+equipment type,eqt_hip_adduction,hip adduction machine,exercises done on it,1
+equipment type,eqt_hip_adduction,hip adduction machine,exercises it is also needed for,0
+equipment type,eqt_hip_adduction_abduction_combo,hip adduction and abduction machine,exercises done on it,2
+equipment type,eqt_hip_adduction_abduction_combo,hip adduction and abduction machine,exercises it is also needed for,0
+equipment type,eqt_hip_thrust,hip thrust machine,exercises done on it,1
+equipment type,eqt_hip_thrust,hip thrust machine,exercises it is also needed for,0
+equipment type,eqt_knee_raise_dip_combo,knee raise and dip station,exercises done on it,1
+equipment type,eqt_knee_raise_dip_combo,knee raise and dip station,exercises it is also needed for,0
+equipment type,eqt_knee_raise_station,vertical knee raise station,exercises done on it,1
+equipment type,eqt_knee_raise_station,vertical knee raise station,exercises it is also needed for,0
+equipment type,eqt_lat_pulldown,lat pulldown,exercises done on it,7
+equipment type,eqt_lat_pulldown,lat pulldown,exercises it is also needed for,0
+equipment type,eqt_lat_pulldown_high_row_combo,lat pulldown and high row machine,exercises done on it,3
+equipment type,eqt_lat_pulldown_high_row_combo,lat pulldown and high row machine,exercises it is also needed for,0
+equipment type,eqt_lat_pulldown_low_row_combo,lat pulldown and low row station,exercises done on it,5
+equipment type,eqt_lat_pulldown_low_row_combo,lat pulldown and low row station,exercises it is also needed for,0
+equipment type,eqt_lateral_raise,lateral raise machine,exercises done on it,1
+equipment type,eqt_lateral_raise,lateral raise machine,exercises it is also needed for,0
+equipment type,eqt_leg_curl_kneeling,kneeling leg curl,exercises done on it,1
+equipment type,eqt_leg_curl_kneeling,kneeling leg curl,exercises it is also needed for,0
+equipment type,eqt_leg_curl_lying,lying leg curl,exercises done on it,1
+equipment type,eqt_leg_curl_lying,lying leg curl,exercises it is also needed for,0
+equipment type,eqt_leg_curl_seated,seated leg curl,exercises done on it,1
+equipment type,eqt_leg_curl_seated,seated leg curl,exercises it is also needed for,0
+equipment type,eqt_leg_curl_standing,standing leg curl,exercises done on it,1
+equipment type,eqt_leg_curl_standing,standing leg curl,exercises it is also needed for,0
+equipment type,eqt_leg_extension,leg extension,exercises done on it,1
+equipment type,eqt_leg_extension,leg extension,exercises it is also needed for,0
+equipment type,eqt_leg_extension_curl_combo,leg extension and leg curl machine,exercises done on it,2
+equipment type,eqt_leg_extension_curl_combo,leg extension and leg curl machine,exercises it is also needed for,0
+equipment type,eqt_leg_press_45_degree,45 degree leg press,exercises done on it,2
+equipment type,eqt_leg_press_45_degree,45 degree leg press,exercises it is also needed for,0
+equipment type,eqt_leg_press_seated,seated leg press,exercises done on it,2
+equipment type,eqt_leg_press_seated,seated leg press,exercises it is also needed for,0
+equipment type,eqt_multi_hip,multi hip machine,exercises done on it,4
+equipment type,eqt_multi_hip,multi hip machine,exercises it is also needed for,0
+equipment type,eqt_neck_4_way,4-way neck machine,exercises done on it,0
+equipment type,eqt_neck_4_way,4-way neck machine,exercises it is also needed for,0
+equipment type,eqt_nordic_curl,nordic hamstring curl machine,exercises done on it,1
+equipment type,eqt_nordic_curl,nordic hamstring curl machine,exercises it is also needed for,0
+equipment type,eqt_pec_fly_rear_delt,pec fly and rear delt machine,exercises done on it,2
+equipment type,eqt_pec_fly_rear_delt,pec fly and rear delt machine,exercises it is also needed for,0
+equipment type,eqt_power_tower,power tower,exercises done on it,1
+equipment type,eqt_power_tower,power tower,exercises it is also needed for,0
+equipment type,eqt_preacher_curl_bench,preacher curl bench,exercises done on it,0
+equipment type,eqt_preacher_curl_bench,preacher curl bench,exercises it is also needed for,5
+equipment type,eqt_pull_up_bar,pull-up bar,exercises done on it,0
+equipment type,eqt_pull_up_bar,pull-up bar,exercises it is also needed for,0
+equipment type,eqt_pull_up_dip_assisted,assisted pull-up and dip machine,exercises done on it,2
+equipment type,eqt_pull_up_dip_assisted,assisted pull-up and dip machine,exercises it is also needed for,0
+equipment type,eqt_pullover,pullover machine,exercises done on it,1
+equipment type,eqt_pullover,pullover machine,exercises it is also needed for,0
+equipment type,eqt_recumbent_stepper,recumbent stepper,exercises done on it,1
+equipment type,eqt_recumbent_stepper,recumbent stepper,exercises it is also needed for,0
+equipment type,eqt_reverse_hyper,reverse hyperextension machine,exercises done on it,1
+equipment type,eqt_reverse_hyper,reverse hyperextension machine,exercises it is also needed for,0
+equipment type,eqt_rope_trainer,rope trainer,exercises done on it,1
+equipment type,eqt_rope_trainer,rope trainer,exercises it is also needed for,0
+equipment type,eqt_row_high,high row machine,exercises done on it,1
+equipment type,eqt_row_high,high row machine,exercises it is also needed for,0
+equipment type,eqt_row_seated,seated row machine,exercises done on it,1
+equipment type,eqt_row_seated,seated row machine,exercises it is also needed for,0
+equipment type,eqt_row_seated_cable,seated cable row,exercises done on it,3
+equipment type,eqt_row_seated_cable,seated cable row,exercises it is also needed for,0
+equipment type,eqt_row_t_bar,t-bar row machine,exercises done on it,1
+equipment type,eqt_row_t_bar,t-bar row machine,exercises it is also needed for,0
+equipment type,eqt_rower,rowing machine,exercises done on it,1
+equipment type,eqt_rower,rowing machine,exercises it is also needed for,0
+equipment type,eqt_shoulder_press,shoulder press machine,exercises done on it,1
+equipment type,eqt_shoulder_press,shoulder press machine,exercises it is also needed for,0
+equipment type,eqt_shrug,shrug machine,exercises done on it,1
+equipment type,eqt_shrug,shrug machine,exercises it is also needed for,0
+equipment type,eqt_single_cable_column,single cable column,exercises done on it,40
+equipment type,eqt_single_cable_column,single cable column,exercises it is also needed for,0
+equipment type,eqt_ski_erg,ski erg,exercises done on it,1
+equipment type,eqt_ski_erg,ski erg,exercises it is also needed for,0
+equipment type,eqt_smith_machine,smith machine,exercises done on it,0
+equipment type,eqt_smith_machine,smith machine,exercises it is also needed for,0
+equipment type,eqt_squat_belt,belt squat machine,exercises done on it,1
+equipment type,eqt_squat_belt,belt squat machine,exercises it is also needed for,0
+equipment type,eqt_squat_hack,hack squat machine,exercises done on it,1
+equipment type,eqt_squat_hack,hack squat machine,exercises it is also needed for,0
+equipment type,eqt_squat_lever,lever squat machine,exercises done on it,1
+equipment type,eqt_squat_lever,lever squat machine,exercises it is also needed for,0
+equipment type,eqt_squat_pendulum,pendulum squat machine,exercises done on it,1
+equipment type,eqt_squat_pendulum,pendulum squat machine,exercises it is also needed for,0
+equipment type,eqt_stair_climber,stair climber,exercises done on it,1
+equipment type,eqt_stair_climber,stair climber,exercises it is also needed for,0
+equipment type,eqt_stepper_pedal,pedal stepper,exercises done on it,1
+equipment type,eqt_stepper_pedal,pedal stepper,exercises it is also needed for,0
+equipment type,eqt_stretch_trainer,stretch trainer,exercises done on it,0
+equipment type,eqt_stretch_trainer,stretch trainer,exercises it is also needed for,0
+equipment type,eqt_tibialis_raise,tibialis raise machine,exercises done on it,1
+equipment type,eqt_tibialis_raise,tibialis raise machine,exercises it is also needed for,0
+equipment type,eqt_torso_rotation,torso rotation machine,exercises done on it,1
+equipment type,eqt_torso_rotation,torso rotation machine,exercises it is also needed for,0
+equipment type,eqt_treadmill,treadmill,exercises done on it,2
+equipment type,eqt_treadmill,treadmill,exercises it is also needed for,0
+equipment type,eqt_treadmill_curved,curved treadmill,exercises done on it,1
+equipment type,eqt_treadmill_curved,curved treadmill,exercises it is also needed for,0
+equipment type,eqt_triceps_extension,triceps extension machine,exercises done on it,1
+equipment type,eqt_triceps_extension,triceps extension machine,exercises it is also needed for,0
+equipment type,eqt_triceps_pushdown,triceps pushdown station,exercises done on it,2
+equipment type,eqt_triceps_pushdown,triceps pushdown station,exercises it is also needed for,0
+equipment type,eqt_vertical_climber,vertical climber,exercises done on it,1
+equipment type,eqt_vertical_climber,vertical climber,exercises it is also needed for,0
+muscle,mus_adductor_brevis,adductor brevis,exercises as prime mover,3
+muscle,mus_adductor_brevis,adductor brevis,exercises as synergist,5
+muscle,mus_adductor_brevis,adductor brevis,exercises as stabilizer,0
+muscle,mus_adductor_longus,adductor longus,exercises as prime mover,3
+muscle,mus_adductor_longus,adductor longus,exercises as synergist,5
+muscle,mus_adductor_longus,adductor longus,exercises as stabilizer,0
+muscle,mus_adductor_magnus,adductor magnus,exercises as prime mover,3
+muscle,mus_adductor_magnus,adductor magnus,exercises as synergist,16
+muscle,mus_adductor_magnus,adductor magnus,exercises as stabilizer,0
+muscle,mus_biceps_brachii,biceps brachii,exercises as prime mover,21
+muscle,mus_biceps_brachii,biceps brachii,exercises as synergist,25
+muscle,mus_biceps_brachii,biceps brachii,exercises as stabilizer,6
+muscle,mus_biceps_femoris,biceps femoris,exercises as prime mover,25
+muscle,mus_biceps_femoris,biceps femoris,exercises as synergist,10
+muscle,mus_biceps_femoris,biceps femoris,exercises as stabilizer,0
+muscle,mus_brachialis,brachialis,exercises as prime mover,21
+muscle,mus_brachialis,brachialis,exercises as synergist,20
+muscle,mus_brachialis,brachialis,exercises as stabilizer,0
+muscle,mus_brachioradialis,brachioradialis,exercises as prime mover,0
+muscle,mus_brachioradialis,brachioradialis,exercises as synergist,39
+muscle,mus_brachioradialis,brachioradialis,exercises as stabilizer,0
+muscle,mus_coracobrachialis,coracobrachialis,exercises as prime mover,0
+muscle,mus_coracobrachialis,coracobrachialis,exercises as synergist,7
+muscle,mus_coracobrachialis,coracobrachialis,exercises as stabilizer,0
+muscle,mus_deltoid,deltoid,exercises as prime mover,3
+muscle,mus_deltoid,deltoid,exercises as synergist,1
+muscle,mus_deltoid,deltoid,exercises as stabilizer,0
+muscle,mus_deltoid_anterior,"deltoid, anterior (clavicular) part",exercises as prime mover,9
+muscle,mus_deltoid_anterior,"deltoid, anterior (clavicular) part",exercises as synergist,29
+muscle,mus_deltoid_anterior,"deltoid, anterior (clavicular) part",exercises as stabilizer,4
+muscle,mus_deltoid_lateral,"deltoid, lateral (acromial) part",exercises as prime mover,5
+muscle,mus_deltoid_lateral,"deltoid, lateral (acromial) part",exercises as synergist,7
+muscle,mus_deltoid_lateral,"deltoid, lateral (acromial) part",exercises as stabilizer,1
+muscle,mus_deltoid_posterior,"deltoid, posterior (spinal) part",exercises as prime mover,26
+muscle,mus_deltoid_posterior,"deltoid, posterior (spinal) part",exercises as synergist,10
+muscle,mus_deltoid_posterior,"deltoid, posterior (spinal) part",exercises as stabilizer,4
+muscle,mus_erector_spinae,erector spinae,exercises as prime mover,3
+muscle,mus_erector_spinae,erector spinae,exercises as synergist,4
+muscle,mus_erector_spinae,erector spinae,exercises as stabilizer,25
+muscle,mus_extensor_carpi_radialis_brevis,extensor carpi radialis brevis,exercises as prime mover,2
+muscle,mus_extensor_carpi_radialis_brevis,extensor carpi radialis brevis,exercises as synergist,0
+muscle,mus_extensor_carpi_radialis_brevis,extensor carpi radialis brevis,exercises as stabilizer,0
+muscle,mus_extensor_carpi_radialis_longus,extensor carpi radialis longus,exercises as prime mover,2
+muscle,mus_extensor_carpi_radialis_longus,extensor carpi radialis longus,exercises as synergist,0
+muscle,mus_extensor_carpi_radialis_longus,extensor carpi radialis longus,exercises as stabilizer,0
+muscle,mus_extensor_carpi_ulnaris,extensor carpi ulnaris,exercises as prime mover,2
+muscle,mus_extensor_carpi_ulnaris,extensor carpi ulnaris,exercises as synergist,0
+muscle,mus_extensor_carpi_ulnaris,extensor carpi ulnaris,exercises as stabilizer,0
+muscle,mus_extensor_digitorum,extensor digitorum,exercises as prime mover,0
+muscle,mus_extensor_digitorum,extensor digitorum,exercises as synergist,2
+muscle,mus_extensor_digitorum,extensor digitorum,exercises as stabilizer,0
+muscle,mus_external_oblique,external oblique,exercises as prime mover,7
+muscle,mus_external_oblique,external oblique,exercises as synergist,8
+muscle,mus_external_oblique,external oblique,exercises as stabilizer,7
+muscle,mus_fibularis_longus,fibularis longus,exercises as prime mover,0
+muscle,mus_fibularis_longus,fibularis longus,exercises as synergist,5
+muscle,mus_fibularis_longus,fibularis longus,exercises as stabilizer,0
+muscle,mus_flexor_carpi_radialis,flexor carpi radialis,exercises as prime mover,3
+muscle,mus_flexor_carpi_radialis,flexor carpi radialis,exercises as synergist,0
+muscle,mus_flexor_carpi_radialis,flexor carpi radialis,exercises as stabilizer,1
+muscle,mus_flexor_carpi_ulnaris,flexor carpi ulnaris,exercises as prime mover,3
+muscle,mus_flexor_carpi_ulnaris,flexor carpi ulnaris,exercises as synergist,0
+muscle,mus_flexor_carpi_ulnaris,flexor carpi ulnaris,exercises as stabilizer,1
+muscle,mus_gastrocnemius,gastrocnemius,exercises as prime mover,3
+muscle,mus_gastrocnemius,gastrocnemius,exercises as synergist,23
+muscle,mus_gastrocnemius,gastrocnemius,exercises as stabilizer,0
+muscle,mus_gluteus_maximus,gluteus maximus,exercises as prime mover,29
+muscle,mus_gluteus_maximus,gluteus maximus,exercises as synergist,4
+muscle,mus_gluteus_maximus,gluteus maximus,exercises as stabilizer,4
+muscle,mus_gluteus_medius,gluteus medius,exercises as prime mover,3
+muscle,mus_gluteus_medius,gluteus medius,exercises as synergist,0
+muscle,mus_gluteus_medius,gluteus medius,exercises as stabilizer,12
+muscle,mus_gluteus_minimus,gluteus minimus,exercises as prime mover,3
+muscle,mus_gluteus_minimus,gluteus minimus,exercises as synergist,0
+muscle,mus_gluteus_minimus,gluteus minimus,exercises as stabilizer,0
+muscle,mus_gracilis,gracilis,exercises as prime mover,3
+muscle,mus_gracilis,gracilis,exercises as synergist,5
+muscle,mus_gracilis,gracilis,exercises as stabilizer,0
+muscle,mus_iliacus,iliacus,exercises as prime mover,0
+muscle,mus_iliacus,iliacus,exercises as synergist,0
+muscle,mus_iliacus,iliacus,exercises as stabilizer,0
+muscle,mus_iliopsoas,iliopsoas,exercises as prime mover,7
+muscle,mus_iliopsoas,iliopsoas,exercises as synergist,5
+muscle,mus_iliopsoas,iliopsoas,exercises as stabilizer,0
+muscle,mus_infraspinatus,infraspinatus,exercises as prime mover,2
+muscle,mus_infraspinatus,infraspinatus,exercises as synergist,23
+muscle,mus_infraspinatus,infraspinatus,exercises as stabilizer,0
+muscle,mus_internal_oblique,internal oblique,exercises as prime mover,7
+muscle,mus_internal_oblique,internal oblique,exercises as synergist,7
+muscle,mus_internal_oblique,internal oblique,exercises as stabilizer,0
+muscle,mus_latissimus_dorsi,latissimus dorsi,exercises as prime mover,21
+muscle,mus_latissimus_dorsi,latissimus dorsi,exercises as synergist,5
+muscle,mus_latissimus_dorsi,latissimus dorsi,exercises as stabilizer,5
+muscle,mus_levator_scapulae,levator scapulae,exercises as prime mover,2
+muscle,mus_levator_scapulae,levator scapulae,exercises as synergist,0
+muscle,mus_levator_scapulae,levator scapulae,exercises as stabilizer,0
+muscle,mus_multifidus,multifidus,exercises as prime mover,0
+muscle,mus_multifidus,multifidus,exercises as synergist,8
+muscle,mus_multifidus,multifidus,exercises as stabilizer,3
+muscle,mus_palmaris_longus,palmaris longus,exercises as prime mover,3
+muscle,mus_palmaris_longus,palmaris longus,exercises as synergist,0
+muscle,mus_palmaris_longus,palmaris longus,exercises as stabilizer,0
+muscle,mus_pectineus,pectineus,exercises as prime mover,3
+muscle,mus_pectineus,pectineus,exercises as synergist,5
+muscle,mus_pectineus,pectineus,exercises as stabilizer,0
+muscle,mus_pectoralis_major,pectoralis major,exercises as prime mover,19
+muscle,mus_pectoralis_major,pectoralis major,exercises as synergist,7
+muscle,mus_pectoralis_major,pectoralis major,exercises as stabilizer,0
+muscle,mus_pectoralis_major_clavicular,"pectoralis major, clavicular head",exercises as prime mover,3
+muscle,mus_pectoralis_major_clavicular,"pectoralis major, clavicular head",exercises as synergist,6
+muscle,mus_pectoralis_major_clavicular,"pectoralis major, clavicular head",exercises as stabilizer,0
+muscle,mus_pectoralis_major_sternal,"pectoralis major, sternocostal head",exercises as prime mover,2
+muscle,mus_pectoralis_major_sternal,"pectoralis major, sternocostal head",exercises as synergist,10
+muscle,mus_pectoralis_major_sternal,"pectoralis major, sternocostal head",exercises as stabilizer,0
+muscle,mus_pectoralis_minor,pectoralis minor,exercises as prime mover,0
+muscle,mus_pectoralis_minor,pectoralis minor,exercises as synergist,0
+muscle,mus_pectoralis_minor,pectoralis minor,exercises as stabilizer,0
+muscle,mus_piriformis,piriformis,exercises as prime mover,0
+muscle,mus_piriformis,piriformis,exercises as synergist,3
+muscle,mus_piriformis,piriformis,exercises as stabilizer,0
+muscle,mus_pronator_teres,pronator teres,exercises as prime mover,0
+muscle,mus_pronator_teres,pronator teres,exercises as synergist,0
+muscle,mus_pronator_teres,pronator teres,exercises as stabilizer,0
+muscle,mus_psoas_major,psoas major,exercises as prime mover,0
+muscle,mus_psoas_major,psoas major,exercises as synergist,8
+muscle,mus_psoas_major,psoas major,exercises as stabilizer,0
+muscle,mus_quadratus_lumborum,quadratus lumborum,exercises as prime mover,1
+muscle,mus_quadratus_lumborum,quadratus lumborum,exercises as synergist,0
+muscle,mus_quadratus_lumborum,quadratus lumborum,exercises as stabilizer,0
+muscle,mus_quadriceps_femoris,quadriceps femoris,exercises as prime mover,2
+muscle,mus_quadriceps_femoris,quadriceps femoris,exercises as synergist,1
+muscle,mus_quadriceps_femoris,quadriceps femoris,exercises as stabilizer,0
+muscle,mus_rectus_abdominis,rectus abdominis,exercises as prime mover,9
+muscle,mus_rectus_abdominis,rectus abdominis,exercises as synergist,2
+muscle,mus_rectus_abdominis,rectus abdominis,exercises as stabilizer,17
+muscle,mus_rectus_femoris,rectus femoris,exercises as prime mover,16
+muscle,mus_rectus_femoris,rectus femoris,exercises as synergist,11
+muscle,mus_rectus_femoris,rectus femoris,exercises as stabilizer,3
+muscle,mus_rhomboids,rhomboids,exercises as prime mover,1
+muscle,mus_rhomboids,rhomboids,exercises as synergist,28
+muscle,mus_rhomboids,rhomboids,exercises as stabilizer,1
+muscle,mus_sartorius,sartorius,exercises as prime mover,0
+muscle,mus_sartorius,sartorius,exercises as synergist,13
+muscle,mus_sartorius,sartorius,exercises as stabilizer,0
+muscle,mus_semimembranosus,semimembranosus,exercises as prime mover,25
+muscle,mus_semimembranosus,semimembranosus,exercises as synergist,10
+muscle,mus_semimembranosus,semimembranosus,exercises as stabilizer,0
+muscle,mus_semitendinosus,semitendinosus,exercises as prime mover,25
+muscle,mus_semitendinosus,semitendinosus,exercises as synergist,10
+muscle,mus_semitendinosus,semitendinosus,exercises as stabilizer,0
+muscle,mus_serratus_anterior,serratus anterior,exercises as prime mover,1
+muscle,mus_serratus_anterior,serratus anterior,exercises as synergist,5
+muscle,mus_serratus_anterior,serratus anterior,exercises as stabilizer,3
+muscle,mus_soleus,soleus,exercises as prime mover,5
+muscle,mus_soleus,soleus,exercises as synergist,12
+muscle,mus_soleus,soleus,exercises as stabilizer,0
+muscle,mus_subscapularis,subscapularis,exercises as prime mover,1
+muscle,mus_subscapularis,subscapularis,exercises as synergist,0
+muscle,mus_subscapularis,subscapularis,exercises as stabilizer,0
+muscle,mus_supraspinatus,supraspinatus,exercises as prime mover,0
+muscle,mus_supraspinatus,supraspinatus,exercises as synergist,11
+muscle,mus_supraspinatus,supraspinatus,exercises as stabilizer,1
+muscle,mus_tensor_fasciae_latae,tensor fasciae latae,exercises as prime mover,0
+muscle,mus_tensor_fasciae_latae,tensor fasciae latae,exercises as synergist,3
+muscle,mus_tensor_fasciae_latae,tensor fasciae latae,exercises as stabilizer,0
+muscle,mus_teres_major,teres major,exercises as prime mover,0
+muscle,mus_teres_major,teres major,exercises as synergist,21
+muscle,mus_teres_major,teres major,exercises as stabilizer,0
+muscle,mus_teres_minor,teres minor,exercises as prime mover,2
+muscle,mus_teres_minor,teres minor,exercises as synergist,23
+muscle,mus_teres_minor,teres minor,exercises as stabilizer,0
+muscle,mus_tibialis_anterior,tibialis anterior,exercises as prime mover,1
+muscle,mus_tibialis_anterior,tibialis anterior,exercises as synergist,7
+muscle,mus_tibialis_anterior,tibialis anterior,exercises as stabilizer,0
+muscle,mus_tibialis_posterior,tibialis posterior,exercises as prime mover,0
+muscle,mus_tibialis_posterior,tibialis posterior,exercises as synergist,5
+muscle,mus_tibialis_posterior,tibialis posterior,exercises as stabilizer,0
+muscle,mus_transversus_abdominis,transversus abdominis,exercises as prime mover,0
+muscle,mus_transversus_abdominis,transversus abdominis,exercises as synergist,0
+muscle,mus_transversus_abdominis,transversus abdominis,exercises as stabilizer,0
+muscle,mus_trapezius,trapezius,exercises as prime mover,3
+muscle,mus_trapezius,trapezius,exercises as synergist,38
+muscle,mus_trapezius,trapezius,exercises as stabilizer,3
+muscle,mus_triceps_brachii,triceps brachii,exercises as prime mover,20
+muscle,mus_triceps_brachii,triceps brachii,exercises as synergist,41
+muscle,mus_triceps_brachii,triceps brachii,exercises as stabilizer,6
+muscle,mus_vastus_intermedius,vastus intermedius,exercises as prime mover,19
+muscle,mus_vastus_intermedius,vastus intermedius,exercises as synergist,0
+muscle,mus_vastus_intermedius,vastus intermedius,exercises as stabilizer,0
+muscle,mus_vastus_lateralis,vastus lateralis,exercises as prime mover,19
+muscle,mus_vastus_lateralis,vastus lateralis,exercises as synergist,2
+muscle,mus_vastus_lateralis,vastus lateralis,exercises as stabilizer,1
+muscle,mus_vastus_medialis,vastus medialis,exercises as prime mover,19
+muscle,mus_vastus_medialis,vastus medialis,exercises as synergist,2
+muscle,mus_vastus_medialis,vastus medialis,exercises as stabilizer,1
+source,src_acsm_2026,ACSM 2026 position stand on resistance training prescription for healthy adults,exercise-muscle rows,0
+source,src_acsm_2026,ACSM 2026 position stand on resistance training prescription for healthy adults,other reference rows,0
+source,src_alizadehkhaiyat_2015_external_rotation,"Electromyographic Analysis of the Shoulder Girdle Musculature During External Rotation Exercises (Alizadehkhaiyat et al., 2015)",exercise-muscle rows,5
+source,src_alizadehkhaiyat_2015_external_rotation,"Electromyographic Analysis of the Shoulder Girdle Musculature During External Rotation Exercises (Alizadehkhaiyat et al., 2015)",other reference rows,0
+source,src_bergquist_2018_single_joint,"Muscle Activity in Upper-Body Single-Joint Resistance Exercises with Elastic Resistance Bands vs. Free Weights (Bergquist et al., 2018)",exercise-muscle rows,9
+source,src_bergquist_2018_single_joint,"Muscle Activity in Upper-Body Single-Joint Resistance Exercises with Elastic Resistance Bands vs. Free Weights (Bergquist et al., 2018)",other reference rows,0
+source,src_bouillon_2016_stationary_devices,"Comparison of Trunk and Lower Extremity Muscle Activity among Four Stationary Equipment Devices: Upright Bike, Recumbent Bike, Treadmill, and ElliptiGO (Bouillon et al., 2016)",exercise-muscle rows,32
+source,src_bouillon_2016_stationary_devices,"Comparison of Trunk and Lower Extremity Muscle Activity among Four Stationary Equipment Devices: Upright Bike, Recumbent Bike, Treadmill, and ElliptiGO (Bouillon et al., 2016)",other reference rows,0
+source,src_brandt_2013_hip_machines,"Perceived loading and muscle activity during hip strengthening exercises: comparison of elastic resistance and machine exercises (Brandt et al., 2013)",exercise-muscle rows,10
+source,src_brandt_2013_hip_machines,"Perceived loading and muscle activity during hip strengthening exercises: comparison of elastic resistance and machine exercises (Brandt et al., 2013)",other reference rows,0
+source,src_buonsenso_2025_lat_pulldown,"Electromyographic Analysis of Back Muscle Activation During Lat Pulldown Exercise: Effects of Grip Variations and Forearm Orientation (Buonsenso et al., 2025)",exercise-muscle rows,3
+source,src_buonsenso_2025_lat_pulldown,"Electromyographic Analysis of Back Muscle Activation During Lat Pulldown Exercise: Effects of Grip Variations and Forearm Orientation (Buonsenso et al., 2025)",other reference rows,0
+source,src_campos_2017_pullover,"The use of barbell or dumbbell does not affect muscle activation during pullover exercise (Campos et al., 2017)",exercise-muscle rows,4
+source,src_campos_2017_pullover,"The use of barbell or dumbbell does not affect muscle activation during pullover exercise (Campos et al., 2017)",other reference rows,0
+source,src_campos_2020_deltoid,"Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals (Campos et al., 2020)",exercise-muscle rows,6
+source,src_campos_2020_deltoid,"Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals (Campos et al., 2020)",other reference rows,0
+source,src_catalog_concept2,Concept2 product catalog: SkiErg,exercise-muscle rows,0
+source,src_catalog_concept2,Concept2 product catalog: SkiErg,other reference rows,2
+source,src_catalog_cybex,Cybex product catalog: Eagle NX and Arc Trainer,exercise-muscle rows,0
+source,src_catalog_cybex,Cybex product catalog: Eagle NX and Arc Trainer,other reference rows,36
+source,src_catalog_freemotion,"Freemotion product catalog: GENESIS, GENESIS DS, EPIC Selectorized and EPIC Plate Loaded",exercise-muscle rows,0
+source,src_catalog_freemotion,"Freemotion product catalog: GENESIS, GENESIS DS, EPIC Selectorized and EPIC Plate Loaded",other reference rows,179
+source,src_catalog_hammer_strength,Hammer Strength product catalog: plate-loaded and Hammer Strength Select lines,exercise-muscle rows,0
+source,src_catalog_hammer_strength,Hammer Strength product catalog: plate-loaded and Hammer Strength Select lines,other reference rows,196
+source,src_catalog_hoist,"Hoist Fitness product catalog: ROC-IT selectorized, ROC-IT plate loaded and HD dual lines",exercise-muscle rows,0
+source,src_catalog_hoist,"Hoist Fitness product catalog: ROC-IT selectorized, ROC-IT plate loaded and HD dual lines",other reference rows,103
+source,src_catalog_life_fitness,"Life Fitness product catalog: Insignia, Axiom, plate-loaded and cardio lines",exercise-muscle rows,0
+source,src_catalog_life_fitness,"Life Fitness product catalog: Insignia, Axiom, plate-loaded and cardio lines",other reference rows,285
+source,src_catalog_marpo,Marpo Kinetics product catalog: VMX rope trainer,exercise-muscle rows,0
+source,src_catalog_marpo,Marpo Kinetics product catalog: VMX rope trainer,other reference rows,3
+source,src_catalog_matrix,"Matrix Fitness product catalog: Aura, Magnum, Go, Versa and cardio lines",exercise-muscle rows,0
+source,src_catalog_matrix,"Matrix Fitness product catalog: Aura, Magnum, Go, Versa and cardio lines",other reference rows,278
+source,src_catalog_nautilus,"Nautilus product catalog: Leverage, Instinct, Inspiration and plate-loaded lines",exercise-muscle rows,0
+source,src_catalog_nautilus,"Nautilus product catalog: Leverage, Instinct, Inspiration and plate-loaded lines",other reference rows,205
+source,src_catalog_precor,"Precor product catalog: Resolute, Vitality, Discovery, cable stations and cardio",exercise-muscle rows,0
+source,src_catalog_precor,"Precor product catalog: Resolute, Vitality, Discovery, cable stations and cardio",other reference rows,94
+source,src_catalog_scifit,SciFit product catalog: StepOne recumbent stepper,exercise-muscle rows,0
+source,src_catalog_scifit,SciFit product catalog: StepOne recumbent stepper,other reference rows,3
+source,src_catalog_star_trac,Star Trac product catalog: cardio,exercise-muscle rows,0
+source,src_catalog_star_trac,Star Trac product catalog: cardio,other reference rows,14
+source,src_catalog_technogym,"Technogym product catalog: Selection 900, Biostrength, Pure Strength, cable stations, Skill and Excite+ lines",exercise-muscle rows,0
+source,src_catalog_technogym,"Technogym product catalog: Selection 900, Biostrength, Pure Strength, cable stations, Skill and Excite+ lines",other reference rows,295
+source,src_catalog_versaclimber,VersaClimber product catalog: SM Sport Model,exercise-muscle rows,0
+source,src_catalog_versaclimber,VersaClimber product catalog: SM Sport Model,other reference rows,3
+source,src_compendium_2024,2024 Compendium of Physical Activities,exercise-muscle rows,0
+source,src_compendium_2024,2024 Compendium of Physical Activities,other reference rows,49
+source,src_coratella_2020_lateral_raise,"An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders (Coratella et al., 2020)",exercise-muscle rows,18
+source,src_coratella_2020_lateral_raise,"An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders (Coratella et al., 2020)",other reference rows,0
+source,src_coratella_2022_overhead_press,"Front vs Back and Barbell vs Machine Overhead Press: An Electromyographic Analysis and Implications For Resistance Training (Coratella et al., 2022)",exercise-muscle rows,6
+source,src_coratella_2022_overhead_press,"Front vs Back and Barbell vs Machine Overhead Press: An Electromyographic Analysis and Implications For Resistance Training (Coratella et al., 2022)",other reference rows,0
+source,src_coratella_2023_biceps_curl,"Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy (Coratella et al., 2023)",exercise-muscle rows,23
+source,src_coratella_2023_biceps_curl,"Biceps Brachii and Brachioradialis Excitation in Biceps Curl Exercise: Different Handgrips, Different Synergy (Coratella et al., 2023)",other reference rows,0
+source,src_date_2021_brachialis,"Brachialis Muscle Activity Can Be Measured With Surface Electromyography: A Comparative Study Using Surface and Fine-Wire Electrodes (Date et al., 2021)",exercise-muscle rows,20
+source,src_date_2021_brachialis,"Brachialis Muscle Activity Can Be Measured With Surface Electromyography: A Comparative Study Using Surface and Fine-Wire Electrodes (Date et al., 2021)",other reference rows,0
+source,src_de_ridder_2013_extension,"Posterior muscle chain activity during various extension exercises: an observational study (De Ridder et al., 2013)",exercise-muscle rows,4
+source,src_de_ridder_2013_extension,"Posterior muscle chain activity during various extension exercises: an observational study (De Ridder et al., 2013)",other reference rows,0
+source,src_dicus_2018_overhead_press,"Stability of Resistance Training Implement alters EMG Activity during the Overhead Press (Dicus et al., 2018)",exercise-muscle rows,6
+source,src_dicus_2018_overhead_press,"Stability of Resistance Training Implement alters EMG Activity during the Overhead Press (Dicus et al., 2018)",other reference rows,0
+source,src_dicus_2023_hinge,"A Comparison of Muscle Recruitment Across Three Straight-Legged, Hinge-Pattern Resistance Training Exercises (Dicus et al., 2023)",exercise-muscle rows,10
+source,src_dicus_2023_hinge,"A Comparison of Muscle Recruitment Across Three Straight-Legged, Hinge-Pattern Resistance Training Exercises (Dicus et al., 2023)",other reference rows,0
+source,src_exercisedb,ExerciseDB API,exercise-muscle rows,0
+source,src_exercisedb,ExerciseDB API,other reference rows,0
+source,src_exrx,ExRx.net exercise and muscle directory,exercise-muscle rows,0
+source,src_exrx,ExRx.net exercise and muscle directory,other reference rows,0
+source,src_free_exercise_db,free-exercise-db: open public domain exercise dataset,exercise-muscle rows,0
+source,src_free_exercise_db,free-exercise-db: open public domain exercise dataset,other reference rows,1200
+source,src_fujita_2022_seated_row,"The Pre-Exhaustion Method Does Not Increase Muscle Activity in Target Muscle During Strength Training in Untrained Individuals (Fujita et al., 2022)",exercise-muscle rows,9
+source,src_fujita_2022_seated_row,"The Pre-Exhaustion Method Does Not Increase Muscle Activity in Target Muscle During Strength Training in Untrained Individuals (Fujita et al., 2022)",other reference rows,0
+source,src_grays_anatomy_1918,"Anatomy of the Human Body (Gray's Anatomy, 20th edition, 1918)",exercise-muscle rows,603
+source,src_grays_anatomy_1918,"Anatomy of the Human Body (Gray's Anatomy, 20th edition, 1918)",other reference rows,203
+source,src_guruhan_2021_hamstring,"Muscle Activation Differences During Eccentric Hamstring Exercises (Guruhan et al., 2021)",exercise-muscle rows,2
+source,src_guruhan_2021_hamstring,"Muscle Activation Differences During Eccentric Hamstring Exercises (Guruhan et al., 2021)",other reference rows,0
+source,src_gym_atlas,Gym Atlas authored rows,exercise-muscle rows,0
+source,src_gym_atlas,Gym Atlas authored rows,other reference rows,696
+source,src_hussain_2020_triceps_pushdown,"Muscle Fatigue in the Three Heads of Triceps Brachii During Intensity and Speed Variations of Triceps Push-Down Exercise (Hussain et al., 2020)",exercise-muscle rows,0
+source,src_hussain_2020_triceps_pushdown,"Muscle Fatigue in the Three Heads of Triceps Brachii During Intensity and Speed Variations of Triceps Push-Down Exercise (Hussain et al., 2020)",other reference rows,0
+source,src_ikeda_2025_wrist,"Effects of forearm rotation on wrist flexor and extensor muscle activities (Ikeda et al., 2025)",exercise-muscle rows,5
+source,src_ikeda_2025_wrist,"Effects of forearm rotation on wrist flexor and extensor muscle activities (Ikeda et al., 2025)",other reference rows,0
+source,src_kholinne_2018_triceps,"The different role of each head of the triceps brachii muscle in elbow extension (Kholinne et al., 2018)",exercise-muscle rows,0
+source,src_kholinne_2018_triceps,"The different role of each head of the triceps brachii muscle in elbow extension (Kholinne et al., 2018)",other reference rows,0
+source,src_kovacs_2024_plantarflexion,"Knee position affects medial gastrocnemius and soleus activation during dynamic plantarflexion: no evidence for an inter-muscle compensation in healthy young adults (Kovács et al., 2024)",exercise-muscle rows,4
+source,src_kovacs_2024_plantarflexion,"Knee position affects medial gastrocnemius and soleus activation during dynamic plantarflexion: no evidence for an inter-muscle compensation in healthy young adults (Kovács et al., 2024)",other reference rows,0
+source,src_lehman_2004_lat_exercises,"Variations in muscle activation levels during traditional latissimus dorsi weight training exercises: An experimental study (Lehman et al., 2004)",exercise-muscle rows,18
+source,src_lehman_2004_lat_exercises,"Variations in muscle activation levels during traditional latissimus dorsi weight training exercises: An experimental study (Lehman et al., 2004)",other reference rows,0
+source,src_llurda_almuzara_2021_biceps_femoris,"Biceps Femoris Activation during Hamstring Strength Exercises: A Systematic Review (Llurda-Almuzara et al., 2021)",exercise-muscle rows,5
+source,src_llurda_almuzara_2021_biceps_femoris,"Biceps Femoris Activation during Hamstring Strength Exercises: A Systematic Review (Llurda-Almuzara et al., 2021)",other reference rows,0
+source,src_lopes_2014_ergometer,"Electromyography during pedaling on upright and recumbent ergometer (Lopes et al., 2014)",exercise-muscle rows,3
+source,src_lopes_2014_ergometer,"Electromyography during pedaling on upright and recumbent ergometer (Lopes et al., 2014)",other reference rows,0
+source,src_lu_2026_lat_pulldown,"Effects of Attachment Type on Phase-Specific Surface Electromyographic Amplitude During The Front Lat Pulldown: A Randomized Crossover Study (Lu et al., 2026)",exercise-muscle rows,12
+source,src_lu_2026_lat_pulldown,"Effects of Attachment Type on Phase-Specific Surface Electromyographic Amplitude During The Front Lat Pulldown: A Randomized Crossover Study (Lu et al., 2026)",other reference rows,0
+source,src_luczak_2013_dumbbell_press,"Shoulder Muscle Activation of Novice and Resistance Trained Women during Variations of Dumbbell Press Exercises (Luczak et al., 2013)",exercise-muscle rows,3
+source,src_luczak_2013_dumbbell_press,"Shoulder Muscle Activation of Novice and Resistance Trained Women during Variations of Dumbbell Press Exercises (Luczak et al., 2013)",other reference rows,0
+source,src_macadam_2015_hip_abduction,"An Examination of the Gluteal Muscle Activity Associated with Dynamic Hip Abduction and Hip External Rotation Exercise: A Systematic Review (Macadam et al., 2015)",exercise-muscle rows,6
+source,src_macadam_2015_hip_abduction,"An Examination of the Gluteal Muscle Activity Associated with Dynamic Hip Abduction and Hip External Rotation Exercise: A Systematic Review (Macadam et al., 2015)",other reference rows,0
+source,src_macintosh_1986_multifidus,"The biomechanics of the lumbar multifidus (Macintosh and Bogduk, 1986)",exercise-muscle rows,6
+source,src_macintosh_1986_multifidus,"The biomechanics of the lumbar multifidus (Macintosh and Bogduk, 1986)",other reference rows,2
+source,src_manufacturer_catalogs,Manufacturer product catalogs,exercise-muscle rows,0
+source,src_manufacturer_catalogs,Manufacturer product catalogs,other reference rows,68
+source,src_marcolin_2018_curl,"Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl (Marcolin et al., 2018)",exercise-muscle rows,10
+source,src_marcolin_2018_curl,"Differences in electromyographic activity of biceps brachii and brachioradialis while performing three variants of curl (Marcolin et al., 2018)",other reference rows,0
+source,src_marshall_2020_quadriceps,"Quadriceps muscle electromyography activity during physical activities and resistance exercise modes in younger and older adults (Marshall et al., 2020)",exercise-muscle rows,4
+source,src_marshall_2020_quadriceps,"Quadriceps muscle electromyography activity during physical activities and resistance exercise modes in younger and older adults (Marshall et al., 2020)",other reference rows,0
+source,src_martin_fuentes_2020_deadlift,"Electromyographic activity in deadlift exercise and its variants. A systematic review (Martín-Fuentes et al., 2020)",exercise-muscle rows,12
+source,src_martin_fuentes_2020_deadlift,"Electromyographic activity in deadlift exercise and its variants. A systematic review (Martín-Fuentes et al., 2020)",other reference rows,0
+source,src_martin_fuentes_2020_leg_press,"Evaluation of the Lower Limb Muscles' Electromyographic Activity during the Leg Press Exercise and Its Variants: A Systematic Review (Martín-Fuentes et al., 2020)",exercise-muscle rows,20
+source,src_martin_fuentes_2020_leg_press,"Evaluation of the Lower Limb Muscles' Electromyographic Activity during the Leg Press Exercise and Its Variants: A Systematic Review (Martín-Fuentes et al., 2020)",other reference rows,0
+source,src_mckenzie_2022_dips,"Bench, Bar, and Ring Dips: Do Kinematics and Muscle Activity Differ? (McKenzie et al., 2022)",exercise-muscle rows,12
+source,src_mckenzie_2022_dips,"Bench, Bar, and Ring Dips: Do Kinematics and Muscle Activity Differ? (McKenzie et al., 2022)",other reference rows,0
+source,src_musclewiki,MuscleWiki API,exercise-muscle rows,0
+source,src_musclewiki,MuscleWiki API,other reference rows,0
+source,src_muyor_2022_pullover,"Comparison of Electromyographic Activity during Barbell Pullover and Straight Arm Pulldown Exercises (Muyor et al., 2022)",exercise-muscle rows,12
+source,src_muyor_2022_pullover,"Comparison of Electromyographic Activity during Barbell Pullover and Straight Arm Pulldown Exercises (Muyor et al., 2022)",other reference rows,0
+source,src_muyor_2023_chest_press,"Comparison of Muscle Activity between the Horizontal Bench Press and the Seated Chest Press Exercises Using Several Grips (Muyor et al., 2023)",exercise-muscle rows,0
+source,src_muyor_2023_chest_press,"Comparison of Muscle Activity between the Horizontal Bench Press and the Seated Chest Press Exercises Using Several Grips (Muyor et al., 2023)",other reference rows,0
+source,src_neto_2019_hip_thrust,"Barbell Hip Thrust, Muscular Activation and Performance: A Systematic Review (Neto et al., 2019)",exercise-muscle rows,6
+source,src_neto_2019_hip_thrust,"Barbell Hip Thrust, Muscular Activation and Performance: A Systematic Review (Neto et al., 2019)",other reference rows,0
+source,src_neto_2020_gluteus_maximus,"Gluteus Maximus Activation during Common Strength and Hypertrophy Exercises: A Systematic Review (Neto et al., 2020)",exercise-muscle rows,4
+source,src_neto_2020_gluteus_maximus,"Gluteus Maximus Activation during Common Strength and Hypertrophy Exercises: A Systematic Review (Neto et al., 2020)",other reference rows,0
+source,src_neumann_2010_hip,"Kinesiology of the hip: a focus on muscular actions (Neumann, 2010)",exercise-muscle rows,16
+source,src_neumann_2010_hip,"Kinesiology of the hip: a focus on muscular actions (Neumann, 2010)",other reference rows,1
+source,src_oliva_lozano_2020_core,"Core Muscle Activity During Physical Fitness Exercises: A Systematic Review (Oliva-Lozano and Muyor, 2020)",exercise-muscle rows,0
+source,src_oliva_lozano_2020_core,"Core Muscle Activity During Physical Fitness Exercises: A Systematic Review (Oliva-Lozano and Muyor, 2020)",other reference rows,0
+source,src_oliveira_2009_dumbbell_curl,"Effect of the shoulder position on the biceps brachii emg in different dumbbell curls (Oliveira et al., 2009)",exercise-muscle rows,11
+source,src_oliveira_2009_dumbbell_curl,"Effect of the shoulder position on the biceps brachii emg in different dumbbell curls (Oliveira et al., 2009)",other reference rows,0
+source,src_padovan_2025_seated_row,"High-Density Surface Electromyography Excitation of Prime Movers Across Scapular Positions in the Seated Row (Padovan et al., 2025)",exercise-muscle rows,3
+source,src_padovan_2025_seated_row,"High-Density Surface Electromyography Excitation of Prime Movers Across Scapular Positions in the Seated Row (Padovan et al., 2025)",other reference rows,0
+source,src_prosser_2011_elliptical,"Comparison of elliptical training, stationary cycling, treadmill walking and overground walking. Electromyographic patterns (Prosser et al., 2011)",exercise-muscle rows,2
+source,src_prosser_2011_elliptical,"Comparison of elliptical training, stationary cycling, treadmill walking and overground walking. Electromyographic patterns (Prosser et al., 2011)",other reference rows,0
+source,src_rocha_junior_2007_pec_deck,"Comparison among the EMG activity of the pectoralis major, anterior deltoidis and triceps brachii during the bench press and peck deck exercises (Rocha Júnior et al., 2007)",exercise-muscle rows,2
+source,src_rocha_junior_2007_pec_deck,"Comparison among the EMG activity of the pectoralis major, anterior deltoidis and triceps brachii during the bench press and peck deck exercises (Rocha Júnior et al., 2007)",other reference rows,0
+source,src_rodriguez_ridao_2020_bench_incline,"Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise (Rodríguez-Ridao et al., 2020)",exercise-muscle rows,6
+source,src_rodriguez_ridao_2020_bench_incline,"Effect of Five Bench Inclinations on the Electromyographic Activity of the Pectoralis Major, Anterior Deltoid, and Triceps Brachii during the Bench Press Exercise (Rodríguez-Ridao et al., 2020)",other reference rows,0
+source,src_saeterbakken_2021_grip_width,"The Effect of Grip Width on Muscle Strength and Electromyographic Activity in Bench Press among Novice- and Resistance-Trained Men (Saeterbakken et al., 2021)",exercise-muscle rows,4
+source,src_saeterbakken_2021_grip_width,"The Effect of Grip Width on Muscle Strength and Electromyographic Activity in Bench Press among Novice- and Resistance-Trained Men (Saeterbakken et al., 2021)",other reference rows,0
+source,src_sample_gym_survey,Sample gym equipment survey,exercise-muscle rows,0
+source,src_sample_gym_survey,Sample gym equipment survey,other reference rows,21
+source,src_schory_2016_scapular,"A Systematic Review of the Exercises that Produce Optimal Muscle Ratios of the Scapular Stabilizers in Normal Shoulders (Schory et al., 2016)",exercise-muscle rows,2
+source,src_schory_2016_scapular,"A Systematic Review of the Exercises that Produce Optimal Muscle Ratios of the Scapular Stabilizers in Normal Shoulders (Schory et al., 2016)",other reference rows,0
+source,src_seo_2008_wrist,"Wrist strength is dependent on simultaneous power grip intensity (Seo et al., 2008)",exercise-muscle rows,7
+source,src_seo_2008_wrist,"Wrist strength is dependent on simultaneous power grip intensity (Seo et al., 2008)",other reference rows,0
+source,src_sha_2026_rowing,"Surface Electromyography-Based Evaluation of Neuromuscular Recruitment Under Different Resistance Conditions During Water-Resistance Rowing (Sha and Chiu, 2026)",exercise-muscle rows,6
+source,src_sha_2026_rowing,"Surface Electromyography-Based Evaluation of Neuromuscular Recruitment Under Different Resistance Conditions During Water-Resistance Rowing (Sha and Chiu, 2026)",other reference rows,0
+source,src_shaharudin_2014_rowing,"Muscle Synergies of Untrained Subjects during 6 min Maximal Rowing on Slides and Fixed Ergometer (Shaharudin et al., 2014)",exercise-muscle rows,4
+source,src_shaharudin_2014_rowing,"Muscle Synergies of Untrained Subjects during 6 min Maximal Rowing on Slides and Fixed Ergometer (Shaharudin et al., 2014)",other reference rows,0
+source,src_snarr_2017_pull_up,"Electromyographical Comparison of a Traditional, Suspension Device, and Towel Pull-Up (Snarr et al., 2017)",exercise-muscle rows,4
+source,src_snarr_2017_pull_up,"Electromyographical Comparison of a Traditional, Suspension Device, and Towel Pull-Up (Snarr et al., 2017)",other reference rows,0
+source,src_solstad_2020_dumbbell_fly,"A Comparison of Muscle Activation between Barbell Bench Press and Dumbbell Flyes in Resistance-Trained Males (Solstad et al., 2020)",exercise-muscle rows,6
+source,src_solstad_2020_dumbbell_fly,"A Comparison of Muscle Activation between Barbell Bench Press and Dumbbell Flyes in Resistance-Trained Males (Solstad et al., 2020)",other reference rows,0
+source,src_soncin_2014_exercise_order,"Influence of exercise order on electromyographic activity during upper body resistance training (Soncin et al., 2014)",exercise-muscle rows,43
+source,src_soncin_2014_exercise_order,"Influence of exercise order on electromyographic activity during upper body resistance training (Soncin et al., 2014)",other reference rows,0
+source,src_stastny_2017_bench_press,"A systematic review of surface electromyography analyses of the bench press movement task (Stastny et al., 2017)",exercise-muscle rows,31
+source,src_stastny_2017_bench_press,"A systematic review of surface electromyography analyses of the bench press movement task (Stastny et al., 2017)",other reference rows,0
+source,src_stien_2021_lower_limb,"Electromyographic Comparison of Five Lower-Limb Muscles between Single- and Multi-Joint Exercises among Trained Men (Stien et al., 2021)",exercise-muscle rows,11
+source,src_stien_2021_lower_limb,"Electromyographic Comparison of Five Lower-Limb Muscles between Single- and Multi-Joint Exercises among Trained Men (Stien et al., 2021)",other reference rows,0
+source,src_sundstrup_2012_crunch,"Swiss ball abdominal crunch with added elastic resistance is an effective alternative to training machines (Sundstrup et al., 2012)",exercise-muscle rows,12
+source,src_sundstrup_2012_crunch,"Swiss ball abdominal crunch with added elastic resistance is an effective alternative to training machines (Sundstrup et al., 2012)",other reference rows,0
+source,src_uberon,Uberon multi-species anatomy ontology,exercise-muscle rows,0
+source,src_uberon,Uberon multi-species anatomy ontology,other reference rows,0
+source,src_vinstrup_2015_core,"Core Muscle Activity, Exercise Preference, and Perceived Exertion during Core Exercise with Elastic Resistance versus Machine (Vinstrup et al., 2015)",exercise-muscle rows,4
+source,src_vinstrup_2015_core,"Core Muscle Activity, Exercise Preference, and Perceived Exertion during Core Exercise with Elastic Resistance versus Machine (Vinstrup et al., 2015)",other reference rows,0
+source,src_wger,wger workout manager,exercise-muscle rows,0
+source,src_wger,wger workout manager,other reference rows,0
