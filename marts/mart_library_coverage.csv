@@ -284,13 +284,13 @@ muscle,mus_palmaris_longus,palmaris longus,exercises as stabilizer,0
 muscle,mus_pectineus,pectineus,exercises as prime mover,3
 muscle,mus_pectineus,pectineus,exercises as synergist,5
 muscle,mus_pectineus,pectineus,exercises as stabilizer,0
-muscle,mus_pectoralis_major,pectoralis major,exercises as prime mover,16
+muscle,mus_pectoralis_major,pectoralis major,exercises as prime mover,19
 muscle,mus_pectoralis_major,pectoralis major,exercises as synergist,7
 muscle,mus_pectoralis_major,pectoralis major,exercises as stabilizer,0
 muscle,mus_pectoralis_major_clavicular,"pectoralis major, clavicular head",exercises as prime mover,3
 muscle,mus_pectoralis_major_clavicular,"pectoralis major, clavicular head",exercises as synergist,6
 muscle,mus_pectoralis_major_clavicular,"pectoralis major, clavicular head",exercises as stabilizer,0
-muscle,mus_pectoralis_major_sternal,"pectoralis major, sternocostal head",exercises as prime mover,5
+muscle,mus_pectoralis_major_sternal,"pectoralis major, sternocostal head",exercises as prime mover,2
 muscle,mus_pectoralis_major_sternal,"pectoralis major, sternocostal head",exercises as synergist,10
 muscle,mus_pectoralis_major_sternal,"pectoralis major, sternocostal head",exercises as stabilizer,0
 muscle,mus_pectoralis_minor,pectoralis minor,exercises as prime mover,0
@@ -447,7 +447,7 @@ source,src_grays_anatomy_1918,"Anatomy of the Human Body (Gray's Anatomy, 20th e
 source,src_guruhan_2021_hamstring,"Muscle Activation Differences During Eccentric Hamstring Exercises (Guruhan et al., 2021)",exercise-muscle rows,2
 source,src_guruhan_2021_hamstring,"Muscle Activation Differences During Eccentric Hamstring Exercises (Guruhan et al., 2021)",other reference rows,0
 source,src_gym_atlas,Gym Atlas authored rows,exercise-muscle rows,0
-source,src_gym_atlas,Gym Atlas authored rows,other reference rows,694
+source,src_gym_atlas,Gym Atlas authored rows,other reference rows,696
 source,src_hussain_2020_triceps_pushdown,"Muscle Fatigue in the Three Heads of Triceps Brachii During Intensity and Speed Variations of Triceps Push-Down Exercise (Hussain et al., 2020)",exercise-muscle rows,0
 source,src_hussain_2020_triceps_pushdown,"Muscle Fatigue in the Three Heads of Triceps Brachii During Intensity and Speed Variations of Triceps Push-Down Exercise (Hussain et al., 2020)",other reference rows,0
 source,src_ikeda_2025_wrist,"Effects of forearm rotation on wrist flexor and extensor muscle activities (Ikeda et al., 2025)",exercise-muscle rows,5

@@ -73,7 +73,7 @@ TYPES = [
   ["abductor machine", "hip abductor", "outer thigh machine", "abduction machine"]),
  ("eqt_hip_adduction", "hip adduction machine", "selectorized",
   "A seated machine where you squeeze your knees together against pads on the inside of your legs.",
-  ["adductor machine", "hip adductor", "inner thigh machine", "adduction machine"]),
+  ["adductor machine", "hip adductor", "adductor", "inner thigh machine", "adduction machine"]),
  ("eqt_hip_adduction_abduction_combo", "hip adduction and abduction machine", "selectorized",
   "A seated machine whose leg pads switch between pushing the knees apart and squeezing them together.",
   ["inner outer thigh machine", "adductor abductor machine", "abductor adductor machine",
@@ -238,7 +238,7 @@ TYPES = [
    "lat machine", "front pulldown"]),
  ("eqt_row_seated_cable", "seated cable row", "cable",
   "A seated station with a foot rest where you pull a cable handle back toward your waist.",
-  ["low row", "cable row", "seated cable row machine", "low pulley row", "low row machine"]),
+  ["cable row", "seated cable row machine", "low pulley row", "low row machine"]),
  ("eqt_lat_pulldown_low_row_combo", "lat pulldown and low row station", "cable",
   "A station with a high pulley for pulldowns and a low pulley and foot rest for seated rows.",
   ["lat pulldown low row combo", "lat pulldown low row", "pulldown row combo", "lat row combo", "lat pulldown seated row combo"]),
@@ -480,6 +480,7 @@ AMBIGUOUS = [
  ("octane", "brand name that makes several machine types"),
  ("magnum low row", "brand line sold as a plate-loaded row and a cable row"),
  ("matrix magnum low row", "brand line sold as a plate-loaded row and a cable row"),
+ ("low row", "brands use it for the seated row machine; people also use it for the seated cable row"),
  ("triceps press", "could be a seated dip or a triceps extension machine"),
  ("tricep press", "could be a seated dip or a triceps extension machine"),
  ("technogym bike", "brand name that makes several bike types"),
@@ -886,6 +887,14 @@ EXTRA_BRAND = [
  ("Star Trac", "FreeRunner", "eqt_treadmill"),
  ("Star Trac", "Star Trac Rear Drive Elliptical", "eqt_elliptical"),
 ]
+# A maker's name in front of a single-machine name that no catalog row in
+# MODELS carries. The Life Fitness rows hold "Hip Abductor / Adductor" (the
+# combo) and "Hip Adduction" (the single machine), so "Life Fitness Hip
+# Abductor" would reach the combo by fuzzy match; the name says one movement,
+# so it is entered as a common name for the single abduction machine.
+MAKER_COMMON = [
+ ("Life Fitness Hip Abductor", "eqt_hip_abduction"),
+]
 # Catalog products left without a row: no type fits, or the name does not say
 # which type it is. Listed so the next pass can add types for them.
 UNMAPPED = [
@@ -1032,6 +1041,8 @@ for (manufacturer, key), (name, eqts) in by_maker.items():
 for eqt, _, _, _, commons in TYPES:
     for c in commons:
         add(c, eqt, "common name", OWN)
+for alias, eqt in MAKER_COMMON:
+    add(alias, eqt, "common name", OWN)
 
 with open(root / "data" / "reference" / "dim_equipment_type.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\r\n")

@@ -1,6 +1,6 @@
 -- ref_cardio_met rules: every row points to a cardio equipment type, has a
 -- 5-digit Compendium code and a MET above 0, cites the 2024 Compendium, and
--- has a description. When exercise_id is set it is a cardio exercise whose
+-- has a description and an is_estimated flag. When exercise_id is set it is a cardio exercise whose
 -- primary equipment type is the row's type. One code appears once per type.
 select equipment_type_id, compendium_code, 'equipment_type_id is not a cardio type' as problem
 from ref_cardio_met
@@ -20,6 +20,10 @@ select equipment_type_id, compendium_code, 'source is not the 2024 Compendium'
 from ref_cardio_met
 where coalesce(source_id, '') <> 'src_compendium_2024'
    or source_id not in (select source_id from ref_source where source_id is not null)
+union all
+select equipment_type_id, compendium_code, 'is_estimated missing'
+from ref_cardio_met
+where is_estimated is null
 union all
 select equipment_type_id, compendium_code, 'activity_description missing'
 from ref_cardio_met

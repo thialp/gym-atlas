@@ -9,6 +9,7 @@ table or column in the database, so the dictionary cannot drift from the build.
     python tools/make_data_dictionary.py            (writes into the repo)
     python tools/make_data_dictionary.py <root>     (writes under another root)
 """
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -29,7 +30,7 @@ TABLES = [
         "title": ("Title of the source", ""),
         "publisher": ("Who publishes it", ""),
         "url": ("Where to read it", "required except for src_manufacturer_catalogs, src_sample_gym_survey, src_gym_atlas"),
-        "license": ("License or terms, as the source states them", "never empty"),
+        "license": ("License or terms, as the source states them; for a paper, the license on its article page", "never empty; \"not stated; facts cited\" for a paper whose page states no license"),
         "accessed_on": ("Day the source and its terms were read", "required except for the same three sources as url"),
         "use": ("How Gym Atlas uses it", "copied, facts cited, studied only (studied-only sources supply no rows)"),
     }),
@@ -216,8 +217,17 @@ TABLES = [
      "cable crunches take the seated crunch machine study; the triceps extensions and pushdowns take the "
      "measured lying triceps extension; flies, pec deck and cable crossovers share one group; dumbbell and "
      "high rows take the seated row level for latissimus dorsi only, and guided squats the leg press "
-     "level for the two vasti only. Levels describe the loads the studies used; they are not a measure "
-     "for one person.", {
+     "level for the two vasti only. An anatomy reading filed with twin_of (a muscle the study did not "
+     "record, beside a measured muscle that does the same work in the exercise: the other hamstrings, and "
+     "on the stair climber rectus femoris and vastus intermedius beside vastus lateralis) takes the "
+     "measured muscle's level when that is lower, never a higher one; it puts the twin prime movers of the "
+     "cable pull-through, elliptical, upright bike and indoor cycle at 1. Levels describe the loads the "
+     "studies used; they are not a measure for one person. A level comes from the readings cited for that "
+     "exercise and compares the muscles inside it; it is not a ranking across exercises. Two exercises "
+     "compare only when both rows rest on the same kind of evidence (the machine leg curls show the "
+     "hamstrings at 2 from a review of one muscle, the kickbacks biceps femoris at 3 from a study of "
+     "several muscles). The columns of the evidence file are listed under exercise_muscle_evidence.csv "
+     "below.", {
         "exercise_id": ("Exercise", "an in-scope dim_exercise.exercise_id; every in-scope exercise has at "
                         "least one prime mover"),
         "muscle_id": ("Muscle or named part", "a dim_muscle.muscle_id that is surface or has a "
@@ -261,6 +271,9 @@ TABLES = [
         "activity_description": ("The activity, its speed, watts or effort, in our own words", ""),
         "met": ("MET value exactly as the Compendium publishes it (never changed, rounded or combined)",
                 "above 0, one decimal"),
+        "is_estimated": ("True when the Compendium shows the code in red, its mark for an estimated MET value "
+                         "(all others are supported by published literature); the value is unchanged",
+                         "true, false"),
         "exercise_id": ("Cardio exercise the row is, when one plainly is", "a cardio dim_exercise.exercise_id "
                         "whose primary equipment type is equipment_type_id, or empty"),
         "source_id": ("Source of the row", "src_compendium_2024"),
@@ -394,6 +407,43 @@ TABLES = [
     }),
 ]
 
+# The hand-curated readings file that tools/make_exercise_muscle.py reads. Not a
+# database table; its column list is checked against the script's SOURCE_COLUMNS.
+EVIDENCE_FILE = "data/reference/sources/exercise_muscle_evidence.csv"
+EVIDENCE_GRAIN = ("One row per exercise, muscle and source: what the source reports, never a level. "
+                  "tools/make_exercise_muscle.py validates every row and works out the levels of "
+                  "fact_exercise_muscle from it; its docstring holds the full rules.")
+EVIDENCE_COLUMNS = {
+    "exercise_id": ("Exercise the reading is for", "an in-scope dim_exercise.exercise_id"),
+    "muscle_id": ("Muscle or named part", "a dim_muscle.muscle_id"),
+    "role": ("The muscle's role in the exercise", "prime mover, synergist, stabilizer"),
+    "evidence": ("Kind of source", "emg review, emg study, anatomy derivation"),
+    "source_id": ("The study, for emg rows", "a ref_source.source_id with a DOI or PubMed Central URL; "
+                  "empty on anatomy rows"),
+    "pct_mvic": ("Activity as a share of maximal voluntary contraction: the midpoint of a range, or the "
+                 "mean of the studies or conditions the finding names", "above 0 and under 150, with "
+                 "basis band only"),
+    "rank": ("The muscle's place in the source's own ranking, 1 = top", "a whole number from 1, with "
+             "basis rank only"),
+    "basis": ("What the level is worked out from", "band (pct_mvic), rank, no magnitude (the study shows "
+              "the muscle active without a usable number: anatomy numbers), anatomy, twin (anatomy, "
+              "capped by twin_of)"),
+    "match": ("How the study's task matches the exercise, on emg rows", "gym exercise, lab task, "
+              "unassisted version, light steady effort (every cardio machine reading and no other), "
+              "unloaded version (a review reading only); empty on anatomy rows"),
+    "top_at_heavy_load": ("The source reports the muscle as the top-ranked prime mover of the loaded gym "
+                          "exercise (a repetition-maximum load, or 60% of 1RM and above), which sets 3",
+                          "yes or empty; only on a gym exercise prime mover whose number alone gives "
+                          "less than 3"),
+    "muscles_recorded": ("How many muscles the source recorded in the exercise", "a whole number of 2 or "
+                         "more, given only with top_at_heavy_load"),
+    "twin_of": ("For a muscle the study did not record, the measured muscle of the same exercise whose "
+                "level it may not exceed", "a muscle_id with an emg row in the same exercise, with basis "
+                "twin only"),
+    "finding": ("Our one-line summary of what the source reports", "1 to 24 words on emg rows; empty on "
+                "anatomy rows"),
+}
+
 con = build_database()
 db_columns: dict[str, list[tuple[str, str]]] = {}
 for table, column, dtype in con.execute(
@@ -438,5 +488,25 @@ for table, layer, sql_file, grain, columns in TABLES:
         out.append(f"| {column} | {dtype} | {meaning} | {allowed} |")
     out.append("")
 con.close()
+
+_spec = importlib.util.spec_from_file_location("make_exercise_muscle", REPO / "tools" / "make_exercise_muscle.py")
+_mk = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_mk)
+if list(EVIDENCE_COLUMNS) != _mk.SOURCE_COLUMNS:
+    sys.exit(f"{EVIDENCE_FILE}: script columns {_mk.SOURCE_COLUMNS} differ from documented {list(EVIDENCE_COLUMNS)}")
+out += [
+    "## exercise_muscle_evidence.csv",
+    "",
+    f"Source file: {EVIDENCE_FILE}, curated by hand and read by tools/make_exercise_muscle.py. "
+    "Not loaded into the database.",
+    "",
+    f"Grain: {EVIDENCE_GRAIN}",
+    "",
+    "| column | meaning | allowed values |",
+    "|---|---|---|",
+]
+for column, (meaning, allowed) in EVIDENCE_COLUMNS.items():
+    out.append(f"| {column} | {meaning} | {allowed} |")
+out.append("")
 
 (root / "docs" / "data_dictionary.md").write_text("\n".join(out), encoding="utf-8", newline="\n")

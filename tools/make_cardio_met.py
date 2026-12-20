@@ -25,6 +25,10 @@ Rules
   attached to it: running by speed is not given to the treadmill.
 - Stationary bicycling rows name no bike form, so they go to the upright bike
   only, never copied to the recumbent bike or the indoor cycle.
+- is_estimated is true for a code the Compendium shows in red: its legend says
+  red codes are estimated MET values, all others are supported by published
+  literature. ESTIMATED lists those codes, read on the activity pages
+  (Dec 20, 2026); the MET value itself is unchanged.
 - activity_description is our own short wording of the activity and its speed,
   watts or effort.
 - exercise_id is set when one cardio exercise in dim_exercise is plainly the
@@ -99,6 +103,10 @@ PUBLISHED = {
     "02118": ("3.5", f"{COND}; {PDF}, Conditioning Exercise"),
     "02119": ("4.3", f"{COND}; {PDF}, Conditioning Exercise"),
 }
+
+# Codes used here that the activity pages show in red (estimated MET values).
+# Walking, bicycling and conditioning exercise: none of the codes used is red.
+ESTIMATED = {"12412"}
 
 WALKING = "ex_treadmill_walking"
 CURVED_RUN = "ex_curved_treadmill_running"
@@ -180,8 +188,8 @@ LEFT_OUT = {
     "01264": "Eccentric-only cycling: a lab ergometer, not a gym bike.",
 }
 
-COLUMNS = ["equipment_type_id", "compendium_code", "activity_description", "met", "exercise_id",
-           "source_id"]
+COLUMNS = ["equipment_type_id", "compendium_code", "activity_description", "met", "is_estimated",
+           "exercise_id", "source_id"]
 
 
 def build_rows():
@@ -197,7 +205,10 @@ def build_rows():
         if code in LEFT_OUT:
             sys.exit(f"{code}: used and listed in LEFT_OUT")
         seen.add((eqt, code))
-        out.append([eqt, code, description, PUBLISHED[code][0], exercise_id or "", SOURCE])
+        out.append([eqt, code, description, PUBLISHED[code][0], "true" if code in ESTIMATED else "false",
+                    exercise_id or "", SOURCE])
+    if not ESTIMATED <= set(PUBLISHED):
+        sys.exit(f"ESTIMATED codes not in PUBLISHED: {sorted(ESTIMATED - set(PUBLISHED))}")
     unused = sorted(set(PUBLISHED) - {code for _, code, _, _ in ROWS})
     if unused:
         sys.exit(f"PUBLISHED codes with no row: {unused}")

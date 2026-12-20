@@ -155,6 +155,30 @@ def test_consistency_groups_agree_on_shared_muscles(con, mk):
         assert clashes == [], name
 
 
+def test_consistency_groups_never_mix_a_parent_and_its_parts(con, mk):
+    """Harmonization compares muscle ids, and a part never equals its parent: members
+    of one group file a muscle the same way, either on the parent or on its parts."""
+    parent_of = dict(con.execute("""select muscle_id, part_of_muscle_id from dim_muscle
+        where part_of_muscle_id is not null""").fetchall())
+    for name, group in mk.CONSISTENCY_GROUPS.items():
+        members, scope = mk.group_scope(group)
+        marks = ", ".join("?" for _ in members)
+        used = {r[0] for r in con.execute(f"""select distinct muscle_id from fact_exercise_muscle
+            where exercise_id in ({marks})""", list(members)).fetchall()}
+        if scope is not None:
+            used &= set(scope)
+        mixed = sorted(m for m in used if parent_of.get(m) in used)
+        assert mixed == [], (name, mixed)
+
+
+def test_flat_flies_file_the_fly_reading_on_the_whole_muscle(con):
+    for exercise_id in ("ex_dumbbell_fly", "ex_one_arm_dumbbell_fly", "ex_flat_bench_cable_fly"):
+        muscles = {r[0]: r[1:] for r in con.execute("""select muscle_id, role, involvement, evidence
+            from fact_exercise_muscle where exercise_id = ?""", [exercise_id]).fetchall()}
+        assert muscles["mus_pectoralis_major"] == ("prime mover", 3, "emg study"), exercise_id
+        assert "mus_pectoralis_major_sternal" not in muscles, exercise_id
+
+
 def test_ruling_levels_in_the_built_table(con):
     def level(exercise_id, muscle_id):
         return con.execute("""select role, involvement, evidence from fact_exercise_muscle

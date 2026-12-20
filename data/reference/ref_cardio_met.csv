@@ -1,50 +1,50 @@
-equipment_type_id,compendium_code,activity_description,met,exercise_id,source_id
-eqt_treadmill,17340,"Treadmill walk, below 1.0 mph, no incline",2.1,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17343,"Treadmill walk, 1.0 mph, no incline",2.3,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17346,"Treadmill walk, 1.2 to 1.9 mph, no incline",2.8,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17349,"Treadmill walk, 2.0 to 2.4 mph, no incline",3.0,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17352,"Treadmill walk, 2.5 to 2.9 mph, no incline",3.5,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17355,"Treadmill walk, 3.0 to 3.4 mph, no incline",3.8,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17358,"Treadmill walk, 3.5 to 3.9 mph, no incline",4.8,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17361,"Treadmill walk, 4.0 to 4.4 mph, no incline",5.8,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17364,"Treadmill walk, 4.5 to 4.9 mph, no incline",6.8,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17367,"Treadmill walk, 5.0 to 5.5 mph, no incline",8.3,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17382,"Treadmill walk downhill, 3 to 12% decline, 2.8 to 3.1 mph",3.3,ex_treadmill_walking,src_compendium_2024
-eqt_treadmill,17475,"Treadmill walk facing backwards, 2.5 mph, 10% incline",7.8,,src_compendium_2024
-eqt_treadmill_curved,17455,"Curved treadmill walk, brisk, 3.0 to 5.0 mph",8.3,,src_compendium_2024
-eqt_treadmill_curved,12405,"Curved treadmill jog, 3.0 to 3.9 mph",5.3,ex_curved_treadmill_running,src_compendium_2024
-eqt_treadmill_curved,12408,"Curved treadmill jog, 4.0 to 4.9 mph",6.5,ex_curved_treadmill_running,src_compendium_2024
-eqt_treadmill_curved,12410,"Curved treadmill run, 5.0 to 5.9 mph",11.0,ex_curved_treadmill_running,src_compendium_2024
-eqt_treadmill_curved,12412,"Curved treadmill run, 7.0 to 7.9 mph",12.0,ex_curved_treadmill_running,src_compendium_2024
-eqt_treadmill_curved,12414,"Curved treadmill run, 8.0 to 8.9 mph",14.0,ex_curved_treadmill_running,src_compendium_2024
-eqt_treadmill_curved,12416,"Curved treadmill run, 9.0 to 9.9 mph",16.8,ex_curved_treadmill_running,src_compendium_2024
-eqt_elliptical,02048,"Elliptical, moderate effort",5.0,ex_elliptical,src_compendium_2024
-eqt_elliptical,02049,"Elliptical, vigorous effort",9.0,ex_elliptical,src_compendium_2024
-eqt_rower,02070,"Rowing machine, general, vigorous effort",7.3,ex_rowing_machine,src_compendium_2024
-eqt_rower,02071,"Rowing machine, below 100 watts, moderate effort",5.0,ex_rowing_machine,src_compendium_2024
-eqt_rower,02072,"Rowing machine, 100 to 149 watts, vigorous effort",7.5,ex_rowing_machine,src_compendium_2024
-eqt_rower,02073,"Rowing machine, 150 to 199 watts, vigorous effort",11.0,ex_rowing_machine,src_compendium_2024
-eqt_rower,02074,"Rowing machine, 200 watts or more, very vigorous effort",14.0,ex_rowing_machine,src_compendium_2024
-eqt_ski_erg,02082,"Ski erg, double-pole pulls, slow to moderate pace",10.5,ex_ski_erg,src_compendium_2024
-eqt_ski_erg,02084,"Ski erg, double-pole pulls, fast to all-out pace",18.0,ex_ski_erg,src_compendium_2024
-eqt_stair_climber,02065,"Stair climber (moving staircase), general",9.3,ex_stair_climber,src_compendium_2024
-eqt_bike_upright,01200,"Stationary bike, general",6.8,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01210,"Stationary bike, 25 to 30 watts, very light effort",3.5,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01214,"Stationary bike, 50 watts, light effort",4.0,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01216,"Stationary bike, 60 watts, light to moderate effort",5.0,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01218,"Stationary bike, 70 to 80 watts",5.8,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01220,"Stationary bike, 90 to 100 watts, moderate to vigorous effort",6.0,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01224,"Stationary bike, 101 to 125 watts",6.8,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01228,"Stationary bike, 126 to 150 watts",8.0,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01232,"Stationary bike, 151 to 199 watts",10.3,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01236,"Stationary bike, 200 to 229 watts, vigorous effort",10.8,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01240,"Stationary bike, 230 to 250 watts, very vigorous effort",12.5,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01244,"Stationary bike, 270 to 305 watts, very vigorous effort",13.8,ex_upright_bike,src_compendium_2024
-eqt_bike_upright,01248,"Stationary bike, above 325 watts, very vigorous effort",16.3,ex_upright_bike,src_compendium_2024
-eqt_bike_indoor_cycle,01270,Indoor cycling (spin) class,9.0,ex_indoor_cycle,src_compendium_2024
-eqt_bike_indoor_cycle,01290,Indoor cycle with an interactive virtual ride,8.8,ex_indoor_cycle,src_compendium_2024
-eqt_bike_air,02119,"Air bike, arm handles only, 40 rpm, moderate effort",4.3,,src_compendium_2024
-eqt_arm_ergometer,02115,"Arm ergometer, general, light effort",2.8,ex_arm_ergometer,src_compendium_2024
-eqt_arm_ergometer,02116,"Arm ergometer, 15 watts",2.0,ex_arm_ergometer,src_compendium_2024
-eqt_arm_ergometer,02117,"Arm ergometer, 25 to 30 watts",2.8,ex_arm_ergometer,src_compendium_2024
-eqt_arm_ergometer,02118,"Arm ergometer, 45 watts",3.5,ex_arm_ergometer,src_compendium_2024
+equipment_type_id,compendium_code,activity_description,met,is_estimated,exercise_id,source_id
+eqt_treadmill,17340,"Treadmill walk, below 1.0 mph, no incline",2.1,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17343,"Treadmill walk, 1.0 mph, no incline",2.3,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17346,"Treadmill walk, 1.2 to 1.9 mph, no incline",2.8,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17349,"Treadmill walk, 2.0 to 2.4 mph, no incline",3.0,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17352,"Treadmill walk, 2.5 to 2.9 mph, no incline",3.5,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17355,"Treadmill walk, 3.0 to 3.4 mph, no incline",3.8,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17358,"Treadmill walk, 3.5 to 3.9 mph, no incline",4.8,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17361,"Treadmill walk, 4.0 to 4.4 mph, no incline",5.8,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17364,"Treadmill walk, 4.5 to 4.9 mph, no incline",6.8,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17367,"Treadmill walk, 5.0 to 5.5 mph, no incline",8.3,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17382,"Treadmill walk downhill, 3 to 12% decline, 2.8 to 3.1 mph",3.3,false,ex_treadmill_walking,src_compendium_2024
+eqt_treadmill,17475,"Treadmill walk facing backwards, 2.5 mph, 10% incline",7.8,false,,src_compendium_2024
+eqt_treadmill_curved,17455,"Curved treadmill walk, brisk, 3.0 to 5.0 mph",8.3,false,,src_compendium_2024
+eqt_treadmill_curved,12405,"Curved treadmill jog, 3.0 to 3.9 mph",5.3,false,ex_curved_treadmill_running,src_compendium_2024
+eqt_treadmill_curved,12408,"Curved treadmill jog, 4.0 to 4.9 mph",6.5,false,ex_curved_treadmill_running,src_compendium_2024
+eqt_treadmill_curved,12410,"Curved treadmill run, 5.0 to 5.9 mph",11.0,false,ex_curved_treadmill_running,src_compendium_2024
+eqt_treadmill_curved,12412,"Curved treadmill run, 7.0 to 7.9 mph",12.0,true,ex_curved_treadmill_running,src_compendium_2024
+eqt_treadmill_curved,12414,"Curved treadmill run, 8.0 to 8.9 mph",14.0,false,ex_curved_treadmill_running,src_compendium_2024
+eqt_treadmill_curved,12416,"Curved treadmill run, 9.0 to 9.9 mph",16.8,false,ex_curved_treadmill_running,src_compendium_2024
+eqt_elliptical,02048,"Elliptical, moderate effort",5.0,false,ex_elliptical,src_compendium_2024
+eqt_elliptical,02049,"Elliptical, vigorous effort",9.0,false,ex_elliptical,src_compendium_2024
+eqt_rower,02070,"Rowing machine, general, vigorous effort",7.3,false,ex_rowing_machine,src_compendium_2024
+eqt_rower,02071,"Rowing machine, below 100 watts, moderate effort",5.0,false,ex_rowing_machine,src_compendium_2024
+eqt_rower,02072,"Rowing machine, 100 to 149 watts, vigorous effort",7.5,false,ex_rowing_machine,src_compendium_2024
+eqt_rower,02073,"Rowing machine, 150 to 199 watts, vigorous effort",11.0,false,ex_rowing_machine,src_compendium_2024
+eqt_rower,02074,"Rowing machine, 200 watts or more, very vigorous effort",14.0,false,ex_rowing_machine,src_compendium_2024
+eqt_ski_erg,02082,"Ski erg, double-pole pulls, slow to moderate pace",10.5,false,ex_ski_erg,src_compendium_2024
+eqt_ski_erg,02084,"Ski erg, double-pole pulls, fast to all-out pace",18.0,false,ex_ski_erg,src_compendium_2024
+eqt_stair_climber,02065,"Stair climber (moving staircase), general",9.3,false,ex_stair_climber,src_compendium_2024
+eqt_bike_upright,01200,"Stationary bike, general",6.8,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01210,"Stationary bike, 25 to 30 watts, very light effort",3.5,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01214,"Stationary bike, 50 watts, light effort",4.0,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01216,"Stationary bike, 60 watts, light to moderate effort",5.0,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01218,"Stationary bike, 70 to 80 watts",5.8,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01220,"Stationary bike, 90 to 100 watts, moderate to vigorous effort",6.0,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01224,"Stationary bike, 101 to 125 watts",6.8,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01228,"Stationary bike, 126 to 150 watts",8.0,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01232,"Stationary bike, 151 to 199 watts",10.3,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01236,"Stationary bike, 200 to 229 watts, vigorous effort",10.8,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01240,"Stationary bike, 230 to 250 watts, very vigorous effort",12.5,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01244,"Stationary bike, 270 to 305 watts, very vigorous effort",13.8,false,ex_upright_bike,src_compendium_2024
+eqt_bike_upright,01248,"Stationary bike, above 325 watts, very vigorous effort",16.3,false,ex_upright_bike,src_compendium_2024
+eqt_bike_indoor_cycle,01270,Indoor cycling (spin) class,9.0,false,ex_indoor_cycle,src_compendium_2024
+eqt_bike_indoor_cycle,01290,Indoor cycle with an interactive virtual ride,8.8,false,ex_indoor_cycle,src_compendium_2024
+eqt_bike_air,02119,"Air bike, arm handles only, 40 rpm, moderate effort",4.3,false,,src_compendium_2024
+eqt_arm_ergometer,02115,"Arm ergometer, general, light effort",2.8,false,ex_arm_ergometer,src_compendium_2024
+eqt_arm_ergometer,02116,"Arm ergometer, 15 watts",2.0,false,ex_arm_ergometer,src_compendium_2024
+eqt_arm_ergometer,02117,"Arm ergometer, 25 to 30 watts",2.8,false,ex_arm_ergometer,src_compendium_2024
+eqt_arm_ergometer,02118,"Arm ergometer, 45 watts",3.5,false,ex_arm_ergometer,src_compendium_2024

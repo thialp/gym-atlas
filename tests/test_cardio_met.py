@@ -7,8 +7,8 @@ import sys
 import pytest
 from gym_atlas.build import REPO_ROOT, run_data_tests
 
-COLUMNS = ["equipment_type_id", "compendium_code", "activity_description", "met", "exercise_id",
-           "source_id"]
+COLUMNS = ["equipment_type_id", "compendium_code", "activity_description", "met", "is_estimated",
+           "exercise_id", "source_id"]
 CSV = REPO_ROOT / "data" / "reference" / "ref_cardio_met.csv"
 
 
@@ -37,6 +37,7 @@ def test_columns_and_types(con):
     assert [c[0] for c in cols] == COLUMNS
     assert dict(cols)["compendium_code"] == "VARCHAR"
     assert dict(cols)["met"] == "DECIMAL(4,1)"
+    assert dict(cols)["is_estimated"] == "BOOLEAN"
 
 
 def test_make_cardio_met_reproduces_csv(tmp_path):
@@ -53,15 +54,16 @@ def test_rules_pass(con):
 
 def test_rules_catch_bad_rows(con):
     con.execute("""insert into ref_cardio_met values
-        ('eqt_leg_extension', '02048', 'x', 5.0, null, 'src_compendium_2024'),
-        ('eqt_elliptical', '2048', 'x', 5.0, null, 'src_compendium_2024'),
-        ('eqt_rower', '99998', 'x', 0.0, null, 'src_compendium_2024'),
-        ('eqt_rower', '99997', 'x', 5.0, null, 'src_gym_atlas'),
-        ('eqt_rower', '99996', ' ', 5.0, null, 'src_compendium_2024'),
-        ('eqt_rower', '99995', 'x', 5.0, 'ex_elliptical', 'src_compendium_2024'),
-        ('eqt_rower', '99994', 'x', 5.0, null, 'src_compendium_2024'),
-        ('eqt_rower', '99994', 'x', 5.0, null, 'src_compendium_2024')""")
-    assert _failing(con) == 8
+        ('eqt_leg_extension', '02048', 'x', 5.0, false, null, 'src_compendium_2024'),
+        ('eqt_elliptical', '2048', 'x', 5.0, false, null, 'src_compendium_2024'),
+        ('eqt_rower', '99998', 'x', 0.0, false, null, 'src_compendium_2024'),
+        ('eqt_rower', '99997', 'x', 5.0, false, null, 'src_gym_atlas'),
+        ('eqt_rower', '99996', ' ', 5.0, false, null, 'src_compendium_2024'),
+        ('eqt_rower', '99995', 'x', 5.0, false, 'ex_elliptical', 'src_compendium_2024'),
+        ('eqt_rower', '99994', 'x', 5.0, false, null, 'src_compendium_2024'),
+        ('eqt_rower', '99994', 'x', 5.0, false, null, 'src_compendium_2024'),
+        ('eqt_rower', '99993', 'x', 5.0, null, null, 'src_compendium_2024')""")
+    assert _failing(con) == 9
 
 
 def test_values_exactly_as_published(mk):
@@ -97,3 +99,13 @@ def test_main_types_have_rows(con):
         "select distinct equipment_type_id from ref_cardio_met").fetchall()}
     for eqt in ("eqt_treadmill", "eqt_elliptical", "eqt_rower", "eqt_stair_climber", "eqt_bike_upright"):
         assert eqt in with_rows, eqt
+
+
+def test_is_estimated_follows_the_compendium_red_codes(con, mk):
+    """The Compendium shows estimated MET values with the code in red; of the codes
+    used here only 12412 (curved treadmill run, 7.0 to 7.9 mph) is one."""
+    assert mk.ESTIMATED == {"12412"}
+    assert mk.ESTIMATED <= set(mk.PUBLISHED)
+    rows = con.execute("select compendium_code from ref_cardio_met where is_estimated").fetchall()
+    assert [r[0] for r in rows] == ["12412"]
+    assert con.execute("select count(*) from ref_cardio_met where is_estimated is null").fetchone()[0] == 0

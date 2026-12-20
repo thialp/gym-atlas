@@ -177,7 +177,7 @@ def test_new_type_contrasts_hold(con_fixture):
     """A kneeling leg curl is not a lying one; a high row is not a low row; a
     standing hip abductor is not the seated one."""
     names = {"Kneeling Leg Curls": "eqt_leg_curl_kneeling", "Lying Leg Curls": "eqt_leg_curl_lying",
-             "High Rows": "eqt_row_high", "Low Rows": "eqt_row_seated_cable",
+             "High Rows": "eqt_row_high",
              "Standing Hip Abductors": "eqt_hip_abduction_standing",
              "Hip Abductors": "eqt_hip_abduction"}
     _rematch(con_fixture, list(names))
@@ -186,12 +186,32 @@ def test_new_type_contrasts_hold(con_fixture):
 
 
 def test_triceps_press_is_never_a_pushdown(con_fixture):
-    _rematch(con_fixture, ["Triceps Press", "Tricep Press", "Triceps Presses"])
-    for name in ("Triceps Press", "Tricep Press"):
+    _rematch(con_fixture, ["Triceps Press", "Tricep Press", "Triceps Presses", "Tricep Presses"])
+    # the -es plural meets the ambiguous guard like the singular
+    for name in ("Triceps Press", "Tricep Press", "Triceps Presses", "Tricep Presses"):
         assert _match(con_fixture, name) == ("unmatched", None, None), name
-    # "presses" singularizes to "presse", not "press", so the plural escapes the
-    # ambiguous list; the press/pressdown contrast still keeps it off the pushdown.
-    assert _match(con_fixture, "Triceps Presses")[1] != "eqt_triceps_pushdown"
+
+
+def test_low_row_alone_is_ambiguous_and_brand_low_rows_keep_their_alias(con_fixture):
+    """Brands sell "Low Row" as the seated row machine; people also say it for the
+    seated cable row. The bare name is ambiguous; brand names stay exact."""
+    assert con_fixture.execute("""select count(*) from ref_equipment_alias
+        where alias_normalized = 'low row'""").fetchone()[0] == 0
+    assert con_fixture.execute("""select count(*) from ref_equipment_ambiguous
+        where name_normalized = 'low row'""").fetchone()[0] == 1
+    _rematch(con_fixture, ["Low Row", "Low Rows", "Technogym Low Row"])
+    assert _match(con_fixture, "Low Row") == ("unmatched", None, None)
+    assert _match(con_fixture, "Low Rows") == ("unmatched", None, None)
+    assert _match(con_fixture, "Technogym Low Row") == ("exact alias", "eqt_row_seated", 1.0)
+
+
+def test_hip_abductor_and_adductor_names_match_the_single_machines(con_fixture):
+    names = {"Life Fitness Hip Abductor": "eqt_hip_abduction", "Hip Abductor": "eqt_hip_abduction",
+             "Abductor": "eqt_hip_abduction", "Adductor": "eqt_hip_adduction",
+             "Hip Adductor": "eqt_hip_adduction"}
+    _rematch(con_fixture, list(names))
+    for name, eqt in names.items():
+        assert _match(con_fixture, name) == ("exact alias", eqt, 1.0), name
 
 
 def test_manufacturer_and_exercise_names(con_fixture):

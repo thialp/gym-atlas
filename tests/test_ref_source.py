@@ -15,3 +15,13 @@ def test_ref_source_loads_from_any_cwd(tmp_path, monkeypatch):
     con = build_database()
     assert con.execute("select count(*) from ref_source").fetchone()[0] == 81
     con.close()
+
+
+def test_license_is_a_license_not_the_use(con):
+    """The license column holds the terms a source states; how Gym Atlas uses the
+    source is the use column. A paper with no stated license says so."""
+    bad = con.execute("""select source_id from ref_source
+        where lower(license) in ('facts cited', 'copied', 'studied only')""").fetchall()
+    assert bad == []
+    assert con.execute("""select count(*) from ref_source
+        where license = 'not stated; facts cited' and use <> 'facts cited'""").fetchone()[0] == 0

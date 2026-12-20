@@ -62,3 +62,27 @@ def test_readme_follows_the_writing_rules():
 
 
 KEEP_CAPS = {"DuckDB", "Tableau", "Public", "How-To", "Claude", "Gray's", "EMG", "MVIC"}
+
+
+def test_dictionary_documents_the_evidence_file_columns():
+    """Contributors fill data/reference/sources/exercise_muscle_evidence.csv by hand, so the
+    dictionary lists each of its columns, in the order the script requires."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "make_exercise_muscle", REPO_ROOT / "tools" / "make_exercise_muscle.py")
+    mk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mk)
+    text = (REPO_ROOT / "docs" / "data_dictionary.md").read_text(encoding="utf-8")
+    assert "## exercise_muscle_evidence.csv" in text
+    section = text.split("## exercise_muscle_evidence.csv", 1)[1].split("\n## ", 1)[0]
+    rows = [ln.split("|")[1].strip() for ln in section.splitlines()
+            if ln.startswith("| ") and not ln.startswith("| column")]
+    assert rows == mk.SOURCE_COLUMNS
+
+
+def test_readme_and_dictionary_state_the_twin_and_comparability_rules():
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    dictionary = (REPO_ROOT / "docs" / "data_dictionary.md").read_text(encoding="utf-8")
+    for text in (readme, dictionary):
+        assert "twin_of" in text
+        assert "not a ranking across exercises" in text

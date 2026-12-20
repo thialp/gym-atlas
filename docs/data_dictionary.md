@@ -16,7 +16,7 @@ Grain: One row per source of data, facts or study.
 | title | VARCHAR | Title of the source |  |
 | publisher | VARCHAR | Who publishes it |  |
 | url | VARCHAR | Where to read it | required except for src_manufacturer_catalogs, src_sample_gym_survey, src_gym_atlas |
-| license | VARCHAR | License or terms, as the source states them | never empty |
+| license | VARCHAR | License or terms, as the source states them; for a paper, the license on its article page | never empty; "not stated; facts cited" for a paper whose page states no license |
 | accessed_on | DATE | Day the source and its terms were read | required except for the same three sources as url |
 | use | VARCHAR | How Gym Atlas uses it | copied, facts cited, studied only (studied-only sources supply no rows) |
 
@@ -100,7 +100,7 @@ Grain: One row per generic, functional equipment type (not a brand model).
 
 ## ref_equipment_alias
 
-Layer: staging (sql/02_staging/ref_equipment_alias.sql). Rows in this build: 1757.
+Layer: staging (sql/02_staging/ref_equipment_alias.sql). Rows in this build: 1758.
 
 Grain: One row per name that people or placards use for an equipment type.
 
@@ -129,7 +129,7 @@ Grain: One row per manufacturer product listed on a current catalog page, mapped
 
 ## ref_equipment_ambiguous
 
-Layer: staging (sql/02_staging/ref_equipment_ambiguous.sql). Rows in this build: 54.
+Layer: staging (sql/02_staging/ref_equipment_ambiguous.sql). Rows in this build: 55.
 
 Grain: One row per name that could mean more than one equipment type, or none.
 
@@ -201,7 +201,7 @@ Grain: One row per free-exercise-db entry merged into another exercise as a vari
 
 Layer: staging (sql/02_staging/fact_exercise_muscle.sql). Rows in this build: 1086.
 
-Grain: One row per in-scope exercise and muscle it works. Written by tools/make_exercise_muscle.py from the readings in data/reference/sources/exercise_muscle_evidence.csv. A reading is one exercise, muscle and source, and holds what the source reports, not a level: the %MVIC value (pct_mvic), or the muscle's place in the source's ranking (rank), or neither when the source shows the muscle active without a usable magnitude, plus our one-line finding. pct_mvic is the midpoint of a range and the mean of the studies or conditions the finding names; when those studies disagree by a band or more and the source itself ranks the muscle, the rank is filed instead (a muscle with one study's value is filed by the source's ranking only where review of this table chose the rank; its finding states both). Every level is worked out by the script from those numbers and the rules below. Two sources for the same exercise and muscle give one row: the stronger evidence wins (emg review, then emg study, then anatomy derivation, then catalog), then the higher level; a study of the loaded gym exercise outranks a review reading of an unloaded version. Exercises that are the same movement on equivalent equipment (the script's consistency groups) agree on the role and level of every muscle they share, taken from the stronger row: the flat, seated, decline and cable chest presses follow a review that covers the flat barbell bench press; the incline presses take triceps and anterior deltoid from that flat-press review and the pectoralis heads from an incline study; the cable crunches take the seated crunch machine study; the triceps extensions and pushdowns take the measured lying triceps extension; flies, pec deck and cable crossovers share one group; dumbbell and high rows take the seated row level for latissimus dorsi only, and guided squats the leg press level for the two vasti only. Levels describe the loads the studies used; they are not a measure for one person.
+Grain: One row per in-scope exercise and muscle it works. Written by tools/make_exercise_muscle.py from the readings in data/reference/sources/exercise_muscle_evidence.csv. A reading is one exercise, muscle and source, and holds what the source reports, not a level: the %MVIC value (pct_mvic), or the muscle's place in the source's ranking (rank), or neither when the source shows the muscle active without a usable magnitude, plus our one-line finding. pct_mvic is the midpoint of a range and the mean of the studies or conditions the finding names; when those studies disagree by a band or more and the source itself ranks the muscle, the rank is filed instead (a muscle with one study's value is filed by the source's ranking only where review of this table chose the rank; its finding states both). Every level is worked out by the script from those numbers and the rules below. Two sources for the same exercise and muscle give one row: the stronger evidence wins (emg review, then emg study, then anatomy derivation, then catalog), then the higher level; a study of the loaded gym exercise outranks a review reading of an unloaded version. Exercises that are the same movement on equivalent equipment (the script's consistency groups) agree on the role and level of every muscle they share, taken from the stronger row: the flat, seated, decline and cable chest presses follow a review that covers the flat barbell bench press; the incline presses take triceps and anterior deltoid from that flat-press review and the pectoralis heads from an incline study; the cable crunches take the seated crunch machine study; the triceps extensions and pushdowns take the measured lying triceps extension; flies, pec deck and cable crossovers share one group; dumbbell and high rows take the seated row level for latissimus dorsi only, and guided squats the leg press level for the two vasti only. An anatomy reading filed with twin_of (a muscle the study did not record, beside a measured muscle that does the same work in the exercise: the other hamstrings, and on the stair climber rectus femoris and vastus intermedius beside vastus lateralis) takes the measured muscle's level when that is lower, never a higher one; it puts the twin prime movers of the cable pull-through, elliptical, upright bike and indoor cycle at 1. Levels describe the loads the studies used; they are not a measure for one person. A level comes from the readings cited for that exercise and compares the muscles inside it; it is not a ranking across exercises. Two exercises compare only when both rows rest on the same kind of evidence (the machine leg curls show the hamstrings at 2 from a review of one muscle, the kickbacks biceps femoris at 3 from a study of several muscles). The columns of the evidence file are listed under exercise_muscle_evidence.csv below.
 
 | column | type | meaning | allowed values |
 |---|---|---|---|
@@ -224,6 +224,7 @@ Grain: One row per cardio equipment type and 2024 Compendium of Physical Activit
 | compendium_code | VARCHAR | Compendium activity code | 5 digits, kept as text for the leading zero; (equipment_type_id, compendium_code) unique |
 | activity_description | VARCHAR | The activity, its speed, watts or effort, in our own words |  |
 | met | DECIMAL(4,1) | MET value exactly as the Compendium publishes it (never changed, rounded or combined) | above 0, one decimal |
+| is_estimated | BOOLEAN | True when the Compendium shows the code in red, its mark for an estimated MET value (all others are supported by published literature); the value is unchanged | true, false |
 | exercise_id | VARCHAR | Cardio exercise the row is, when one plainly is | a cardio dim_exercise.exercise_id whose primary equipment type is equipment_type_id, or empty |
 | source_id | VARCHAR | Source of the row | src_compendium_2024 |
 
@@ -379,3 +380,25 @@ Grain: One row per subject and measure: every equipment type, every muscle (surf
 | subject_name | VARCHAR | Name of the equipment type or muscle, or the title of the source |  |
 | measure | VARCHAR | What is counted. equipment type: exercises done on it (it is the primary type or an alternative), exercises it is also needed for. muscle: exercises as prime mover, synergist, stabilizer (a deep muscle is counted under its own id). source: exercise-muscle rows (fact_exercise_muscle), other reference rows (every other reference table with a source_id, free-exercise-db's staged catalog included) | exercises done on it, exercises it is also needed for, exercises as prime mover, exercises as synergist, exercises as stabilizer, exercise-muscle rows, other reference rows |
 | value | INTEGER | The count | 0 or more |
+
+## exercise_muscle_evidence.csv
+
+Source file: data/reference/sources/exercise_muscle_evidence.csv, curated by hand and read by tools/make_exercise_muscle.py. Not loaded into the database.
+
+Grain: One row per exercise, muscle and source: what the source reports, never a level. tools/make_exercise_muscle.py validates every row and works out the levels of fact_exercise_muscle from it; its docstring holds the full rules.
+
+| column | meaning | allowed values |
+|---|---|---|
+| exercise_id | Exercise the reading is for | an in-scope dim_exercise.exercise_id |
+| muscle_id | Muscle or named part | a dim_muscle.muscle_id |
+| role | The muscle's role in the exercise | prime mover, synergist, stabilizer |
+| evidence | Kind of source | emg review, emg study, anatomy derivation |
+| source_id | The study, for emg rows | a ref_source.source_id with a DOI or PubMed Central URL; empty on anatomy rows |
+| pct_mvic | Activity as a share of maximal voluntary contraction: the midpoint of a range, or the mean of the studies or conditions the finding names | above 0 and under 150, with basis band only |
+| rank | The muscle's place in the source's own ranking, 1 = top | a whole number from 1, with basis rank only |
+| basis | What the level is worked out from | band (pct_mvic), rank, no magnitude (the study shows the muscle active without a usable number: anatomy numbers), anatomy, twin (anatomy, capped by twin_of) |
+| match | How the study's task matches the exercise, on emg rows | gym exercise, lab task, unassisted version, light steady effort (every cardio machine reading and no other), unloaded version (a review reading only); empty on anatomy rows |
+| top_at_heavy_load | The source reports the muscle as the top-ranked prime mover of the loaded gym exercise (a repetition-maximum load, or 60% of 1RM and above), which sets 3 | yes or empty; only on a gym exercise prime mover whose number alone gives less than 3 |
+| muscles_recorded | How many muscles the source recorded in the exercise | a whole number of 2 or more, given only with top_at_heavy_load |
+| twin_of | For a muscle the study did not record, the measured muscle of the same exercise whose level it may not exceed | a muscle_id with an emg row in the same exercise, with basis twin only |
+| finding | Our one-line summary of what the source reports | 1 to 24 words on emg rows; empty on anatomy rows |

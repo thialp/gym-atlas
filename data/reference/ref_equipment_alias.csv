@@ -1398,6 +1398,7 @@ outer thigh machine,eqt_hip_abduction,common name,src_gym_atlas
 abduction machine,eqt_hip_abduction,common name,src_gym_atlas
 adductor machine,eqt_hip_adduction,common name,src_gym_atlas
 hip adductor,eqt_hip_adduction,common name,src_gym_atlas
+adductor,eqt_hip_adduction,common name,src_gym_atlas
 inner thigh machine,eqt_hip_adduction,common name,src_gym_atlas
 adduction machine,eqt_hip_adduction,common name,src_gym_atlas
 inner outer thigh machine,eqt_hip_adduction_abduction_combo,common name,src_gym_atlas
@@ -1594,7 +1595,6 @@ pull down machine,eqt_lat_pulldown,common name,src_gym_atlas
 pulldown machine,eqt_lat_pulldown,common name,src_gym_atlas
 lat machine,eqt_lat_pulldown,common name,src_gym_atlas
 front pulldown,eqt_lat_pulldown,common name,src_gym_atlas
-low row,eqt_row_seated_cable,common name,src_gym_atlas
 cable row,eqt_row_seated_cable,common name,src_gym_atlas
 seated cable row machine,eqt_row_seated_cable,common name,src_gym_atlas
 low pulley row,eqt_row_seated_cable,common name,src_gym_atlas
@@ -1756,3 +1756,4 @@ stretching machine,eqt_stretch_trainer,common name,src_gym_atlas
 flexibility trainer,eqt_stretch_trainer,common name,src_gym_atlas
 stretch machine,eqt_stretch_trainer,common name,src_gym_atlas
 stretching station,eqt_stretch_trainer,common name,src_gym_atlas
+Life Fitness Hip Abductor,eqt_hip_abduction,common name,src_gym_atlas
