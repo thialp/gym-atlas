@@ -162,3 +162,21 @@ def test_calf_raise_machine_is_ambiguous(con_fixture):
     _rematch(con_fixture, ["Calf Raise Machine", "Calf Raise Machines"])
     assert _match(con_fixture, "Calf Raise Machine") == ("unmatched", None, None)
     assert _match(con_fixture, "Calf Raise Machines") == ("unmatched", None, None)
+
+
+def test_brand_line_names_without_model_numbers_match_exactly(con_fixture):
+    names = {"Selection Leg Press": "eqt_leg_press_seated",
+             "Insignia Chest Press": "eqt_chest_press",
+             "Hammer Strength Leg Press": "eqt_leg_press_45_degree"}
+    _rematch(con_fixture, list(names))
+    for name, eqt in names.items():
+        assert _match(con_fixture, name) == ("exact alias", eqt, 1.0), name
+
+
+def test_new_type_contrasts_hold(con_fixture):
+    """A kneeling leg curl is not a lying one; a high row is not a low row."""
+    _rematch(con_fixture, ["Kneeling Leg Curls", "Iso Lateral High Rows", "Standing Hip Abductors"])
+    assert _match(con_fixture, "Kneeling Leg Curls")[:2] in {
+        ("fuzzy", "eqt_leg_curl_kneeling"), ("unmatched", None)}
+    assert _match(con_fixture, "Iso Lateral High Rows")[1] in {"eqt_row_high", None}
+    assert _match(con_fixture, "Standing Hip Abductors")[1] in {"eqt_hip_abduction_standing", None}

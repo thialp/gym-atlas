@@ -1,0 +1,464 @@
+manufacturer,product_line,product_name,equipment_type_id,product_url,source_id
+Technogym,Selection 900,Standing Calf,eqt_calf_raise_standing,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Glute Press,eqt_glute_kickback,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Hip Thrust,eqt_hip_thrust,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Arm Extension,eqt_triceps_extension,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Adductor,eqt_hip_adduction,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Low Row,eqt_row_seated,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Lower Back,eqt_back_extension_seated,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Shoulder Press,eqt_shoulder_press,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Leg Extension,eqt_leg_extension,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Lat Machine,eqt_lat_pulldown,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Pectoral,eqt_pec_fly_rear_delt,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Rotary Torso,eqt_torso_rotation,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Pulley,eqt_row_seated_cable,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Vertical Traction,eqt_lat_pulldown,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Leg Press,eqt_leg_press_seated,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Prone Leg Curl,eqt_leg_curl_lying,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Delts Machine,eqt_lateral_raise,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Chest Press,eqt_chest_press,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Arm Curl,eqt_biceps_curl,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Abdominal Crunch,eqt_abdominal_crunch,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Leg Curl,eqt_leg_curl_seated,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Selection 900,Reverse Fly,eqt_pec_fly_rear_delt,https://www.technogym.com/en-IN/category/selection-900/,src_catalog_technogym
+Technogym,Biostrength,Arm Curl,eqt_biceps_curl,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Lower Back,eqt_back_extension_seated,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Low Row,eqt_row_seated,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Arm Extension,eqt_triceps_extension,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Abductor,eqt_hip_abduction,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Vertical Traction,eqt_lat_pulldown,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Shoulder Press,eqt_shoulder_press,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Chest Press,eqt_chest_press,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Adductor,eqt_hip_adduction,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Reverse Fly,eqt_pec_fly_rear_delt,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Leg Extension,eqt_leg_extension,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Pectoral,eqt_pec_fly_rear_delt,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Biostrength,Leg Press,eqt_leg_press_seated,https://www.technogym.com/en-IN/category/biostrength/,src_catalog_technogym
+Technogym,Pure Strength,Hip Thrust,eqt_hip_thrust,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Linear Leg Press,eqt_leg_press_45_degree,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Leg Press,eqt_leg_press_seated,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Hack Squat,eqt_squat_hack,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Belt Squat,eqt_squat_belt,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Row,eqt_row_seated,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Incline Chest Press,eqt_chest_press_incline,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Chest Press,eqt_chest_press,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Shoulder Press,eqt_shoulder_press,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Seated Calf,eqt_calf_raise_seated,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Low Row,eqt_row_seated,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Biceps,eqt_biceps_curl,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Rear Kick,eqt_glute_kickback,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Pullover,eqt_pullover,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Seated Dip,eqt_dip_seated,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Leg Extension,eqt_leg_extension,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Standing Leg Curl,eqt_leg_curl_standing,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Standing Abductor,eqt_hip_abduction_standing,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Pulldown,eqt_lat_pulldown,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Wide Chest Press,eqt_chest_press,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Deadlift,eqt_deadlift_lever,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Pure Strength,Lower Back Bench,eqt_back_extension_bench,https://www.technogym.com/en-IN/category/pure-strength/,src_catalog_technogym
+Technogym,Cable Stations,Dual Adjustable Pulley Performance,eqt_dual_adjustable_pulley,https://www.technogym.com/en-IN/category/cable-stations/,src_catalog_technogym
+Technogym,Cable Stations,Dual Adjustable Pulley Fitness,eqt_dual_adjustable_pulley,https://www.technogym.com/en-IN/category/cable-stations/,src_catalog_technogym
+Technogym,Cable Stations,Adjustable Pulley,eqt_single_cable_column,https://www.technogym.com/en-IN/category/cable-stations/,src_catalog_technogym
+Technogym,Cable Stations,Cable Crossover,eqt_cable_crossover,https://www.technogym.com/en-IN/category/cable-stations/,src_catalog_technogym
+Technogym,Skill,Technogym Run,eqt_treadmill,https://www.technogym.com/en-IN/category/skill/,src_catalog_technogym
+Technogym,Skill,Skillrun,eqt_treadmill,https://www.technogym.com/en-IN/category/skill/,src_catalog_technogym
+Technogym,Skill,Technogym Bike,eqt_bike_indoor_cycle,https://www.technogym.com/en-IN/category/skill/,src_catalog_technogym
+Technogym,Skill,Technogym Ride,eqt_bike_indoor_cycle,https://www.technogym.com/en-IN/category/skill/,src_catalog_technogym
+Technogym,Skill,Skillmill,eqt_treadmill_curved,https://www.technogym.com/en-IN/category/skill/,src_catalog_technogym
+Technogym,Skill,Skillrow,eqt_rower,https://www.technogym.com/en-IN/category/skill/,src_catalog_technogym
+Technogym,Excite+,Run,eqt_treadmill,https://www.technogym.com/en-IN/category/excite/,src_catalog_technogym
+Technogym,Excite+,Synchro,eqt_elliptical,https://www.technogym.com/en-IN/category/excite/,src_catalog_technogym
+Technogym,Excite+,Bike,eqt_bike_upright,https://www.technogym.com/en-IN/category/excite/,src_catalog_technogym
+Technogym,Excite+,Recline,eqt_bike_recumbent,https://www.technogym.com/en-IN/category/excite/,src_catalog_technogym
+Technogym,Excite+,Vario,eqt_elliptical,https://www.technogym.com/en-IN/category/excite/,src_catalog_technogym
+Technogym,Excite+,Top,eqt_arm_ergometer,https://www.technogym.com/en-IN/category/excite/,src_catalog_technogym
+Life Fitness,Insignia Series,Dual Axis Chest Press,eqt_chest_press,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Assist Dip Chin,eqt_pull_up_dip_assisted,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Biceps Curl,eqt_biceps_curl,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Biceps Curl - Dependent,eqt_biceps_curl,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Chest Press,eqt_chest_press,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Dual Axis Pulldown,eqt_lat_pulldown,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Lateral Raise,eqt_lateral_raise,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Pectoral Fly/Rear Deltoid,eqt_pec_fly_rear_delt,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Pulldown,eqt_lat_pulldown,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Row,eqt_row_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Shoulder Press,eqt_shoulder_press,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Triceps Extension,eqt_triceps_extension,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Abdominal,eqt_abdominal_crunch,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Torso Rotation,eqt_torso_rotation,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Abdominal Advanced,eqt_abdominal_crunch,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Back Extension,eqt_back_extension_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Arc Leg Press,eqt_leg_press_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Calf Extension,eqt_calf_raise_horizontal,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Glute,eqt_glute_kickback,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Glute Bridge,eqt_hip_thrust,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Hip Abductor / Adductor,eqt_hip_adduction_abduction_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Hip Adduction,eqt_hip_adduction,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Leg Curl,eqt_leg_curl_lying,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Leg Extension,eqt_leg_extension,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Insignia Series,Seated Leg Curl,eqt_leg_curl_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Biceps Curl,eqt_biceps_curl,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Biceps / Triceps,eqt_biceps_triceps_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Chest Press,eqt_chest_press,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Dip/Leg Raise,eqt_knee_raise_dip_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Lat Pulldown,eqt_lat_pulldown,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Lat Pulldown/Low Row,eqt_lat_pulldown_low_row_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Multi-Press,eqt_chest_shoulder_press_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Pectoral Fly/Rear Deltoid,eqt_pec_fly_rear_delt,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Seated Row,eqt_row_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Shoulder Press,eqt_shoulder_press,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Triceps Extension,eqt_triceps_extension,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Abdominal,eqt_abdominal_crunch,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Abdominal / Back Extension,eqt_abdominal_back_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Abdominal Bench,eqt_bench_decline,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Dual Adjustable Pulley 2:1,eqt_dual_adjustable_pulley,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Hip Abductor Adductor,eqt_hip_adduction_abduction_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Leg Extension,eqt_leg_extension,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Leg Extension / Leg Curl,eqt_leg_extension_curl_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Leg Press,eqt_leg_press_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Seated Leg Curl / Extension,eqt_leg_extension_curl_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Adjustable Bench,eqt_bench_adjustable,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Axiom Series,Smith Rack,eqt_smith_machine,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/axiom-series,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,Decline Chest Press,eqt_chest_press_decline,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,Seated Dip,eqt_dip_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,Front Pulldown,eqt_lat_pulldown,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,High Row,eqt_row_high,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,Kneeling Leg Curl,eqt_leg_curl_kneeling,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,Leg Extension,eqt_leg_extension,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,Linear Leg Press,eqt_leg_press_45_degree,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,Incline Press,eqt_chest_press_incline,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,Row,eqt_row_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,Shoulder Press,eqt_shoulder_press,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness Plate Loaded,Smith Machine,eqt_smith_machine,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/life-fitness-plate-loaded,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,Symbio Runner,eqt_treadmill,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,PowerMill Climber,eqt_stair_climber,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,Integrity+ Treadmill,eqt_treadmill,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,Aspire Elliptical,eqt_elliptical,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,Club Series+ Treadmill,eqt_treadmill,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,Club Series+ Elliptical Cross-Trainer,eqt_elliptical,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,F3 Folding Treadmill,eqt_treadmill,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,T3 Treadmill,eqt_treadmill,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,T5 Treadmill,eqt_treadmill,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,E1 Elliptical Cross-Trainer,eqt_elliptical,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Life Fitness,Life Fitness cardio,E3 Elliptical Cross-Trainer,eqt_elliptical,https://www.lifefitness.com/en-gb/catalog/cardio,src_catalog_life_fitness
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral T-Bar Row,eqt_row_t_bar,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Reverse V-Squat,eqt_squat_lever,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Hack Squat,eqt_squat_hack,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Wide Pulldown,eqt_lat_pulldown,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Abdominal / Oblique Crunch,eqt_abdominal_crunch,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Shoulder Press,eqt_shoulder_press,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Leg Extension,eqt_leg_extension,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,T-Bar Row,eqt_row_t_bar,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Glute Ham / Reverse Hyper,eqt_glute_ham_reverse_hyper_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Super Squat Press,eqt_squat_lever,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Seated / Standing Shrug,eqt_shrug,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Low Row,eqt_row_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Chest / Back,eqt_chest_press_row_combo,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Incline Press,eqt_chest_press_incline,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,4-Way Neck,eqt_neck_4_way,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Tibia Dorsi-Flexion,eqt_tibialis_raise,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Seated Calf Raise,eqt_calf_raise_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Belt Squat,eqt_squat_belt,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Assisted Nordic Ham,eqt_nordic_curl,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Glute Drive,eqt_hip_thrust,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Linear Leg Press,eqt_leg_press_45_degree,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Horizontal Bench Press,eqt_chest_press_lying,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral High Row,eqt_row_high,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Wide Chest,eqt_chest_press,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Decline Chest Press,eqt_chest_press_decline,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Pendulum-X Squat,eqt_squat_pendulum,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Super Fly,eqt_pec_fly_rear_delt,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Front Lat Pulldown,eqt_lat_pulldown,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Super Incline Press,eqt_chest_press_incline,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Bench Press,eqt_chest_press_lying,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Row,eqt_row_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Seated Dip,eqt_dip_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Seated Biceps,eqt_biceps_curl,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral D.Y. Row,eqt_row_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Pullover,eqt_pullover,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Iso-Lateral Kneeling Leg Curl,eqt_leg_curl_kneeling,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Lateral Raise,eqt_lateral_raise,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Gripper,eqt_grip,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Plate Loaded,Vertical Smith Machine,eqt_smith_machine,https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded/hammer-strength,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Assist Dip Chin,eqt_pull_up_dip_assisted,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Biceps Curl,eqt_biceps_curl,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Chest Press,eqt_chest_press,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Fixed Pulldown,eqt_lat_pulldown,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Lat Pulldown,eqt_lat_pulldown,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Lateral Raise,eqt_lateral_raise,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Seated Row,eqt_row_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Shoulder Press,eqt_shoulder_press,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Pectoral Fly/Rear Deltoid,eqt_pec_fly_rear_delt,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Triceps Extension,eqt_triceps_extension,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Pectoral Fly,eqt_pec_fly_rear_delt,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Abdominal Crunch,eqt_abdominal_crunch,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Back Extension,eqt_back_extension_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Hip Abduction,eqt_hip_abduction,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Hip Adduction,eqt_hip_adduction,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Horizontal Calf,eqt_calf_raise_horizontal,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Leg Curl,eqt_leg_curl_lying,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Leg Extension,eqt_leg_extension,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Seated Leg Press,eqt_leg_press_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Standing Calf,eqt_calf_raise_standing,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Hammer Strength,Hammer Strength Select,Seated Leg Curl,eqt_leg_curl_seated,https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/hammer-strength-select,src_catalog_hammer_strength
+Cybex,Eagle NX,Leg Press,eqt_leg_press_seated,https://www.lifefitness.com/en-us/cybex,src_catalog_cybex
+Cybex,Eagle NX,Hip Abduction Adduction,eqt_hip_adduction_abduction_combo,https://www.lifefitness.com/en-us/cybex,src_catalog_cybex
+Cybex,Eagle NX,Abdominal,eqt_abdominal_crunch,https://www.lifefitness.com/en-us/cybex,src_catalog_cybex
+Cybex,Eagle NX,Leg Extension,eqt_leg_extension,https://www.lifefitness.com/en-us/cybex,src_catalog_cybex
+Cybex,Eagle NX,Glute,eqt_glute_kickback,https://www.lifefitness.com/en-us/cybex,src_catalog_cybex
+Cybex,Eagle NX,Back Extension,eqt_back_extension_seated,https://www.lifefitness.com/en-us/cybex,src_catalog_cybex
+Cybex,Arc Trainer,Lower Body Arc Trainer,eqt_elliptical,https://www.lifefitness.com/en-us/catalog/cardio/arc-trainers,src_catalog_cybex
+Cybex,Arc Trainer,Total Body Arc Trainer,eqt_elliptical,https://www.lifefitness.com/en-us/catalog/cardio/arc-trainers,src_catalog_cybex
+Hoist,ROC-IT Selectorized,Shoulder Press,eqt_shoulder_press,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Outer Thigh,eqt_hip_abduction,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Inner Thigh,eqt_hip_adduction,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Pec Fly,eqt_pec_fly_rear_delt,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Low Back,eqt_back_extension_seated,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Chin/Dip Assist,eqt_pull_up_dip_assisted,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Rotary Torso,eqt_torso_rotation,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Abdominals,eqt_abdominal_crunch,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Prone Leg Curl,eqt_leg_curl_lying,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Leg Press,eqt_leg_press_seated,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Leg Curl,eqt_leg_curl_seated,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Leg Extension,eqt_leg_extension,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Chest Press,eqt_chest_press,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Lat Pulldown,eqt_lat_pulldown,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Lateral Raise,eqt_lateral_raise,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Selectorized,Triceps Extension,eqt_triceps_extension,https://www.hoistfitness.com/collections/roc-it-selectorized,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Abdominals,eqt_abdominal_crunch,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Shoulder Press,eqt_shoulder_press,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Standing Calf Raise,eqt_calf_raise_standing,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Seated Calf Raise,eqt_calf_raise_seated,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Decline Chest Press,eqt_chest_press_decline,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Incline Chest Press,eqt_chest_press_incline,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Chest Press,eqt_chest_press,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Mid Row,eqt_row_seated,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Lat Pulldown,eqt_lat_pulldown,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Biceps Curl,eqt_biceps_curl,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,ROC-IT Plate Loaded,Seated Dip,eqt_dip_seated,https://www.hoistfitness.com/collections/roc-it-plate-loaded,src_catalog_hoist
+Hoist,HD Dual,Leg Extension/Leg Curl,eqt_leg_extension_curl_combo,https://www.hoistfitness.com/products/hd-3400-leg-extension-leg-curl,src_catalog_hoist
+Matrix,Aura single-station,Chest Press,eqt_chest_press,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Pectoral Fly,eqt_pec_fly_rear_delt,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Converging Chest Press,eqt_chest_press,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Shoulder Press,eqt_shoulder_press,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Lateral Raise,eqt_lateral_raise,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Rear Delt / Pec Fly,eqt_pec_fly_rear_delt,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Converging Shoulder Press,eqt_shoulder_press,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Lat Pulldown,eqt_lat_pulldown,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Seated Row,eqt_row_seated,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Diverging Lat Pulldown,eqt_lat_pulldown,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Diverging Seated Row,eqt_row_seated,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Arm Curl,eqt_biceps_curl,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Tricep Extension,eqt_triceps_extension,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Abdominal Crunch,eqt_abdominal_crunch,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Back Extension,eqt_back_extension_seated,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Rotary Torso,eqt_torso_rotation,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Dip / Chin Assist,eqt_pull_up_dip_assisted,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Leg Press,eqt_leg_press_seated,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Leg Extension,eqt_leg_extension,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Seated Leg Curl,eqt_leg_curl_seated,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Prone Leg Curl,eqt_leg_curl_lying,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Hip Adductor,eqt_hip_adduction,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura single-station,Hip Abductor,eqt_hip_abduction,https://us.matrixfitness.com/eng/strength/single-station,src_catalog_matrix
+Matrix,Aura multi-station,Adjustable Cable Crossover,eqt_cable_crossover,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Aura multi-station,Adjustable Pulley,eqt_single_cable_column,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Aura multi-station,Lat Pulldown,eqt_lat_pulldown,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Aura multi-station,Triceps Pressdown,eqt_triceps_pushdown,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Aura multi-station,Low Row,eqt_row_seated_cable,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Aura multi-station,Functional Trainer,eqt_dual_adjustable_pulley,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Magnum plate-loaded,Vertical Bench Press,eqt_chest_press,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Supine Bench Press,eqt_chest_press_lying,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Incline Bench Press,eqt_chest_press_incline,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Vertical Decline Bench Press,eqt_chest_press_decline,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Seated Lateral Raise,eqt_lateral_raise,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Decline Pec Fly,eqt_pec_fly_rear_delt,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Shoulder Press,eqt_shoulder_press,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Lat Pulldown,eqt_lat_pulldown,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Seated Row,eqt_row_seated,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,T-bar Row,eqt_row_t_bar,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Incline Lever Row,eqt_row_t_bar,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,High Row,eqt_row_high,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Low Row,eqt_row_seated,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Elevated Biceps Curl,eqt_biceps_curl,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Ab Crunch Bench,eqt_abdominal_crunch,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Smith Machine,eqt_smith_machine,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,45-degree Leg Press,eqt_leg_press_45_degree,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Hack Squat,eqt_squat_hack,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Kneeling Leg Curl,eqt_leg_curl_kneeling,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Reclining Leg Extension,eqt_leg_extension,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Standing Hip Abductor,eqt_hip_abduction_standing,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Standing Calf,eqt_calf_raise_standing,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum plate-loaded,Seated Calf,eqt_calf_raise_seated,https://us.matrixfitness.com/eng/strength/plate-loaded,src_catalog_matrix
+Matrix,Magnum multi-station,Lat Pulldown,eqt_lat_pulldown,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Magnum multi-station,Adjustable Pulley,eqt_single_cable_column,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Magnum multi-station,Adjustable Crossover,eqt_cable_crossover,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Magnum multi-station,Low Row,eqt_row_seated_cable,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Magnum multi-station,Triceps Pushdown,eqt_triceps_pushdown,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Magnum multi-station,Lat Pulldown / Low Row,eqt_lat_pulldown_low_row_combo,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Go Series,Functional Trainer,eqt_dual_adjustable_pulley,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Versa,"Functional Trainer w/30"" Storage",eqt_dual_adjustable_pulley,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Versa,"Functional Trainer w/18"" Storage",eqt_dual_adjustable_pulley,https://us.matrixfitness.com/eng/strength/multi-station,src_catalog_matrix
+Matrix,Onyx,Treadmill,eqt_treadmill,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Onyx,Ascent Trainer,eqt_elliptical,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Onyx,ClimbMill,eqt_stair_climber,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Onyx,Recumbent Cycle,eqt_bike_recumbent,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Onyx,Upright Cycle,eqt_bike_upright,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Performance Plus,Treadmill,eqt_treadmill,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Performance,Treadmill,eqt_treadmill,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Performance,Ascent Trainer,eqt_elliptical,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Performance,Lower Body Ascent Trainer,eqt_elliptical,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Performance,Elliptical,eqt_elliptical,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Performance,ClimbMill,eqt_stair_climber,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Performance,Recumbent Cycle,eqt_bike_recumbent,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Performance,Upright Cycle,eqt_bike_upright,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Endurance,Treadmill,eqt_treadmill,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Endurance,Elliptical,eqt_elliptical,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Endurance,ClimbMill,eqt_stair_climber,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Endurance,Stepper,eqt_stepper_pedal,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Endurance,Recumbent Cycle,eqt_bike_recumbent,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Endurance,Upright Cycle,eqt_bike_upright,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Lifestyle,Treadmill,eqt_treadmill,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Lifestyle,Elliptical,eqt_elliptical,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Lifestyle,ClimbMill,eqt_stair_climber,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Lifestyle,Recumbent Cycle,eqt_bike_recumbent,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Matrix,Lifestyle,Upright Cycle,eqt_bike_upright,https://us.matrixfitness.com/eng/cardio/catalog,src_catalog_matrix
+Precor,Resolute,Leg Press,eqt_leg_press_seated,https://www.precor.com/strength/selectorized,src_catalog_precor
+Precor,Resolute,Chest Press,eqt_chest_press,https://www.precor.com/strength/selectorized,src_catalog_precor
+Precor,Resolute,Biceps Curl,eqt_biceps_curl,https://www.precor.com/strength/selectorized,src_catalog_precor
+Precor,Vitality,Leg Extension,eqt_leg_extension,https://www.precor.com/strength/selectorized,src_catalog_precor
+Precor,Vitality,Multi-Press,eqt_chest_shoulder_press_combo,https://www.precor.com/strength/selectorized,src_catalog_precor
+Precor,Vitality,Seated Leg Curl,eqt_leg_curl_seated,https://www.precor.com/strength/selectorized,src_catalog_precor
+Precor,Vitality,Seated Pulldown Row,eqt_lat_pulldown_low_row_combo,https://www.precor.com/strength/selectorized,src_catalog_precor
+Precor,Discovery Plate Loaded,Smith Machine,eqt_smith_machine,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Hack Squat,eqt_squat_hack,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Angled Leg Press,eqt_leg_press_45_degree,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Squat Machine,eqt_squat_lever,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Leg Extension,eqt_leg_extension,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Shoulder Press,eqt_shoulder_press,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Chest Press,eqt_chest_press,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Decline Chest Press,eqt_chest_press_decline,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Incline Press,eqt_chest_press_incline,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Biceps Curl,eqt_biceps_curl,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Seated Dip,eqt_dip_seated,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Pulldown,eqt_lat_pulldown,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Low Row,eqt_row_seated,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Seated Row,eqt_row_seated,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Discovery Plate Loaded,Incline Lever Row,eqt_row_t_bar,https://files.precor.com/strength/plate-loaded/discovery/all,src_catalog_precor
+Precor,Cable Stations,Dual Adjustable Pulley,eqt_dual_adjustable_pulley,https://www.precor.com/strength/selectorized,src_catalog_precor
+Precor,Cable Stations,FTS Glide,eqt_dual_adjustable_pulley,https://www.precor.com/strength/selectorized,src_catalog_precor
+Precor,Precor cardio,Slat Belt Treadmill,eqt_treadmill,https://www.precor.com/cardio,src_catalog_precor
+Precor,Precor cardio,Adaptive Motion Trainer,eqt_elliptical,https://www.precor.com/cardio,src_catalog_precor
+Precor,Precor cardio,AMT 885,eqt_elliptical,https://www.precor.com/cardio,src_catalog_precor
+Nautilus,Leverage,Chest Press,eqt_chest_press,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Incline Press,eqt_chest_press_incline,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Decline Press,eqt_chest_press_decline,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Lat Pull Down,eqt_lat_pulldown,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,High Row,eqt_row_high,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Low Row,eqt_row_seated,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Shoulder Press,eqt_shoulder_press,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Biceps Curl,eqt_biceps_curl,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Incline Lever Row,eqt_row_t_bar,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Abdominal Crunch,eqt_abdominal_crunch,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Deadlift Shrug,eqt_deadlift_lever,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Smith Machine,eqt_smith_machine,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Angled Leg Press,eqt_leg_press_45_degree,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Hack Squat,eqt_squat_hack,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Glute Drive,eqt_hip_thrust,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Leverage,Standing Calf,eqt_calf_raise_standing,https://corehandf.com/collections/leverage-line,src_catalog_nautilus
+Nautilus,Nautilus plate loaded,Belt Squat,eqt_squat_belt,https://corehandf.com/collections/plate-loaded,src_catalog_nautilus
+Nautilus,Nautilus plate loaded,Angled Leg Press Pro,eqt_leg_press_45_degree,https://corehandf.com/collections/plate-loaded,src_catalog_nautilus
+Nautilus,Nautilus plate loaded,Pendulum Squat,eqt_squat_pendulum,https://corehandf.com/collections/plate-loaded,src_catalog_nautilus
+Nautilus,Nautilus plate loaded,Power Squat,eqt_squat_lever,https://corehandf.com/collections/plate-loaded,src_catalog_nautilus
+Nautilus,Nautilus plate loaded,Lying Leg Curl,eqt_leg_curl_lying,https://corehandf.com/collections/plate-loaded,src_catalog_nautilus
+Nautilus,Nautilus plate loaded,Tricep Dip,eqt_dip_seated,https://corehandf.com/collections/plate-loaded,src_catalog_nautilus
+Nautilus,Nautilus plate loaded,Leg Extension,eqt_leg_extension,https://corehandf.com/collections/plate-loaded,src_catalog_nautilus
+Nautilus,Instinct,45 Degree Back Extension,eqt_back_extension_bench,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Ab Bench,eqt_bench_decline,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Adjustable Abdominal Decline Bench,eqt_bench_decline,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Chest Press,eqt_chest_press,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Dual Abdominal Lower Back,eqt_abdominal_back_combo,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Dual Adjustable Pulley,eqt_dual_adjustable_pulley,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Dual Biceps Curl Triceps Extension,eqt_biceps_triceps_combo,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Dual Inner Outer Thigh,eqt_hip_adduction_abduction_combo,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Dual Lat Pull Down Vertical Row,eqt_lat_pulldown_low_row_combo,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Dual Leg Extension Leg Curl,eqt_leg_extension_curl_combo,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Dual Pectoral Fly Rear Deltoid,eqt_pec_fly_rear_delt,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Glute Press,eqt_glute_kickback,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Leg Extension,eqt_leg_extension,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Multi-Adjustable Bench,eqt_bench_adjustable,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Rotary Torso,eqt_torso_rotation,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Dual Multi-Press,eqt_chest_shoulder_press_combo,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Lat Pull Down,eqt_lat_pulldown,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Vertical Row,eqt_row_seated,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Shoulder Press,eqt_shoulder_press,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Instinct,Smith Machine,eqt_smith_machine,https://corehandf.com/collections/instinct-line,src_catalog_nautilus
+Nautilus,Inspiration,Leg Press,eqt_leg_press_seated,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Leg Extension,eqt_leg_extension,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Abduction/ Adduction,eqt_hip_adduction_abduction_combo,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Glute Press,eqt_glute_kickback,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Chest Press,eqt_chest_press,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Lat Pull Down,eqt_lat_pulldown,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Vertical Row,eqt_row_seated,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Pec Fly/Rear Deltoid,eqt_pec_fly_rear_delt,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Shoulder Press,eqt_shoulder_press,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Deltoid Raise,eqt_lateral_raise,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Biceps Curl,eqt_biceps_curl,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Bilateral Arm Curl,eqt_biceps_curl,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Tricep Dip,eqt_dip_seated,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Triceps Extension,eqt_triceps_extension,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Nautilus,Inspiration,Abdominal Crunch,eqt_abdominal_crunch,https://corehandf.com/collections/strength-training,src_catalog_nautilus
+Freemotion,GENESIS,Abdominal,eqt_abdominal_crunch,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS,Biceps,eqt_biceps_curl,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS,Cable Column,eqt_single_cable_column,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS,Dual Cable Cross,eqt_cable_crossover,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS,Dual Cable Cross Lite,eqt_cable_crossover,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS,Lat,eqt_lat_pulldown,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS,Multi-Plane Chest,eqt_chest_press,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS,Multi-Plane Shoulder,eqt_shoulder_press,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS,Row,eqt_row_seated_cable,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS,Total Glute / Hamstring,eqt_leg_curl_standing,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS,Triceps,eqt_triceps_extension,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS DS,Chest / Shoulder,eqt_chest_shoulder_press_combo,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS DS,Lat Pulldown / High Row,eqt_lat_pulldown_high_row_combo,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,GENESIS DS,Quad / Hamstring,eqt_leg_extension_curl_combo,https://www.freemotionfitness.com/strength-machines/cable-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Abdominal Crunch,eqt_abdominal_crunch,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Back Extension,eqt_back_extension_seated,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Biceps Curl,eqt_biceps_curl,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Calf Extension,eqt_calf_raise_horizontal,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Chest Press,eqt_chest_press,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Dip-Chin Assist,eqt_pull_up_dip_assisted,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Glute,eqt_glute_kickback,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Hip Adduction/Abduction,eqt_hip_adduction_abduction_combo,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Lat Pulldown/High Row,eqt_lat_pulldown_high_row_combo,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Lateral Raise,eqt_lateral_raise,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Leg Curl,eqt_leg_curl_seated,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Leg Extension,eqt_leg_extension,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Leg Press,eqt_leg_press_seated,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Pec Fly/Rear Delt,eqt_pec_fly_rear_delt,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Prone Leg Curl,eqt_leg_curl_lying,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Seated Row,eqt_row_seated,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Shoulder Press,eqt_shoulder_press,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Torso Rotation,eqt_torso_rotation,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Selectorized,Triceps Extension,eqt_triceps_extension,https://www.freemotionfitness.com/strength-machines/selectorized-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Belt Squat,eqt_squat_belt,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Biceps Curl,eqt_biceps_curl,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Chest Press,eqt_chest_press,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Hip Thrust,eqt_hip_thrust,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Incline Chest Press,eqt_chest_press_incline,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Lat Pull Down,eqt_lat_pulldown,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Low Row,eqt_row_seated,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Rear Kick,eqt_glute_kickback,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Row,eqt_row_seated,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Seated Dip,eqt_dip_seated,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Freemotion,EPIC Plate Loaded,Shoulder Press,eqt_shoulder_press,https://www.freemotionfitness.com/strength-machines/plate-loaded-machines/,src_catalog_freemotion
+Star Trac,Star Trac cardio,FreeRunner 10TRx,eqt_treadmill,https://corehandf.com/collections/star-trac,src_catalog_star_trac
+Star Trac,Star Trac cardio,8RDE Rear Drive Elliptical,eqt_elliptical,https://corehandf.com/collections/star-trac,src_catalog_star_trac
+Star Trac,Star Trac cardio,8RB Recumbent Bike,eqt_bike_recumbent,https://corehandf.com/collections/star-trac,src_catalog_star_trac
+Star Trac,Star Trac cardio,8CT Cross Trainer,eqt_elliptical,https://corehandf.com/collections/star-trac,src_catalog_star_trac
+Star Trac,Star Trac cardio,6TR Treadmill,eqt_treadmill,https://corehandf.com/collections/star-trac,src_catalog_star_trac
+Star Trac,Star Trac cardio,6UB Upright Bike,eqt_bike_upright,https://corehandf.com/collections/star-trac,src_catalog_star_trac
+Star Trac,Star Trac cardio,6CT Cross Trainer,eqt_elliptical,https://corehandf.com/collections/star-trac,src_catalog_star_trac
+Star Trac,Star Trac cardio,6RB Recumbent Bike,eqt_bike_recumbent,https://corehandf.com/collections/star-trac,src_catalog_star_trac
+Star Trac,Star Trac cardio,4RB Recumbent Bike,eqt_bike_recumbent,https://corehandf.com/collections/star-trac,src_catalog_star_trac
+Star Trac,Star Trac cardio,4TR Treadmill,eqt_treadmill,https://corehandf.com/collections/star-trac,src_catalog_star_trac
+Star Trac,Star Trac cardio,4UB Upright Bike,eqt_bike_upright,https://corehandf.com/collections/star-trac,src_catalog_star_trac

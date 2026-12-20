@@ -14,8 +14,9 @@ What is in it today:
 
 - 13 muscle groups, such as chest, upper back, front thigh and calves.
 - 47 surface muscle entries: 39 whole muscles and 8 named parts (for example the three parts of the deltoid). Each has where it starts, where it attaches and what it does, in our own words from Gray's Anatomy (1918), and 42 of them carry an Uberon anatomy id. Muscle actions follow the 1918 text in modern words, and they get a read by someone outside the project before the first release.
-- 66 equipment types, from seated leg press to rowing machine, in 7 categories.
-- 431 aliases: the common names, brand lines and placard text that gyms use for those types.
+- 90 equipment types, from seated leg press to rowing machine, in 7 categories.
+- 1475 aliases: the common names, brand lines and placard text that gyms use for those types. Brand lines are written without model numbers ("Selection Leg Press", "Insignia Chest Press"), so a beginner can type what the placard says.
+- 463 manufacturer products from the current catalogs of 10 manufacturers (product and line names only), each mapped to its equipment type.
 - 897 catalog exercises from free-exercise-db.
 - 2 sample gyms, with their equipment types and counts.
 
@@ -89,6 +90,16 @@ From data/reference/ref_source.csv. "Studied only" sources were read to check co
 | src_exrx | [ExRx.net exercise and muscle directory](https://exrx.net/Notes/Legal) | All rights reserved; no modification or republishing without written permission | studied only |
 | src_exercisedb | [ExerciseDB API](https://exercisedb.notion.site/ExerciseDB-API-Terms-of-Use-226983b728ca8090bf7be79564e4b356) | Proprietary API terms of use (terms page did not render); API code AGPL-3.0 (github.com/exercisedb/exercisedb-api) | studied only |
 | src_musclewiki | [MuscleWiki API](https://musclewiki.com/api-terms) | All rights reserved; limited revocable API license, no redistribution (api.musclewiki.com/api-terms) | studied only |
+| src_catalog_technogym | [Technogym product catalog: Selection 900, Biostrength, Pure Strength, cable stations, Skill and Excite+ lines](https://www.technogym.com/en-IN/category/selection-900/) | Product names cited as facts | facts cited |
+| src_catalog_life_fitness | [Life Fitness product catalog: Insignia, Axiom, plate-loaded and cardio lines](https://www.lifefitness.com/en-gb/catalog/strength-training/selectorized/insignia-series) | Product names cited as facts | facts cited |
+| src_catalog_hammer_strength | [Hammer Strength product catalog: plate-loaded and Hammer Strength Select lines](https://www.lifefitness.com/en-gb/catalog/strength-training/plate-loaded) | Product names cited as facts | facts cited |
+| src_catalog_cybex | [Cybex product catalog: Eagle NX and Arc Trainer](https://www.lifefitness.com/en-us/cybex) | Product names cited as facts | facts cited |
+| src_catalog_hoist | [Hoist Fitness product catalog: ROC-IT selectorized, ROC-IT plate loaded and HD dual lines](https://www.hoistfitness.com/collections/roc-it-selectorized) | Product names cited as facts | facts cited |
+| src_catalog_matrix | [Matrix Fitness product catalog: Aura, Magnum, Go, Versa and cardio lines](https://us.matrixfitness.com/eng/strength/catalog) | Product names cited as facts | facts cited |
+| src_catalog_precor | [Precor product catalog: Resolute, Vitality, Discovery, cable stations and cardio](https://www.precor.com/strength/selectorized) | Product names cited as facts | facts cited |
+| src_catalog_nautilus | [Nautilus product catalog: Leverage, Instinct, Inspiration and plate-loaded lines](https://corehandf.com/collections/strength-training) | Product names cited as facts | facts cited |
+| src_catalog_freemotion | [Freemotion product catalog: GENESIS, GENESIS DS, EPIC Selectorized and EPIC Plate Loaded](https://www.freemotionfitness.com/strength/) | Product names cited as facts | facts cited |
+| src_catalog_star_trac | [Star Trac product catalog: cardio](https://corehandf.com/collections/star-trac) | Product names cited as facts | facts cited |
 
 ### Sample gyms
 

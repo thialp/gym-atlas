@@ -2,11 +2,11 @@
 
 Written by tools/make_data_dictionary.py from the built database (`python -m gym_atlas.build`); do not edit by hand. Column names, order, types and row counts come from DuckDB's information_schema and the tables themselves. Empty means NULL.
 
-Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
+Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
 
 ## ref_source
 
-Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 12.
+Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 22.
 
 Grain: One row per source of data, facts or study.
 
@@ -85,7 +85,7 @@ Grain: One row per joint movement and muscle that produces it, for each joint mo
 
 ## dim_equipment_type
 
-Layer: staging (sql/02_staging/dim_equipment_type.sql). Rows in this build: 66.
+Layer: staging (sql/02_staging/dim_equipment_type.sql). Rows in this build: 90.
 
 Grain: One row per generic, functional equipment type (not a brand model).
 
@@ -100,7 +100,7 @@ Grain: One row per generic, functional equipment type (not a brand model).
 
 ## ref_equipment_alias
 
-Layer: staging (sql/02_staging/ref_equipment_alias.sql). Rows in this build: 431.
+Layer: staging (sql/02_staging/ref_equipment_alias.sql). Rows in this build: 1475.
 
 Grain: One row per name that people or placards use for an equipment type.
 
@@ -112,9 +112,24 @@ Grain: One row per name that people or placards use for an equipment type.
 | alias_kind | VARCHAR | Kind of name | common name, brand line, placard text, function |
 | source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
 
+## ref_equipment_model
+
+Layer: staging (sql/02_staging/ref_equipment_model.sql). Rows in this build: 463.
+
+Grain: One row per manufacturer product listed on a current catalog page, mapped to the equipment type it is. Products whose name does not say which type they are have no row.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| manufacturer | VARCHAR | Brand that sells the product (Technogym, Hammer Strength) | never empty |
+| product_line | VARCHAR | Line or series the catalog lists the product under (Selection 900, Insignia Series) |  |
+| product_name | VARCHAR | Product name as the catalog lists it, without the line name | never empty; (manufacturer, product_line, product_name) unique |
+| equipment_type_id | VARCHAR | Type the product is | a dim_equipment_type.equipment_type_id |
+| product_url | VARCHAR | Catalog page the name was read from | an http(s) address |
+| source_id | VARCHAR | The manufacturer's catalog row in ref_source | a ref_source.source_id starting with src_catalog_ |
+
 ## ref_equipment_ambiguous
 
-Layer: staging (sql/02_staging/ref_equipment_ambiguous.sql). Rows in this build: 47.
+Layer: staging (sql/02_staging/ref_equipment_ambiguous.sql). Rows in this build: 49.
 
 Grain: One row per name that could mean more than one equipment type, or none.
 
@@ -127,7 +142,7 @@ Grain: One row per name that could mean more than one equipment type, or none.
 
 ## ref_match_contrast
 
-Layer: staging (sql/02_staging/ref_match_contrast.sql). Rows in this build: 32.
+Layer: staging (sql/02_staging/ref_match_contrast.sql). Rows in this build: 38.
 
 Grain: One row per pair of words whose swap changes the machine (abductor and adductor).
 

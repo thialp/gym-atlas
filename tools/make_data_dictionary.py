@@ -104,6 +104,17 @@ TABLES = [
         "alias_kind": ("Kind of name", "common name, brand line, placard text, function"),
         "source_id": SOURCE_ID,
     }),
+    ("ref_equipment_model", "staging", "sql/02_staging/ref_equipment_model.sql",
+     "One row per manufacturer product listed on a current catalog page, mapped to the equipment type "
+     "it is. Products whose name does not say which type they are have no row.", {
+        "manufacturer": ("Brand that sells the product (Technogym, Hammer Strength)", "never empty"),
+        "product_line": ("Line or series the catalog lists the product under (Selection 900, Insignia Series)", ""),
+        "product_name": ("Product name as the catalog lists it, without the line name",
+                         "never empty; (manufacturer, product_line, product_name) unique"),
+        "equipment_type_id": ("Type the product is", "a dim_equipment_type.equipment_type_id"),
+        "product_url": ("Catalog page the name was read from", "an http(s) address"),
+        "source_id": ("The manufacturer's catalog row in ref_source", "a ref_source.source_id starting with src_catalog_"),
+    }),
     ("ref_equipment_ambiguous", "staging", "sql/02_staging/ref_equipment_ambiguous.sql",
      "One row per name that could mean more than one equipment type, or none.", {
         "name": ("The name as written", ""),
