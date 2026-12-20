@@ -74,7 +74,7 @@ Download **[hex-body-map-files.zip](https://github.com/thialp/gym-atlas/raw/main
 | `body_list_slots.csv` | The tick list: 89 rows, one per line of the list |
 | `dim_muscle.csv` | The muscles: 65 rows (47 surface and 18 deep), with names, group and parent |
 | `dim_muscle_group.csv` | The 13 groups with their colors |
-| Folder `Hex body map` | The images: 39 tick boxes, a blank, three pill buttons and two icons |
+| Folder `Hex body map` | The images, 47 files: 39 tick boxes, a blank, five pill buttons and two icons |
 
 The columns are described at the end of this page. `body_layers.geojson` holds seven kinds of features, and the property `kind` says which one a feature is:
 
@@ -103,7 +103,8 @@ Move the folder **Hex body map** into:
 |---|---|---|
 | `grp_chest_0.png` to `grp_upper_back_2.png` | 32 × 32 | 39 images: for each of the 13 groups an empty box (`_0`), a box with a dash (`_1`) and a filled box with a check (`_2`), in the group's color |
 | `blank.png` | 32 × 32 | Nothing: a mark you can't see, which still carries a label (Steps 8 and 12) |
-| `pill_on.png`, `pill_off.png`, `pill_back.png` | 120 × 40 | The dark and the white half of a switch, and the outlined "‹ Surface" button (Step 14) |
+| `pill_on.png`, `pill_off.png`, `pill_back.png` | 120 × 40 | The dark and the white half of the layer switch, and the outlined "‹ Surface" button (Step 14) |
+| `pill_on_wide.png`, `pill_off_wide.png` | 150 × 40 | The same two halves, 25% wider, for the side switch, so "Both sides" fits (Step 14) |
 | `icon_github.png`, `icon_linkedin.png` | 64 × 64 | The credit icons of the finished page |
 
 Restart Tableau after installing shapes, since Tableau loads shapes at launch. Until you do, a sheet that uses one of these images shows an X in its place.
@@ -1458,10 +1459,10 @@ IIF([Side Value] = [p_Side], "", IIF([Side Value] = "Both", "Both sides", [Side 
 
 ```
 // Side Pill
-IIF([Side Value] = [p_Side], "pill_on", "pill_off")
+IIF([Side Value] = [p_Side], "pill_on_wide", "pill_off_wide")
 ```
 
-New worksheet **Page · Side**, built like **Page · Layer**: drag `Kind` to **Filters** and keep `muscle`; `Side Value` on **Columns**, sorted by hand as Both, Left, Right, header hidden; mark type **Shape** with `Side Pill` on **Shape** (`pill_on`, `pill_off`); `Side On Text` and `Side Off Text` on **Label**; `zzTrue` and `zzFalse` on **Detail**. The three buttons come from the three values of `side` in the data: the center pieces stand in for "Both".
+New worksheet **Page · Side**, built like **Page · Layer**: drag `Kind` to **Filters** and keep `muscle`; `Side Value` on **Columns**, sorted by hand as Both, Left, Right, header hidden; mark type **Shape** with `Side Pill` on **Shape** (give `pill_on_wide` and `pill_off_wide` their images: the wider pair, so "Both sides" fits); `Side On Text` and `Side Off Text` on **Label**; `zzTrue` and `zzFalse` on **Detail**. The three buttons come from the three values of `side` in the data: the center pieces stand in for "Both".
 4. A way back from the deep view, in the **body_list_slots** source:
 
 ```
@@ -1483,7 +1484,7 @@ New worksheet **Page · Back**: mark type **Shape**, `Back Shape` on **Shape** (
     | Page · Body | 28 | 76 | 720 | 712 |
     | Page · Back | 28 | 88 | 92 | 32 |
     | Page · Layer | 838 | 105 | 155 | 32 |
-    | Page · Side | 1005 | 105 | 230 | 32 |
+    | Page · Side | 1003 | 105 | 268 | 32 |
     | Page · Reset | 1280 | 105 | 71 | 32 |
     | Page · List | 785 | 192 | 582 | 548 |
 
