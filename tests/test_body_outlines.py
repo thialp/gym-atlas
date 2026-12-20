@@ -1,6 +1,7 @@
 """The real drawing: data/reference/sources/body_outlines.json and the hex table built from it.
 Checks for the views drawn so far. The front view holds every front surface leaf muscle."""
 import csv
+import importlib.util
 import json
 from collections import Counter
 
@@ -14,9 +15,54 @@ HEX_CSV = REFERENCE / "dim_body_hex.csv"
 
 MIN_HEXES_PER_SIDE = 12
 MIN_HEXES_PER_SIDE_SMALL = 8
-# Thin muscles that may use the lower minimum: the forearm group and these.
-SMALL_MUSCLES = {"mus_pectineus", "mus_palmaris_longus", "mus_pronator_teres"}
+# Thin muscles that may use the lower minimum: the forearm group (palmaris longus and
+# pronator teres are in it).
+SMALL_MUSCLES = {"mus_palmaris_longus", "mus_pronator_teres"}
+# Muscles that show as two separate pieces on one side: brachialis shows on each side of the
+# lower biceps.
+TWO_PIECE_MUSCLES = {"mus_brachialis"}
+MIN_PATCH_HEXES = 3
+# Muscles too thin to hold a hex with six neighbors of the same owner. None so far.
+NO_INTERIOR_HEX = set()
 FRONT_BODY_PARTS = {"body", "head", "neck", "hand", "foot", "knee", "elbow", "wrist", "ankle"}
+
+
+def _load_tool(name):
+    spec = importlib.util.spec_from_file_location(name, REPO_ROOT / "tools" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+NEIGHBORS = _load_tool("make_body_hex").neighbors
+
+
+def _patches(cells):
+    """Connected patches of one owner. cells maps (col, row) to an owner; returns a list of
+    (owner, [cell, ...])."""
+    seen, out = set(), []
+    for start, owner in cells.items():
+        if start in seen:
+            continue
+        seen.add(start)
+        stack, patch = [start], []
+        while stack:
+            cell = stack.pop()
+            patch.append(cell)
+            for n in NEIGHBORS(*cell):
+                if n not in seen and cells.get(n) == owner:
+                    seen.add(n)
+                    stack.append(n)
+        out.append((owner, patch))
+    return out
+
+
+def _cells_by_view(hexes, sides=("left", "center", "right")):
+    views = {}
+    for h in hexes:
+        if h["side"] in sides:
+            views.setdefault(h["view"], {})[(int(h["col"]), int(h["row"]))] = h["muscle_id"] or h["body_part"]
+    return views
 
 
 def _read(path):
@@ -120,3 +166,37 @@ def test_front_arms_hang_clear_of_the_trunk(front, muscles):
                                                     for d in ((-1, 0) if row % 2 == 0 else (0, 1))]
         touching += [h["hex_id"] for n in near if n in cells and is_trunk(cells[n])]
     assert not touching
+
+
+def test_each_muscle_is_one_piece_per_side(hexes):
+    """On the drawn half (with the middle column) a muscle is one connected patch; the listed
+    muscles may be two."""
+    wrong = {}
+    for view, cells in _cells_by_view(hexes, sides=("right", "center")).items():
+        pieces = Counter(owner for owner, _ in _patches(cells) if owner.startswith("mus_"))
+        for owner, n in pieces.items():
+            allowed = 2 if owner in TWO_PIECE_MUSCLES else 1
+            if n > allowed:
+                wrong[(view, owner)] = n
+    assert not wrong
+
+
+def test_no_patch_is_smaller_than_three_hexes(hexes):
+    """No muscle patch and no filler patch of one or two hexes: those read as noise."""
+    small = []
+    for view, cells in _cells_by_view(hexes).items():
+        for owner, patch in _patches(cells):
+            if (owner.startswith("mus_") or owner == "body") and len(patch) < MIN_PATCH_HEXES:
+                small.append((view, owner, sorted(patch)[0]))
+    assert not small
+
+
+def test_each_muscle_has_an_interior_hex(hexes):
+    """Each muscle has at least one hex whose six neighbors belong to the same muscle."""
+    missing = []
+    for view, cells in _cells_by_view(hexes).items():
+        with_interior = {owner for cell, owner in cells.items()
+                         if all(cells.get(n) == owner for n in NEIGHBORS(*cell))}
+        missing += [(view, owner) for owner in set(cells.values())
+                    if owner.startswith("mus_") and owner not in with_interior | NO_INTERIOR_HEX]
+    assert not missing
