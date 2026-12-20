@@ -2,7 +2,7 @@
 
 Written by tools/make_data_dictionary.py from the built database (`python -m gym_atlas.build`); do not edit by hand. Column names, order, types and row counts come from DuckDB's information_schema and the tables themselves. Empty means NULL.
 
-Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_cardio_met](#ref_cardio_met), [ref_equipment_substitute](#ref_equipment_substitute), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report), [mart_library_exercise_muscle](#mart_library_exercise_muscle), [mart_library_coverage](#mart_library_coverage).
+Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_cardio_met](#ref_cardio_met), [ref_equipment_substitute](#ref_equipment_substitute), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [int_muscle_region](#int_muscle_region), [mart_match_report](#mart_match_report), [mart_library_exercise_muscle](#mart_library_exercise_muscle), [mart_library_coverage](#mart_library_coverage), [mart_library_exercise_region](#mart_library_exercise_region).
 
 ## ref_source
 
@@ -318,6 +318,19 @@ Grain: One row per distinct gym and raw_name in input_gym_equipment; no name is 
 | match_method | VARCHAR | How the name was matched | exact alias, fuzzy, unmatched |
 | match_score | DOUBLE | 1.0 for an exact alias; Jaro-Winkler similarity for fuzzy; best similarity left for unmatched | 0 to 1, or empty when no candidate was scored |
 
+## int_muscle_region
+
+Layer: intermediate (sql/03_intermediate/int_muscle_region.sql). Rows in this build: 155.
+
+Grain: One row per muscle, body map view and drawn region the muscle lights in that view. A drawn region is a leaf muscle (one with no parts); a parent is never drawn. front and back draw the surface leaves of that side; deep_front and deep_back draw the deep leaves of that side and every surface leaf of the matching surface view, so the body still reads. A muscle with view both is in all four views. Every muscle in dim_muscle lights at least one region in front or back.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| muscle_id | VARCHAR | Muscle or named part | a dim_muscle.muscle_id |
+| view | VARCHAR | Body map view | front, back, deep_front, deep_back |
+| region_muscle_id | VARCHAR | Drawn region the muscle lights | a leaf dim_muscle.muscle_id drawn in the view; a deep muscle only in a deep view; (muscle_id, view, region_muscle_id) unique |
+| rule | VARCHAR | Why the muscle lights the region. self: a surface leaf drawn in the view, as itself. deep_self: a deep leaf in its deep view, as itself. shown_as: a deep muscle in a surface view, as its shown_as_muscle_id, or that muscle's drawn parts when it has parts. part: a parent, as every region its parts light in the view | self, deep_self, shown_as, part |
+
 ## mart_match_report
 
 Layer: mart (sql/04_marts/mart_match_report.sql). Rows in this build: 2.
@@ -380,6 +393,25 @@ Grain: One row per subject and measure: every equipment type, every muscle (surf
 | subject_name | VARCHAR | Name of the equipment type or muscle, or the title of the source |  |
 | measure | VARCHAR | What is counted. equipment type: exercises done on it (it is the primary type or an alternative), exercises it is also needed for. muscle: exercises as prime mover, synergist, stabilizer (a deep muscle is counted under its own id). source: exercise-muscle rows (fact_exercise_muscle), other reference rows (every other reference table with a source_id, free-exercise-db's staged catalog included) | exercises done on it, exercises it is also needed for, exercises as prime mover, exercises as synergist, exercises as stabilizer, exercise-muscle rows, other reference rows |
 | value | INTEGER | The count | 0 or more |
+
+## mart_library_exercise_region
+
+Layer: mart (sql/04_marts/mart_library_exercise_region.sql). Rows in this build: 2328.
+
+Grain: One row per exercise, body map view and drawn region it lights: fact_exercise_muscle joined to int_muscle_region; exported to marts/mart_library_exercise_region.csv. The hex body map is lit from it. Fact rows that land on one region (a deep muscle shown as the surface muscle over it, a parent and a part) give one row.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| exercise_id | VARCHAR | Exercise | a dim_exercise.exercise_id; (exercise_id, view, region_muscle_id) unique |
+| exercise_name | VARCHAR | dim_exercise.name |  |
+| view | VARCHAR | Body map view | front, back, deep_front, deep_back |
+| region_muscle_id | VARCHAR | Drawn region | an int_muscle_region.region_muscle_id of the view |
+| region_name | VARCHAR | dim_muscle.name of the region |  |
+| muscle_group_id | VARCHAR | dim_muscle.muscle_group_id of the region | a dim_muscle_group.muscle_group_id |
+| level | INTEGER | Highest fact_exercise_muscle.involvement of the contributing rows | 1, 2, 3 |
+| role | VARCHAR | Strongest fact_exercise_muscle.role of the contributing rows: prime mover, then synergist, then stabilizer. Taken apart from level, so the two may come from different rows | prime mover, synergist, stabilizer |
+| contributing_muscle_ids | VARCHAR | The fact muscles that light the region, sorted, joined by "; " | never empty |
+| contributing_count | INTEGER | Number of contributing muscles | 1 or more |
 
 ## exercise_muscle_evidence.csv
 

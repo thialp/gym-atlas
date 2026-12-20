@@ -339,6 +339,22 @@ TABLES = [
         "match_score": ("1.0 for an exact alias; Jaro-Winkler similarity for fuzzy; best similarity left for unmatched",
                         "0 to 1, or empty when no candidate was scored"),
     }),
+    ("int_muscle_region", "intermediate", "sql/03_intermediate/int_muscle_region.sql",
+     "One row per muscle, body map view and drawn region the muscle lights in that view. A drawn region "
+     "is a leaf muscle (one with no parts); a parent is never drawn. front and back draw the surface "
+     "leaves of that side; deep_front and deep_back draw the deep leaves of that side and every surface "
+     "leaf of the matching surface view, so the body still reads. A muscle with view both is in all four "
+     "views. Every muscle in dim_muscle lights at least one region in front or back.", {
+        "muscle_id": ("Muscle or named part", "a dim_muscle.muscle_id"),
+        "view": ("Body map view", "front, back, deep_front, deep_back"),
+        "region_muscle_id": ("Drawn region the muscle lights", "a leaf dim_muscle.muscle_id drawn in the "
+                             "view; a deep muscle only in a deep view; (muscle_id, view, region_muscle_id) unique"),
+        "rule": ("Why the muscle lights the region. self: a surface leaf drawn in the view, as itself. "
+                 "deep_self: a deep leaf in its deep view, as itself. shown_as: a deep muscle in a surface "
+                 "view, as its shown_as_muscle_id, or that muscle's drawn parts when it has parts. part: a "
+                 "parent, as every region its parts light in the view",
+                 "self, deep_self, shown_as, part"),
+    }),
     ("mart_match_report", "mart", "sql/04_marts/mart_match_report.sql",
      "One row per gym and match method; exported to marts/mart_match_report.csv.", {
         "gym_id": ("Gym key", "an input_gym.gym_id"),
@@ -404,6 +420,24 @@ TABLES = [
                     "exercises as synergist, exercises as stabilizer, exercise-muscle rows, other "
                     "reference rows"),
         "value": ("The count", "0 or more"),
+    }),
+    ("mart_library_exercise_region", "mart", "sql/04_marts/mart_library_exercise_region.sql",
+     "One row per exercise, body map view and drawn region it lights: fact_exercise_muscle joined to "
+     "int_muscle_region; exported to marts/mart_library_exercise_region.csv. The hex body map is lit from "
+     "it. Fact rows that land on one region (a deep muscle shown as the surface muscle over it, a parent "
+     "and a part) give one row.", {
+        "exercise_id": ("Exercise", "a dim_exercise.exercise_id; (exercise_id, view, region_muscle_id) unique"),
+        "exercise_name": ("dim_exercise.name", ""),
+        "view": ("Body map view", "front, back, deep_front, deep_back"),
+        "region_muscle_id": ("Drawn region", "an int_muscle_region.region_muscle_id of the view"),
+        "region_name": ("dim_muscle.name of the region", ""),
+        "muscle_group_id": ("dim_muscle.muscle_group_id of the region", "a dim_muscle_group.muscle_group_id"),
+        "level": ("Highest fact_exercise_muscle.involvement of the contributing rows", "1, 2, 3"),
+        "role": ("Strongest fact_exercise_muscle.role of the contributing rows: prime mover, then synergist, "
+                 "then stabilizer. Taken apart from level, so the two may come from different rows",
+                 "prime mover, synergist, stabilizer"),
+        "contributing_muscle_ids": ("The fact muscles that light the region, sorted, joined by \"; \"", "never empty"),
+        "contributing_count": ("Number of contributing muscles", "1 or more"),
     }),
 ]
 
