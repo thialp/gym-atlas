@@ -20,8 +20,16 @@ Feature kinds (property kind):
 - popout: each muscle piece scaled about its centroid (the mean of its hex centres).
 - shadow: the popout moved right and down by 0.03 Mercator degrees.
 - ghost: the outline hexes of each surface muscle, per body and side, for the deep layer.
-- callout: a line from each left or right piece centroid to a label point at x -1.0 (front) or
-  19.8 (back), at the centroid's height.
+- callout: one line per body and surface muscle, from the centroid of the person's right piece
+  (the center piece when there is no right piece) to a label point at x -1.0 (front) or 19.8
+  (back). Labels start at the anchor's height; per body, sorted top to bottom, each label is
+  pushed down until it sits at least LABEL_GAP Mercator degrees below the one above.
+
+Surface muscle, popout and ghost features carry deep_pattern: a regular expression such as
+\\|(mus_a|mus_b)\\| that matches the pick-string tokens of the deep muscles shown as this
+muscle (dim_muscle.shown_as_muscle_id; a shown_as parent without hexes resolves to its drawn
+parts, and a deep parent such as iliopsoas joins the pattern wherever its parts land). Empty
+string when no deep muscle lies under it.
 """
 import argparse
 import csv
@@ -43,6 +51,7 @@ BODY_X = {"front": 0.0, "back": 10.0}
 VIEW_BODY = {"front": "front", "back": "back", "deep_front": "front", "deep_back": "back"}
 LABEL_X = {"front": -1.0, "back": 19.8}
 SHADOW_DX, SHADOW_DY = 0.03, -0.03
+LABEL_GAP = 0.35
 KIND_ORDER = ["body", "muscle", "hex", "popout", "shadow", "ghost", "callout"]
 # pointy-top: corners at 90, 150, ..., 30 degrees
 CORNERS = [
@@ -110,8 +119,32 @@ def _sort_key(f):
     )
 
 
+def deep_patterns(muscles, drawn):
+    """Surface muscle id -> regex of the deep muscle tokens shown as it ("" when none)."""
+    under = defaultdict(set)
+    for muscle_id, m in muscles.items():
+        if m["layer"] != "deep" or not m["shown_as_muscle_id"]:
+            continue
+        target = m["shown_as_muscle_id"]
+        targets = [target] if target in drawn else sorted(
+            k for k, v in muscles.items() if v["part_of_muscle_id"] == target and k in drawn)
+        parent = m["part_of_muscle_id"]
+        ids = {muscle_id}
+        if parent and muscles[parent]["layer"] == "deep":
+            ids.add(parent)
+        for t in targets:
+            under[t] |= ids
+    return {
+        k: ("\\|(" + "|".join(sorted(under[k])) + ")\\|" if under[k] else "")
+        for k in drawn
+    }
+
+
 def build_features(hex_rows, muscles, shrink=0.9, pop=1.10):
     features = []
+    drawn = {r["muscle_id"] for r in hex_rows if r["view"] in ("front", "back") and r["muscle_id"]}
+    patterns = deep_patterns(muscles, drawn)
+    anchors = {}  # (body, muscle_id) -> (side, mx, my) for the callout
     pieces = defaultdict(list)  # (body, layer, muscle_id, side) -> [(cx, cy, ring)]
     body_parts = defaultdict(list)  # (body, body_part) -> [ring]
     ghosts = defaultdict(list)  # (body, muscle_id, side) -> [ring]
@@ -153,23 +186,39 @@ def build_features(hex_rows, muscles, shrink=0.9, pop=1.10):
         my = sum(h[1] for h in hexes) / len(hexes)
         rings = [h[2] for h in hexes]
         popped = [scale_ring(g, mx, my, pop) for g in rings]
+        extra = {"deep_pattern": patterns[muscle_id]} if layer == "surface" else {}
         features.append(_feature("MultiPolygon", [[to_geo(g)] for g in rings],
-                                 {"kind": "muscle", **props}))
+                                 {"kind": "muscle", **props, **extra}))
         features.append(_feature("MultiPolygon", [[to_geo(g)] for g in popped],
-                                 {"kind": "popout", **props}))
+                                 {"kind": "popout", **props, **extra}))
         features.append(_feature("MultiPolygon",
                                  [[to_geo(g, SHADOW_DX, SHADOW_DY)] for g in popped],
                                  {"kind": "shadow", **props}))
-        if side in ("right", "left"):
-            label = [LABEL_X[body], to_lat(my)]
+        if layer == "surface" and side in ("right", "center"):
+            key = (body, muscle_id)
+            if side == "right" or key not in anchors:
+                anchors[key] = (side, mx, my)
+
+    for body in ("front", "back"):
+        slots = sorted(((a[2], k[1]) for k, a in anchors.items() if k[0] == body),
+                       key=lambda s: (-s[0], s[1]))
+        last = None
+        for my, muscle_id in slots:
+            ly = my if last is None else min(my, last - LABEL_GAP)
+            last = ly
+            side, mx, _ = anchors[(body, muscle_id)]
+            label = [LABEL_X[body], to_lat(ly)]
             features.append(_feature("LineString", [[mx, to_lat(my)], label], {
-                "kind": "callout", **props, "label_lon": label[0], "label_lat": label[1],
+                "kind": "callout", "body": body, "layer": "surface",
+                **_muscle_props(muscle_id, muscles), "side": side,
+                "label_lon": label[0], "label_lat": label[1],
             }))
 
     for (body, muscle_id, side), rings in ghosts.items():
         features.append(_feature("MultiPolygon", [[to_geo(g)] for g in rings], {
             "kind": "ghost", "body": body, "layer": "deep",
             **_muscle_props(muscle_id, muscles), "side": side,
+            "deep_pattern": patterns[muscle_id],
         }))
 
     features.sort(key=_sort_key)

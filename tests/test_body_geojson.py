@@ -14,6 +14,7 @@ MUSCLE_CSV = REPO_ROOT / "data" / "reference" / "dim_muscle.csv"
 PROPERTIES = {
     "kind", "body", "layer", "muscle_id", "part_of_muscle_id", "muscle_group_id",
     "side", "hex_id", "depth", "label_lon", "label_lat", "body_part",
+    "deep_pattern",
 }
 KINDS = {"body", "muscle", "hex", "popout", "shadow", "ghost", "callout"}
 
@@ -135,12 +136,30 @@ def test_popout_shadow_callout_follow_pieces(features):
         ]
         assert sorted(keys) == sorted(pieces)
     callouts = _kind(features, "callout")
-    assert len(callouts) == sum(1 for k in pieces if k[3] != "center")
+    surface = {(k[0], k[2]) for k in pieces if k[1] == "surface"}
+    assert len(callouts) == len(surface) == 51
+    assert {(f["properties"]["body"], f["properties"]["muscle_id"]) for f in callouts} == surface
     for f in callouts:
         p = f["properties"]
         assert f["geometry"]["type"] == "LineString"
         assert p["label_lon"] == (-1.0 if p["body"] == "front" else 19.8)
         assert f["geometry"]["coordinates"][-1] == [p["label_lon"], p["label_lat"]]
+        has_right = (p["body"], "surface", p["muscle_id"], "right") in pieces
+        assert p["side"] == ("right" if has_right else "center")
+
+
+def test_callout_labels_spaced(features, hex_rows):
+    max_row = max(int(r["row"]) for r in hex_rows)
+    min_row = min(int(r["row"]) for r in hex_rows)
+    top = 11.5 - min_row * 1.5 * 0.1 / math.sqrt(3)
+    bottom = 11.5 - max_row * 1.5 * 0.1 / math.sqrt(3)
+    for body in ("front", "back"):
+        ys = sorted(_merc_y(f["properties"]["label_lat"])
+                    for f in _kind(features, "callout") if f["properties"]["body"] == body)
+        assert ys
+        for a, b in zip(ys, ys[1:]):
+            assert b - a >= 0.35 - 1e-9
+        assert bottom - 1.0 <= ys[0] and ys[-1] <= top + 1.0
 
 
 def test_ghost_covers_surface_outlines(features, hex_rows, muscles):
@@ -187,6 +206,12 @@ def test_only_body_columns(features):
             assert "body_part" not in p
         else:
             assert p["body_part"]
+        carries = p["kind"] == "ghost" or (
+            p["kind"] in ("muscle", "popout") and p["layer"] == "surface")
+        if carries:
+            assert isinstance(p["deep_pattern"], str)
+        else:
+            assert "deep_pattern" not in p
 
 
 def test_body_parts_named(features, hex_rows):
@@ -197,3 +222,40 @@ def test_body_parts_named(features, hex_rows):
     got = [(f["properties"]["body"], f["properties"]["body_part"]) for f in _kind(features, "body")]
     assert len(got) == len(set(got))
     assert set(got) == want
+
+
+def test_deep_patterns(features, muscles):
+    import re
+    deep = {k for k, m in muscles.items() if m["layer"] == "deep"}
+    carriers = [f["properties"] for f in features if "deep_pattern" in f["properties"]]
+    by_muscle = defaultdict(set)
+    for p in carriers:
+        by_muscle[p["muscle_id"]].add(p["deep_pattern"])
+    assert all(len(v) == 1 for v in by_muscle.values())
+    pattern = {k: v.pop() for k, v in by_muscle.items()}
+    drawn = set(pattern)
+    for d in deep:
+        target = muscles[d]["shown_as_muscle_id"]
+        parent = muscles[d]["part_of_muscle_id"]
+        want = {target} if target in drawn else {
+            k for k in drawn if muscles[k]["part_of_muscle_id"] == target}
+        assert want, d
+        token = "|" + d + "|"
+        hits = {k for k, pat in pattern.items() if pat and re.search(pat, token)}
+        if any(muscles[c]["part_of_muscle_id"] == d for c in deep):
+            child_targets = set()
+            for c in deep:
+                if muscles[c]["part_of_muscle_id"] == d:
+                    t = muscles[c]["shown_as_muscle_id"]
+                    child_targets |= {t} if t in drawn else {
+                        k for k in drawn if muscles[k]["part_of_muscle_id"] == t}
+            want |= child_targets
+        assert hits == want, d
+        assert not re.search(pattern[next(iter(want))], "|" + d + "_x|")
+    assert {k for k, pat in pattern.items()
+            if pat and re.search(pat, "|mus_pectoralis_minor|")} == {
+        "mus_pectoralis_major_clavicular", "mus_pectoralis_major_sternal"}
+    for k, pat in pattern.items():
+        if pat:
+            assert re.fullmatch(r"\\\|\((mus_[a-z_]+)(\|mus_[a-z_]+)*\)\\\|", pat), pat
+    assert any(pat == "" for pat in pattern.values())
