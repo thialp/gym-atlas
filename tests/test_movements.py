@@ -174,12 +174,13 @@ def test_known_prime_movers(con):
 
 
 def test_bridge_sources(con):
-    """Gray's 1918 for every row but the two that a later study supplies."""
+    """Gray's 1918 for every row but the three that rest on a later study."""
     rows = con.execute("""select movement_id, muscle_id, role, source_id from bridge_movement_muscle
         where source_id <> 'src_grays_anatomy_1918' order by 1, 2""").fetchall()
     assert rows == [
         ("mov_hip_extension", "mus_adductor_magnus", "synergist", "src_neumann_2010_hip"),
         ("mov_trunk_extension", "mus_multifidus", "synergist", "src_macintosh_1986_multifidus"),
+        ("mov_trunk_rotation", "mus_multifidus", "synergist", "src_macintosh_1986_multifidus"),
     ]
 
 
@@ -222,19 +223,44 @@ def test_parts_have_rows_for_the_movements_their_action_states(con):
         assert _role(con, movement_id, muscle_id) == role, (movement_id, muscle_id)
 
 
-def test_part_without_rows_must_have_a_parent_with_rows(con):
-    """A part with no bridge rows of its own inherits its parent's rows, so the
-    parent must have some."""
+PART_UNION = """
+    select m.muscle_id, b.movement_id
+    from dim_muscle m join bridge_movement_muscle b
+      on b.muscle_id = m.muscle_id or b.muscle_id = m.part_of_muscle_id
+    where m.part_of_muscle_id is not null"""
+
+
+def test_part_movements_are_own_rows_plus_parent_rows(con):
+    """A part's movements are its own bridge rows plus all of its parent's."""
+    union = set(con.execute(PART_UNION).fetchall())
+    own = set(con.execute("select muscle_id, movement_id from bridge_movement_muscle").fetchall())
+    assert ("mus_pectoralis_major_sternal", "mov_shoulder_adduction") in union
+    assert ("mus_pectoralis_major_sternal", "mov_shoulder_adduction") not in own
+    assert ("mus_pectoralis_major_clavicular", "mov_shoulder_adduction") in union
+    assert ("mus_psoas_major", "mov_trunk_flexion") in union
+    parts = {r[0] for r in con.execute(
+        "select muscle_id from dim_muscle where part_of_muscle_id is not null").fetchall()}
+    assert {m for m, _ in union} == parts
+
+
+def test_part_union_must_not_be_empty(con):
+    """Every part has a parent, and its own rows plus its parent's are at least one row."""
     assert _failing(con, "movement_muscle_rules") == 0
     base = "'x', 'x', 'grp_core', {parent}, 'surface', null, 'front', null, 'o', 'i', 'a', 'src_grays_anatomy_1918'"
-    # inherits from a parent that has rows: allowed
+    # no rows of its own, but its parent has rows: allowed
     con.execute("insert into dim_muscle values ('mus_test_part_ok', "
                 + base.format(parent="'mus_rectus_abdominis'") + ")")
     assert _failing(con, "movement_muscle_rules") == 0
-    # the parent (transversus abdominis) has no rows to inherit
+    # neither the part nor its parent (transversus abdominis) has a row
     con.execute("insert into dim_muscle values ('mus_test_part_bad', "
                 + base.format(parent="'mus_transversus_abdominis'") + ")")
     assert _failing(con, "movement_muscle_rules") == 1
+    # the parent is not a muscle at all
+    con.execute("insert into dim_muscle values ('mus_test_part_orphan', "
+                + base.format(parent="'mus_nope'") + ")")
+    con.execute("insert into bridge_movement_muscle values "
+                "('mov_trunk_flexion', 'mus_test_part_orphan', 'synergist', 'src_grays_anatomy_1918')")
+    assert _failing(con, "movement_muscle_rules") == 2
 
 
 def test_make_muscles_reproduces_movement_csvs(tmp_path):

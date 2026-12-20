@@ -1,4 +1,4 @@
-def test_ref_source_has_22_rows(con):
+def test_ref_source_row_count(con):
     assert con.execute("select count(*) from ref_source").fetchone()[0] == 24
 
 

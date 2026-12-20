@@ -7,8 +7,8 @@ This file is where the rows are authored: edit the lists below, then run
     python tools/make_muscles.py <root>     (writes under another root)
 Origin, insertion and action are our own words from Gray's Anatomy 1918; two
 action clauses that Gray's lacks come from later studies, each cited on its
-bridge row (multifidus bending the spine backward, adductor magnus extending
-the hip).
+bridge row (multifidus bending the spine backward and only helping to rotate
+it, adductor magnus extending the hip).
 The movement rows live here too, because every bridge row is read off the
 action text of a muscle row in this file and must change with it.
 """
@@ -424,9 +424,10 @@ MOVEMENTS = [
 
 # Movement to muscle bridge: one row for each joint movement that a muscle's
 # action text above states. A named part gets a row for every movement its own
-# action text states, beside its parent's rows; a part with no bridge rows of its
-# own inherits its parent's rows (none is in that case today, a data test keeps
-# the parent from being empty). Actions that are not joint movements (compressing
+# action text states. A part's movements are a union: its own rows plus all of
+# its parent's rows (both pectoralis heads also adduct the arm, through the
+# pectoralis major row), so parent rows are not repeated on the parts. A data
+# test keeps every part with a parent and a union of at least one row. Actions that are not joint movements (compressing
 # the abdomen, steadying a joint, tightening a fascia, holding up an arch) have no row.
 # Role: P = prime mover, S = synergist. Gray's 1918 decides where it ranks the
 # muscles: P when it gives the movement to the muscle outright or calls it the
@@ -469,7 +470,7 @@ BRIDGE = {
  ("trunk","flexion"): [("mus_rectus_abdominis",P),("mus_external_oblique",S),("mus_internal_oblique",S),("mus_psoas_major",S)],
  ("trunk","extension"): [("mus_erector_spinae",P),("mus_multifidus",S,MB86)],
  ("trunk","lateral flexion"): [("mus_external_oblique",P),("mus_internal_oblique",P),("mus_quadratus_lumborum",P),("mus_erector_spinae",S),("mus_psoas_major",S)],
- ("trunk","rotation"): [("mus_external_oblique",P),("mus_internal_oblique",P),("mus_multifidus",S)],
+ ("trunk","rotation"): [("mus_external_oblique",P),("mus_internal_oblique",P),("mus_multifidus",S,MB86)],
  ("hip","flexion"): [("mus_iliopsoas",P),("mus_psoas_major",P),("mus_iliacus",P),("mus_rectus_femoris",S),("mus_sartorius",S),("mus_pectineus",S),("mus_adductor_longus",S),("mus_adductor_brevis",S)],
  ("hip","extension"): [("mus_gluteus_maximus",P),("mus_biceps_femoris",P),("mus_semitendinosus",P),("mus_semimembranosus",P),("mus_adductor_magnus",S,N10)],
  ("hip","abduction"): [("mus_gluteus_medius",P),("mus_gluteus_minimus",P),("mus_tensor_fasciae_latae",S),("mus_sartorius",S),("mus_piriformis",S)],
