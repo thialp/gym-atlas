@@ -6,14 +6,14 @@ Every machine, every muscle: an open library for gym beginners.
 
 Gym Atlas is an open, downloadable library of gym machines, the muscles of the body and the exercises that link them. It is for people starting at a gym who don't know how the machines work and are shy to ask.
 
-Today it is four things: the reference library (muscles, joint movements, equipment types with their aliases and products, a catalog of exercises), a table of which muscles each exercise works and how hard, the matching SQL that maps a gym's own equipment names to equipment types, and two sample gyms that the matching runs on. There is no app or page for it yet; you build it and read the CSVs.
+Today it is five things: the reference library (muscles, joint movements, equipment types with their aliases and products, a catalog of exercises), a table of which muscles each exercise works and how hard, the data for a hex body map that shows those muscles on the body, the matching SQL that maps a gym's own equipment names to equipment types, and two sample gyms that the matching runs on. There is no app or page for it yet; you build it and read the CSVs.
 
 It states facts and does not coach. There are no tips, no motivation lines and no technique advice. It is not a substitute for a personal trainer, a physical therapist or a doctor.
 
 ## What is in the library today
 
 - 13 muscle groups, such as chest, upper back, front thigh and calves.
-- 65 muscle entries: 47 surface entries (39 whole muscles and 8 named parts, for example the three parts of the deltoid) and 18 deep entries (15 whole muscles and 3 named parts), such as the rotator cuff and the deep hip rotators. A body map cannot show a deep muscle, so each deep entry names the surface muscle over it, which the map lights in its place. Each entry has where the muscle starts, where it attaches and what it does, in our own words from Gray's Anatomy (1918), and 59 carry an Uberon anatomy id. Muscle actions follow the 1918 text in modern words, and they get a read by someone outside the project before the first release.
+- 65 muscle entries: 47 surface entries (39 whole muscles and 8 named parts, for example the three parts of the deltoid) and 18 deep entries (15 whole muscles and 3 named parts), such as the rotator cuff and the deep hip rotators. The front and back views of the body map cannot show a deep muscle, so each deep entry names the surface muscle over it, which those views light in its place; the deep views draw it where it lies. Each entry has where the muscle starts, where it attaches and what it does, in our own words from Gray's Anatomy (1918), and 59 carry an Uberon anatomy id. Muscle actions follow the 1918 text in modern words, and they get a read by someone outside the project before the first release.
 - 41 joint movements, such as shoulder flexion and knee extension, and 141 movement-to-muscle rows that say which muscles produce each movement, as prime mover or synergist. A named part has the movements of its own rows and of its parent's rows.
 - 90 equipment types, from seated leg press to rowing machine, in 7 categories.
 - 1758 aliases: the common names, brand lines and placard text that gyms use for those types. Most brand lines are written without model numbers ("Selection Leg Press", "Insignia Chest Press", "Life Fitness Leg Press"), so a beginner can type what the placard says.
@@ -25,7 +25,8 @@ It states facts and does not coach. There are no tips, no motivation lines and n
 - 49 cardio MET values from the 2024 Compendium of Physical Activities (ref_cardio_met) for 10 of the 15 cardio machine types, by speed, watts or effort, with each value exactly as published. The other 5 (recumbent bike, recumbent stepper, vertical climber, rope trainer, pedal stepper) have no Compendium row that names them.
 - 897 catalog exercises from free-exercise-db, as published.
 - 2 sample gyms, with their equipment types and counts.
-- Two library marts for Tableau and the coming artifact: marts/mart_library_exercise_muscle.csv and marts/mart_library_coverage.csv.
+- A hex body map (dim_body_hex) in 4 views of 7174 hexes each, with 27 drawn muscles in front, 24 in back, 35 in deep_front and 32 in deep_back. mart_library_exercise_region has 2392 rows, one per exercise, view and drawn region it lights.
+- Three library marts for Tableau and the coming artifact, plus the body table: marts/mart_library_exercise_muscle.csv, marts/mart_library_coverage.csv, marts/mart_library_exercise_region.csv and data/reference/dim_body_hex.csv.
 
 ## How the exercise-to-muscle levels are derived
 
@@ -56,10 +57,43 @@ It reads: on the seated leg press, the vastus lateralis (the outer quad, a part 
 
 mart_library_coverage counts, for every equipment type, muscle and source, how many exercises or rows it has, zero included. A muscle with no exercise yet shows 0 in its three role rows.
 
+## Hex body map
+
+dim_body_hex (data/reference/dim_body_hex.csv) is the human body drawn as small hexagons, one row per hex. It has four views on one shared grid:
+
+| view | What it shows |
+|---|---|
+| front | the surface muscles seen from the front |
+| back | the surface muscles seen from behind |
+| deep_front | the deep muscles of the front where they lie (vastus intermedius, pectoralis minor, psoas major and iliacus, among others), and the front surface muscles everywhere else |
+| deep_back | the deep muscles of the back where they lie (the rhomboids, supraspinatus, multifidus, gluteus minimus, among others), and the back surface muscles everywhere else |
+
+Each hex belongs to one drawn muscle (muscle_id) or to one non-muscle part (body_part: body, head, neck, hand, foot, knee, elbow, wrist, ankle or spine). Only leaf muscles are drawn: the deltoid shows as its three heads, the pectoralis major as its two heads and the quadriceps as its four muscles. The person's right half is drawn and mirrored, so side is left, right or center and the two halves always match. depth runs from just above 0 at the edge of a muscle or body part to 1 in its middle, so a map can shade each muscle lighter in its middle and darker at its edge.
+
+How a beginner reads it: pick an exercise and a view. The hexes of the muscles the exercise works are filled with their group color, and the higher the level, the stronger the fill (1 low, 2 moderate, 3 high). The rest of the body stays gray. The front view faces you, so the person's right side is on your left; the back view shows the person from behind. A deep view shows what lies under the surface muscles.
+
+mart_library_exercise_region lights the map. It has one row per exercise, view and drawn region, with the highest level and the strongest role of the exercise-to-muscle rows that land on that region. int_muscle_region holds the five rules that map each muscle to the regions it lights in each view (self, deep_self, shown_as, covered and part, described in the [data dictionary](docs/data_dictionary.md#int_muscle_region)). A deep muscle in a front or back view lights the surface muscle over it. In deep_front, rectus femoris has no hexes of its own, because vastus intermedius is drawn over all of it, so a rectus femoris row lights vastus intermedius there.
+
+Colors: dim_muscle_group.color holds one color per group, 13 in all. Draw every body_part hex in the body gray #d4d4d4; every group color has at least 3:1 contrast against it. Groups whose hexes touch on the body differ by at least 8 (OKLab delta E x 100) under simulated protan, deutan and tritan vision, and by at least 15 in normal vision. Some pairs that never touch are closer, so legends and tooltips show the group name. dim_muscle_group.color is the same in the deep views, and a deep muscle takes its group's color. A darker shade where dim_muscle.layer is deep is an optional display choice that Tableau and the artifact may use to tell deep regions apart.
+
+### How to draw it in Tableau
+
+1. Connect to data/reference/dim_body_hex.csv and marts/mart_library_exercise_region.csv. Relate them on view = view and muscle_id = region_muscle_id, so every hex stays and only the lit ones get a level. Add data/reference/dim_muscle.csv on muscle_id and data/reference/dim_muscle_group.csv on muscle_group_id for the group and its color.
+2. Make two calculated fields: x = col + 0.5 * (row % 2) and y = -row * 0.866. In Tableau they read [col] + 0.5 * ([row] % 2) and -[row] * 0.866. Odd rows sit half a hex to the right, and rows are 0.866 hex widths apart.
+3. Put x on Columns and y on Rows as continuous (green) pills, as dimensions. Set the mark type to Shape and use a pointy-top hexagon image as a custom shape (in My Tableau Repository, Shapes). A custom shape takes the mark color only when it is a solid single-color PNG with a transparent background. Size the marks until neighbors just touch.
+4. Fix both axes (Edit Axis, Fixed) to the same range in every view, so the body keeps its proportions and does not jump when the view or the exercise changes.
+5. Put hex_id on Detail and view (from dim_body_hex) on Filters, one value at a time. Pick the exercise with a parameter, not a filter: a filter on exercise_name drops the hexes the exercise does not light. Make a field lit level = MAX(IF [exercise_name] = [Exercise] THEN [level] END), where [Exercise] is the parameter.
+6. Tableau does not read hex codes from the data, so the gray needs a calculated field and the colors are set by hand. Make a field color key = IF ISNULL([lit level]) THEN "none" ELSE ATTR([muscle_group_id]) END (lit level is an aggregate, so the group needs ATTR), put it on Color, and in Edit Colors give each group its dim_muscle_group.color and "none" the body gray #d4d4d4 (or load the colors as a .tps palette in Preferences.tps).
+7. Show the level through the color key too: color key = IF ISNULL([lit level]) THEN "none" ELSE ATTR([muscle_group_id]) + " " + STR([lit level]) END gives each group three keys, one per level. In Edit Colors give each group three shades of its color, light for 1 and the full dim_muscle_group.color for 3. When the map shows one muscle or one group, a sequential palette on lit level works as well.
+
+These steps are written from the Tableau documentation; the coming Tableau How-To checks them in a workbook.
+
+The outlines are our own drawing, with Gray's Anatomy (1918, public domain in the US) as the anatomical reference; no copyrighted figure was traced. tools/make_body_hex.py fills the grid from data/reference/sources/body_outlines.json, and tools/body/outline_format.md describes the outline format. The counts in the library section above are tested, and so is the drawing: every hex has one owner, each drawn muscle has at least 12 hexes per side (8 for deep and forearm muscles), each view holds 3,000 to 15,000 hexes, every deep muscle has hexes in its deep view, and every exercise-to-muscle row lights a drawn region in each view of its side.
+
 ## What is coming
 
 - You write your gym's equipment in your own words, and the library tells you what each machine is and which exercises it does.
-- A hex body map: the body drawn as thousands of small hexagons, front and back, colored by muscle group and by how hard each exercise works each muscle.
+- The hex body map drawn in Tableau and in the artifact, colored by muscle group and by how hard each exercise works each muscle. The data for it is in the library today (see Hex body map).
 - A plan generator: pick days per week and session length, and get a weekly plan from the machines your gym has.
 - A Tableau Public How-To that teaches the hex body map.
 - A Claude artifact where anyone can build their own plan.
@@ -73,8 +107,8 @@ The library is a small data warehouse in DuckDB. Hand-authored CSVs and one pinn
 | macros | sql/00_macros.sql | normalize_name and singular_name, used by staging and matching |
 | raw | sql/01_raw/ | free-exercise-db exercises.json as loaded, at a pinned commit |
 | staging | sql/02_staging/ | reference tables from data/reference/, the cleaned catalog, the sample gyms from data/samples/ |
-| intermediate | sql/03_intermediate/ | int_gym_equipment_match: each sample gym name matched to an equipment type |
-| marts | sql/04_marts/ | mart_library_exercise_muscle, mart_library_coverage and mart_match_report, exported to marts/ |
+| intermediate | sql/03_intermediate/ | int_gym_equipment_match: each sample gym name matched to an equipment type; int_muscle_region: the drawn regions each muscle lights in each body map view |
+| marts | sql/04_marts/ | mart_library_exercise_muscle, mart_library_coverage, mart_library_exercise_region and mart_match_report, exported to marts/ |
 | tests | tests/sql/ | one SELECT per data rule; it returns the rows that break the rule, and zero rows is a pass |
 
 Every table and column is described in [docs/data_dictionary.md](docs/data_dictionary.md). The reference tables in data/reference/ are:
@@ -90,12 +124,13 @@ Every table and column is described in [docs/data_dictionary.md](docs/data_dicti
 | dim_exercise, bridge_exercise_equipment | exercises in and out of scope, and the primary, alternative, also-needed and optional equipment of each |
 | ref_exercise_variant | free-exercise-db variants merged into a base exercise |
 | fact_exercise_muscle | the muscles each exercise works, with role, involvement, evidence and source |
+| dim_body_hex | the hexes of the hex body map, each owned by one drawn muscle or one body part |
 | ref_cardio_met | cardio MET values from the 2024 Compendium of Physical Activities |
 | ref_source | every source, with its license and how it is used |
 
 data/reference/sources/exercise_muscle_evidence.csv is the public source file for fact_exercise_muscle: one reading per exercise, muscle and source, with the %MVIC value or rank the source reports and our finding. It holds numbers, never levels.
 
-ref_source.csv and the evidence file are edited by hand. The muscle, movement, equipment, exercise, exercise-to-muscle and cardio MET CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py, make_exercises.py, make_exercise_muscle.py, make_cardio_met.py), and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output, and that every count in this README equals the build.
+ref_source.csv and the evidence file are edited by hand. The muscle, movement, equipment, exercise, exercise-to-muscle and cardio MET CSVs are written by scripts in tools/ (make_muscles.py, make_equipment.py, make_exercises.py, make_exercise_muscle.py, make_cardio_met.py), the body map hexes by tools/make_body_hex.py from data/reference/sources/body_outlines.json, and the data dictionary by tools/make_data_dictionary.py. Tests check that each committed file equals the script's output, and that every count in this README equals the build.
 
 ### How to build
 

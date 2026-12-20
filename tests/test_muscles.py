@@ -17,9 +17,10 @@ def test_every_group_has_a_muscle(con):
         where not exists (select 1 from dim_muscle m where m.muscle_group_id=g.muscle_group_id)""").fetchone()[0] == 0
 
 
-def test_thirteen_groups_with_empty_color(con):
+def test_thirteen_groups_each_with_a_color(con):
+    """The colors themselves are tested in tests/test_body_map.py."""
     assert con.execute("select count(*) from dim_muscle_group").fetchone()[0] == 13
-    assert con.execute("select count(*) from dim_muscle_group where color is not null").fetchone()[0] == 0
+    assert con.execute("select count(*) from dim_muscle_group where color is null").fetchone()[0] == 0
 
 
 def test_dim_muscle_columns(con):

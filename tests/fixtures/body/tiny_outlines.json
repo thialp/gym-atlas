@@ -1,0 +1,13 @@
+{
+  "frame": {"width": 30, "height": 40},
+  "views": {
+    "front": [
+      {"id": "silhouette", "muscle_id": null, "body_part": "body", "z": 0,
+       "polygons": [[[0, 2], [22, 2], [22, 30], [0, 30]]]},
+      {"id": "abs", "muscle_id": "mus_rectus_abdominis", "body_part": null, "z": 1,
+       "polygons": [[[0, 2], [12, 2], [12, 20], [0, 20]]]},
+      {"id": "oblique", "muscle_id": "mus_external_oblique", "body_part": null, "z": 2,
+       "polygons": [[[8, 12], [22, 12], [22, 30], [8, 30]]]}
+    ]
+  }
+}

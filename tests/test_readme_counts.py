@@ -18,6 +18,7 @@ INVOLVEMENT = "select count(*) from fact_exercise_muscle where involvement = {}"
 EMG = "evidence in ('emg review', 'emg study')"
 MUSCLE = "select count(*) from dim_muscle where layer = '{}' and part_of_muscle_id is {} null"
 GYM = "select {} from input_gym_equipment where gym_id = '{}'"
+DRAWN = "select count(distinct muscle_id) from dim_body_hex where view = '{}'"
 
 CLAIMS = [
     (r"(\d+) muscle groups", ["select count(*) from dim_muscle_group"]),
@@ -92,6 +93,13 @@ CLAIMS = [
         "select count(*) from ref_source where use = 'copied'",
         "select count(*) from ref_source where use = 'facts cited'",
         "select count(*) from ref_source where use = 'studied only'"]),
+    (r"A hex body map \(dim_body_hex\) in (\d+) views of (\d+) hexes each, with (\d+) drawn muscles in "
+     r"front, (\d+) in back, (\d+) in deep_front and (\d+) in deep_back", [
+        "select count(distinct view) from dim_body_hex",
+        "select case when min(n) = max(n) then min(n) end from "
+        "(select count(*) as n from dim_body_hex group by view)",
+        DRAWN.format("front"), DRAWN.format("back"), DRAWN.format("deep_front"), DRAWN.format("deep_back")]),
+    (r"mart_library_exercise_region has (\d+) rows", ["select count(*) from mart_library_exercise_region"]),
     (r"Sample club A has (\d+) equipment types and (\d+) units, Sample club B has (\d+) types "
      r"and (\d+) units", [
         GYM.format("count(*)", "gym_sample_a"), GYM.format("sum(quantity)", "gym_sample_a"),
