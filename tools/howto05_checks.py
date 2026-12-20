@@ -360,9 +360,7 @@ def checks():
     joints = Counter(p["body"] for p in feats if p["kind"] == "body" and p["body_part"] in ("knee", "elbow", "wrist", "ankle", "spine"))
     add("joint shapes", f"{sum(joints.values())} of the {kinds['body']} body shapes are joints")
 
-    # --- the page notes
-    add("note, Surface", f"{len(drawn['surface'])} muscles drawn")
-    add("note, Deep", f"{len(drawn['deep'])} muscles drawn, surface as a ghost")
+    # --- the deep list's second lines
     seconds = sum(1 for r in slots if r["layer"] == "deep" and r["second_line"])
     add("second lines", f"{seconds} second lines")
 

@@ -17,8 +17,8 @@ ING_NOUNS = {"string", "setting", "nothing", "anything", "everything", "somethin
 STEP_SHEETS = [
     "Step 1 · Connect", "Step 2 · Muscle layer", "Step 3 · Group colors", "Step 4 · Surface or deep",
     "Step 5 · Tooltip", "Step 6 · Click to pick", "Step 7 · Pop-out", "Step 8 · Tick list", "Step 9 · Reset",
-    "Step 10 · Finished page", "Step 11 · Hex shading", "Step 12 · Callouts", "Step 13 · One side or both",
-    "Step 14 · Finished Level 2 page",
+    "Step 10 · Level 1 checkpoint", "Step 11 · Hex shading", "Step 12 · Callouts", "Step 13 · One side or both",
+    "Step 14 · Finished page",
 ]
 
 
@@ -103,10 +103,14 @@ def test_series_format():
 def test_synced_to_the_final_workbook():
     """names the final workbook dropped are gone, and no formula is left marked as unchecked"""
     assert "check against stage 2" not in GUIDE
-    for gone in ("Second Line", "Item Label", "Foot Text", "Page · Foot"):
+    for gone in ("Second Line", "Item Label", "Foot Text", "Page · Foot", "Level 1 · The body", "Level 2 · Shading and callouts",
+                 "Page · Body 2", "Page · List 2", "Page · Reset 2", "Page · Layer 2", "Page · Back 2", "Page · Note", "Drawn Note",
+                 "Selected Count", "Step 10 · Finished page", "Finished Level 2 page", "Navigation"):
         assert gone not in GUIDE, gone
+        assert gone not in README, gone
     for needed in ("// Sub Line", "// Indent", "// Layer Word", "// Geo Anchor", "// Back Shape", "**Page · Back**",
-                   "Map > Map Options", "Presentation Mode", "Layers** button"):
+                   "Map > Map Options", "Presentation Mode", "Layers** button", "**The hex body map**",
+                   "Pick (Step 10 · Level 1 checkpoint)", "Hex body map.twbx"):
         assert needed in GUIDE, needed
 
 
