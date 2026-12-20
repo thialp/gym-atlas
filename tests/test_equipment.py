@@ -216,7 +216,7 @@ def test_make_equipment_reproduces_csvs(tmp_path):
                    check=True)
     for rel in ("data/reference/dim_equipment_type.csv", "data/reference/ref_equipment_alias.csv",
                 "data/reference/ref_equipment_ambiguous.csv", "data/reference/ref_match_contrast.csv",
-                "data/reference/ref_equipment_model.csv"):
+                "data/reference/ref_equipment_model.csv", "data/reference/ref_equipment_substitute.csv"):
         assert (tmp_path / rel).read_bytes() == (REPO_ROOT / rel).read_bytes(), rel
 
 
@@ -238,7 +238,9 @@ MANUFACTURERS = {"Technogym": "src_catalog_technogym", "Life Fitness": "src_cata
                  "Hammer Strength": "src_catalog_hammer_strength", "Cybex": "src_catalog_cybex",
                  "Hoist": "src_catalog_hoist", "Matrix": "src_catalog_matrix",
                  "Precor": "src_catalog_precor", "Nautilus": "src_catalog_nautilus",
-                 "Freemotion": "src_catalog_freemotion", "Star Trac": "src_catalog_star_trac"}
+                 "Freemotion": "src_catalog_freemotion", "Star Trac": "src_catalog_star_trac",
+                 "Concept2": "src_catalog_concept2", "VersaClimber": "src_catalog_versaclimber",
+                 "SciFit": "src_catalog_scifit", "Marpo": "src_catalog_marpo"}
 NEW_TYPES = ("eqt_hip_abduction_standing", "eqt_calf_raise_horizontal", "eqt_leg_curl_kneeling",
              "eqt_leg_extension_curl_combo", "eqt_chest_shoulder_press_combo",
              "eqt_biceps_triceps_combo", "eqt_abdominal_back_combo", "eqt_neck_4_way", "eqt_shrug",
@@ -272,8 +274,8 @@ def test_every_model_source_is_a_manufacturer_catalog(con):
     assert rows
     for source_id, use, license, accessed_on in rows:
         assert source_id.startswith("src_catalog_"), source_id
-        assert (use, license, accessed_on) == ("facts cited", "Product names cited as facts",
-                                               "2026-12-20"), source_id
+        assert (use, license) == ("facts cited", "Product names cited as facts"), source_id
+        assert accessed_on in ("2026-12-19", "2026-12-20"), source_id
 
 
 def test_each_manufacturer_has_its_catalog_and_models(con):
@@ -346,3 +348,32 @@ def test_manufacturer_names_only_when_one_type(con):
         assert _match(con, text) == [], text
     assert con.execute("""select equipment_type_id from ref_equipment_model where manufacturer =
         'Technogym' and product_name = 'Technogym Bike'""").fetchone()[0] == "eqt_bike_indoor_cycle"
+
+
+def test_substitutes(con):
+    """Ruling 8: an adjustable or utility bench stands in for a flat bench, an adjustable
+    bench for a utility bench; the decline bench has no substitute."""
+    pairs = set(con.execute("select equipment_type_id, substitute_type_id from ref_equipment_substitute").fetchall())
+    assert pairs == {("eqt_bench_flat", "eqt_bench_adjustable"), ("eqt_bench_flat", "eqt_bench_utility"),
+                     ("eqt_bench_utility", "eqt_bench_adjustable")}
+    assert _columns(con, "ref_equipment_substitute") == ["equipment_type_id", "substitute_type_id", "source_id"]
+
+
+def test_substitute_rule_catches_bad_rows(con):
+    assert _failing(con, "equipment_substitute") == 0
+    con.execute("""insert into ref_equipment_substitute values
+        ('eqt_nope', 'eqt_bench_flat', 'src_gym_atlas'),
+        ('eqt_bench_flat', 'eqt_bench_flat', 'src_gym_atlas'),
+        ('eqt_bench_flat', 'eqt_bench_adjustable', 'src_nope')""")
+    # unknown type 1, own substitute 1, pair twice 1, unknown source 1
+    assert _failing(con, "equipment_substitute") == 4
+
+
+def test_cardio_and_multi_hip_products(con):
+    rows = set(con.execute("""select manufacturer, product_name, equipment_type_id, product_url
+        from ref_equipment_model where manufacturer in ('Concept2', 'VersaClimber', 'SciFit', 'Marpo')
+        or product_name = 'Multi Hip'""").fetchall())
+    assert ("Technogym", "Multi Hip", "eqt_multi_hip",
+            "https://www.technogym.com/us/multi-hip-selection-900.html") in rows
+    assert {r[2] for r in rows} == {"eqt_multi_hip", "eqt_ski_erg", "eqt_vertical_climber",
+                                    "eqt_recumbent_stepper", "eqt_rope_trainer"}

@@ -45,3 +45,23 @@ from read_csv(
         'requirement': 'varchar'
     }
 );
+
+-- ref_exercise_variant: one row per free-exercise-db entry merged into another
+-- exercise as a variant (a grip, attachment, seat or one-arm version), under its
+-- free-exercise-db name, so a person typing the variant finds the base exercise.
+create or replace table ref_exercise_variant as
+select *
+from read_csv(
+    '__REPO_ROOT__/data/reference/ref_exercise_variant.csv',
+    header = true,
+    delim = ',',
+    quote = '"',
+    escape = '"',
+    encoding = 'utf-8',
+    columns = {
+        'variant_name': 'varchar',
+        'fedb_id': 'varchar',
+        'exercise_id': 'varchar',
+        'source_id': 'varchar'
+    }
+);

@@ -1,4 +1,5 @@
-"""Write data/reference/dim_exercise.csv and bridge_exercise_equipment.csv in one pass.
+"""Write data/reference/dim_exercise.csv, bridge_exercise_equipment.csv and
+ref_exercise_variant.csv in one pass.
 
 This file is where the exercise rows are authored: edit the lists below, then run
     python tools/make_exercises.py            (writes into the repo)
@@ -14,26 +15,39 @@ Rules
   manufacturer's product name (source column = that catalog's src_catalog_<maker>
   row in ref_source). free-exercise-db instruction text is never copied.
 - Scope (design 13): in when a machine or cable guides the path, or when it is a
-  dumbbell or bodyweight-station move done seated, lying on a bench, or supported.
-  scope_reason names the clause that applied. Out: Smith machine (all of it in v1),
-  unsupported bodyweight (hanging, held on the arms), standing dumbbell moves,
+  dumbbell, bodyweight-station or bodyweight move done seated, lying on a bench,
+  or supported. scope_reason names the clause that applied, one of IN_REASONS.
+  Out: Smith machine (all of it in v1), unsupported bodyweight (hanging, held on
+  the arms, bench dips), standing dumbbell moves,
   floor and head-on-bench dumbbell moves, lunges, Romanian deadlift, barbell and
   kettlebell lifts, plyometrics, Olympic lifts, balls, bands, stretching. Neck
   and grip machines have no exercises in v1.
-- One row per exercise. Variants that change only grip width, bar path behind the
-  neck, seat height, stance, attachment (rope or bar) or one-arm use of a two-arm
-  machine merge into the base row. A grip that changes the main muscles (hammer
-  curl, reverse curl) stays its own row.
+- One row per exercise. Variants that change only grip width or a grip direction
+  that keeps the main muscles, bar path behind the neck, seat height, stance,
+  bench angle or attachment (rope or bar) merge into the base row. A grip that
+  changes the main muscles (hammer curl, reverse curl) stays its own row.
+  One-arm or one-leg use of a two-sided machine or of two dumbbells merges into
+  the base row, unless free-exercise-db lists it as its own exercise with a
+  different setup (a single handle, a hand or knee on the bench); then it is
+  its own row with laterality "one side".
 - Equipment: the first id is the primary type (exactly one); "alt eqt_x" is another
   type that performs the same exercise (a combo machine, another cable station);
   "also eqt_x" is a second item the exercise needs (the bench for dumbbell work).
-  An exercise is available at a gym when the gym has the primary type or any
-  alternative, and every also-needed item.
+  The also-needed bench is the plainest one that does the job: flat bench for
+  lying flat or sitting without a back rest, upright utility bench for seated
+  work with a back rest, adjustable bench for an incline, decline bench for a
+  decline. ref_equipment_substitute (tools/make_equipment.py) says which benches
+  stand in for which. An exercise is available at a gym when the gym has the
+  primary type or any alternative, and, for each also-needed type, that type or
+  one of its substitutes. A bench is a primary type only for bodyweight moves
+  done lying or seated on it.
 - tier follows the primary type's category: selectorized and plate-loaded ->
   machine guided; cable -> cable; cardio -> cardio; free weight -> basic free
-  weight; bodyweight station -> bodyweight station.
-- movement_id is the main joint movement of the exercise (back extensions lead
-  with hip extension).
+  weight; bodyweight station, and a bench under a bodyweight move -> bodyweight
+  station.
+- movement_id is the main joint movement of the exercise. The back extension
+  bench leads with hip extension, the seated back extension machine with trunk
+  extension; bikes lead with knee extension.
 - Positions, in our words, at most 160 characters, no cues: start = the start of
   the lifting (concentric) phase; for an exercise done only as a lowering, the
   start of the lowering. For cardio, start and end describe one cycle.
@@ -41,7 +55,9 @@ Rules
   out, so the catalog shows what was considered: name, tier, fedb id and reason
   only, and no equipment rows. fedb entries left out in bulk (stretching,
   barbell, kettlebell, outdoor cardio, and so on) are not listed. MERGED lists
-  the fedb entries folded into another row as a variant.
+  the fedb entries folded into another row as a variant; they are written to
+  ref_exercise_variant under their free-exercise-db name, so a person typing the
+  variant finds the base exercise.
 """
 import csv
 import json
@@ -56,7 +72,11 @@ root = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO
 FEDB = "src_free_exercise_db"
 TIER = {"selectorized": "machine guided", "plate-loaded": "machine guided", "cable": "cable",
         "cardio": "cardio", "free weight": "basic free weight",
-        "bodyweight station": "bodyweight station"}
+        "bodyweight station": "bodyweight station", "bench or rack": "bodyweight station"}
+IN_REASONS = ("in: machine guides the path", "in: cable guides the path", "in: dumbbell, seated",
+              "in: dumbbell, lying on a bench", "in: dumbbell, supported",
+              "in: dumbbell, supported (upper back on a bench)", "in: bodyweight station, supported",
+              "in: bodyweight, lying on a bench", "in: bodyweight, seated on a bench")
 
 # id, name, main movement, laterality, fedb id or src_catalog_ source,
 # equipment ("primary, alt ..., also ..."), scope_reason, start position, end position
@@ -260,12 +280,12 @@ EXERCISES = [
   "eqt_row_t_bar", "in: machine guides the path",
   "Leaning face down with chest on the angled pad, feet on the foot plate, arms straight down holding the lever handles.",
   "Elbows bent and above the back, handles close to the chest pad."),
- ("ex_seated_back_extension_machine", "Seated back extension machine", "mov_hip_extension", "both", "src_catalog_life_fitness",
+ ("ex_seated_back_extension_machine", "Seated back extension machine", "mov_trunk_extension", "both", "src_catalog_life_fitness",
   "eqt_back_extension_seated, alt eqt_abdominal_back_combo", "in: machine guides the path",
   "Seated with feet on the foot rest, upper body leaning forward, roller pad across the upper back.",
   "Upper body leaning back past upright, roller pad pushed back with it."),
  ("ex_back_extension_on_bench", "Back extension on bench", "mov_hip_extension", "both", "Hyperextensions_Back_Extensions",
-  "eqt_back_extension_bench", "in: bodyweight station, supported",
+  "eqt_back_extension_bench, alt eqt_glute_ham_developer, alt eqt_glute_ham_reverse_hyper_combo", "in: bodyweight station, supported",
   "Face down with thighs on the hip pad and ankles under the rollers, upper body hanging forward and down from the hips.",
   "Upper body lifted until it is in one line with the legs."),
  ("ex_glute_ham_raise", "Glute ham raise", "mov_knee_flexion", "both", "Glute_Ham_Raise",
@@ -273,21 +293,21 @@ EXERCISES = [
   "Face down with knees just behind the knee pad, feet against the foot plate between the rollers, body straight and level.",
   "Knees bent, body upright above the knee pad from knees to head."),
  ("ex_assisted_pull_up", "Assisted pull-up", "mov_shoulder_adduction", "both", "src_catalog_life_fitness",
-  "eqt_pull_up_dip_assisted", "in: machine guides the path (assist pad carries part of body weight)",
+  "eqt_pull_up_dip_assisted", "in: machine guides the path",
   "Kneeling or standing on the assist pad, arms straight overhead holding the upper handles.",
   "Elbows bent and down beside the ribs, chin level with the handles, assist pad risen with the body."),
  ("ex_assisted_dip", "Assisted dip", "mov_elbow_extension", "both", "src_catalog_life_fitness",
-  "eqt_pull_up_dip_assisted", "in: machine guides the path (assist pad carries part of body weight)",
+  "eqt_pull_up_dip_assisted", "in: machine guides the path",
   "Kneeling or standing on the assist pad, hands on the dip handles at the sides, elbows bent behind the body, shoulders low.",
   "Arms straight, body pushed up above the handles, assist pad risen with the body."),
  ("ex_vertical_knee_raise", "Vertical knee raise", "mov_hip_flexion", "both", "Knee_Hip_Raise_On_Parallel_Bars",
-  "eqt_knee_raise_station, alt eqt_knee_raise_dip_combo, alt eqt_power_tower", "in: bodyweight station, supported (back pad and forearm rests)",
+  "eqt_knee_raise_station, alt eqt_knee_raise_dip_combo, alt eqt_power_tower", "in: bodyweight station, supported",
   "Back against the pad, forearms on the arm rests holding the grips, legs hanging straight down.",
   "Knees bent and lifted to hip height or above in front of the body."),
  ("ex_torso_rotation_machine", "Torso rotation machine", "mov_trunk_rotation", "one side", "src_catalog_life_fitness",
   "eqt_torso_rotation", "in: machine guides the path",
-  "Seated with the upper body or the legs held by the pads, turned to one side at the set start angle.",
-  "Upper body and hips turned past the middle toward the other side, against the pads."),
+  "Seated with the hips held by the seat and pads, the upper body turned to one side against the chest pad or handles.",
+  "Upper body turned past the middle toward the other side, the hips still facing forward."),
  ("ex_abdominal_crunch_machine", "Abdominal crunch machine", "mov_trunk_flexion", "both", "Ab_Crunch_Machine",
   "eqt_abdominal_crunch, alt eqt_abdominal_back_combo", "in: machine guides the path",
   "Seated upright, feet behind the foot pads, hands on the handles or chest against the pad.",
@@ -326,12 +346,12 @@ EXERCISES = [
   "Lying face up on a flat bench under a high pulley, arms straight up above the shoulders, bar held palms toward the face.",
   "Elbows bent, bar lowered to the chin, upper arms still pointing up."),
  ("ex_triceps_pushdown", "Triceps pushdown", "mov_elbow_extension", "both", "Triceps_Pushdown",
-  "eqt_triceps_pushdown, alt eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover", "in: cable guides the path",
+  "eqt_triceps_pushdown, alt eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover, alt eqt_lat_pulldown", "in: cable guides the path",
   "Standing facing a high pulley, elbows bent at the sides, bar held palms down at chest height.",
   "Elbows straight, bar pushed down to the front of the thighs, upper arms still at the sides."),
  ("ex_one_arm_cable_triceps_pushdown", "One-arm cable triceps pushdown", "mov_elbow_extension", "one side", "Cable_One_Arm_Tricep_Extension",
   "eqt_triceps_pushdown, alt eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover", "in: cable guides the path",
-  "Standing facing a high pulley, one elbow bent at the side, single handle held palm up near the shoulder.",
+  "Standing facing a high pulley, one elbow bent at the side, single handle held palm up at chest height.",
   "Elbow straight, handle pushed down beside the thigh, upper arm still at the side."),
  ("ex_cable_rope_overhead_triceps_extension", "Cable rope overhead triceps extension", "mov_elbow_extension", "both", "Cable_Rope_Overhead_Triceps_Extension",
   "eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover", "in: cable guides the path",
@@ -378,7 +398,7 @@ EXERCISES = [
   "Standing facing away from two pulleys at chest height, elbows bent and back, a handle in each hand beside the chest.",
   "Arms straight in front of the chest, hands close together."),
  ("ex_seated_cable_chest_press", "Seated cable chest press", "mov_shoulder_horizontal_adduction", "both", "Cable_Chest_Press",
-  "eqt_dual_adjustable_pulley, alt eqt_cable_crossover, also eqt_bench_adjustable", "in: cable guides the path",
+  "eqt_dual_adjustable_pulley, alt eqt_cable_crossover, also eqt_bench_utility", "in: cable guides the path",
   "Seated with the back to two pulleys, elbows bent, a handle in each hand beside the chest.",
   "Arms straight in front of the chest, hands close together."),
  ("ex_incline_cable_chest_press", "Incline cable chest press", "mov_shoulder_horizontal_adduction", "both", "Incline_Cable_Chest_Press",
@@ -394,7 +414,7 @@ EXERCISES = [
   "Standing between two low pulleys, elbows bent, a handle in each hand at shoulder height, palms forward.",
   "Arms straight overhead, handles above the shoulders."),
  ("ex_seated_cable_shoulder_press", "Seated cable shoulder press", "mov_shoulder_abduction", "both", "Seated_Cable_Shoulder_Press",
-  "eqt_dual_adjustable_pulley, alt eqt_cable_crossover, also eqt_bench_adjustable", "in: cable guides the path",
+  "eqt_dual_adjustable_pulley, alt eqt_cable_crossover, also eqt_bench_utility", "in: cable guides the path",
   "Seated between two low pulleys, elbows bent out to the sides, a handle in each hand at shoulder height.",
   "Arms straight overhead, hands close together above the head."),
  ("ex_front_cable_raise", "Front cable raise", "mov_shoulder_flexion", "one side", "Front_Cable_Raise",
@@ -418,7 +438,7 @@ EXERCISES = [
   "Standing between two high pulleys, arms straight in front and crossed, each hand holding the opposite cable.",
   "Arms straight and opened back and out to the sides, level with the shoulders."),
  ("ex_face_pull", "Face pull", "mov_shoulder_horizontal_abduction", "both", "Face_Pull",
-  "eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover", "in: cable guides the path",
+  "eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover, alt eqt_lat_pulldown", "in: cable guides the path",
   "Standing facing a high pulley, arms straight forward, rope ends held with both hands.",
   "Rope pulled to the face, hands apart beside the ears, upper arms level with the shoulders."),
  ("ex_cable_external_rotation", "Cable external rotation", "mov_shoulder_external_rotation", "one side", "External_Rotation_with_Cable",
@@ -462,9 +482,9 @@ EXERCISES = [
   "Under two high pulleys, arms straight up and crossed overhead, each hand holding the opposite handle.",
   "Handles pulled down and apart to the sides of the shoulders, elbows bent and pointing down."),
  ("ex_kneeling_cable_crunch", "Kneeling cable crunch", "mov_trunk_flexion", "both", "Cable_Crunch",
-  "eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover", "in: cable guides the path",
+  "eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover, alt eqt_lat_pulldown", "in: cable guides the path",
   "Kneeling under a high pulley, torso upright, rope ends held beside the head.",
-  "Torso curled forward and down, elbows near the thighs, hips still."),
+  "Torso curled forward and down, elbows near the thighs."),
  ("ex_kneeling_cable_crunch_with_alternating_twists", "Kneeling cable crunch with alternating twists", "mov_trunk_flexion", "both", "Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists",
   "eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover", "in: cable guides the path",
   "Kneeling facing a high pulley, torso upright, rope ends held behind the head.",
@@ -472,7 +492,7 @@ EXERCISES = [
  ("ex_seated_cable_crunch", "Seated cable crunch", "mov_trunk_flexion", "both", "Cable_Seated_Crunch",
   "eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover, also eqt_bench_flat", "in: cable guides the path",
   "Seated on a bench with the back to a high pulley, torso upright, rope ends held over the shoulders.",
-  "Torso curled forward, elbows moved toward the hips, hips still on the bench."),
+  "Torso curled forward, elbows moved toward the hips."),
  ("ex_standing_rope_crunch", "Standing rope crunch", "mov_trunk_flexion", "both", "Standing_Rope_Crunch",
   "eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover", "in: cable guides the path",
   "Standing with the back to a high pulley, torso upright, rope ends held over the shoulders at the upper chest.",
@@ -517,6 +537,31 @@ EXERCISES = [
   "eqt_single_cable_column, alt eqt_dual_adjustable_pulley, alt eqt_cable_crossover, also eqt_bench_flat", "in: cable guides the path",
   "Seated on a bench facing a low pulley, forearms resting on the thighs, wrists past the knees, bar held palms up, hands dropped.",
   "Wrists curled up, bar raised, forearms still on the thighs."),
+ # bodyweight moves lying or seated on a bench (the bench is the primary type)
+ ("ex_decline_crunch", "Decline crunch", "mov_trunk_flexion", "both", "Decline_Crunch",
+  "eqt_bench_decline", "in: bodyweight, lying on a bench",
+  "Lying back on a decline bench, feet held at the high end, hands beside the head, upper back resting on the pad.",
+  "Head, shoulders and upper back curled up off the pad, lower back still on the bench."),
+ ("ex_decline_oblique_crunch", "Decline oblique crunch", "mov_trunk_flexion", "one side", "Decline_Oblique_Crunch",
+  "eqt_bench_decline", "in: bodyweight, lying on a bench",
+  "Lying back on a decline bench, feet held at the high end, upper body raised partway, one hand beside the head, the other on the thigh.",
+  "Upper body curled higher and turned so the raised elbow moves toward the opposite knee."),
+ ("ex_decline_reverse_crunch", "Decline reverse crunch", "mov_trunk_flexion", "both", "Decline_Reverse_Crunch",
+  "eqt_bench_decline", "in: bodyweight, lying on a bench",
+  "Lying face up on a decline bench, head at the high end, hands gripping the bench behind the head, legs out level with the floor.",
+  "Knees drawn toward the chest and the hips curled up off the bench."),
+ ("ex_flat_bench_lying_leg_raise", "Flat bench lying leg raise", "mov_hip_flexion", "both", "Flat_Bench_Lying_Leg_Raise",
+  "eqt_bench_flat, alt eqt_bench_adjustable", "in: bodyweight, lying on a bench",
+  "Lying face up on a flat bench, hips near one end, legs out straight past it, hands under the hips or gripping the bench.",
+  "Legs lifted, close to straight, until they point up from the hips."),
+ ("ex_flat_bench_leg_pull_in", "Flat bench leg pull-in", "mov_hip_flexion", "both", "Flat_Bench_Leg_Pull-In",
+  "eqt_bench_flat, alt eqt_bench_adjustable", "in: bodyweight, lying on a bench",
+  "Lying face up on a flat bench, hips near one end, legs out straight past it, hands gripping the sides of the bench.",
+  "Knees bent and the thighs drawn in over the stomach."),
+ ("ex_seated_flat_bench_leg_pull_in", "Seated flat bench leg pull-in", "mov_hip_flexion", "both", "Seated_Flat_Bench_Leg_Pull-In",
+  "eqt_bench_flat, alt eqt_bench_adjustable", "in: bodyweight, seated on a bench",
+  "Seated across a flat bench, hands gripping its sides, torso leaning back, legs out in front a little below the bench.",
+  "Knees drawn in toward the chest while the torso comes forward to meet them."),
  # dumbbells, seated, lying on a bench or supported
  ("ex_dumbbell_bench_press", "Dumbbell bench press", "mov_shoulder_horizontal_adduction", "both", "Dumbbell_Bench_Press",
   "eqt_dumbbells, also eqt_bench_flat", "in: dumbbell, lying on a bench",
@@ -537,25 +582,25 @@ EXERCISES = [
  ("ex_dumbbell_fly", "Dumbbell fly", "mov_shoulder_horizontal_adduction", "both", "Dumbbell_Flyes",
   "eqt_dumbbells, also eqt_bench_flat", "in: dumbbell, lying on a bench",
   "Lying face up on a flat bench, arms open out to the sides at chest height, elbows slightly bent, a dumbbell in each hand.",
-  "Dumbbells brought up and together above the chest, the same elbow bend kept."),
+  "Dumbbells brought up and together above the chest."),
  ("ex_incline_dumbbell_fly", "Incline dumbbell fly", "mov_shoulder_horizontal_adduction", "both", "Incline_Dumbbell_Flyes",
   "eqt_dumbbells, also eqt_bench_adjustable", "in: dumbbell, lying on a bench",
   "Lying back on an inclined bench, arms open out to the sides at chest height, elbows slightly bent, a dumbbell in each hand.",
-  "Dumbbells brought up and together above the upper chest, the same elbow bend kept."),
+  "Dumbbells brought up and together above the upper chest."),
  ("ex_decline_dumbbell_fly", "Decline dumbbell fly", "mov_shoulder_horizontal_adduction", "both", "Decline_Dumbbell_Flyes",
   "eqt_dumbbells, also eqt_bench_decline", "in: dumbbell, lying on a bench",
   "Lying face up on a decline bench with the legs held by the rollers, arms open out to the sides, elbows slightly bent.",
-  "Dumbbells brought up and together above the chest, the same elbow bend kept."),
+  "Dumbbells brought up and together above the chest."),
  ("ex_one_arm_dumbbell_fly", "One arm dumbbell fly", "mov_shoulder_horizontal_adduction", "one side", "One-Arm_Flat_Bench_Dumbbell_Flye",
   "eqt_dumbbells, also eqt_bench_flat", "in: dumbbell, lying on a bench",
   "Lying face up on a flat bench, one arm open out to the side at chest height holding a dumbbell, elbow slightly bent.",
   "The working arm brought up until the dumbbell is above the chest."),
  ("ex_dumbbell_pullover", "Dumbbell pullover", "mov_shoulder_extension", "both", "Straight-Arm_Dumbbell_Pullover",
-  "eqt_dumbbells, also eqt_bench_flat", "in: dumbbell, lying on a bench",
+  "eqt_dumbbells, also eqt_bench_flat", "in: dumbbell, supported (upper back on a bench)",
   "Upper back across a flat bench, hips low, one dumbbell held in both hands behind the head, arms long.",
   "Dumbbell brought up and over in an arc until it is above the chest, arms still long."),
  ("ex_close_grip_dumbbell_press", "Close grip dumbbell press", "mov_elbow_extension", "both", "Close-Grip_Dumbbell_Press",
-  "eqt_dumbbells, also eqt_bench_flat", "in: dumbbell, lying on a bench",
+  "eqt_dumbbells, also eqt_bench_flat", "in: dumbbell, supported (upper back on a bench)",
   "Upper back across a flat bench, feet on the floor, one dumbbell held in both hands on the chest, elbows bent.",
   "Arms straight, the dumbbell above the chest."),
  ("ex_around_the_worlds", "Around the worlds", "mov_shoulder_abduction", "both", "Around_The_Worlds",
@@ -563,15 +608,15 @@ EXERCISES = [
   "Lying face up on a flat bench, arms out at bench height beside the thighs, palms up, a dumbbell in each hand.",
   "Arms swept in a half circle at bench height until the dumbbells meet beyond the head."),
  ("ex_seated_dumbbell_shoulder_press", "Seated dumbbell shoulder press", "mov_shoulder_abduction", "both", "Dumbbell_Shoulder_Press",
-  "eqt_dumbbells, also eqt_bench_adjustable", "in: dumbbell, seated",
+  "eqt_dumbbells, also eqt_bench_utility", "in: dumbbell, seated",
   "Seated with the back against the pad, a dumbbell in each hand at shoulder height, palms forward, elbows bent.",
   "Arms straight overhead, dumbbells close together above the head."),
  ("ex_seated_arnold_press", "Seated Arnold press", "mov_shoulder_flexion", "both", "Arnold_Dumbbell_Press",
-  "eqt_dumbbells, also eqt_bench_adjustable", "in: dumbbell, seated",
+  "eqt_dumbbells, also eqt_bench_utility", "in: dumbbell, seated",
   "Seated with the back against the pad, dumbbells in front of the upper chest, palms facing the body, elbows bent.",
   "Arms straight overhead with the palms turned to face forward."),
  ("ex_seated_one_arm_dumbbell_shoulder_press", "Seated one arm dumbbell shoulder press", "mov_shoulder_abduction", "one side", "Dumbbell_One-Arm_Shoulder_Press",
-  "eqt_dumbbells, also eqt_bench_adjustable", "in: dumbbell, seated",
+  "eqt_dumbbells, also eqt_bench_utility", "in: dumbbell, seated",
   "Seated with the back against the pad, one dumbbell at shoulder height, palm forward, the other hand resting.",
   "The working arm straight overhead."),
  ("ex_seated_dumbbell_lateral_raise", "Seated dumbbell lateral raise", "mov_shoulder_abduction", "both", "Seated_Side_Lateral_Raise",
@@ -653,7 +698,7 @@ EXERCISES = [
  ("ex_zottman_preacher_curl", "Zottman preacher curl", "mov_elbow_flexion", "both", "Zottman_Preacher_Curl",
   "eqt_dumbbells, also eqt_preacher_curl_bench", "in: dumbbell, supported",
   "Seated at a preacher bench, upper arms on the angled pad, arms almost straight, a dumbbell in each hand, palms up.",
-  "Elbows bent, dumbbells at shoulder level; the palms turn down for the way back."),
+  "Elbows bent, dumbbells at shoulder level, palms facing the shoulders."),
  ("ex_chest_supported_incline_dumbbell_curl", "Chest supported incline dumbbell curl", "mov_elbow_flexion", "both", "Dumbbell_Prone_Incline_Curl",
   "eqt_dumbbells, also eqt_bench_adjustable", "in: dumbbell, supported",
   "Chest against an inclined bench, face down, arms hanging straight toward the floor, a dumbbell in each hand, palms forward.",
@@ -683,11 +728,11 @@ EXERCISES = [
   "Lying face up on a flat bench, elbows bent and pointing out, the inner ends of the dumbbells resting on the upper chest.",
   "Arms straight above the chest, a dumbbell in each hand, elbows still pointing out."),
  ("ex_seated_overhead_dumbbell_triceps_extension", "Seated overhead dumbbell triceps extension", "mov_elbow_extension", "both", "Seated_Triceps_Press",
-  "eqt_dumbbells, also eqt_bench_adjustable", "in: dumbbell, seated",
+  "eqt_dumbbells, also eqt_bench_utility", "in: dumbbell, seated",
   "Seated with the back against the pad, upper arms beside the ears, elbows bent, one dumbbell held in both hands behind the head.",
   "Elbows straight, the dumbbell held straight overhead."),
  ("ex_seated_one_arm_overhead_dumbbell_triceps_extension", "Seated one arm overhead dumbbell triceps extension", "mov_elbow_extension", "one side", "Dumbbell_One-Arm_Triceps_Extension",
-  "eqt_dumbbells, also eqt_bench_adjustable", "in: dumbbell, seated",
+  "eqt_dumbbells, also eqt_bench_utility", "in: dumbbell, seated",
   "Seated with the back against the pad, one upper arm beside the ear, elbow bent, the dumbbell behind the head.",
   "Elbow straight, the dumbbell held straight overhead."),
  ("ex_seated_bent_over_dumbbell_triceps_extension", "Seated bent over dumbbell triceps extension", "mov_elbow_extension", "both", "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
@@ -729,7 +774,7 @@ EXERCISES = [
   "The landing leg pushed back and off the belt, both feet in the air for a moment before the other foot lands; the cycle repeats."),
  ("ex_curved_treadmill_running", "Curved treadmill running", "mov_hip_extension", "both", "Assault_Runner",
   "eqt_treadmill_curved", "in: machine guides the path",
-  "Standing on the curved belt, which is still until a foot pushes it; one foot lands on the rising front part of the curve.",
+  "Standing on the curved belt, one foot landing on the rising front part of the curve.",
   "The foot pushed down and back along the curve, turning the belt, as the other foot lands in front; the cycle repeats."),
  ("ex_elliptical", "Elliptical", "mov_hip_extension", "both", "Elliptical_Trainer",
   "eqt_elliptical", "in: machine guides the path",
@@ -755,19 +800,19 @@ EXERCISES = [
   "eqt_vertical_climber", "in: machine guides the path",
   "Standing on the two pedals holding the two handles, one arm and the same-side leg reaching up the rail, the other side low.",
   "The high hand pulled down and the high foot pushed down as the opposite side rises; the cycle repeats."),
- ("ex_upright_bike", "Upright bike", "mov_hip_extension", "both", "Bicycling_Stationary",
+ ("ex_upright_bike", "Upright bike", "mov_knee_extension", "both", "Bicycling_Stationary",
   "eqt_bike_upright", "in: machine guides the path",
   "Seated upright on the saddle, hands on the bars, feet on the pedals, one pedal at the top of its circle with that knee bent.",
   "That pedal pushed down to the bottom of the circle, leg almost straight, as the other pedal comes to the top; the cycle repeats."),
- ("ex_recumbent_bike", "Recumbent bike", "mov_hip_extension", "both", "Recumbent_Bike",
+ ("ex_recumbent_bike", "Recumbent bike", "mov_knee_extension", "both", "Recumbent_Bike",
   "eqt_bike_recumbent", "in: machine guides the path",
   "Seated back against the backrest, legs out in front, feet on the pedals, one knee bent with its pedal nearest the body.",
   "That pedal pushed away until the leg is almost straight as the other pedal comes back; the cycle repeats."),
- ("ex_indoor_cycle", "Indoor cycle", "mov_hip_extension", "both", "src_catalog_technogym",
+ ("ex_indoor_cycle", "Indoor cycle", "mov_knee_extension", "both", "src_catalog_technogym",
   "eqt_bike_indoor_cycle", "in: machine guides the path",
   "Seated on the saddle leaning forward to the handlebar, feet strapped or clipped to the pedals, one pedal at the top of its circle.",
   "That pedal pushed down to the bottom of the circle as the other comes to the top; the cycle repeats."),
- ("ex_air_bike", "Air bike", "mov_hip_extension", "both", "Fan_Bike",
+ ("ex_air_bike", "Air bike", "mov_knee_extension", "both", "Fan_Bike",
   "eqt_bike_air", "in: machine guides the path",
   "Seated on the saddle, feet on the pedals, a moving handle in each hand, one handle pulled in near the chest and the other pushed away.",
   "Pedals turned half a circle while the handles swap, the near handle pushed away and the far one pulled in; the cycle repeats."),
@@ -966,9 +1011,19 @@ OUT_OF_SCOPE = [
  ("ex_tricep_dumbbell_kickback", "Tricep dumbbell kickback", "Tricep_Dumbbell_Kickback", "eqt_dumbbells",
   "out: dumbbell, standing and unsupported"),
  ("ex_vertical_swing", "Vertical swing", "Vertical_Swing", "eqt_dumbbells",
-  "out: plyometrics"),
+  "out: swings"),
  ("ex_zottman_curl", "Zottman curl", "Zottman_Curl", "eqt_dumbbells",
   "out: dumbbell, standing and unsupported"),
+ ("ex_dumbbell_lying_supination", "Dumbbell lying supination", "Dumbbell_Lying_Supination", "eqt_dumbbells",
+  "out: free-exercise-db name and instructions disagree"),
+ ("ex_bench_dips", "Bench dips", "Bench_Dips", "bodyweight station",
+  "out: bodyweight, not supported"),
+ ("ex_weighted_bench_dip", "Weighted bench dip", "Weighted_Bench_Dip", "bodyweight station",
+  "out: bodyweight, not supported"),
+ ("ex_smith_machine_bent_over_row", "Smith machine bent over row", "Smith_Machine_Bent_Over_Row", "eqt_smith_machine",
+  "out: Smith machine"),
+ ("ex_smith_machine_hip_raise", "Smith machine hip raise", "Smith_Machine_Hip_Raise", "eqt_smith_machine",
+  "out: Smith machine"),
 ]
 
 # free-exercise-db entries merged into another row as a variant (grip width or direction
@@ -1021,7 +1076,6 @@ MERGED = {
  "Lying_Rear_Delt_Raise": "ex_chest_supported_rear_delt_raise",
  "Reverse_Flyes_With_External_Rotation": "ex_chest_supported_rear_delt_raise",
  "Lying_One-Arm_Lateral_Raise": "ex_one_arm_chest_supported_rear_delt_raise",
- "Dumbbell_Lying_Supination": "ex_side_lying_dumbbell_external_rotation",
  "Seated_Dumbbell_Inner_Biceps_Curl": "ex_seated_dumbbell_curl",
  "Alternate_Incline_Dumbbell_Curl": "ex_incline_dumbbell_curl",
  "Incline_Inner_Biceps_Curl": "ex_incline_dumbbell_curl",
@@ -1043,8 +1097,9 @@ def read_csv(name):
 categories = {r["equipment_type_id"]: r["category"] for r in read_csv("dim_equipment_type.csv")}
 movements = {r["movement_id"] for r in read_csv("dim_movement.csv")}
 sources = {r["source_id"] for r in read_csv("ref_source.csv")}
-fedb_ids = {e["id"] for e in json.loads(
+fedb_names = {e["id"]: e["name"] for e in json.loads(
     (REPO / "data" / "raw" / "free_exercise_db" / "exercises.json").read_text(encoding="utf-8"))}
+fedb_ids = set(fedb_names)
 EMPTY_TYPES = {"eqt_smith_machine", "eqt_neck_4_way", "eqt_grip", "eqt_stretch_trainer"}
 LIFTS = re.compile(r"\b(barbell|kettlebell|lunges?|romanian|swings?|snatch|clean|jumps?)\b", re.I)
 
@@ -1076,7 +1131,7 @@ for (exercise_id, name, movement, laterality, ref, equipment, reason, start,
         fail(f"{exercise_id}: unknown movement {movement}")
     if laterality not in ("both", "one side"):
         fail(f"{exercise_id}: laterality {laterality}")
-    if not reason.startswith("in: "):
+    if reason not in IN_REASONS:
         fail(f"{exercise_id}: scope_reason {reason}")
     for text in (start, end):
         if not text.strip() or len(text) > 160:
@@ -1093,7 +1148,8 @@ for (exercise_id, name, movement, laterality, ref, equipment, reason, start,
     for eqt, _ in links:
         if eqt not in categories:
             fail(f"{exercise_id}: unknown equipment type {eqt}")
-    if categories[primary] == "bench or rack" or primary in EMPTY_TYPES:
+    bench_ok = reason.startswith("in: bodyweight, ")
+    if (categories[primary] == "bench or rack") != bench_ok or primary in EMPTY_TYPES:
         fail(f"{exercise_id}: primary type {primary} not allowed")
     if len({eqt for eqt, _ in links}) != len(links):
         fail(f"{exercise_id}: an equipment type is listed twice")
@@ -1108,6 +1164,8 @@ for exercise_id, name, fedb_id, kind, reason in OUT_OF_SCOPE:
     if not reason.startswith("out: "):
         fail(f"{exercise_id}: scope_reason {reason}")
     tier = TIER[categories[kind]] if kind.startswith("eqt_") else kind
+    if kind.startswith("eqt_") and categories[kind] == "bench or rack":
+        fail(f"{exercise_id}: give the tier, not a bench")
     if tier not in TIER.values():
         fail(f"{exercise_id}: tier {tier}")
     exercise_rows.append([exercise_id, name, None, None, None, None, tier, "false", reason,
@@ -1122,9 +1180,14 @@ if len({r[1].lower() for r in exercise_rows}) != len(exercise_rows):
 
 row_ids = {r[0] for r in exercise_rows}
 row_fedb = {r[9] for r in exercise_rows if r[9]}
+variant_rows = []
 for fedb_id, exercise_id in MERGED.items():
     if fedb_id not in fedb_ids or fedb_id in row_fedb or exercise_id not in row_ids:
         fail(f"merged entry {fedb_id} -> {exercise_id} does not fit")
+    variant_rows.append([fedb_names[fedb_id], fedb_id, exercise_id, FEDB])
+if len({r[0].lower() for r in variant_rows} | {r[1].lower() for r in exercise_rows}) != \
+        len(variant_rows) + len(exercise_rows):
+    fail("a variant name is used twice or equals an exercise name")
 
 with open(root / "data" / "reference" / "dim_exercise.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\r\n")
@@ -1136,5 +1199,10 @@ with open(root / "data" / "reference" / "bridge_exercise_equipment.csv", "w", ne
     w = csv.writer(f, lineterminator="\r\n")
     w.writerow(["exercise_id", "equipment_type_id", "requirement"])
     w.writerows(bridge_rows)
+with open(root / "data" / "reference" / "ref_exercise_variant.csv", "w", newline="",
+          encoding="utf-8") as f:
+    w = csv.writer(f, lineterminator="\r\n")
+    w.writerow(["variant_name", "fedb_id", "exercise_id", "source_id"])
+    w.writerows(variant_rows)
 print(f"{len(EXERCISES)} in-scope exercises, {len(OUT_OF_SCOPE)} out of scope, {len(MERGED)} merged, "
       f"{len(bridge_rows)} exercise-equipment rows")

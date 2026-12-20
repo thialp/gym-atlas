@@ -142,7 +142,8 @@ TABLES = [
         "exercise_id": ("Exercise key, built from the name", "unique; starts with ex_; lowercase words joined "
                         "by single underscores"),
         "name": ("Plain name of the exercise", "unique"),
-        "movement_id": ("Main joint movement of the exercise (back extensions lead with hip extension)",
+        "movement_id": ("Main joint movement of the exercise (the back extension bench leads with hip extension, "
+                        "the seated back extension machine with trunk extension, bikes with knee extension)",
                         "a dim_movement.movement_id for in-scope rows; empty for out-of-scope rows"),
         "laterality": ("Whether both sides work together or one side at a time",
                        "both, one side; empty for out-of-scope rows"),
@@ -152,28 +153,55 @@ TABLES = [
         "end_position": ("Body and machine at the end of that phase (for cardio, the end of one cycle)",
                          "at most 160 characters; required for in-scope rows"),
         "tier": ("Kind of exercise, from the category of its primary equipment type (selectorized and "
-                 "plate-loaded give machine guided)",
+                 "plate-loaded give machine guided; a bench under a bodyweight move gives bodyweight station)",
                  "machine guided, cable, basic free weight, bodyweight station, cardio"),
         "in_scope": ("True when the exercise is in the library (design 13: a machine or cable guides the path, "
-                     "or a dumbbell or bodyweight-station move is done seated, lying on a bench or supported)",
+                     "or a dumbbell, bodyweight-station or bodyweight move is done seated, lying on a bench or "
+                     "supported)",
                      "true, false"),
-        "scope_reason": ("The scope clause that applied", "starts with \"in: \" or \"out: \""),
-        "fedb_id": ("free-exercise-db id the exercise was taken from; its variants merged into this row have no "
-                    "row of their own", "a stg_free_exercise_db.fedb_id, used once; empty for product-name rows"),
+        "scope_reason": ("The scope clause that applied",
+                         "in-scope rows: in: machine guides the path; in: cable guides the path; in: dumbbell, "
+                         "seated; in: dumbbell, lying on a bench; in: dumbbell, supported; in: dumbbell, supported "
+                         "(upper back on a bench); in: bodyweight station, supported; in: bodyweight, lying on a "
+                         "bench; in: bodyweight, seated on a bench. Out-of-scope rows start with \"out: \""),
+        "fedb_id": ("free-exercise-db id the exercise was taken from; variants merged into this row are in "
+                    "ref_exercise_variant", "a stg_free_exercise_db.fedb_id, used once; empty for product-name rows"),
         "source_id": ("Source of the exercise", "src_free_exercise_db when fedb_id is set, otherwise the "
                       "manufacturer's src_catalog_ row"),
     }),
     ("bridge_exercise_equipment", "staging", "sql/02_staging/dim_exercise.sql",
      "One row per in-scope exercise and equipment type it uses. An exercise is available at a gym when "
-     "the gym has its primary type or any alternative, and every also-needed item.", {
+     "the gym has its primary type or any alternative, and, for each also-needed type, that type or one of "
+     "its substitutes in ref_equipment_substitute. A bench is a primary type only for bodyweight moves done "
+     "lying or seated on it.", {
         "exercise_id": ("Exercise", "an in-scope dim_exercise.exercise_id"),
         "equipment_type_id": ("Equipment type", "a dim_equipment_type.equipment_type_id; "
                               "(exercise_id, equipment_type_id) unique"),
         "requirement": ("primary: the type the exercise is done on (exactly one per exercise); alternative: "
                         "another type that performs the same exercise (a combo machine, another cable "
                         "station); also needed: a second item the exercise needs (the bench for dumbbell "
-                        "work); optional: an item that can be used but is not needed",
+                        "work: the plainest bench that does the job, flat, upright utility, adjustable for an "
+                        "incline, decline); optional: an item that can be used but is not needed",
                         "primary, alternative, also needed, optional"),
+    }),
+    ("ref_exercise_variant", "staging", "sql/02_staging/dim_exercise.sql",
+     "One row per free-exercise-db entry merged into another exercise as a variant (a grip that keeps the "
+     "main muscles, an attachment, a seat height, one arm at a time, a duplicate entry), so a person typing "
+     "the variant finds the base exercise. Written by tools/make_exercises.py.", {
+        "variant_name": ("The variant's name as free-exercise-db gives it",
+                         "unique; never equal to a dim_exercise.name"),
+        "fedb_id": ("free-exercise-db id of the variant", "a stg_free_exercise_db.fedb_id, unique; never the "
+                    "fedb_id of a dim_exercise row"),
+        "exercise_id": ("Exercise the variant belongs to", "a dim_exercise.exercise_id"),
+        "source_id": ("Source of the row", "src_free_exercise_db"),
+    }),
+    ("ref_equipment_substitute", "staging", "sql/02_staging/ref_equipment_substitute.sql",
+     "One row per equipment type and a type that can stand in for it when an exercise lists it as also "
+     "needed (an adjustable bench set flat replaces a flat bench). Written by tools/make_equipment.py.", {
+        "equipment_type_id": ("Type that is needed", "a dim_equipment_type.equipment_type_id"),
+        "substitute_type_id": ("Type that can stand in for it", "a dim_equipment_type.equipment_type_id, "
+                               "different from equipment_type_id; the pair unique"),
+        "source_id": SOURCE_ID,
     }),
     ("raw_free_exercise_db", "raw", "sql/01_raw/free_exercise_db.sql",
      "One row per exercise in free-exercise-db dist/exercises.json, as loaded from the pinned commit.", {

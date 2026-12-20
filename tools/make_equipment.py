@@ -1,6 +1,6 @@
 """Write data/reference/dim_equipment_type.csv, ref_equipment_alias.csv,
-ref_equipment_ambiguous.csv, ref_match_contrast.csv and ref_equipment_model.csv
-in one pass.
+ref_equipment_ambiguous.csv, ref_match_contrast.csv, ref_equipment_model.csv and
+ref_equipment_substitute.csv in one pass.
 
 This file is where the equipment rows are authored: edit the lists below, then run
     python tools/make_equipment.py            (writes into the repo)
@@ -503,13 +503,16 @@ CONTRAST = [
 
 # Manufacturer catalogs (ref_source rows src_catalog_<manufacturer>, written by
 # hand in data/reference/ref_source.csv). Product and line names only, read off
-# the manufacturers' current catalog pages on 2026-12-20; no descriptions.
+# the manufacturers' current catalog pages on 2026-12-20 (the last five product
+# pages in MODELS on 2026-12-19); no descriptions.
 CATALOG = {
  "Technogym": "src_catalog_technogym", "Life Fitness": "src_catalog_life_fitness",
  "Hammer Strength": "src_catalog_hammer_strength", "Cybex": "src_catalog_cybex",
  "Hoist": "src_catalog_hoist", "Matrix": "src_catalog_matrix", "Precor": "src_catalog_precor",
  "Nautilus": "src_catalog_nautilus", "Freemotion": "src_catalog_freemotion",
- "Star Trac": "src_catalog_star_trac",
+ "Star Trac": "src_catalog_star_trac", "Concept2": "src_catalog_concept2",
+ "VersaClimber": "src_catalog_versaclimber", "SciFit": "src_catalog_scifit",
+ "Marpo": "src_catalog_marpo",
 }
 TG = "https://www.technogym.com/en-IN/category/"
 LF = "https://www.lifefitness.com/en-gb/catalog/"
@@ -846,6 +849,20 @@ MODELS = [
   ("6CT Cross Trainer", "eqt_elliptical"), ("6RB Recumbent Bike", "eqt_bike_recumbent"),
   ("4RB Recumbent Bike", "eqt_bike_recumbent"), ("4TR Treadmill", "eqt_treadmill"),
   ("4UB Upright Bike", "eqt_bike_upright")]),
+ # Product pages cited by catalog-sourced exercises in tools/make_exercises.py
+ # (read on 2026-12-19).
+ ("Technogym", "Selection 900", "https://www.technogym.com/us/multi-hip-selection-900.html",
+  ["Selection 900", "Selection", "Technogym Selection", "Technogym Selection 900"], [
+  ("Multi Hip", "eqt_multi_hip")]),
+ ("Concept2", "Concept2", "https://concept2.com/skierg/concept2-skierg", ["Concept2"], [
+  ("SkiErg", "eqt_ski_erg")]),
+ ("VersaClimber", "VersaClimber", "https://versaclimber.com/product/sm-sport-model", ["VersaClimber"], [
+  ("SM Sport Model", "eqt_vertical_climber")]),
+ ("SciFit", "SciFit",
+  "https://www.lifefitness.com/en-us/catalog/cardio/stair-climbers-stepper-machines/stepone-recumbent-stepper",
+  ["SciFit"], [("StepOne Recumbent Stepper", "eqt_recumbent_stepper")]),
+ ("Marpo", "Marpo", "https://marpofitness.com/vmx", ["Marpo"], [
+  ("VMX Rope Trainer", "eqt_rope_trainer")]),
 ]
 # Products whose names give no brand-line alias: the alias would be a name
 # recorded as ambiguous in another spelling, or the name carries a size.
@@ -915,6 +932,14 @@ UNMAPPED = [
  ("Freemotion", "GENESIS DS", "Abdominal / Biceps, Lift / Step, Multi-Pull Press", "two unrelated movements on one station"),
  ("Freemotion", "EPIC Plate Loaded", "Calf, Plate-Loaded Leg Press, Plate-Loaded Squat", "form not stated"),
  ("Star Trac", "Star Trac cardio", "8VS VersaStrider, Star Trac Virtual Bike", "name does not say which machine"),
+]
+# Equipment substitutes: a type that can stand in for another when an exercise
+# lists it as also needed (an adjustable bench set flat replaces a flat bench).
+# (type, substitute). The decline bench has no substitute.
+SUBSTITUTES = [
+ ("eqt_bench_flat", "eqt_bench_adjustable"),
+ ("eqt_bench_flat", "eqt_bench_utility"),
+ ("eqt_bench_utility", "eqt_bench_adjustable"),
 ]
 MODEL_NUMBER = re.compile(r"^(?=[a-z0-9]*\d)(?=[a-z0-9]*[a-z])[a-z0-9]+$|^\d{3,}$")
 
@@ -1025,6 +1050,16 @@ with open(root / "data" / "reference" / "ref_equipment_ambiguous.csv", "w", newl
     w = csv.writer(f, lineterminator="\r\n")
     w.writerow(["name", "reason", "source_id"])
     w.writerows((name, reason, OWN) for name, reason in AMBIGUOUS)
+for eqt, substitute in SUBSTITUTES:
+    if eqt not in type_ids or substitute not in type_ids or eqt == substitute:
+        sys.exit(f"bad substitute pair {eqt} / {substitute}")
+if len(set(SUBSTITUTES)) != len(SUBSTITUTES):
+    sys.exit("a substitute pair is entered twice")
+with open(root / "data" / "reference" / "ref_equipment_substitute.csv", "w", newline="",
+          encoding="utf-8") as f:
+    w = csv.writer(f, lineterminator="\r\n")
+    w.writerow(["equipment_type_id", "substitute_type_id", "source_id"])
+    w.writerows((eqt, substitute, OWN) for eqt, substitute in SUBSTITUTES)
 for a, b in CONTRAST:
     if a == b or not re.fullmatch(r"[a-z0-9]+", a) or not re.fullmatch(r"[a-z0-9]+", b):
         sys.exit(f"bad contrast pair {a!r} / {b!r}")

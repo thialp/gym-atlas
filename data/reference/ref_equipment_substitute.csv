@@ -1,0 +1,4 @@
+equipment_type_id,substitute_type_id,source_id
+eqt_bench_flat,eqt_bench_adjustable,src_gym_atlas
+eqt_bench_flat,eqt_bench_utility,src_gym_atlas
+eqt_bench_utility,eqt_bench_adjustable,src_gym_atlas

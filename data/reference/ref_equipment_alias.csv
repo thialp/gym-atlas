@@ -1084,6 +1084,13 @@ Freemotion Epic Plate Loaded Seated Dip,eqt_dip_seated,brand line,src_catalog_fr
 Epic Plate Loaded Seated Dip,eqt_dip_seated,brand line,src_catalog_freemotion
 Freemotion Epic Plate Loaded Shoulder Press,eqt_shoulder_press,brand line,src_catalog_freemotion
 Epic Plate Loaded Shoulder Press,eqt_shoulder_press,brand line,src_catalog_freemotion
+Selection 900 Multi Hip,eqt_multi_hip,brand line,src_catalog_technogym
+Selection Multi Hip,eqt_multi_hip,brand line,src_catalog_technogym
+Technogym Selection Multi Hip,eqt_multi_hip,brand line,src_catalog_technogym
+Technogym Selection 900 Multi Hip,eqt_multi_hip,brand line,src_catalog_technogym
+VersaClimber SM Sport Model,eqt_vertical_climber,brand line,src_catalog_versaclimber
+SciFit StepOne Recumbent Stepper,eqt_recumbent_stepper,brand line,src_catalog_scifit
+Marpo VMX Rope Trainer,eqt_rope_trainer,brand line,src_catalog_marpo
 Hammer Strength Leg Press,eqt_leg_press_45_degree,brand line,src_catalog_hammer_strength
 Hammer Strength High Row,eqt_row_high,brand line,src_catalog_hammer_strength
 Hammer Strength Pendulum Squat,eqt_squat_pendulum,brand line,src_catalog_hammer_strength
@@ -1370,6 +1377,7 @@ Freemotion Lat Pull Down,eqt_lat_pulldown,brand line,src_catalog_freemotion
 Freemotion Low Row,eqt_row_seated,brand line,src_catalog_freemotion
 Freemotion Rear Kick,eqt_glute_kickback,brand line,src_catalog_freemotion
 Freemotion Seated Dip,eqt_dip_seated,brand line,src_catalog_freemotion
+Technogym Multi Hip,eqt_multi_hip,brand line,src_catalog_technogym
 horizontal leg press,eqt_leg_press_seated,common name,src_gym_atlas
 seated leg press machine,eqt_leg_press_seated,common name,src_gym_atlas
 leg press machine,eqt_leg_press_seated,common name,src_gym_atlas
