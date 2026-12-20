@@ -64,7 +64,7 @@ def test_main_prints_one_line_per_claim(capsys):
     assert lines == [f"{label}: {phrase}" for label, phrase in CLAIMS]
 
 
-@pytest.mark.parametrize("name", ["Common Name", "Muscle Name", "Callout Common", "Callout Name", "Group Name", "Row Parts"])
+@pytest.mark.parametrize("name", ["Common Name", "Muscle Name", "Callout Common", "Callout Name", "Group Name", "Geo Anchor", "Row Parts"])
 def test_long_formulas_match_the_data(name):
     """the CASE formulas that carry names and part lists are the data files, line for line"""
     block = f"```\n// {name}\n{CHECKS.generated_formulas()[name]}\n```"
@@ -98,6 +98,16 @@ def test_series_format():
                     "## Why it works this way", "## Files in this folder", "### The data, column by column"):
         assert f"\n{heading}\n" in GUIDE, heading
     assert "Restart Tableau after installing shapes, since Tableau loads shapes at launch." in GUIDE
+
+
+def test_synced_to_the_final_workbook():
+    """names the final workbook dropped are gone, and no formula is left marked as unchecked"""
+    assert "check against stage 2" not in GUIDE
+    for gone in ("Second Line", "Item Label", "Foot Text", "Page · Foot"):
+        assert gone not in GUIDE, gone
+    for needed in ("// Sub Line", "// Indent", "// Layer Word", "// Geo Anchor", "// Back Shape", "**Page · Back**",
+                   "Map > Map Options", "Presentation Mode", "Layers** button"):
+        assert needed in GUIDE, needed
 
 
 def test_footnote_verbatim():

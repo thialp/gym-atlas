@@ -24,7 +24,7 @@ DIM_T = 0.46         # how far, once anything is picked
 GHOST = "#e4e5e1"    # the pale fill of the surface muscles in Deep mode
 GHOST_T = 0.52       # a ghost outline is the group color mixed this far toward the fill
 EMPTY = "|"          # the pick string with nothing in it
-WRAP = 17            # characters per line of a callout label
+WRAP = 15            # characters per line of a callout label
 
 
 def _rows(name):
@@ -61,6 +61,10 @@ def generated_formulas():
     muscles = _rows("dim_muscle.csv")
     groups = _rows("dim_muscle_group.csv")
     parts = row_parts(_rows("body_list_slots.csv"))
+    callouts = sorted((f for f in json.loads((REF / "body_layers.geojson").read_text(encoding="utf-8"))["features"]
+                       if f["properties"]["kind"] == "callout"),
+                      key=lambda f: (f["properties"]["body"], f["properties"]["muscle_id"]))
+    anchor = lambda f: "MAKEPOINT({1}, {0})".format(*f["geometry"]["coordinates"][0])       # latitude first
     wrapped = lambda t: " + CHAR(10) + ".join(_q(line) for line in textwrap.wrap(t, WRAP))
     case = lambda field, rows: "CASE " + field + "\n" + "\n".join(f"WHEN {_q(k)} THEN {v}" for k, v in rows) + "\nEND"
     return {
@@ -69,6 +73,10 @@ def generated_formulas():
         "Callout Common": case("[muscle_id]", [(m["muscle_id"], wrapped(_cap(m["common_name"]))) for m in muscles]),
         "Callout Name": case("[muscle_id]", [(m["muscle_id"], wrapped(m["name"])) for m in muscles]),
         "Group Name": case("[muscle_group_id]", [(g["muscle_group_id"], _q(_cap(g["name"]))) for g in groups]),
+        "Geo Anchor": "IF [kind] = \"callout\" AND [p_Layer] = \"Surface\" AND [Is Picked] THEN\n"
+                      + case("[body] + \":\" + [muscle_id]",
+                             [(f["properties"]["body"] + ":" + f["properties"]["muscle_id"], anchor(f)) for f in callouts])
+                      + "\nEND",
         "Row Parts": "CASE [layer] + \":\" + [select_id]\n"
                      + "\n".join(f"WHEN {_q(lay + ':' + sid)} THEN {_q(v)}" for (lay, sid), v in parts.items() if v != f"|{sid}|")
                      + "\nELSE \"|\" + [select_id] + \"|\"\nEND",
@@ -222,7 +230,7 @@ def checks():
     add("list rows", f"{len(slots)} rows")
     add("surface list rows", f"{per_layer['surface']} surface rows ({kind['surface', 'group']} groups, {kind['surface', 'parent']} parents and {kind['surface', 'part']} parts)")
     add("deep list rows", f"{per_layer['deep']} deep rows ({kind['deep', 'group']} groups, {kind['deep', 'parent']} parent, {kind['deep', 'part']} parts and the foot line)")
-    add("deep rows shown", f"{per_layer['deep'] - kind['deep', 'foot']} rows in Deep")
+    add("deep rows shown", f"{per_layer['deep'] - kind['deep', 'foot']} rows in Deep, then the foot line")
     cols = Counter((r["layer"], r["list_column"]) for r in slots if r["kind"] != "foot")
     add("surface rows per column", " · ".join(str(cols["surface", c]) for c in "123"))
     add("deep rows per column", " · ".join(str(cols["deep", c]) for c in "123"))
@@ -253,11 +261,11 @@ def checks():
 
     # --- Step 8: ticks
     shoulders = tick(parts["surface", "grp_shoulders"], EMPTY)
-    add("tick Shoulders", f"{selected_count(shoulders)} selected")
+    add("tick Shoulders", f"{selected_count(shoulders)} ids")
     add("the Shoulders string", f"`{shoulders}`")
     assert box_state(parts["surface", "grp_shoulders"], shoulders) == 2 and box_state(parts["surface", "mus_deltoid"], shoulders) == 2
     less = tick(parts["surface", "mus_deltoid_anterior"], shoulders)
-    add("untick Front delt", f"{selected_count(less)} selected")
+    add("untick Front delt", f"{selected_count(less)} ids")
     states = [box_state(parts["surface", k], less) for k in ("grp_shoulders", "mus_deltoid", "mus_deltoid_anterior", "mus_deltoid_lateral")]
     assert states == [1, 1, 0, 2], states
     assert tick(parts["surface", "grp_shoulders"], less) == less + "mus_deltoid_anterior|"      # a dash box adds what is missing
@@ -268,13 +276,13 @@ def checks():
     for r in slots:
         if r["layer"] == "surface" and r["kind"] == "group":
             everything = tick(parts["surface", r["select_id"]], everything)
-    add("every surface group ticked", f"{selected_count(everything)} selected")
+    add("every surface group ticked", f"{selected_count(everything)} ids")
     assert all(box_state(parts["surface", r["select_id"]], everything) == 2 for r in slots if r["layer"] == "surface")
     deep_all = EMPTY
     for r in slots:
         if r["layer"] == "deep" and r["kind"] == "group":
             deep_all = tick(parts["deep", r["select_id"]], deep_all)
-    add("every deep group ticked", f"{selected_count(deep_all)} selected in Deep")
+    add("every deep group ticked", f"{selected_count(deep_all)} ids in Deep")
     solo = [gname[r["select_id"]] for r in slots if r["layer"] == "surface" and r["kind"] == "group"
             and selected_count(parts["surface", r["select_id"]]) == 1]
     add("groups of one muscle", f"{' and '.join(solo)} hold one muscle each")
@@ -333,9 +341,19 @@ def checks():
     four = EMPTY
     for m in ("mus_deltoid_anterior", "mus_rectus_abdominis", "mus_latissimus_dorsi", "mus_gastrocnemius"):
         four = click(m, four)
-    lines = [p for p in feats if p["kind"] == "callout" and f"|{p['muscle_id']}|" in four]
+    lines = [p for p in feats if p["kind"] == "callout" and is_picked(p, four, "surface")]
     per_body = Counter(p["body"] for p in lines)
     add("callouts for four picks", f"{len(lines)} labels ({per_body['front']} beside the front body and {per_body['back']} beside the back)")
+    supra = click("mus_supraspinatus", EMPTY)
+    shown_lines = sorted({name(p["muscle_id"]) for p in feats if p["kind"] == "callout" and is_picked(p, supra, "surface")})
+    add("callout for a deep pick in Surface mode", f"the label reads {' and '.join(shown_lines)}")
+    with_pattern = Counter(p["kind"] for p in feats if p.get("deep_pattern"))
+    add("callouts that carry a pattern", f"{with_pattern['callout']} of the {kinds['callout']} callouts carry a pattern")
+    both_bodies = Counter(p["muscle_id"] for p in feats if p["kind"] == "callout")
+    add("muscles with a callout on both bodies", f"{sum(1 for v in both_bodies.values() if v == 2)} muscles have a callout on each body")
+    label_x = {b: sorted({p["label_lon"] for p in feats if p["kind"] == "callout" and p["body"] == b}) for b in ("front", "back")}
+    assert all(len(v) == 1 for v in label_x.values())
+    add("label longitudes", f"longitude {label_x['front'][0]} for the front body and {label_x['back'][0]} for the back")
     longest = max(len(line) for m in muscles.values() for t in (_cap(m["common_name"]), m["name"]) for line in textwrap.wrap(t, WRAP))
     add("callout line length", f"{WRAP} characters")
     assert longest <= WRAP + 3, longest      # a single long word may run past the wrap width
@@ -343,7 +361,7 @@ def checks():
     add("joint shapes", f"{sum(joints.values())} of the {kinds['body']} body shapes are joints")
 
     # --- the page notes
-    add("note, Surface", f"{len(drawn['surface'])} muscles drawn · 0 selected")
+    add("note, Surface", f"{len(drawn['surface'])} muscles drawn")
     add("note, Deep", f"{len(drawn['deep'])} muscles drawn, surface as a ghost")
     seconds = sum(1 for r in slots if r["layer"] == "deep" and r["second_line"])
     add("second lines", f"{seconds} second lines")

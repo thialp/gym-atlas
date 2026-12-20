@@ -27,10 +27,10 @@ The issue list is at [github.com/thialp/gym-atlas/issues](https://github.com/thi
 | 5 | Tooltips per layer | The common name and the anatomical name on hover |
 | 6 | A toggle string in a parameter, a parameter action, the deselect trick | Click to add a muscle, click again to remove it |
 | 7 | Precomputed scaled copies on their own layers | A picked muscle that pops out, with a shadow |
-| 8 | A second data source that shares the parameters, shapes as tick boxes, regular expressions | A tick list of groups, muscles and parts |
+| 8 | A second data source that shares the parameters, shapes as tick boxes on pixel axes, regular expressions | A tick list of groups, muscles and parts |
 | 9–10 | Two parameter actions on one button, a dashboard | Reset, and the finished page |
 | 11 | A see-through layer that still takes clicks | A shade per hex under the click layer |
-| 12 | `MAKEPOINT`, line and point layers with labels | Callout labels for the picked muscles |
+| 12 | `MAKEPOINT`, line and point layers, labels on blank shapes | Callout labels for the picked muscles |
 | 13–14 | One more parameter in the pick test | One side or both, and the Level 2 page |
 
 ---
@@ -73,7 +73,7 @@ Download **[hex-body-map-files.zip](https://github.com/thialp/gym-atlas/raw/main
 | `body_list_slots.csv` | The tick list: 89 rows, one per line of the list |
 | `dim_muscle.csv` | The muscles: 65 rows (47 surface and 18 deep), with names, group and parent |
 | `dim_muscle_group.csv` | The 13 groups with their colors |
-| Folder `Hex body map` | The images: 39 tick boxes, a blank, two pill buttons and two icons |
+| Folder `Hex body map` | The images: 39 tick boxes, a blank, three pill buttons and two icons |
 
 The columns are described at the end of this page. `body_layers.geojson` holds seven kinds of features, and the property `kind` says which one a feature is:
 
@@ -101,8 +101,8 @@ Move the folder **Hex body map** into:
 | Files | Size (px) | What they draw |
 |---|---|---|
 | `grp_chest_0.png` to `grp_upper_back_2.png` | 32 × 32 | 39 images: for each of the 13 groups an empty box (`_0`), a box with a dash (`_1`) and a filled box with a check (`_2`), in the group's color |
-| `blank.png` | 32 × 32 | Nothing: a see-through mark that carries a label (Step 8) |
-| `pill_on.png`, `pill_off.png` | 120 × 40 | The dark and the white half of a switch (Step 10) |
+| `blank.png` | 32 × 32 | Nothing: a mark you can't see, which still carries a label (Steps 8 and 12) |
+| `pill_on.png`, `pill_off.png`, `pill_back.png` | 120 × 40 | The dark and the white half of a switch, and the outlined "‹ Surface" button (Step 10) |
 | `icon_github.png`, `icon_linkedin.png` | 64 × 64 | The credit icons of the finished pages |
 
 Restart Tableau after installing shapes, since Tableau loads shapes at launch. Until you do, a sheet that uses one of these images shows an X in its place.
@@ -201,10 +201,11 @@ How to read them: `Geo Body` hands the map the geometry of the 19 body shapes an
 4. Top menu **Map > Background Layers**. In the panel that opens on the left, drag **Washout** to 100%. The map under the bodies turns white. Close the panel with its ×.
 5. Create `Body Tone` and drag it onto **Color**. Click **Color** > **Edit Colors** and set `body` to #d4d4d4 and `joint` to #c5c6c3. Set **Opacity** 100% and **Border** None.
 6. In the Marks card, click the arrow (▾) on the layer's name, **Geo Body** > **Disable Selection**.
+7. Top menu **Map > Map Options**. In the small window, untick **Show Map Search**, **Show View Toolbar**, **Show Map Scale** and **Allow Pan and Zoom**, then close it. The body is a picture, and a picture should stay where it is. Every sheet you duplicate from this one keeps these settings.
 
 **You should see** two gray figures side by side on a white page, the front view on the left and the back view on the right: 9 on the front body and 10 on the back make the 19 body shapes, and 9 of the 19 body shapes are joints, in the darker gray. The chest, arms and legs are empty, because the muscles are not drawn yet.
 
-**Try it.** Hover a hand: nothing lights up and no tooltip opens, because selection is off for this layer. Then look at one hex up close (scroll to zoom, and click the **home** icon in the toolbar at the map's top left to come back). Every hex is regular, at the head and at the feet. The file's latitudes were bent on purpose to cancel the map's own stretch; "Why it works this way" has the numbers.
+**Try it.** Hover a hand: nothing lights up and no tooltip opens, because selection is off for this layer. Scroll and drag on the map: it stays put. One small **Layers** button still appears at the map's top left on hover. It is Tableau's own control for a map with layers, and Map Options has no switch for it: leave it. Then compare a hex at the head with one at the feet: every hex is regular. The file's latitudes were bent on purpose to cancel the map's own stretch; "Why it works this way" has the numbers.
 
 ---
 
@@ -323,11 +324,11 @@ How to read them: `Geo Surface Layer` is the muscle geometry of Step 2 while the
 
 ### Step 5: a tooltip with both names
 
-**Why.** A muscle has an id, a common name and an anatomical name: `mus_gastrocnemius`, "calves (gastrocnemius)", "gastrocnemius". The file carries only the id, so three fields translate it. The names come from `dim_muscle.csv` and `dim_muscle_group.csv`, written out as one `WHEN` line per muscle so the workbook needs no join.
+**Why.** A muscle has an id, a common name and an anatomical name: `mus_gastrocnemius`, "calves (gastrocnemius)", "gastrocnemius". The file carries only the id, so three fields translate it, and a fourth says which layer is on. The names come from `dim_muscle.csv` and `dim_muscle_group.csv`, written out as one `WHEN` line per muscle so the workbook needs no join.
 
 **Do.**
 
-Create the three fields. The first two are long, one line for each of the 65 rows of `dim_muscle.csv`; copy them whole.
+Create the four fields. The first two are long, one line for each of the 65 rows of `dim_muscle.csv`; copy them whole.
 
 <details>
 <summary>Common Name (65 lines)</summary>
@@ -500,18 +501,25 @@ WHEN "grp_calves" THEN "Calves"
 END
 ```
 
+```
+// Layer Word
+LOWER([p_Layer]) + " layer"
+```
+
+`Layer Word` reads the parameter and no column of the file. Only the active layer draws, so the switch itself says which layer the pointer is on.
+
 1. Duplicate **Step 4 · Surface or deep**, rename the copy **Step 5 · Tooltip**.
-2. Open the **Geo Surface Layer** layer. Drag `Common Name`, `Muscle Name` and `Group Name` onto its **Tooltip**. A dimension dropped on Tooltip becomes an Attribute by itself: one value per mark, which is true here because each mark is one muscle.
+2. Open the **Geo Surface Layer** layer. Drag `Common Name`, `Muscle Name`, `Group Name` and `Layer Word` onto its **Tooltip**. A dimension dropped on Tooltip becomes an Attribute by itself: one value per mark, which is true here because each mark is one muscle.
 3. Click **Tooltip**. Delete the text in the box and build three lines with **Insert**:
 
     ```text
     <ATTR(Common Name)>
     <ATTR(Muscle Name)>
-    <ATTR(Group Name)> · surface layer
+    <ATTR(Group Name)> · <ATTR(Layer Word)>
     ```
 
-    Make the first line bold. Untick **Include command buttons**, then **OK**.
-4. Do the same on the **Geo Deep Layer** layer, with `· deep layer` as the end of the third line.
+    Make the first line bold and the second italic. Untick **Include command buttons**, then **OK**.
+4. Do the same on the **Geo Deep Layer** layer: the same four fields and the same three lines.
 5. Selection is still disabled on both layers, and a layer without selection shows no tooltip. Turn it back on for these two: ▾ > untick **Disable Selection** on **Geo Surface Layer** and on **Geo Deep Layer**.
 
 **You should see**, with the pointer on a calf in Surface mode: Calves (gastrocnemius) · gastrocnemius · Calves · surface layer, on three lines.
@@ -606,7 +614,7 @@ How to read them: each one keeps the copies of the active layer (`LOWER([p_Layer
 
 1. Duplicate **Step 6 · Click to pick**, rename the copy **Step 7 · Pop-out**.
 2. Add the layer **Geo Shadow**: color #161a1e, **Opacity** 34%, **Border** None, selection disabled.
-3. Add the layer **Geo Popout** on top of it: `Muscle Id` on **Detail** and `Muscle Group Id` on **Color** (it takes the 13 colors of Step 3 by itself), **Opacity** 100%, **Border** None. Drag `Pick Toggle`, `zzTrue` and `zzFalse` onto its **Detail**, so a click on the pop-out removes the pick. Give it the tooltip of Step 5 with the third line `<ATTR(Group Name)>` alone.
+3. Add the layer **Geo Popout** on top of it: `Muscle Id` on **Detail** and `Muscle Group Id` on **Color** (it takes the 13 colors of Step 3 by itself), **Opacity** 100%, **Border** None. Drag `Pick Toggle`, `zzTrue` and `zzFalse` onto its **Detail**, so a click on the pop-out removes the pick. Give it the tooltip of Step 5: the same four fields and the same three lines.
 4. Order, top to bottom: **Geo Popout**, **Geo Shadow**, **Geo Ghost**, **Geo Deep Layer**, **Geo Surface Layer**, **Geo Ghost Fill**, **Geo Body**.
 5. The two actions of Step 6 belong to that sheet. Add both again here, with this sheet as source and target: `Pick (Step 7 · Pop-out)` and `Deselect Step 7 · Pop-out`.
 
@@ -668,7 +676,7 @@ END
 
 ```
 // Show In List
-[layer] = LOWER([p_Layer]) AND [kind] <> "foot"
+[layer] = LOWER([p_Layer])
 ```
 
 ```
@@ -701,7 +709,7 @@ END
 
 ```
 // Box Shape
-[muscle_group_id] + "_" + STR([Box State])
+IF [kind] = "foot" THEN "blank" ELSE [muscle_group_id] + "_" + STR([Box State]) END
 ```
 
 ```
@@ -715,28 +723,162 @@ IF [kind] = "group" THEN UPPER(LEFT([label], 1)) + MID([label], 2) ELSE "" END
 ```
 
 ```
-// Item Label
-IF [kind] <> "group" THEN SPACE(3 * ([indent] - 1)) + UPPER(LEFT([label], 1)) + MID([label], 2) ELSE "" END
+// Indent
+IF [indent] > 1 THEN CHAR(160) + CHAR(160) + CHAR(160) + CHAR(160) ELSE "" END
 ```
 
 ```
-// Second Line
-SPACE(3 * ([indent] - 1)) + IFNULL([second_line], "")
+// Item Name
+[Indent] + UPPER(LEFT([label], 1)) + MID([label], 2)
+```
+
+```
+// Item Bold
+IF ([kind] = "part" OR [kind] = "parent") AND [Box State] = 2 THEN [Item Name] ELSE "" END
+```
+
+```
+// Item Plain
+IF ([kind] = "part" OR [kind] = "parent") AND [Box State] <> 2 THEN [Item Name] ELSE "" END
+```
+
+```
+// Foot Label
+IF [kind] = "foot" THEN [label] ELSE "" END
+```
+
+```
+// Sub Line
+[Indent] + IFNULL([second_line], "")
 ```
 
 ```
 // Box X
-0
+CASE [list_column] WHEN 1 THEN 7 WHEN 2 THEN 179 ELSE 401 END
 ```
+
+<details>
+<summary>Row Y (89 lines)</summary>
 
 ```
 // Row Y
-IF [layer] = "deep" THEN [slot] * 1.9 + IIF([kind] = "group", 0.7, 0) ELSE [slot] END
+CASE [layer] + ":" + STR([list_column]) + ":" + STR([slot])
+WHEN "surface:1:1" THEN 12
+WHEN "surface:1:2" THEN 38
+WHEN "surface:1:3" THEN 58
+WHEN "surface:1:4" THEN 78
+WHEN "surface:1:5" THEN 98
+WHEN "surface:1:6" THEN 134
+WHEN "surface:1:7" THEN 160
+WHEN "surface:1:8" THEN 180
+WHEN "surface:1:9" THEN 200
+WHEN "surface:1:10" THEN 236
+WHEN "surface:1:11" THEN 262
+WHEN "surface:1:12" THEN 298
+WHEN "surface:1:13" THEN 324
+WHEN "surface:1:14" THEN 344
+WHEN "surface:1:15" THEN 364
+WHEN "surface:1:16" THEN 384
+WHEN "surface:1:17" THEN 404
+WHEN "surface:1:18" THEN 424
+WHEN "surface:2:1" THEN 12
+WHEN "surface:2:2" THEN 38
+WHEN "surface:2:3" THEN 58
+WHEN "surface:2:4" THEN 94
+WHEN "surface:2:5" THEN 120
+WHEN "surface:2:6" THEN 156
+WHEN "surface:2:7" THEN 182
+WHEN "surface:2:8" THEN 202
+WHEN "surface:2:9" THEN 222
+WHEN "surface:2:10" THEN 242
+WHEN "surface:2:11" THEN 262
+WHEN "surface:2:12" THEN 282
+WHEN "surface:2:13" THEN 302
+WHEN "surface:2:14" THEN 322
+WHEN "surface:2:15" THEN 342
+WHEN "surface:2:16" THEN 378
+WHEN "surface:2:17" THEN 404
+WHEN "surface:2:18" THEN 424
+WHEN "surface:2:19" THEN 460
+WHEN "surface:2:20" THEN 486
+WHEN "surface:2:21" THEN 506
+WHEN "surface:2:22" THEN 526
+WHEN "surface:3:1" THEN 12
+WHEN "surface:3:2" THEN 38
+WHEN "surface:3:3" THEN 58
+WHEN "surface:3:4" THEN 78
+WHEN "surface:3:5" THEN 98
+WHEN "surface:3:6" THEN 118
+WHEN "surface:3:7" THEN 154
+WHEN "surface:3:8" THEN 180
+WHEN "surface:3:9" THEN 200
+WHEN "surface:3:10" THEN 220
+WHEN "surface:3:11" THEN 256
+WHEN "surface:3:12" THEN 282
+WHEN "surface:3:13" THEN 302
+WHEN "surface:3:14" THEN 322
+WHEN "surface:3:15" THEN 342
+WHEN "surface:3:16" THEN 378
+WHEN "surface:3:17" THEN 404
+WHEN "surface:3:18" THEN 424
+WHEN "surface:3:19" THEN 444
+WHEN "surface:3:20" THEN 464
+WHEN "deep:1:1" THEN 12
+WHEN "deep:1:2" THEN 36
+WHEN "deep:1:3" THEN 94
+WHEN "deep:1:4" THEN 118
+WHEN "deep:1:5" THEN 152
+WHEN "deep:1:6" THEN 210
+WHEN "deep:1:7" THEN 234
+WHEN "deep:1:8" THEN 268
+WHEN "deep:1:9" THEN 326
+WHEN "deep:1:10" THEN 350
+WHEN "deep:1:11" THEN 384
+WHEN "deep:2:1" THEN 12
+WHEN "deep:2:2" THEN 36
+WHEN "deep:2:3" THEN 94
+WHEN "deep:2:4" THEN 118
+WHEN "deep:2:5" THEN 152
+WHEN "deep:2:6" THEN 210
+WHEN "deep:2:7" THEN 234
+WHEN "deep:2:8" THEN 268
+WHEN "deep:3:1" THEN 12
+WHEN "deep:3:2" THEN 36
+WHEN "deep:3:3" THEN 70
+WHEN "deep:3:4" THEN 104
+WHEN "deep:3:5" THEN 138
+WHEN "deep:3:6" THEN 196
+WHEN "deep:3:7" THEN 220
+WHEN "deep:3:8" THEN 278
+WHEN "deep:3:9" THEN 302
+WHEN "deep:1:12" THEN 432
+END
 ```
+
+</details>
 
 ```
 // Second Y
-IF IFNULL([second_line], "") <> "" THEN [Row Y] + 0.62 END
+CASE [layer] + ":" + STR([list_column]) + ":" + STR([slot])
+WHEN "deep:1:2" THEN 50
+WHEN "deep:1:4" THEN 132
+WHEN "deep:1:5" THEN 166
+WHEN "deep:1:7" THEN 248
+WHEN "deep:1:8" THEN 282
+WHEN "deep:1:10" THEN 364
+WHEN "deep:1:11" THEN 398
+WHEN "deep:2:2" THEN 50
+WHEN "deep:2:4" THEN 132
+WHEN "deep:2:5" THEN 166
+WHEN "deep:2:7" THEN 248
+WHEN "deep:2:8" THEN 282
+WHEN "deep:3:2" THEN 50
+WHEN "deep:3:3" THEN 84
+WHEN "deep:3:4" THEN 118
+WHEN "deep:3:5" THEN 152
+WHEN "deep:3:7" THEN 234
+WHEN "deep:3:9" THEN 316
+END
 ```
 
 Create `zzTrue` and `zzFalse` in this source too (section 0.4): a calculated field belongs to one data source.
@@ -747,46 +889,48 @@ How to read them:
 - `Box State` reads the answer: nothing left (`||`) is 2, a full box; nothing removed is 0, an empty box; anything else is 1, a dash.
 - `Pick Toggle` is the string after a click on the row. A full box removes all the row's parts from the string. An empty box or a dash adds the parts that are missing.
 - `Box Shape` names the image: the group and the state, such as `grp_shoulders_1`.
-- `Row Y` is the line's height in its column. Deep rows are spread 1.9 times wider, because each deep name has a second line under it; `Second Y` is where that second line sits.
-- `Second Line` shows in the Data pane next to the file's own column of that name. The formula reads the column, `[second_line]`.
+- `Box X` and `Row Y` place the box of each row, in pixels from the left and from the top of the list. The three columns start at 0, 172 and 394 pixels, and a box is 13 pixels wide, so its middle sits 7 further: 7, 179 and 401. `Row Y` has one line per row of the file: 20 pixels from one name to the next in Surface, 34 in Deep where every name has a second line, and a wider gap before each group. `Second Y` is where that second line goes, 14 pixels under its name.
+- `Group Label`, `Item Bold`, `Item Plain` and `Foot Label` are four ways to write the row's text, and each row fills one of them: a group name, a ticked name (drawn in bold), a name that is not ticked, or the closing line of the deep list. One label can't change its font by itself, so each font gets its own field.
+- `Indent` is four no-break spaces (`CHAR(160)`) for a part under a parent. Plain spaces at the start of a label get dropped; these stay. The box stays on the column line and only the name moves in.
+- `Sub Line` is the file's `second_line` with the same indent.
 
 3. Drag `Show In List` to **Filters**, keep **True**. The list now follows `p_Layer`.
-4. Right-click `List Column` in the Data pane > **Convert to Dimension**, and drag it to **Columns**. Drag `Box X` to **Columns**, right of it, then right-click its pill > **Measure > Minimum**.
-5. Drag `Row Y` to **Rows**, right-click its pill > **Measure > Minimum**. Drag `Second Y` to **Rows**, right of it, **Measure > Minimum**, then right-click that pill > **Dual Axis**.
-6. Fix the axes, so the boxes don't move when the list changes. Right-click each axis > **Edit Axis**:
+4. Right-click `List Column` and `Slot` in the Data pane > **Convert to Dimension**.
+5. Drag `Box X` to **Columns**, then right-click its pill > **Measure > Minimum**. Drag `Row Y` to **Rows**, **Measure > Minimum**. Drag `Second Y` to **Rows**, right of it, **Measure > Minimum**, then right-click that pill > **Dual Axis**.
+6. Fix the axes, so a pixel in the formulas is a pixel on the page. Right-click each axis > **Edit Axis**:
 
     | Axis | Range | Scale |
     |---|---|---|
-    | Min. Box X | Fixed, -0.35 to 10 | |
-    | Min. Row Y | Fixed, 0.3 to 22.8 | Reversed |
-    | Min. Second Y | Fixed, 0.3 to 22.8 | Reversed |
+    | Min. Box X | Fixed, 0 to 582 | |
+    | Min. Row Y | Fixed, 0 to 548 | Reversed |
+    | Min. Second Y | Fixed, 0 to 548 | Reversed |
 
-    Then right-click each axis and untick **Show Header**, and do the same for the `List Column` header at the top.
-7. The Marks card has three sections: **All**, **MIN(Row Y)** and **MIN(Second Y)**. Open **MIN(Row Y)**: mark type **Shape**. Drag `Box Shape` onto **Shape**. Drag `Select Id`, `Pick Toggle`, `zzTrue` and `zzFalse` onto **Detail**. Drag `Group Label` and `Item Label` onto **Label**; click **Label**, tick **Allow labels to overlap other marks**, set **Alignment** to horizontal **Right** (the text sits right of the box), and in the text editor (**…**) make `<Group Label>` bold with `<Item Label>` right after it on the same line.
-8. Open **MIN(Second Y)**: mark type **Shape**. Drag `Blank Shape` onto **Shape**, the same four fields onto **Detail**, and `Second Line` onto **Label**, with the same alignment, in a smaller gray font. Click **Shape** and give the value `blank` the image `blank.png` from the palette **Hex body map**.
+    Then right-click each axis and untick **Show Header**. On the worksheet the list stretches with the window; in Step 10 its zone is 582 × 548 and every row lands on its pixel.
+7. The Marks card has three sections: **All**, **MIN(Row Y)** and **MIN(Second Y)**. Open **MIN(Row Y)**: mark type **Shape**. Drag `Box Shape` onto **Shape**. Drag `Select Id`, `List Column`, `Slot`, `Pick Toggle`, `zzTrue` and `zzFalse` onto **Detail**. Drag `Group Label`, `Item Bold`, `Item Plain` and `Foot Label` onto **Label**; click **Label**, tick **Allow labels to overlap other marks**, pick **Marks to Label: All**, set **Alignment** to horizontal **Right** (the text sits right of the box), and in the text editor (**…**) put the four fields on one line with no space between them: `<Group Label>` and `<Item Bold>` in bold, `<Item Plain>` plain, `<Foot Label>` in gray. Drag the **Size** slider until a box is about as tall as a line of text.
+8. Open **MIN(Second Y)**: mark type **Shape**. Drag `Blank Shape` onto **Shape**, the same six fields onto **Detail**, and `Sub Line` onto **Label**, with the same alignment, in a smaller gray font. Click **Shape** and give the value `blank` the image `blank.png` from the palette **Hex body map**.
 9. Assign the tick boxes. Type this into `p_Pick` (show the parameter first), so every state is on screen at once: it picks one muscle in each group.
 
     ```text
     |mus_pectoralis_major_clavicular|mus_trapezius|mus_erector_spinae|mus_deltoid_anterior|mus_biceps_brachii|mus_triceps_brachii|mus_brachioradialis|mus_rectus_abdominis|mus_gluteus_maximus|mus_rectus_femoris|mus_biceps_femoris|mus_adductor_longus|mus_gastrocnemius|
     ```
 
-    Open **MIN(Row Y)** > **Shape**. Under **Select Shape Palette** pick **Hex body map**. The palette shows the images in file-name order: the blank first, then three per group (empty, dash, check), with the groups in the same alphabetical order as the values on the left. Click a value, then its image: `grp_back_thigh_0` gets the empty olive box, `grp_back_thigh_1` the dash, `grp_back_thigh_2` the check, and so on down the list. With this pick, 11 groups show a dash; Lower back and Triceps hold one muscle each, so their dash images never appear and need no value. Set `p_Pick` back to `|`.
+    Open **MIN(Row Y)** > **Shape**. Under **Select Shape Palette** pick **Hex body map**. The palette shows the images in file-name order: the blank first, then three per group (empty, dash, check), with the groups in the same alphabetical order as the values on the left. Click a value, then its image: `grp_back_thigh_0` gets the empty olive box, `grp_back_thigh_1` the dash, `grp_back_thigh_2` the check, and so on down the list. With this pick, 11 groups show a dash; Lower back and Triceps hold one muscle each, so their dash images never appear and need no value. Switch `p_Layer` to Deep once and give the value `blank` (the foot line) the image `blank.png`, or Tableau draws a circle there. Set `p_Pick` back to `|`.
 10. If a small gray pill at the bottom right says some values are null (the rows with no second line), right-click it > **Hide Indicator**. Top menu **Format > Lines**, set **Grid Lines** and **Zero Lines** to **None** on the **Sheet** tab.
 11. **Worksheet > Actions**: a **Change Parameter** action named `Tick (Step 8 · Tick list)`, source this sheet, **Select**, target `p_Pick`, source field `Pick Toggle`, **Keep current value**; and the deselect trick, `Deselect Step 8 · Tick list`.
 
-**You should see** three columns of empty boxes with names on their right, group names in bold: 18 · 22 · 20 rows in the three columns, 60 in all. Switch `p_Layer` to Deep: 28 rows in Deep, in columns of 11 · 8 · 9, each name with a gray line under it such as "under traps", 18 second lines.
+**You should see** three columns of empty boxes with names on their right, group names in bold: 18 · 22 · 20 rows in the three columns, 60 in all. Switch `p_Layer` to Deep: 28 rows in Deep, then the foot line, in columns of 11 · 8 · 9, each name with a gray line under it such as "under traps", 18 second lines.
 
 **Try it.**
 
 | Do | The list | `p_Pick` |
 |---|---|---|
-| Tick **Shoulders** | Shoulders and the six names under it show a check | 5 selected: `\|mus_deltoid_anterior\|mus_deltoid_lateral\|mus_deltoid_posterior\|mus_infraspinatus\|mus_teres_minor\|` |
-| Untick **Front delt** | Front delt is empty; Shoulders and Delts turn to a dash | 4 selected |
-| Tick **Shoulders** again | The dash adds what is missing: all checks again | 5 selected |
+| Tick **Shoulders** | Shoulders and the six names under it show a check, and the names turn bold | 5 ids: `\|mus_deltoid_anterior\|mus_deltoid_lateral\|mus_deltoid_posterior\|mus_infraspinatus\|mus_teres_minor\|` |
+| Untick **Front delt** | Front delt is empty; Shoulders and Delts turn to a dash | 4 ids |
+| Tick **Shoulders** again | The dash adds what is missing: all checks again | 5 ids |
 | Tick **Shoulders** once more | All seven boxes are empty | `\|` |
 | In Deep, tick **Hip flexors** | The parent and its two parts show a check | `\|mus_psoas_major\|mus_iliacus\|` |
 
-Go to **Step 7 · Pop-out** after any of these: the body shows the same pick, because both sheets read one parameter. Tick every surface group: 44 selected, every drawn surface muscle. Do the same in Deep mode: 17 selected in Deep.
+Go to **Step 7 · Pop-out** after any of these: the body shows the same pick, because both sheets read one parameter. Tick every surface group: 44 ids, every drawn surface muscle. Do the same in Deep mode: 17 ids in Deep.
 
 Four deep rows have a different second line: 4 rows say "shown as", for example "shown as sartorius on this map". Those four are not under a muscle of the surface view: the subscapularis sits on the front of the shoulder blade, behind the ribs, and the hip flexors sit against the spine and inside the pelvis. The map still has to light something in Surface mode, so it lights the nearest drawn muscle and says so: the hip flexors light the sartorius.
 
@@ -833,7 +977,7 @@ The downloaded workbook's Reset carries one more field, `Reset Side`, for the si
 
 ### Step 10: the finished page
 
-**Why.** The body, the list and the reset come together on one page, with a switch for the layer and a line that says how much is drawn and picked. The actions of Steps 6 to 9 were made on worksheets and stay there; a dashboard needs its own. So the page gets its own copies of the three sheets, and the step sheets stay as they are.
+**Why.** The body, the list and the reset come together on one page, with a switch for the layer and a line that says how much is drawn. The actions of Steps 6 to 9 were made on worksheets and stay there; a dashboard needs its own. So the page gets its own copies of the three sheets, and the step sheets stay as they are.
 
 **Do.**
 
@@ -861,54 +1005,59 @@ IIF([Layer Label] = [p_Layer], "pill_on", "pill_off")
 ```
 
 New worksheet **Page · Layer**. Drag `Layer Label` to **Columns**; right-click its pill > **Sort** > **Manual**, and put Surface before Deep; right-click the header > untick **Show Header**. Mark type **Shape**. Drag `Layer Pill` onto **Shape** and give `pill_on` and `pill_off` their images from the palette **Hex body map**. Drag `Layer On Text` and `Layer Off Text` onto **Label**: in the text editor put both on one line, `<Layer On Text>` in white bold and `<Layer Off Text>` in dark gray; **Alignment** center. Drag `zzTrue` and `zzFalse` onto **Detail**. Drag the **Size** slider right until the two pills touch.
-3. The note and the foot line, in the same source:
-
-```
-// Selected Count
-(LEN([p_Pick]) - LEN(REPLACE([p_Pick], "|", ""))) - 1
-```
+3. The note, and a way back from the deep view, in the same source:
 
 ```
 // Drawn Note
 IIF([p_Layer] = "Surface", "44 muscles drawn", "17 muscles drawn, surface as a ghost")
-+ " · " + STR([Selected Count]) + " selected"
 ```
 
 ```
-// Foot Text
-IF [p_Layer] = "Deep" THEN MAX([label]) ELSE " " END
+// Back Shape
+IIF([p_Layer] = "Deep", "pill_back", "blank")
 ```
 
-New worksheet **Page · Note**: mark type **Text**, `Drawn Note` on **Text**. New worksheet **Page · Foot**: drag `Kind` to **Filters** and keep `foot` only; mark type **Text**, `Foot Text` on **Text**. `Selected Count` counts the pipes in the string and takes one off: that is the number of ids.
+```
+// Back Text
+IIF([p_Layer] = "Deep", "‹ Surface", "")
+```
+
+New worksheet **Page · Note**: mark type **Text**, `Drawn Note` on **Text**. New worksheet **Page · Back**: mark type **Shape**, `Back Shape` on **Shape** (give `pill_back` and `blank` their images), `Back Text` on **Label** in bold, **Alignment** center, and `Reset Layer`, `zzTrue` and `zzFalse` on **Detail**. In Deep it draws an outlined pill that says "‹ Surface"; in Surface it draws the blank image and no text, so the button is there only when it has something to do.
 4. One more layer for **Page · Body**, in the **body_layers** source:
 
 ```
 // Geo Extent
 IF [kind] = "body" AND [body_part] = "body"
-THEN MAKEPOINT(1.4, IIF([body] = "front", -4.6, 23.4)) END
+THEN MAKEPOINT(1.4, IIF([body] = "front", -2.147, 20.277)) END
 ```
 
-On **Page · Body**, add `Geo Extent` as a layer, drag `Body` onto its **Detail**, set its color to #f2f3ef, **Opacity** 0% and the **Size** slider all the way left, selection disabled. It makes two points you can't see, far left and far right of the bodies. Tableau fits a map to everything on it, so the bodies get smaller and leave room at the sides: Level 2 puts its labels there, and the body keeps one size on both pages.
+```
+// Blank Shape
+"blank"
+```
+
+On **Page · Body**, add `Geo Extent` as a layer: mark type **Shape**, `Blank Shape` on **Shape** with the image `blank.png`, `Body` on **Detail**, the **Size** slider all the way left, selection disabled. It makes two points you can't see, left and right of the bodies. Tableau fits a map to everything on it, so the bodies leave room at the sides: Level 2 puts its labels there, and the body keeps one size on both pages.
 5. Create a dashboard: the **New Dashboard** icon at the bottom. Name its tab **Level 1 · The body**. Under **Size**, pick **Fixed size**, 1400 × 850. Top menu **Dashboard > Format**, and set the dashboard shading to #f2f3ef.
-6. Drag each sheet onto the dashboard, click its ▾ menu > **Floating**, right-click its title > **Hide Title**, and set **Position** and **Size** in the **Layout** tab:
+6. Every object on this page floats, so each one sits on its exact pixel. Drag each sheet onto the dashboard, click its ▾ menu > **Floating**, right-click its title > **Hide Title**, set the ▾ menu > **Fit > Entire View**, and set **Position** and **Size** in the **Layout** tab:
 
     | Sheet | x | y | w | h |
     |---|---|---|---|---|
     | Page · Body | 28 | 112 | 720 | 676 |
-    | Page · Layer | 836 | 138 | 158 | 34 |
-    | Page · Note | 1006 | 144 | 260 | 22 |
-    | Page · Reset | 1280 | 138 | 72 | 34 |
-    | Page · List | 778 | 224 | 580 | 504 |
-    | Page · Foot | 784 | 736 | 568 | 30 |
+    | Page · Back | 28 | 124 | 92 | 32 |
+    | Page · Layer | 838 | 141 | 155 | 32 |
+    | Page · Note | 1005 | 147 | 260 | 22 |
+    | Page · Reset | 1280 | 141 | 71 | 32 |
+    | Page · List | 785 | 228 | 582 | 548 |
 
-    For **Page · List**, **Page · Layer** and **Page · Foot**, set the ▾ menu > **Fit > Entire View**. Remove the legends Tableau adds (click each one, then its ×).
-7. Text objects (drag **Text** from **Objects**, make each one floating): the title "The hex body map" at x 28, y 14; under it, 720 wide so its lines end where the panel starts, the intro; and at x 28, y 798 the footnote, word for word:
+    **Page · Body** keeps the default fit. Add **Page · Back** after **Page · Body**, so it sits on top of the map. Remove the legends Tableau adds (click each one, then its ×).
+7. The map card. A washed-out map is white, and the page is #f2f3ef, so the map gets a card of its own. Click the **Page · Body** zone and, in the **Layout** tab, set **Background** to #ffffff, **Border** to a thin solid line in #c9cdc6 and the corner radius to 12.
+8. Text objects (drag **Text** from **Objects**, make each one floating): the title "The hex body map" at x 28, y 16; under it, at x 28, y 58 and 720 wide so its lines end where the panel starts, the intro; and at x 28, y 796 the footnote, word for word:
 
     ```text
     Muscle outlines drawn by Gym Atlas from Gray's Anatomy (1918, public domain); muscle ids from Uberon (CC BY 3.0). Built by a data analyst, not a physician or anatomist. This is a Tableau map-layers exercise; do not use it for medical, clinical or research work. Found a wrong name or shape? Open an issue on GitHub.
     ```
 
-8. **Dashboard > Actions**. For each action pick the dashboard **Level 1 · The body** as the source and tick one sheet:
+9. **Dashboard > Actions**. For each action pick the dashboard **Level 1 · The body** as the source and tick one sheet:
 
     | Name | Source sheet | Type | Target | Source field |
     |---|---|---|---|---|
@@ -917,23 +1066,25 @@ On **Page · Body**, add `Geo Extent` as a layer, drag `Body` onto its **Detail*
     | Reset pick (Page · Reset) | Page · Reset | Change Parameter | p_Pick | Reset Pick |
     | Reset layer (Page · Reset) | Page · Reset | Change Parameter | p_Layer | Reset Layer |
     | Layer switch (Page · Layer) | Page · Layer | Change Parameter | p_Layer | Layer Label |
+    | Back to surface (Page · Back) | Page · Back | Change Parameter | p_Layer | Reset Layer |
 
-    All five: **Select**, **Keep current value**. Then the deselect trick four times, one **Filter** action per sheet, from the sheet to itself: Page · Body, Page · List, Page · Reset and Page · Layer.
+    All six: **Select**, **Keep current value**. Then the deselect trick five times, one **Filter** action per sheet, from the sheet to itself: Page · Body, Page · List, Page · Reset, Page · Layer and Page · Back.
+10. Test in **Presentation Mode** (the screen icon in the toolbar, or F7). While you edit a dashboard, the first click on a zone only selects the zone, so a click on a muscle seems to do nothing. In Presentation Mode every click goes to the sheet.
 
-**You should see** the two bodies on the left and the panel on the right. The note reads "44 muscles drawn · 0 selected". The **Surface** half of the switch is dark.
+**You should see** the two bodies on a white card on the left and the list on the right. The note reads "44 muscles drawn". The **Surface** half of the switch is dark.
 
 **Try it.**
 
 | Do | The page |
 |---|---|
-| Click the side delt on the body | It pops out on both bodies, its box in the list shows a check, Shoulders and Delts show a dash, and the note says 1 selected |
-| Click **Deep** | The deep muscles and the ghost; the list shows the deep names; the note starts with "17 muscles drawn, surface as a ghost"; the foot line appears under the list |
-| Tick **Rhomboids**, then click **Surface** | The rhomboids pop out in Deep; in Surface the traps pop out in their place |
+| Click the side delt on the body | It pops out on both bodies, its name in the list turns bold with a check, and Shoulders and Delts show a dash |
+| Click **Deep** | The deep muscles and the ghost; the list shows the deep names; the note reads "17 muscles drawn, surface as a ghost"; the foot line closes the list; "‹ Surface" appears at the top left of the map |
+| Tick **Rhomboids**, then click **‹ Surface** | The rhomboids pop out in Deep; in Surface the traps pop out in their place, and the button is gone |
 | Click **Reset** | Surface, nothing picked, every muscle in full color |
 
 Click Reset before you save. Level 1 is done: one file of shapes, drawn as a body you can read and pick from.
 
-In the downloaded workbook the sheet **Step 10 · Finished page** holds only this step's caption: the page is the dashboard. The finished workbook dresses the page further: a rounded panel behind the list, a title line and a hint line above it (`Preselect Title`, `Preselect Hint`), the words FRONT and BACK under the bodies, and two credit icons at the bottom right that open GitHub and LinkedIn through URL actions. Its sheets named **Page · …** and **Credit · …** show how each is made.
+In the downloaded workbook the sheet **Step 10 · Finished page** holds only this step's caption: the page is the dashboard. The finished workbook dresses the page further: a rounded card behind the list (x 764, y 122, 608 × 664), a title line and a hint line above it (`Preselect Title`, `Preselect Hint`), the words FRONT and BACK under the bodies, and two credit icons at the bottom right that open GitHub and LinkedIn through URL actions. Its sheets named **Page · …** and **Credit · …** show how each is made.
 
 ---
 
@@ -949,25 +1100,22 @@ One idea is new. In Level 1 the muscle layer did two jobs: it showed the color a
 
 **Do.**
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Geo Hex
 IF [kind] = "hex" AND [layer] = LOWER([p_Layer]) AND NOT ISNULL([muscle_id]) THEN [Geometry] END
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Hex Band
 MIN(4, INT([depth] * 5))
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Hex Color
 [muscle_group_id] + " " + STR([Hex Band]) + IIF([Any Picked] AND NOT [Is Picked], " dim", "")
 ```
 
-How to read them: `Geo Hex` keeps the hexes of the active layer that belong to a muscle, 11,750 hexes in Surface and 2,530 in Deep. Of the 14,348 surface hexes in the file, 11,750 belong to a muscle and 2,598 to the rest of the body, which the body layer already draws. `Hex Band` turns the depth into 5 bands, 0 to 4. `Hex Color` names the color: the group, the band and, as in Step 6, the word `dim` when other muscles are picked and this one is not.
+How to read them: `Geo Hex` keeps the hexes of the active layer that belong to a muscle, 11,750 hexes in Surface and 2,530 in Deep. Of the 14,348 surface hexes in the file, 11,750 belong to a muscle and 2,598 to the rest of the body, which the body layer already draws. `Hex Band` turns the depth into 5 bands, 0 to 4. `Hex Color` names the color: the group, the band and, as in Step 6, the word `dim` when other muscles are picked and this one is not. The hexes carry the `deep_pattern` of their muscle, so a deep pick shades the surface muscle over it too.
 
 1. Duplicate **Step 7 · Pop-out**, rename the copy **Step 11 · Hex shading**. Right-click `Hex Band` in the Data pane > **Convert to Dimension**.
 2. Add the layer **Geo Hex**: `Hex Color` on **Color**, **Opacity** 100%, **Border** None, selection disabled. No field goes on Detail: one mark per color is enough, and far faster than one per hex.
@@ -1018,36 +1166,96 @@ How to read them: `Geo Hex` keeps the hexes of the active layer that belong to a
 
 ### Step 12: callout labels
 
-**Why.** A picked muscle pops out, but the page does not say its name unless the pointer is on it. A callout does: a thin line from the muscle to the edge, and the name at the end of the line. The file has 51 callout lines (27 on the front body and 24 on the back), one per surface muscle and body, each with the point where its label goes, `label_lon` and `label_lat`. The label points of one body share one longitude and are spaced so two labels never touch. The lines draw as they are. The labels need a point each, and `MAKEPOINT` makes a point from a latitude and a longitude.
+**Why.** A picked muscle pops out, but the page does not say its name unless the pointer is on it. A callout does: a thin line from the muscle to the edge, a dot where the line starts, and the name where it ends. The file has 51 callout lines (27 on the front body and 24 on the back), one per surface muscle and body, each with the point where its label goes, `label_lon` and `label_lat`. The label points of one body share one longitude, longitude 1.1 for the front body and 17.03 for the back, just outside the outer edge of each body, and they are spaced so two labels never touch. The lines draw as they are. The dots and the labels need a point each, and `MAKEPOINT` makes a point from a latitude and a longitude.
 
 **Do.**
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Geo Callout Line
 IF [kind] = "callout" AND [p_Layer] = "Surface" AND [Is Picked] THEN [Geometry] END
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Geo Callout Front
 IF [kind] = "callout" AND [body] = "front" AND [p_Layer] = "Surface" AND [Is Picked]
 THEN MAKEPOINT([label_lat], [label_lon]) END
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Geo Callout Back
 IF [kind] = "callout" AND [body] = "back" AND [p_Layer] = "Surface" AND [Is Picked]
 THEN MAKEPOINT([label_lat], [label_lon]) END
 ```
 
-The label text is the two names of Step 5, broken into lines of about 17 characters so a long name stays near the edge: `CHAR(10)` is a line break.
+<details>
+<summary>Geo Anchor (51 lines)</summary>
+
+```
+// Geo Anchor
+IF [kind] = "callout" AND [p_Layer] = "Surface" AND [Is Picked] THEN
+CASE [body] + ":" + [muscle_id]
+WHEN "back:mus_adductor_magnus" THEN MAKEPOINT(-0.1931468, 13.6072917)
+WHEN "back:mus_biceps_femoris" THEN MAKEPOINT(-1.0338209, 14.448583)
+WHEN "back:mus_brachioradialis" THEN MAKEPOINT(3.87078, 16.0393939)
+WHEN "back:mus_deltoid_lateral" THEN MAKEPOINT(7.2027875, 15.5689474)
+WHEN "back:mus_deltoid_posterior" THEN MAKEPOINT(7.2500786, 15.0663717)
+WHEN "back:mus_erector_spinae" THEN MAKEPOINT(4.2104889, 13.4211538)
+WHEN "back:mus_extensor_carpi_radialis_brevis" THEN MAKEPOINT(2.0901702, 16.24)
+WHEN "back:mus_extensor_carpi_radialis_longus" THEN MAKEPOINT(3.0609811, 16.1142857)
+WHEN "back:mus_extensor_carpi_ulnaris" THEN MAKEPOINT(2.9374327, 15.6910714)
+WHEN "back:mus_extensor_digitorum" THEN MAKEPOINT(2.9001278, 15.8894231)
+WHEN "back:mus_fibularis_longus" THEN MAKEPOINT(-4.707926, 14.3207143)
+WHEN "back:mus_gastrocnemius" THEN MAKEPOINT(-4.2831923, 13.7952632)
+WHEN "back:mus_gluteus_maximus" THEN MAKEPOINT(1.5424652, 14.0361596)
+WHEN "back:mus_gluteus_medius" THEN MAKEPOINT(2.8657054, 14.3758475)
+WHEN "back:mus_gracilis" THEN MAKEPOINT(-0.730847, 13.3971264)
+WHEN "back:mus_infraspinatus" THEN MAKEPOINT(7.0173455, 14.0473684)
+WHEN "back:mus_latissimus_dorsi" THEN MAKEPOINT(4.9722808, 14.1304954)
+WHEN "back:mus_semimembranosus" THEN MAKEPOINT(-2.1506212, 13.6481481)
+WHEN "back:mus_semitendinosus" THEN MAKEPOINT(-1.1039322, 13.9284615)
+WHEN "back:mus_soleus" THEN MAKEPOINT(-5.7608141, 13.8461538)
+WHEN "back:mus_teres_major" THEN MAKEPOINT(6.4444113, 14.4085366)
+WHEN "back:mus_teres_minor" THEN MAKEPOINT(6.8322822, 14.3828947)
+WHEN "back:mus_trapezius" THEN MAKEPOINT(7.6528847, 13.6288889)
+WHEN "back:mus_triceps_brachii" THEN MAKEPOINT(5.4065349, 15.5023684)
+WHEN "front:mus_adductor_longus" THEN MAKEPOINT(1.0055301, 4.5753731)
+WHEN "front:mus_adductor_magnus" THEN MAKEPOINT(-0.2335333, 4.5769231)
+WHEN "front:mus_biceps_brachii" THEN MAKEPOINT(5.5870401, 2.7885906)
+WHEN "front:mus_brachialis" THEN MAKEPOINT(4.84929, 2.4228814)
+WHEN "front:mus_brachioradialis" THEN MAKEPOINT(3.0509887, 2.0257353)
+WHEN "front:mus_deltoid_anterior" THEN MAKEPOINT(7.3551809, 3.1073171)
+WHEN "front:mus_deltoid_lateral" THEN MAKEPOINT(7.2484042, 2.6255952)
+WHEN "front:mus_external_oblique" THEN MAKEPOINT(3.8587982, 4.0929348)
+WHEN "front:mus_fibularis_longus" THEN MAKEPOINT(-4.8413242, 3.8926667)
+WHEN "front:mus_flexor_carpi_radialis" THEN MAKEPOINT(2.4191358, 2.1212121)
+WHEN "front:mus_flexor_carpi_ulnaris" THEN MAKEPOINT(2.526539, 2.3946429)
+WHEN "front:mus_gastrocnemius" THEN MAKEPOINT(-4.5723869, 4.6788136)
+WHEN "front:mus_gracilis" THEN MAKEPOINT(-0.2427625, 4.8255208)
+WHEN "front:mus_palmaris_longus" THEN MAKEPOINT(3.2709804, 2.4727273)
+WHEN "front:mus_pectineus" THEN MAKEPOINT(1.7729687, 4.4287037)
+WHEN "front:mus_pectoralis_major_clavicular" THEN MAKEPOINT(7.7807002, 4.1375)
+WHEN "front:mus_pectoralis_major_sternal" THEN MAKEPOINT(6.7792705, 4.304943)
+WHEN "front:mus_pronator_teres" THEN MAKEPOINT(3.7319971, 2.4233333)
+WHEN "front:mus_rectus_abdominis" THEN MAKEPOINT(4.1264673, 4.7644951)
+WHEN "front:mus_rectus_femoris" THEN MAKEPOINT(-0.2242694, 3.9950521)
+WHEN "front:mus_sartorius" THEN MAKEPOINT(0.8451506, 4.1442708)
+WHEN "front:mus_serratus_anterior" THEN MAKEPOINT(5.6506973, 3.6884615)
+WHEN "front:mus_soleus" THEN MAKEPOINT(-6.0012675, 4.6071429)
+WHEN "front:mus_tensor_fasciae_latae" THEN MAKEPOINT(1.9211902, 3.4783133)
+WHEN "front:mus_tibialis_anterior" THEN MAKEPOINT(-5.0811969, 4.1367816)
+WHEN "front:mus_vastus_lateralis" THEN MAKEPOINT(-0.8012003, 3.6328042)
+WHEN "front:mus_vastus_medialis" THEN MAKEPOINT(-2.0754783, 4.4903409)
+END
+END
+```
+
+</details>
+
+The label text is the two names of Step 5, broken into lines of about 15 characters so a long name fits beside the body: `CHAR(10)` is a line break.
 
 <details>
 <summary>Callout Common (65 lines)</summary>
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Callout Common
 CASE [muscle_id]
@@ -1090,8 +1298,8 @@ WHEN "mus_sartorius" THEN "Sartorius"
 WHEN "mus_biceps_femoris" THEN "Hamstrings" + CHAR(10) + "(outer)"
 WHEN "mus_semitendinosus" THEN "Hamstrings" + CHAR(10) + "(inner, cord-" + CHAR(10) + "like)"
 WHEN "mus_semimembranosus" THEN "Hamstrings" + CHAR(10) + "(inner, broad)"
-WHEN "mus_adductor_longus" THEN "Adductors (long)"
-WHEN "mus_adductor_magnus" THEN "Adductors (large)"
+WHEN "mus_adductor_longus" THEN "Adductors" + CHAR(10) + "(long)"
+WHEN "mus_adductor_magnus" THEN "Adductors" + CHAR(10) + "(large)"
 WHEN "mus_gracilis" THEN "Gracilis"
 WHEN "mus_pectineus" THEN "Pectineus"
 WHEN "mus_gastrocnemius" THEN "Calves" + CHAR(10) + "(gastrocnemius)"
@@ -1099,22 +1307,22 @@ WHEN "mus_soleus" THEN "Calves (soleus)"
 WHEN "mus_tibialis_anterior" THEN "Shin muscle"
 WHEN "mus_fibularis_longus" THEN "Outer calf" + CHAR(10) + "(peroneals)"
 WHEN "mus_rhomboids" THEN "Rhomboids"
-WHEN "mus_levator_scapulae" THEN "Levator scapulae"
+WHEN "mus_levator_scapulae" THEN "Levator" + CHAR(10) + "scapulae"
 WHEN "mus_pectoralis_minor" THEN "Pec minor"
 WHEN "mus_supraspinatus" THEN "Rotator cuff" + CHAR(10) + "(supraspinatus)"
 WHEN "mus_subscapularis" THEN "Rotator cuff" + CHAR(10) + "(subscapularis)"
-WHEN "mus_coracobrachialis" THEN "Coracobrachialis"
+WHEN "mus_coracobrachialis" THEN "Coracobrachiali" + CHAR(10) + "s"
 WHEN "mus_internal_oblique" THEN "Deep obliques"
 WHEN "mus_transversus_abdominis" THEN "Deep abs (TVA)"
 WHEN "mus_quadratus_lumborum" THEN "QL"
 WHEN "mus_multifidus" THEN "Multifidus"
-WHEN "mus_gluteus_minimus" THEN "Deep side glutes"
+WHEN "mus_gluteus_minimus" THEN "Deep side" + CHAR(10) + "glutes"
 WHEN "mus_piriformis" THEN "Piriformis"
 WHEN "mus_vastus_intermedius" THEN "Deep quad"
 WHEN "mus_iliopsoas" THEN "Hip flexors"
 WHEN "mus_psoas_major" THEN "Hip flexors" + CHAR(10) + "(psoas)"
 WHEN "mus_iliacus" THEN "Hip flexors" + CHAR(10) + "(iliacus)"
-WHEN "mus_adductor_brevis" THEN "Adductors (short)"
+WHEN "mus_adductor_brevis" THEN "Adductors" + CHAR(10) + "(short)"
 WHEN "mus_tibialis_posterior" THEN "Deep calf" + CHAR(10) + "(tibialis" + CHAR(10) + "posterior)"
 END
 ```
@@ -1124,21 +1332,20 @@ END
 <details>
 <summary>Callout Name (65 lines)</summary>
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Callout Name
 CASE [muscle_id]
-WHEN "mus_pectoralis_major" THEN "pectoralis major"
-WHEN "mus_pectoralis_major_clavicular" THEN "pectoralis major," + CHAR(10) + "clavicular head"
-WHEN "mus_pectoralis_major_sternal" THEN "pectoralis major," + CHAR(10) + "sternocostal head"
-WHEN "mus_serratus_anterior" THEN "serratus anterior"
+WHEN "mus_pectoralis_major" THEN "pectoralis" + CHAR(10) + "major"
+WHEN "mus_pectoralis_major_clavicular" THEN "pectoralis" + CHAR(10) + "major," + CHAR(10) + "clavicular head"
+WHEN "mus_pectoralis_major_sternal" THEN "pectoralis" + CHAR(10) + "major," + CHAR(10) + "sternocostal" + CHAR(10) + "head"
+WHEN "mus_serratus_anterior" THEN "serratus" + CHAR(10) + "anterior"
 WHEN "mus_trapezius" THEN "trapezius"
-WHEN "mus_latissimus_dorsi" THEN "latissimus dorsi"
+WHEN "mus_latissimus_dorsi" THEN "latissimus" + CHAR(10) + "dorsi"
 WHEN "mus_teres_major" THEN "teres major"
 WHEN "mus_erector_spinae" THEN "erector spinae"
 WHEN "mus_deltoid" THEN "deltoid"
-WHEN "mus_deltoid_anterior" THEN "deltoid, anterior" + CHAR(10) + "(clavicular) part"
-WHEN "mus_deltoid_lateral" THEN "deltoid, lateral" + CHAR(10) + "(acromial) part"
+WHEN "mus_deltoid_anterior" THEN "deltoid," + CHAR(10) + "anterior" + CHAR(10) + "(clavicular)" + CHAR(10) + "part"
+WHEN "mus_deltoid_lateral" THEN "deltoid," + CHAR(10) + "lateral" + CHAR(10) + "(acromial) part"
 WHEN "mus_deltoid_posterior" THEN "deltoid," + CHAR(10) + "posterior" + CHAR(10) + "(spinal) part"
 WHEN "mus_infraspinatus" THEN "infraspinatus"
 WHEN "mus_teres_minor" THEN "teres minor"
@@ -1154,14 +1361,14 @@ WHEN "mus_extensor_carpi_radialis_longus" THEN "extensor carpi" + CHAR(10) + "ra
 WHEN "mus_extensor_carpi_radialis_brevis" THEN "extensor carpi" + CHAR(10) + "radialis brevis"
 WHEN "mus_extensor_digitorum" THEN "extensor" + CHAR(10) + "digitorum"
 WHEN "mus_extensor_carpi_ulnaris" THEN "extensor carpi" + CHAR(10) + "ulnaris"
-WHEN "mus_rectus_abdominis" THEN "rectus abdominis"
-WHEN "mus_external_oblique" THEN "external oblique"
+WHEN "mus_rectus_abdominis" THEN "rectus" + CHAR(10) + "abdominis"
+WHEN "mus_external_oblique" THEN "external" + CHAR(10) + "oblique"
 WHEN "mus_gluteus_maximus" THEN "gluteus maximus"
 WHEN "mus_gluteus_medius" THEN "gluteus medius"
 WHEN "mus_tensor_fasciae_latae" THEN "tensor fasciae" + CHAR(10) + "latae"
 WHEN "mus_quadriceps_femoris" THEN "quadriceps" + CHAR(10) + "femoris"
 WHEN "mus_rectus_femoris" THEN "rectus femoris"
-WHEN "mus_vastus_lateralis" THEN "vastus lateralis"
+WHEN "mus_vastus_lateralis" THEN "vastus" + CHAR(10) + "lateralis"
 WHEN "mus_vastus_medialis" THEN "vastus medialis"
 WHEN "mus_sartorius" THEN "sartorius"
 WHEN "mus_biceps_femoris" THEN "biceps femoris"
@@ -1173,15 +1380,15 @@ WHEN "mus_gracilis" THEN "gracilis"
 WHEN "mus_pectineus" THEN "pectineus"
 WHEN "mus_gastrocnemius" THEN "gastrocnemius"
 WHEN "mus_soleus" THEN "soleus"
-WHEN "mus_tibialis_anterior" THEN "tibialis anterior"
-WHEN "mus_fibularis_longus" THEN "fibularis longus"
+WHEN "mus_tibialis_anterior" THEN "tibialis" + CHAR(10) + "anterior"
+WHEN "mus_fibularis_longus" THEN "fibularis" + CHAR(10) + "longus"
 WHEN "mus_rhomboids" THEN "rhomboids"
-WHEN "mus_levator_scapulae" THEN "levator scapulae"
-WHEN "mus_pectoralis_minor" THEN "pectoralis minor"
+WHEN "mus_levator_scapulae" THEN "levator" + CHAR(10) + "scapulae"
+WHEN "mus_pectoralis_minor" THEN "pectoralis" + CHAR(10) + "minor"
 WHEN "mus_supraspinatus" THEN "supraspinatus"
 WHEN "mus_subscapularis" THEN "subscapularis"
-WHEN "mus_coracobrachialis" THEN "coracobrachialis"
-WHEN "mus_internal_oblique" THEN "internal oblique"
+WHEN "mus_coracobrachialis" THEN "coracobrachiali" + CHAR(10) + "s"
+WHEN "mus_internal_oblique" THEN "internal" + CHAR(10) + "oblique"
 WHEN "mus_transversus_abdominis" THEN "transversus" + CHAR(10) + "abdominis"
 WHEN "mus_quadratus_lumborum" THEN "quadratus" + CHAR(10) + "lumborum"
 WHEN "mus_multifidus" THEN "multifidus"
@@ -1198,23 +1405,25 @@ END
 
 </details>
 
-How to read them: all three geometry fields keep the callouts of picked muscles, in Surface mode only. Front and back are two fields because their labels grow in opposite directions: the front labels sit left of the front body and read toward the left, the back labels sit right of the back body and read toward the right.
+How to read them: all four geometry fields keep the callouts of picked muscles, in Surface mode only. `Geo Anchor` is the first point of each line, written out per body and muscle, because a formula can't read a point out of a line. Front and back are two fields because their labels grow in opposite directions: the front labels sit left of the front body and end at the line, the back labels sit right of the back body and start at it.
 
 1. Duplicate **Step 11 · Hex shading**, rename the copy **Step 12 · Callouts**.
-2. Add four layers on top of the others, in this order from the bottom: **Geo Callout Line**, **Geo Callout Front**, **Geo Callout Back**, **Geo Extent** (the two unseen points of Step 10; set it up as there). All four with selection disabled.
+2. Add five layers on top of the others, in this order from the bottom: **Geo Callout Line**, **Geo Anchor**, **Geo Callout Front**, **Geo Callout Back**, **Geo Extent** (the two unseen points of Step 10; set it up as there). All five with selection disabled.
 
-    | Layer | Detail | Color and size | Label |
-    |---|---|---|---|
-    | Geo Callout Line | `Muscle Id` | #3b444d, Opacity 100% | |
-    | Geo Callout Front | `Muscle Id` | #3b444d, Opacity 0%, Size all the way left | `Callout Common` in bold over `Callout Name` in gray, **Alignment** horizontal **Left** |
-    | Geo Callout Back | `Muscle Id` | #3b444d, Opacity 0%, Size all the way left | The same two lines, **Alignment** horizontal **Right** |
+    | Layer | Mark type | Detail | Look | Label |
+    |---|---|---|---|---|
+    | Geo Callout Line | Automatic | `Muscle Id` | #555555, Size near the left end: a thin line | |
+    | Geo Anchor | Circle | `Muscle Id` and `Body` | #ffffff with a #1d242b border, small | |
+    | Geo Callout Front | Shape | `Muscle Id` | `Blank Shape` on Shape (`blank.png`) | `Callout Common` in bold over `Callout Name` in gray italic; **Alignment** horizontal **Left**, and the text itself right-justified |
+    | Geo Callout Back | Shape | `Muscle Id` | `Blank Shape` on Shape (`blank.png`) | The same two lines; **Alignment** horizontal **Right**, and the text left-justified |
 
-    For both label layers, drag the two fields onto **Label**, click **Label**, tick **Allow labels to overlap other marks**, and under **Marks to Label** pick **All**.
-3. Add the two actions for this sheet: `Pick (Step 12 · Callouts)` and `Deselect Step 12 · Callouts`.
+    For both label layers, drag the two fields onto **Label**, click **Label**, tick **Allow labels to overlap other marks**, and under **Marks to Label** pick **All**. A label on a blank shape has no mark to run into, so the line stops where the text begins.
+3. `Body` on the Detail of **Geo Anchor** matters. Without it a muscle drawn on both bodies is one mark that holds two points, and Tableau draws one dot halfway between them, in the gap between the bodies. With it each body gets its own dot.
+4. Add the two actions for this sheet: `Pick (Step 12 · Callouts)` and `Deselect Step 12 · Callouts`.
 
-**You should see** nothing new until you pick. Click the front delt, the abs, the lats and a calf: 5 labels (3 beside the front body and 2 beside the back), each with the common name in bold and the anatomical name under it, and a line to its muscle. The calf has two, because it is drawn on both bodies.
+**You should see** nothing new until you pick. Click the front delt, the abs, the lats and a calf: 5 labels (3 beside the front body and 2 beside the back), each with the common name in bold and the anatomical name under it, a line to its muscle and a white dot on the muscle. The calf has two, because it is drawn on both bodies: 7 muscles have a callout on each body.
 
-**Try it.** Switch to Deep: the lines and the labels are gone, since the callouts belong to the surface layer. Back in Surface, pick the rhomboids from the deep list first and look at the traps: they pop out through the shown-as rule, yet no label appears. A callout tests the id itself, so it names only what you picked directly.
+**Try it.** Switch to Deep: the lines and the labels are gone, since the callouts belong to the surface layer. Now tick **Rotator cuff (supraspinatus)** in the deep list and switch back to Surface: the traps pop out through the shown-as rule, and the label reads Traps. A callout carries the `deep_pattern` of its muscle (14 of the 51 callouts carry a pattern), so it answers a deep pick the same way the muscle does, and the label names what is drawn.
 
 ---
 
@@ -1227,31 +1436,26 @@ How to read them: all three geometry fields keep the callouts of picked muscles,
 1. Create a parameter: **Name** `p_Side`, **Data type** String, **Allowable values** List with the values `Both`, `Left` and `Right`, **Current value** `Both`.
 2. Create the fields, in the **body_layers** source:
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Side OK
 [p_Side] = "Both" OR [side] = "center" OR [side] = LOWER([p_Side])
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Is Lit
 [Is Picked] AND [Side OK]
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Hex Color Side
 [muscle_group_id] + " " + STR([Hex Band]) + IIF([Any Picked] AND NOT [Is Lit], " dim", "")
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Geo Shadow Side
 IF [kind] = "shadow" AND [layer] = LOWER([p_Layer]) AND [Is Lit] THEN [Geometry] END
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Geo Popout Side
 IF [kind] = "popout" AND [layer] = LOWER([p_Layer]) AND [Is Lit] THEN [Geometry] END
@@ -1259,7 +1463,6 @@ IF [kind] = "popout" AND [layer] = LOWER([p_Layer]) AND [Is Lit] THEN [Geometry]
 
 And one in the **body_list_slots** source, for the reset:
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Reset Side
 "Both"
@@ -1284,36 +1487,32 @@ How to read them: `Side OK` is true for every piece while the switch says Both, 
 
 **Do.**
 
-1. Duplicate the sheets and rename the copies: **Step 13 · One side or both** → **Page · Body 2**, **Page · List** → **Page · List 2**, **Page · Reset** → **Page · Reset 2**, **Page · Layer** → **Page · Layer 2**.
+1. Duplicate the sheets and rename the copies: **Step 13 · One side or both** → **Page · Body 2**, **Page · List** → **Page · List 2**, **Page · Reset** → **Page · Reset 2**, **Page · Layer** → **Page · Layer 2**, **Page · Back** → **Page · Back 2**.
 2. The side switch, in the **body_layers** source:
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Side Value
 CASE [side] WHEN "center" THEN "Both" WHEN "left" THEN "Left" WHEN "right" THEN "Right" END
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Side On Text
 IIF([Side Value] = [p_Side], IIF([Side Value] = "Both", "Both sides", [Side Value]), "")
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Side Off Text
 IIF([Side Value] = [p_Side], "", IIF([Side Value] = "Both", "Both sides", [Side Value]))
 ```
 
-<!-- check against stage 2: from the stage 2a builder, not yet checked in Tableau Desktop -->
 ```
 // Side Pill
 IIF([Side Value] = [p_Side], "pill_on", "pill_off")
 ```
 
 New worksheet **Page · Side**, built like **Page · Layer** in Step 10: drag `Kind` to **Filters** and keep `muscle`; `Side Value` on **Columns**, sorted by hand as Both, Left, Right, header hidden; mark type **Shape** with `Side Pill` on **Shape** (`pill_on`, `pill_off`); `Side On Text` and `Side Off Text` on **Label**; `zzTrue` and `zzFalse` on **Detail**. The three buttons come from the three values of `side` in the data: the center pieces stand in for "Both".
-3. Duplicate the dashboard **Level 1 · The body** (right-click its tab > **Duplicate**), rename the copy **Level 2 · Shading and callouts**. On the copy, swap each sheet for its twin: click the sheet's zone, then in the **Sheets** list hover the twin and click the swap icon next to it. Page · Body → Page · Body 2, Page · List → Page · List 2, Page · Reset → Page · Reset 2, Page · Layer → Page · Layer 2. Remove **Page · Note** and put **Page · Side** in its place: floating, x 1006, y 138, w 230, h 34, **Fit > Entire View**.
-4. **Dashboard > Actions** on the new page, each with the dashboard **Level 2 · Shading and callouts** as source: the five actions and four deselect actions of Step 10 again for the four twins (`Pick (Page · Body 2)`, `Tick (Page · List 2)`, `Reset pick (Page · Reset 2)`, `Reset layer (Page · Reset 2)`, `Layer switch (Page · Layer 2)`), and three more:
+3. Duplicate the dashboard **Level 1 · The body** (right-click its tab > **Duplicate**), rename the copy **Level 2 · Shading and callouts**. On the copy, swap each sheet for its twin: click the sheet's zone, then in the **Sheets** list hover the twin and click the swap icon next to it. Page · Body → Page · Body 2, Page · List → Page · List 2, Page · Reset → Page · Reset 2, Page · Layer → Page · Layer 2, Page · Back → Page · Back 2. Remove **Page · Note** and put **Page · Side** in its place: floating, x 1005, y 141, w 230, h 32, **Fit > Entire View**.
+4. **Dashboard > Actions** on the new page, each with the dashboard **Level 2 · Shading and callouts** as source: the six actions and five deselect actions of Step 10 again for the five twins (`Pick (Page · Body 2)`, `Tick (Page · List 2)`, `Reset pick (Page · Reset 2)`, `Reset layer (Page · Reset 2)`, `Layer switch (Page · Layer 2)`, `Back to surface (Page · Back 2)`), and three more:
 
     | Name | Source sheet | Type | Target | Source field |
     |---|---|---|---|---|
@@ -1321,7 +1520,7 @@ New worksheet **Page · Side**, built like **Page · Layer** in Step 10: drag `K
     | Side switch | Page · Side | Change Parameter | p_Side | Side Value |
     | Deselect Page · Side | Page · Side | Filter | Page · Side | zzTrue → zzFalse |
 
-5. The buttons between the pages. On **Level 1 · The body**, drag **Navigation** from **Objects** onto the dashboard, make it floating at the top right (x 1165, y 20, w 207, h 30), click its ▾ > **Edit Button**, set **Navigate to** to **Level 2 · Shading and callouts** and the title to `Level 2 · Shading and callouts ›`. On the Level 2 page do the same toward Level 1, at x 1004, y 20, w 150, h 30, with the title `‹ Level 1 · The body`. In the app a navigation button needs Alt-click (Option-click on a Mac); on the web a plain click works.
+5. The buttons between the pages. On **Level 1 · The body**, drag **Navigation** from **Objects** onto the dashboard, make it floating at the top right (x 1165, y 20, w 207, h 32), click its ▾ > **Edit Button**, set **Navigate to** to **Level 2 · Shading and callouts** and the title to `Level 2 · Shading and callouts ›`. On the Level 2 page do the same toward Level 1, at x 1010, y 20, w 143, h 32, with the title `‹ Level 1 · The body`. In the app a navigation button needs Alt-click (Option-click on a Mac); on the web a plain click works.
 6. Before you publish: top menu **Format > Animations** and set workbook animations to **Off**, so a pick redraws at once; hide the sheets that are on a dashboard (right-click a dashboard tab > **Hide All Sheets**); and click **Reset** on both pages.
 
 **You should see** the Level 2 page (the sheet **Step 14 · Finished Level 2 page** holds only this step's caption): shaded bodies on the left, and in the panel a layer switch, a side switch that reads **Both sides · Left · Right**, Reset and the list.
@@ -1330,7 +1529,7 @@ New worksheet **Page · Side**, built like **Page · Layer** in Step 10: drag `K
 
 | Do | The page |
 |---|---|
-| Tick **Abs**, then click **Right** | The abs pop out with a label; on Right the person's right half and the center column stay lit |
+| Tick **Abs**, then click **Right** | The abs pop out with a label and a dot; on Right the person's right half and the center column stay lit |
 | Click **Deep**, tick **Deep quad**, click **Left** | One deep quad is lit, the one on the right of the front view; no label, since callouts are for the surface layer |
 | Click **Reset** | Surface, Both sides, nothing picked. No sheet is empty in any of these states |
 | Click **‹ Level 1 · The body** | The Level 1 page, with the body at the same place and size |
@@ -1389,11 +1588,12 @@ Every number below is printed by `tools/howto05_checks.py` from the data files, 
 | Supraspinatus in Surface mode | Rotator cuff (supraspinatus) lights traps |
 | Pec minor in Surface mode | Pec minor lights mid and lower chest and upper chest |
 | Rows of `body_list_slots.csv` (Step 8) | 89 rows |
-| List rows shown (Step 8) | 60 surface rows (13 groups, 3 parents and 44 parts); 28 rows in Deep |
-| Tick Shoulders, untick Front delt (Step 8) | 5 selected, then 4 selected |
-| Every group ticked (Step 8) | 44 selected; 17 selected in Deep |
+| List rows shown (Step 8) | 60 surface rows (13 groups, 3 parents and 44 parts); 28 rows in Deep, then the foot line |
+| Tick Shoulders, untick Front delt (Step 8) | 5 ids, then 4 ids |
+| Every group ticked (Step 8) | 44 ids; 17 ids in Deep |
 | Hexes drawn (Step 11) | 11,750 hexes in Surface and 2,530 in Deep |
 | Callouts for four picks (Step 12) | 5 labels (3 beside the front body and 2 beside the back) |
+| Supraspinatus picked, Surface mode (Step 12) | the label reads Traps |
 | Abs with one side (Step 13) | 2 pieces light with Right and 2 with Left |
 | A parent-level row (Use it on your own data) | 3 parts (front delt, side delt, rear delt) |
 
@@ -1409,8 +1609,9 @@ Reset from any state gives the Surface layer, both sides and `|` in `p_Pick`.
 - **The muscle is the mark, the hex is the look.** One feature per muscle piece, made of its hexes as separate rings, gives a click that picks a whole muscle and a hex pattern for free. The hex layer under it adds shading without adding 16,878 things to click.
 - **One string holds the whole selection.** A parameter keeps one value. `|id|id|` packs many into it, the pipes make each id findable without mistaking it for part of a longer one, and a parameter action can write the next string because every mark has it ready in `Pick Toggle`. The body and the list are two sources that never join: they meet in the parameter.
 - **The list finds its state with one replace.** For a group row, `Row Rest` deletes every picked id from the row's own list. What is left says everything: nothing left is a check, nothing removed is an empty box, anything between is a dash. The doubled pipes are there so that two ids next to each other don't share a pipe and both get found.
-- **A deep pick lights the muscle over it.** `p_Pick` keeps the deep id. In Surface mode the surface muscle asks "is one of the deep muscles under me in the string?" through its `deep_pattern`. That is why a pick survives the switch between the layers, and why it reads the same in both.
+- **A deep pick lights the muscle over it.** `p_Pick` keeps the deep id. In Surface mode the surface muscle asks "is one of the deep muscles under me in the string?" through its `deep_pattern`. Its pop-out, shadow, hexes and callout carry the same pattern, so they all answer together. That is why a pick survives the switch between the layers, and why it reads the same in both.
 - **Pick and side are separate.** The pick string never holds a side. `p_Side` only changes which pieces of a picked muscle light, so the list, the count and a join on `muscle_id` are the same whatever the side.
+- **The page is laid out in pixels.** Every object on the two pages floats at a set position, and the list's axes run from 0 to 582 and 0 to 548, the size of its zone. A box at 179 in the data is a box 179 pixels into the list, so the columns line up without a container.
 - **Every click sheet clears itself.** A selected mark would keep the others faded, and Tableau would treat the next click on it as "clear the selection" and write nothing. The zzTrue → zzFalse filter drops the selection after each click, so the same muscle can be clicked twice in a row.
 
 ---
@@ -1443,8 +1644,8 @@ The four data files are copies of the ones in `data/reference/` of this reposito
 | `body_part` | hand | On `body` features only |
 | `hex_id` | deep_back-033-0105 | On `hex` features only |
 | `depth` | 0.5 | On `hex` features only, from 0.1 to 1.0: low at the rim of a muscle, 1.0 in its middle |
-| `deep_pattern` | (a search pattern, see Step 6) | On surface muscle, popout, shadow and ghost features: the deep muscles shown as this one; empty when there are none |
-| `label_lon`, `label_lat` | -1.0, 7.3551809 | On `callout` features only: where the label goes |
+| `deep_pattern` | (a search pattern, see Step 6) | On surface muscle, popout, shadow, ghost, hex and callout features: the deep muscles shown as this one; empty when there are none |
+| `label_lon`, `label_lat` | 1.1, 7.3551809 | On `callout` features only: where the label goes |
 | `Geometry` | | The shape: polygons, or a line for a callout |
 
 `body_list_slots.csv`, one row per line of the tick list:
