@@ -78,6 +78,12 @@ TABLES = [
         "body_part": ("Non-muscle part that owns the hex", "body, head, neck, hand, foot, knee, elbow, wrist, "
                       "ankle, spine; empty when muscle_id is set"),
         "is_outline": ("One of the six neighbors has another owner or lies outside the body", "true, false"),
+        "depth": ("How far inside its muscle or body part the hex lies. It is there so a map can shade each "
+                  "muscle lighter in its middle and darker at its edge, which gives the muscle some volume. "
+                  "The script counts the hex steps to the nearest hex with another owner or outside the body "
+                  "(1 for an outline hex) and divides by the highest count in the same connected piece of "
+                  "that owner", "above 0 to 1, two decimals; 1 in the middle of a piece, and 1 all over a "
+                  "piece that is one ring thick; the left and right halves match"),
     }),
     ("dim_movement", "staging", "sql/02_staging/dim_movement.sql",
      "One row per joint movement (shoulder flexion, knee extension).", {

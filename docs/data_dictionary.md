@@ -72,6 +72,7 @@ Grain: One row per hex of the hex body map in one view. Written by tools/make_bo
 | muscle_id | VARCHAR | Drawn leaf muscle that owns the hex | a dim_muscle.muscle_id with no parts; empty when body_part is set |
 | body_part | VARCHAR | Non-muscle part that owns the hex | body, head, neck, hand, foot, knee, elbow, wrist, ankle, spine; empty when muscle_id is set |
 | is_outline | BOOLEAN | One of the six neighbors has another owner or lies outside the body | true, false |
+| depth | DOUBLE | How far inside its muscle or body part the hex lies. It is there so a map can shade each muscle lighter in its middle and darker at its edge, which gives the muscle some volume. The script counts the hex steps to the nearest hex with another owner or outside the body (1 for an outline hex) and divides by the highest count in the same connected piece of that owner | above 0 to 1, two decimals; 1 in the middle of a piece, and 1 all over a piece that is one ring thick; the left and right halves match |
 
 ## dim_movement
 

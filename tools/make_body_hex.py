@@ -6,8 +6,9 @@
 
 The outline format, the grid and the rules a drawer needs are in tools/body/outline_format.md.
 In short: each view is a list of regions drawn on the person's right half (x 0 at the midline,
-y 0 at the top of the head); a hex takes the owner of the highest-z region that covers its
-center; the drawn half is mirrored to make the left half.
+y 0 at the top of the head); a region with "smooth": n has its corners cut n times first; a
+hex takes the owner of the highest-z region that covers its center; the drawn half is mirrored
+to make the left half; depth says how far inside its muscle or body part a hex lies.
 """
 import argparse
 import csv
@@ -34,7 +35,10 @@ VIEWS = ("front", "back", "deep_front", "deep_back")
 # Views seen from behind: the person's right half is on the viewer's right (the high columns).
 SEEN_FROM_BEHIND = {"back", "deep_back"}
 BODY_PARTS = {"head", "neck", "hand", "foot", "knee", "elbow", "wrist", "ankle", "spine", "body"}
-COLUMNS = ["view", "hex_id", "col", "row", "side", "muscle_id", "body_part", "is_outline"]
+COLUMNS = ["view", "hex_id", "col", "row", "side", "muscle_id", "body_part", "is_outline", "depth"]
+# The most corner-cutting passes a region may ask for. Each pass doubles the points of a ring,
+# and after four the curve moves by less than a hex.
+MAX_SMOOTH = 4
 
 
 # ---- reading and checking the outline file -------------------------------------
@@ -71,12 +75,46 @@ def _check_region(view, i, region, width, height):
                 _fail(where, f"a point must have finite coordinates, got {p!r}")
             if not (0 <= p[0] <= width and 0 <= p[1] <= height):
                 _fail(where, f"point {p} lies outside the frame {width} x {height}")
+    smooth = region.get("smooth", 0)
+    if not isinstance(smooth, int) or isinstance(smooth, bool) or not 0 <= smooth <= MAX_SMOOTH:
+        _fail(where, f"smooth must be an integer from 0 to {MAX_SMOOTH}, got {smooth!r}")
+
+
+def smooth_ring(ring, passes):
+    """The ring as a list of (x, y) after the given number of Chaikin corner-cutting passes.
+    One pass replaces every corner by two points, a quarter of the way along each of its two
+    edges, so the ring keeps its straight stretches and loses its sharp corners.
+
+    The ring is one half of a mirrored shape, so the midline (x 0) is not a border. An edge that
+    runs along the midline is kept, and where the outline meets the midline it is cut as the
+    whole shape would be: the cut runs level to the midline instead of leaving a notch there."""
+    ring = [tuple(p) for p in ring]
+    for _ in range(passes):
+        n, out = len(ring), []
+        for i in range(n):
+            p, q = ring[i], ring[(i + 1) % n]
+            p_mid, q_mid = p[0] == 0, q[0] == 0
+            if p_mid and q_mid:
+                continue  # an edge on the midline; its ends are added by the edges next to it
+            a = (0.75 * p[0] + 0.25 * q[0], 0.75 * p[1] + 0.25 * q[1])
+            b = (0.25 * p[0] + 0.75 * q[0], 0.25 * p[1] + 0.75 * q[1])
+            if p_mid and ring[i - 1][0] == 0:
+                out.append((0, a[1]))
+            out += [a, b]
+            if q_mid and ring[(i + 2) % n][0] == 0:
+                out.append((0, b[1]))
+        if len(out) < 3:
+            break  # every point is on the midline; nothing to cut
+        ring = out
+    return ring
 
 
 def load_outlines(path):
     """Read and check an outline file. Returns (frame, {view: [region, ...]}) where each view's
     list holds its base view's regions first (marked "inherited": True), then its own, in file
-    order. Each view must hold at least one region with body_part "body"."""
+    order. The polygons of a region with "smooth" come back smoothed, as tuples, so the fill, the
+    checks and the preview all use the same shape. Each view must hold at least one region with
+    body_part "body"."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     frame = data.get("frame") or {}
     width, height = frame.get("width"), frame.get("height")
@@ -92,6 +130,9 @@ def load_outlines(path):
             _fail(view, "a view is a list of regions")
         for i, region in enumerate(regions):
             _check_region(view, i, region, width, height)
+    views = {view: [dict(r, polygons=[smooth_ring(ring, r.get("smooth", 0)) for ring in r["polygons"]])
+                    if r.get("smooth", 0) else r for r in regions]
+             for view, regions in views.items()}
     resolved = {}
     for view in VIEWS:
         if view not in views and view not in bases:
@@ -188,6 +229,40 @@ def neighbors(col, row):
             (col, row + 1), (col + 1, row + 1)]
 
 
+def depths(cells):
+    """{(col, row): "0.00" to "1.00"} for cells {(col, row): owner}. A hex next to another owner
+    or to the outside is 1 step deep, a hex next to that one 2, and so on. The steps are divided
+    by the most steps in the same connected piece of that owner, so the middle of every piece is
+    1.00 and a piece one ring thick is 1.00 all over. The midline is not a border: a piece that
+    crosses it is one piece, and its two halves get the same values."""
+    steps = {}
+    ring = [c for c in cells if any(cells.get(n) != cells[c] for n in neighbors(*c))]
+    step = 0
+    while ring:
+        step += 1
+        for c in ring:
+            steps[c] = step
+        ring = sorted({n for c in ring for n in neighbors(*c) if n in cells and n not in steps})
+    out, seen = {}, set()
+    for start in cells:
+        if start in seen:
+            continue
+        seen.add(start)
+        piece, todo = [start], [start]
+        while todo:
+            c = todo.pop()
+            for n in neighbors(*c):
+                if n not in seen and cells.get(n) == cells[start]:
+                    seen.add(n)
+                    piece.append(n)
+                    todo.append(n)
+        most = max(steps[c] for c in piece)
+        for c in piece:
+            hundredths = (200 * steps[c] + most) // (2 * most)  # whole-number rounding, half up
+            out[c] = f"{hundredths // 100}.{hundredths % 100:02d}"
+    return out
+
+
 # ---- the fill -------------------------------------------------------------------
 
 def _owner(region):
@@ -243,12 +318,13 @@ def fill(frame, views, hex_size):
             if not r["inherited"] and not any(counts[r["id"]].values()):
                 problems.append(f"{view}: {r['id']} has no hexes (too small, or hidden under a higher z)")
         region_counts[view] = counts
+        depth = depths({c: v[1:] for c, v in cells.items()})
         for (col, row) in sorted(cells, key=lambda c: (c[1], c[0])):
             side, muscle_id, body_part = cells[(col, row)]
             mine = (muscle_id, body_part)
             edge = any(cells.get(n, (None, None, None))[1:] != mine for n in neighbors(col, row))
             out.append([view, f"{view}-{col:03d}-{row:04d}", col, row, side, muscle_id, body_part,
-                        "true" if edge else "false"])
+                        "true" if edge else "false", depth[(col, row)]])
     if problems:
         raise ValueError("the outlines have drawing slips:\n" + "\n".join(problems))
     return out, region_counts

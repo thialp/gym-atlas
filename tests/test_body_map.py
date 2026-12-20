@@ -13,6 +13,7 @@ from gym_atlas.build import REPO_ROOT, run_data_tests
 HEX_COLUMNS = [
     ("view", "VARCHAR"), ("hex_id", "VARCHAR"), ("col", "INTEGER"), ("row", "INTEGER"),
     ("side", "VARCHAR"), ("muscle_id", "VARCHAR"), ("body_part", "VARCHAR"), ("is_outline", "BOOLEAN"),
+    ("depth", "DOUBLE"),
 ]
 VIEWS = ["back", "deep_back", "deep_front", "front"]
 # The neutral gray that Tableau and the artifact draw every body_part hex in.
@@ -39,6 +40,23 @@ def test_dim_body_hex_is_staged_with_typed_columns(con):
         (v, 6950) for v in VIEWS]
 
 
+def test_depth_is_a_share_of_the_way_to_the_middle_of_each_owner(con):
+    assert con.execute("select min(depth) > 0, max(depth) = 1, count(*) filter (where depth is null), "
+                       "count(*) filter (where round(depth, 2) <> depth) from dim_body_hex").fetchone() == (True, True, 0, 0)
+    # every owner in every view has a hex at its middle
+    assert _one(con, "select count(*) from (select view, muscle_id, body_part from dim_body_hex "
+                     "group by all having max(depth) < 1)") == 0
+    # in every view a hex off the outline is deeper than the shallowest outline hex of its owner
+    assert _one(con, "select count(*) from (select view, muscle_id, body_part, "
+                     "min(depth) filter (where not is_outline) as inner_min, "
+                     "min(depth) filter (where is_outline) as edge_min from dim_body_hex "
+                     "group by all) where inner_min <= edge_min") == 0
+    # the two halves match
+    assert _one(con, "select count(*) from (select view, row, muscle_id, body_part, depth, "
+                     "count(*) filter (where side = 'left') as l, count(*) filter (where side = 'right') as r "
+                     "from dim_body_hex group by all) where l <> r") == 0
+
+
 def test_staging_sql_uses_core_read_csv_only():
     sql = (REPO_ROOT / "sql" / "02_staging" / "dim_body_hex.sql").read_text(encoding="utf-8")
     assert "read_csv(" in sql and "columns =" in sql
@@ -48,8 +66,8 @@ def test_staging_sql_uses_core_read_csv_only():
 def test_body_hex_rules_pass_and_catch_bad_rows(con):
     assert _failing(con) == 0
     # a hex for a muscle that does not exist, and one drawn as a parent muscle
-    con.execute("insert into dim_body_hex values ('front', 'x1', 0, 0, 'right', 'mus_nope', null, false)")
-    con.execute("insert into dim_body_hex values ('front', 'x2', 0, 1, 'right', 'mus_deltoid', null, false)")
+    con.execute("insert into dim_body_hex values ('front', 'x1', 0, 0, 'right', 'mus_nope', null, false, 1.0)")
+    con.execute("insert into dim_body_hex values ('front', 'x2', 0, 1, 'right', 'mus_deltoid', null, false, 1.0)")
     assert _failing(con) == 2
     # a region with no hexes in its view
     con.execute("delete from dim_body_hex where view = 'back' and muscle_id = 'mus_soleus'")
@@ -280,10 +298,10 @@ def test_renderer_draws_every_body_part_in_the_readme_body_gray(tmp_path):
     assert render.BODY_COLOR == BODY_GRAY
     assert not hasattr(render, "PART_COLOR")
     hexes = tmp_path / "hex.csv"
-    rows = [("front", "front-000-0000", 0, 0, "right", "", "head", "true"),
-            ("front", "front-001-0000", 1, 0, "center", "", "body", "true"),
-            ("front", "front-002-0000", 2, 0, "left", "", "knee", "true"),
-            ("front", "front-001-0002", 1, 2, "center", "mus_rectus_abdominis", "", "true")]
+    rows = [("front", "front-000-0000", 0, 0, "right", "", "head", "true", "1.00"),
+            ("front", "front-001-0000", 1, 0, "center", "", "body", "true", "1.00"),
+            ("front", "front-002-0000", 2, 0, "left", "", "knee", "true", "1.00"),
+            ("front", "front-001-0002", 1, 2, "center", "mus_rectus_abdominis", "", "true", "1.00")]
     with hexes.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow([c for c, _ in HEX_COLUMNS])
@@ -355,6 +373,9 @@ def test_dictionary_documents_the_body_tables_and_the_five_rules():
     ]:
         assert sentence in rollup, sentence
     assert rollup.count("part: a") == 1
+    hexes = DICTIONARY[DICTIONARY.index("## dim_body_hex"):]
+    depth_row = next(l for l in hexes.splitlines() if l.startswith("| depth |"))
+    assert "DOUBLE" in depth_row and "lighter in its middle and darker at its edge" in depth_row
     mart = DICTIONARY[DICTIONARY.index("## mart_library_exercise_region"):]
     group_row = next(l for l in mart.splitlines() if l.startswith("| muscle_group_id |"))
     assert "the region's group" in group_row and "supraspinatus" in group_row

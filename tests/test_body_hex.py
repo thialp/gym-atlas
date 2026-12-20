@@ -12,6 +12,7 @@ import importlib.util
 import io
 import json
 import re
+import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -22,7 +23,7 @@ import pytest
 from gym_atlas.build import REPO_ROOT
 
 TINY = REPO_ROOT / "tests" / "fixtures" / "body" / "tiny_outlines.json"
-COLUMNS = ["view", "hex_id", "col", "row", "side", "muscle_id", "body_part", "is_outline"]
+COLUMNS = ["view", "hex_id", "col", "row", "side", "muscle_id", "body_part", "is_outline", "depth"]
 ABS, OBL = "mus_rectus_abdominis", "mus_external_oblique"
 
 
@@ -64,8 +65,8 @@ def _rect(x0, y0, x1, y1):
     return [[[x0, y0], [x1, y0], [x1, y1], [x0, y1]]]
 
 
-def _region(rid, z, polygons, muscle_id=None, body_part=None):
-    return {"id": rid, "muscle_id": muscle_id, "body_part": body_part, "z": z, "polygons": polygons}
+def _region(rid, z, polygons, muscle_id=None, body_part=None, **extra):
+    return {"id": rid, "muscle_id": muscle_id, "body_part": body_part, "z": z, "polygons": polygons, **extra}
 
 
 @pytest.fixture
@@ -367,6 +368,146 @@ def test_committed_hex_csv_matches_the_outlines(mk, tmp_path):
     assert out.read_bytes() == committed.read_bytes()
 
 
+# ---- smoothing -----------------------------------------------------------------
+
+PEC = "mus_pectoralis_major_sternal"
+# Frame 100 x 100, hex size 10: rows are 8.66 apart, even rows have centers at x 0, 10, 20 ...,
+# odd rows at x 5, 15, 25 ... The diamond |x - 40| + |y - 34| < 20 holds 9 centers on the drawn
+# half: (40, 17.32); (35, 45 at 25.98); (30, 40, 50 at 34.64); (35, 45 at 43.3); (40, 51.96).
+# One Chaikin pass turns it into the octagon (25,29) (35,19) (45,19) (55,29) (55,39) (45,49)
+# (35,49) (25,39), which spans y 19 to 49 and so drops the two tip hexes: 7 centers.
+DIAMOND = [[[20, 34], [40, 14], [60, 34], [40, 54]]]
+
+
+def _smooth_data(*regions):
+    return {"frame": {"width": 100, "height": 100}, "views": {"front": [
+        _region("silhouette", 0, _rect(0, 0, 100, 100), body_part="body"), *regions]}}
+
+
+def _counts(mk, tmp_path, data):
+    src = tmp_path / "smooth.json"
+    src.write_text(json.dumps(data), encoding="utf-8")
+    return mk.main(src, tmp_path / "smooth.csv", 10)["regions"]["front"]
+
+
+def test_smooth_ring_cuts_every_corner_once_per_pass(mk):
+    square = [[10, 10], [30, 10], [30, 30], [10, 30]]
+    assert mk.smooth_ring(square, 0) == [(10, 10), (30, 10), (30, 30), (10, 30)]
+    assert mk.smooth_ring(square, 1) == [(15, 10), (25, 10), (30, 15), (30, 25),
+                                         (25, 30), (15, 30), (10, 25), (10, 15)]
+    assert len(mk.smooth_ring(square, 3)) == 32
+    assert mk.smooth_ring(DIAMOND[0], 1) == [(25, 29), (35, 19), (45, 19), (55, 29),
+                                             (55, 39), (45, 49), (35, 49), (25, 39)]
+
+
+def test_smooth_ring_keeps_the_midline_edge(mk):
+    """The drawn half is mirrored, so the corner where an outline meets the midline is cut as on
+    the whole shape: the outline arrives at the midline level and the midline edge stays."""
+    half = [[0, 0], [20, 0], [20, 20], [0, 20]]
+    assert mk.smooth_ring(half, 1) == [(0, 0), (5, 0), (15, 0), (20, 5), (20, 15), (15, 20), (5, 20), (0, 20)]
+    for n in range(1, 5):
+        ring = mk.smooth_ring(half, n)
+        assert (0, 0) in ring and (0, 20) in ring
+        assert all(0 <= x <= 20 and 0 <= y <= 20 for x, y in ring)
+
+
+def test_smooth_default_is_zero_and_changes_the_fill(mk, tmp_path):
+    plain = _counts(mk, tmp_path, _smooth_data(_region("pec", 1, DIAMOND, muscle_id=PEC)))
+    zero = _counts(mk, tmp_path, _smooth_data(_region("pec", 1, DIAMOND, muscle_id=PEC, smooth=0)))
+    one = _counts(mk, tmp_path, _smooth_data(_region("pec", 1, DIAMOND, muscle_id=PEC, smooth=1)))
+    assert plain["pec"] == zero["pec"] == {"right": 9, "center": 0, "left": 9}
+    assert one["pec"] == {"right": 7, "center": 0, "left": 7}
+
+
+def test_smooth_keeps_the_middle_column(mk, tmp_path):
+    """A box drawn from the midline, y 10 to 60, holds the middle hexes of rows 2, 4 and 6."""
+    for n in (0, 2, 4):
+        counts = _counts(mk, tmp_path, _smooth_data(
+            _region("pec", 1, _rect(0, 10, 40, 60), muscle_id=PEC, smooth=n)))
+        assert counts["pec"]["center"] == 3, n
+
+
+def test_smoothing_runs_before_the_checks(mk, tmp_path):
+    """The chip covers one hex center, (40, 17.32), the upper tip of the diamond. Unsmoothed the
+    two overlap at one z; one pass moves the diamond off that hex."""
+    chip = _region("chip", 1, _rect(36, 15, 44, 19.5), muscle_id=OBL)
+    with pytest.raises(ValueError, match="pec and chip overlap|chip and pec overlap"):
+        _counts(mk, tmp_path, _smooth_data(_region("pec", 1, DIAMOND, muscle_id=PEC), chip))
+    counts = _counts(mk, tmp_path, _smooth_data(_region("pec", 1, DIAMOND, muscle_id=PEC, smooth=1), chip))
+    assert counts["chip"]["right"] == 1 and counts["pec"]["right"] == 7
+
+
+def test_load_outlines_returns_the_smoothed_polygons(mk, tmp_path):
+    src = tmp_path / "s.json"
+    src.write_text(json.dumps(_smooth_data(_region("pec", 1, DIAMOND, muscle_id=PEC, smooth=2))), encoding="utf-8")
+    _, views = mk.load_outlines(src)
+    silhouette, pec = views["front"]
+    assert len(silhouette["polygons"][0]) == 4 and len(pec["polygons"][0]) == 16
+
+
+@pytest.mark.parametrize("bad", [5, -1, 1.5, True, "2", None])
+def test_bad_smooth_values_are_rejected(mk, tmp_path, bad):
+    data = _smooth_data(_region("pec", 1, DIAMOND, muscle_id=PEC, smooth=bad))
+    with pytest.raises(ValueError, match="smooth"):
+        _counts(mk, tmp_path, data)
+
+
+# ---- depth ---------------------------------------------------------------------
+
+def test_depth_on_a_two_region_fixture(mk, tmp_path):
+    """The fixture of test_is_outline_on_a_two_region_fixture. With its mirror the pec is one
+    piece, rows 1 to 6, at x -25 to 25 on odd rows and -20 to 20 on even rows. Steps to the edge:
+    1 on rows 1 and 6 and on the outer hexes, 3 at (row 3, x 5) and (row 4, x 0), 2 elsewhere, so
+    the depths are 0.33, 0.67 and 1.00. Each body strip (x 30 to 50) is its own piece, two steps
+    deep at (row 2 and row 4, x 40): 0.50 and 1.00."""
+    data = {"frame": {"width": 60, "height": 60}, "views": {"front": [
+        _region("silhouette", 0, _rect(0, 2, 52, 56), body_part="body"),
+        _region("pec", 1, _rect(0, 2, 26, 56), muscle_id=PEC),
+    ]}}
+    rows = _fill(mk, tmp_path, data)
+    c = 7
+
+    def depth(row, x):
+        col = c - x // 10 if row % 2 == 0 else c - 1 - (x - 5) // 10
+        hit = [r for r in rows if int(r["row"]) == row and int(r["col"]) == col]
+        assert len(hit) == 1, (row, x)
+        return hit[0]["depth"]
+
+    assert [depth(1, x) for x in (5, 15, 25)] == ["0.33", "0.33", "0.33"]
+    assert [depth(2, x) for x in (0, 10, 20)] == ["0.67", "0.67", "0.33"]
+    assert [depth(3, x) for x in (5, 15, 25)] == ["1.00", "0.67", "0.33"]
+    assert [depth(4, x) for x in (0, 10, 20)] == ["1.00", "0.67", "0.33"]   # the midline is no edge
+    assert [depth(5, x) for x in (5, 15, 25)] == ["0.67", "0.67", "0.33"]
+    assert [depth(6, x) for x in (0, 10, 20)] == ["0.33", "0.33", "0.33"]
+    assert [depth(4, x) for x in (30, 40, 50)] == ["0.50", "1.00", "0.50"]  # body parts get depth too
+    assert [depth(3, x) for x in (35, 45)] == ["0.50", "0.50"]
+    assert (depth(2, 40), depth(6, 40)) == ("1.00", "0.50")
+    assert all(re.fullmatch(r"0\.\d\d|1\.00", r["depth"]) and r["depth"] != "0.00" for r in rows)
+    assert all((r["depth"] == min(x["depth"] for x in rows if _owner(x) == _owner(r))) == (r["is_outline"] == "true")
+               for r in rows)
+    for side, other in (("left", "right"),):
+        assert Counter((r["row"], _owner(r), r["depth"]) for r in rows if r["side"] == side) == \
+            Counter((r["row"], _owner(r), r["depth"]) for r in rows if r["side"] == other)
+
+
+def test_a_one_ring_piece_is_all_depth_one(tiny):
+    """Every hex of the tiny fixture touches another owner or the outside."""
+    assert {r["depth"] for r in _rows(tiny)} == {"1.00"}
+
+
+def test_depth_is_scaled_within_each_connected_piece(mk, tmp_path):
+    """One muscle in two pieces. The box x 0-30, y 10-60 is three steps deep at (row 4, x 0); on
+    the drawn side it has 7 hexes one step in, 5 two steps in. The strip x 60-80, y 10-25 holds
+    two hexes of row 2 and is one ring, so both are 1.00 whatever the big piece holds."""
+    data = _smooth_data(_region("pec", 1, [_rect(0, 10, 30, 60)[0], _rect(60, 10, 80, 25)[0]], muscle_id=PEC))
+    rows = [r for r in _fill(mk, tmp_path, data) if r["muscle_id"]]
+    assert Counter(r["depth"] for r in rows if r["side"] == "right") == {"0.33": 7, "0.67": 5, "1.00": 2}
+    assert Counter(r["depth"] for r in rows if r["side"] == "left") == {"0.33": 7, "0.67": 5, "1.00": 2}
+    assert {int(r["row"]): r["depth"] for r in rows if r["side"] == "center"} == {2: "0.33", 4: "1.00", 6: "0.33"}
+    strip = [r for r in rows if r["side"] == "right" and r["depth"] == "1.00"]
+    assert {r["is_outline"] for r in strip} == {"true"} and {r["row"] for r in strip} == {"2"}
+
+
 # ---- render_body.py ----------------------------------------------------------
 
 def _svg(render, csv_path, tmp_path, *extra):
@@ -414,9 +555,9 @@ def test_render_outline_overlay_labels_each_region(render, tiny, tmp_path):
 def test_render_refuses_to_guess_the_middle_column(render, tmp_path):
     """Without a middle-column hex or an outline file the panel cannot be placed."""
     src = tmp_path / "odd.csv"
-    src.write_text("view,hex_id,col,row,side,muscle_id,body_part,is_outline\r\n"
-                   "front,front-003-0001,3,1,right,,body,true\r\n"
-                   "front,front-004-0001,4,1,left,,body,true\r\n", encoding="utf-8")
+    src.write_text("view,hex_id,col,row,side,muscle_id,body_part,is_outline,depth\r\n"
+                   "front,front-003-0001,3,1,right,,body,true,1.00\r\n"
+                   "front,front-004-0001,4,1,left,,body,true,1.00\r\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="middle column"):
         render.main([str(src), str(tmp_path / "odd.svg")])
 
@@ -426,6 +567,70 @@ def test_render_command_line_writes_svg(tiny, tmp_path):
     subprocess.run([sys.executable, str(REPO_ROOT / "tools" / "render_body.py"), str(tiny), str(out),
                     "--outlines", str(TINY)], check=True)
     assert out.read_text(encoding="utf-8").startswith("<?xml")
+
+
+def _luma(color):
+    return sum(int(color[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def _two_region_csv(mk, tmp_path):
+    data = {"frame": {"width": 60, "height": 60}, "views": {"front": [
+        _region("silhouette", 0, _rect(0, 2, 52, 56), body_part="body"),
+        _region("pec", 1, _rect(0, 2, 26, 56), muscle_id=PEC),
+    ]}}
+    _fill(mk, tmp_path, data, name="two.csv")
+    return tmp_path / "two.csv"
+
+
+def test_shade_darkens_a_color_by_depth(render):
+    assert render.shade("#c8c8c8", 1.0, 0.35) == "#c8c8c8"
+    assert render.shade("#c8c8c8", 0.0, 0.35) == "#828282"   # 200 * 0.65 = 130
+    assert render.shade("#c86400", 0.5, 0.2) == "#b45a00"    # 200 * 0.9, 100 * 0.9
+    assert render.MUSCLE_SHADE == 0.35 and 0 < render.BODY_SHADE <= 0.15
+
+
+def test_render_shade_darkens_the_edge_of_each_muscle(mk, render, tmp_path):
+    src = _two_region_csv(mk, tmp_path)
+    rows = {r["hex_id"]: r for r in _rows(src)}
+    flat = {p.get("data-hex"): p.get("fill") for p in _svg(render, src, tmp_path)[0].iter(NS + "polygon")}
+    root, _ = _svg(render, src, tmp_path, "--shade")
+    fill = {p.get("data-hex"): p.get("fill") for p in root.iter(NS + "polygon") if p.get("data-hex")}
+    by = {}
+    for hid, color in fill.items():
+        assert re.fullmatch(r"#[0-9a-f]{6}", color)
+        by.setdefault((_owner(rows[hid]), rows[hid]["depth"]), set()).add(color)
+    assert all(len(c) == 1 for c in by.values())
+    pec = {d: _luma(c.pop()) for (o, d), c in by.items() if o == PEC}
+    body = {d: _luma(c.pop()) for (o, d), c in by.items() if o == "body"}
+    assert pec["0.33"] < pec["0.67"] < pec["1.00"]
+    assert 0.72 <= pec["0.33"] / pec["1.00"] <= 0.80      # 1 - 0.35 * 0.67 = 0.77
+    assert 0.90 <= body["0.50"] / body["1.00"] < 1.0      # body parts shade lightly
+    assert all(fill[h] == flat[h] for h, r in rows.items() if r["depth"] == "1.00")
+    off, _ = _svg(render, src, tmp_path, "--no-shade")
+    assert {p.get("data-hex"): p.get("fill") for p in off.iter(NS + "polygon")} == flat
+
+
+def test_render_shades_by_default_only_with_png(mk, render, tmp_path):
+    if not shutil.which("rsvg-convert"):
+        pytest.skip("rsvg-convert is not installed")
+    src = _two_region_csv(mk, tmp_path)
+
+    def colors(*extra):
+        root, _ = _svg(render, src, tmp_path, *extra)
+        return {p.get("fill") for p in root.iter(NS + "polygon") if p.get("data-hex")}
+
+    assert len(colors()) == 2
+    assert len(colors("--png", str(tmp_path / "a.png"))) == 5   # three pec depths, two body depths
+    assert len(colors("--png", str(tmp_path / "b.png"), "--no-shade")) == 2
+    assert (tmp_path / "a.png").stat().st_size > 0
+
+
+def test_render_shade_reads_a_csv_without_depth(render, tmp_path):
+    src = tmp_path / "old.csv"
+    src.write_text("view,hex_id,col,row,side,muscle_id,body_part,is_outline\r\n"
+                   "front,front-004-0002,4,2,center,,body,true\r\n", encoding="utf-8")
+    root, _ = _svg(render, src, tmp_path, "--shade")
+    assert [p.get("fill") for p in root.iter(NS + "polygon")] == [render.BODY_COLOR]
 
 
 # ---- outline_format.md ---------------------------------------------------------
@@ -447,3 +652,5 @@ def test_outline_format_doc_follows_the_writing_rules(mk):
     assert f"{mk.HEX_SIZE}" in text and "render_body.py" in text and "## How to draw a region" in text
     assert "deep_vastus_intermedius" in text and "odd rows have no hex on the midline" in text
     assert "same z" in text and "is an error" in text
+    assert '"smooth"' in text and "0 to 4" in text and "same points and the same smooth value" in text
+    assert "depth" in text and "--no-shade" in text

@@ -23,6 +23,7 @@ The hex body map starts from hand-drawn outlines in data/reference/sources/body_
 - views holds up to four views: front, back, deep_front and deep_back. Each view is a list of regions. Leave out a view that has no regions yet; the script rejects an empty list.
 - A region has an id (unique within its view, used only for labels and error messages), exactly one of muscle_id or body_part, an integer z, and polygons.
 - muscle_id is a dim_muscle id such as mus_vastus_lateralis. Draw leaf muscles only: a muscle that has parts in dim_muscle is drawn as its parts.
+- smooth is optional: `"smooth": 2` cuts the corners of every ring of the region twice before the grid is filled. It is a whole number from 0 to 4, and 0 (the default) keeps the polygon as drawn. See "Curved borders" below.
 - polygons is a list of rings. A ring is a list of [x, y] points, at least three, and it closes by itself (do not repeat the first point). Every point lies inside the frame.
 - base_views is optional. A view listed there starts with every region of its base view, then adds its own. This lets a deep view keep the surface muscles where no deep muscle is drawn, and the surface regions are written once. A base view cannot have a base of its own. Region ids must stay unique across the two lists, so a deep view gives its own regions new ids, for example "deep_vastus_intermedius".
 
@@ -39,6 +40,17 @@ The hex body map starts from hand-drawn outlines in data/reference/sources/body_
 - A hex center on the midline is tested 0.000001 frame units to the right of x 0, so a region drawn up to x 0 covers the middle column.
 - Hexes that no region covers are outside the body and are not written.
 - is_outline is true when one of the six neighbors of a hex has another owner or is outside the body.
+- depth says how far inside its owner a hex lies, so a map can draw each muscle lighter in its middle and darker at its edge. The script counts the hex steps from a hex to the nearest hex with another owner or outside the body: 1 for an outline hex, 2 for the next ring in. It divides that count by the highest count in the same connected piece of the owner and rounds to two decimals. The middle of every piece is 1.00, and a piece that is one ring thick is 1.00 all over. Body parts get a depth as well. The midline is not a border, so a muscle that crosses it is one piece and its two halves match.
+
+## Curved borders
+
+- A region with "smooth" is rounded by Chaikin corner cutting. One pass replaces each corner by two points, a quarter of the way along each of its two edges. The straight stretches stay and the corners turn into short bevels; more passes make the bevels finer. Two passes are enough at the default hex size, and the script accepts up to four.
+- Smoothing only cuts inside the drawn polygon, so a smoothed shape is a little smaller than its points. Draw the corners slightly outside where the curve should run.
+- Smoothing runs first. Every check above (the same z overlap, a hex outside the body, a region with no hexes) and the hex counts use the smoothed shape.
+- Neighbors that share a border should use the same points and the same smooth value along it. The cut points of an edge depend only on its two ends, so the two borders stay on top of each other and no gap opens. Where the shared stretch ends, the two corners are cut apart and a small gap can open; let one of the two shapes run under the other there, or leave the gap to the silhouette.
+- z still settles overlaps: where two smoothed shapes cover the same hex, the higher z keeps it.
+- The midline is not a corner. An edge drawn along x 0 stays on x 0, and where the outline meets the midline the cut runs level to it, as it would on the whole mirrored shape. A region drawn up to x 0 keeps the middle column.
+- The preview draws the smoothed polygons, so the overlay shows the shape that was filled.
 
 ## Mirroring and sides
 
@@ -63,4 +75,4 @@ python tools/make_body_hex.py
 python tools/render_body.py data/reference/dim_body_hex.csv /tmp/body.svg --outlines data/reference/sources/body_outlines.json --png /tmp/body.png
 ```
 
-The first command writes data/reference/dim_body_hex.csv and prints the hex count per view and per region (right, center and left), so a drawer can check each shape against the minimum size. The second writes an SVG with one panel per view, hexes colored by muscle group, and the raw polygons drawn on top with their region ids. Without --outlines it draws the hexes only. --png converts the SVG with rsvg-convert, and --views front,back limits the panels. Previews are for review and are never committed.
+The first command writes data/reference/dim_body_hex.csv and prints the hex count per view and per region (right, center and left), so a drawer can check each shape against the minimum size. The second writes an SVG with one panel per view, hexes colored by muscle group, and the region polygons drawn on top with their region ids. Without --outlines it draws the hexes only. --png converts the SVG with rsvg-convert, and --views front,back limits the panels. With --png the hexes are shaded by depth: the middle of a muscle keeps its color and the edge is up to 35 percent darker, and body parts are shaded lightly. --no-shade turns the shading off, and --shade turns it on for an SVG written without --png. Previews are for review and are never committed.

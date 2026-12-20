@@ -2,7 +2,8 @@
 -- deep_front, deep_back). Written by tools/make_body_hex.py from the outlines in
 -- data/reference/sources/body_outlines.json. Each hex has one muscle_id (a
 -- drawn leaf muscle) or one body_part. Tableau draws a hex at
--- x = col + 0.5 * (row % 2), y = -row * 0.866.
+-- x = col + 0.5 * (row % 2), y = -row * 0.866. depth runs from just above 0 at
+-- the edge of a muscle or body part to 1 in its middle, for shading.
 create or replace table dim_body_hex as
 select *
 from read_csv(
@@ -20,6 +21,7 @@ from read_csv(
         'side': 'varchar',
         'muscle_id': 'varchar',
         'body_part': 'varchar',
-        'is_outline': 'boolean'
+        'is_outline': 'boolean',
+        'depth': 'double'
     }
 );

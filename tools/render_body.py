@@ -2,13 +2,17 @@
 
     python tools/render_body.py HEX_CSV OUT.svg [--outlines OUTLINES_JSON] [--png OUT.png]
         [--views front,back] [--px 6] [--color-by group|muscle] [--hex-size 10]
+        [--shade | --no-shade]
 
 Hexes are colored by muscle group (dim_muscle_group.color, or a stand-in palette while that
 column is empty); every body part is the body gray #d4d4d4; hexes with is_outline true get a dark edge. With
 --color-by muscle each muscle gets its own color, so neighbors in one group differ. With
---outlines the raw region polygons are drawn on top, each labeled with its region id, so a
-drawer can see which polygon is which; --hex-size must then match the size the CSV was built
-with. Without --outlines the middle column is read from the center hexes of the CSV, and the
+--outlines the region polygons are drawn on top, as filled (after any smoothing), each labeled
+with its region id, so a drawer can see which polygon is which; --hex-size must then match the
+size the CSV was built with. --shade darkens each hex by its depth: the middle of a muscle keeps
+its color and its edge is up to 35 percent darker, which gives the muscle some volume; body
+parts are shaded lightly. Shading is on when --png is given and off otherwise; --shade and
+--no-shade set it either way. Without --outlines the middle column is read from the center hexes of the CSV, and the
 script stops if it has none. --png also converts the SVG with rsvg-convert, when it is
 installed. The output is for looking at and is never committed.
 """
@@ -38,6 +42,10 @@ UNKNOWN_COLOR = "#ff00ff"    # a muscle_id missing from dim_muscle
 OUTLINE_STROKE = "#333333"
 REGION_STROKES = ["#000000", "#d62728", "#1f3fbf", "#007a3d", "#8a2be2", "#b8860b"]
 MARGIN = 3  # columns of space around each panel
+# How much darker a hex at depth 0 would be than the middle of its piece (depth 1.00). The
+# edge ring of a wide muscle is close to depth 0; a thin muscle stays close to its full color.
+MUSCLE_SHADE = 0.35
+BODY_SHADE = 0.10
 
 
 def group_colors():
@@ -54,6 +62,12 @@ def muscle_colors():
     """One stand-in color per muscle, cycling through the palette in dim_muscle order."""
     muscles = csv.DictReader((REFERENCE / "dim_muscle.csv").open(encoding="utf-8", newline=""))
     return {m["muscle_id"]: STAND_IN[i % len(STAND_IN)] for i, m in enumerate(muscles)}
+
+
+def shade(color, depth, strength):
+    """The #rrggbb color darkened by strength * (1 - depth): unchanged at depth 1."""
+    keep = 1 - strength * (1 - depth)
+    return "#" + "".join(f"{int(int(color[i:i + 2], 16) * keep + 0.5):02x}" for i in (1, 3, 5))
 
 
 def hex_points(cx, cy, px):
@@ -76,7 +90,11 @@ def main(argv=None):
                     help="muscle: a separate color per muscle, to tell neighbors in one group apart")
     ap.add_argument("--hex-size", type=float, default=mbh.HEX_SIZE,
                     help="frame units per column the CSV was built with (for --outlines)")
+    ap.add_argument("--shade", action=argparse.BooleanOptionalAction, default=None,
+                    help="darken each hex toward the edge of its muscle, by the depth column "
+                         "(default: on with --png, off without)")
     args = ap.parse_args(argv)
+    shaded = bool(args.png) if args.shade is None else args.shade
 
     rows = list(csv.DictReader(args.hex_csv.open(encoding="utf-8", newline="")))
     views = [v for v in mbh.VIEWS if any(r["view"] == v for r in rows)]
@@ -114,9 +132,11 @@ def main(argv=None):
             col, row = int(r["col"]), int(r["row"])
             cx, cy = ox + (col + 0.5 * (row % 2)) * px, oy + row * mbh.ROW_STEP * px
             if r["muscle_id"]:
-                fill = colors.get(r["muscle_id"], UNKNOWN_COLOR)
+                fill, strength = colors.get(r["muscle_id"], UNKNOWN_COLOR), MUSCLE_SHADE
             else:
-                fill = BODY_COLOR
+                fill, strength = BODY_COLOR, BODY_SHADE
+            if shaded and r.get("depth"):
+                fill = shade(fill, float(r["depth"]), strength)
             stroke = (f' stroke="{OUTLINE_STROKE}" stroke-width="{min(px * 0.12, 1.2):.2f}"'
                       if r["is_outline"] == "true" else "")
             out.append(f'<polygon data-hex="{r["hex_id"]}" points="{hex_points(cx, cy, px)}" '
