@@ -199,12 +199,12 @@ def test_substitute_bench_lets_the_exercise_into_the_candidates(tmp_path):
 
 def test_candidate_rank_order(con):
     """Guided equipment first; in a major group, exercises with prime movers in two or more
-    muscle groups next; then selectorized, plate-loaded, cable, bodyweight station, bench,
+    muscle groups next, unless their top prime movers are tied between two groups; then selectorized, plate-loaded, cable, bodyweight station, bench,
     free weight; then the higher prime mover level; then fewer also-needed types; then the
     exercise id."""
     rows = con.execute("""select gym_id, muscle_group_id, candidate_rank, guided, group_tier,
                prime_mover_groups, equipment_rank, involvement, also_needed_types, exercise_id,
-               candidates, rotation_pool
+               candidates, rotation_pool, tied_groups
         from int_session_candidates where kind = 'strength'
         order by gym_id, muscle_group_id, candidate_rank""").fetchall()
     groups = {}
@@ -214,7 +214,8 @@ def test_candidate_rank_order(con):
     multi_first = 0
     for rs in groups.values():
         assert [r[2] for r in rs] == list(range(1, len(rs) + 1))
-        keys = [(not r[3], r[4] == "major" and r[5] < 2, r[6], -r[7], r[8], r[9]) for r in rs]
+        keys = [(not r[3], not (r[4] == "major" and r[5] >= 2 and r[12] == 1), r[6], -r[7], r[8], r[9])
+                for r in rs]
         assert keys == sorted(keys)
         assert all(r[10] == len(rs) for r in rs)
         guided = sum(1 for r in rs if r[3])
@@ -227,12 +228,29 @@ def test_candidate_rank_order(con):
     expected = {"selectorized": 1, "plate-loaded": 2, "cable": 3, "bodyweight station": 4,
                 "bench or rack": 5, "free weight": 6}
     assert ranks and all(expected[k] == v for k, v in ranks.items())
-    # a multi-group exercise leads its major group: the row before the pulldown, the leg
-    # press before the hip abduction
+    # an untied multi-group exercise leads its major group: the row before the pulldown,
+    # the lever squat before the tied leg press
     lead = dict(con.execute("select muscle_group_id, exercise_id from int_session_candidates "
                             "where gym_id = 'gym_sample_a' and candidate_rank = 1").fetchall())
     assert lead["grp_upper_back"] == "ex_seated_machine_row"
-    assert lead["grp_glutes"] in ("ex_belt_squat", "ex_seated_leg_press")
+    assert lead["grp_front_thigh"] == "ex_lever_squat"
+
+
+def test_tied_exercise_does_not_lead_a_group_through_the_multi_joint_key(con):
+    """The cable iron cross (chest and upper back) and the cable side bend (core and lower
+    back) rank after the guided machines of their groups."""
+    lead = dict(con.execute("select muscle_group_id, exercise_id from int_session_candidates "
+                            "where gym_id = 'gym_sample_a' and candidate_rank = 1").fetchall())
+    assert lead["grp_chest"] == "ex_machine_chest_press"
+    assert lead["grp_core"] == "ex_abdominal_crunch_machine"
+    day_1 = dict(con.execute(f"select muscle_group_id, exercise_id from mart_plan_session "
+                             f"where plan_id = '{A3}' and day_number = 1 and kind = 'strength'").fetchall())
+    assert day_1["grp_chest"] == "ex_machine_chest_press"
+    assert day_1["grp_core"] != "ex_one_arm_high_pulley_cable_side_bend"
+    for gym in ("gym_sample_a", "gym_sample_b"):
+        ranks = dict(con.execute(f"""select exercise_id, candidate_rank from int_session_candidates
+            where gym_id = '{gym}' and muscle_group_id = 'grp_chest'""").fetchall())
+        assert ranks["ex_machine_chest_press"] < ranks["ex_cable_iron_cross"]
 
 
 def test_groups_are_major_or_minor_in_a_fixed_order(con):
@@ -976,8 +994,11 @@ def test_data_tests_pass_on_samples(con):
      "plan_session_rules", 3),
     (f"update mart_plan_session set plan_id = 'plan_1' where plan_id = '{A3}'", "plan_session_rules", 30),
     # the same top prime mover twice in a row: chest twice, and the upper back left out
-    (f"update mart_plan_session set exercise_id = 'ex_machine_chest_press', "
-     f"equipment_type_id = 'eqt_chest_press' "
+    (f"update mart_plan_session set exercise_id = 'ex_machine_pec_fly', "
+     f"equipment_type_id = 'eqt_pec_fly_rear_delt', muscle_group_id = 'grp_chest', pick = 'second', "
+     f"exercise_name = (select name from dim_exercise where exercise_id = 'ex_machine_pec_fly'), "
+     f"equipment_name = (select name from dim_equipment_type "
+     f"where equipment_type_id = 'eqt_pec_fly_rear_delt') "
      f"where plan_id = '{A3}' and day_number = 1 and slot = 2", "plan_session_rules", 2),
     # a minor group in the place of a major one (and the names on the row are the old ones)
     (f"update mart_plan_session set exercise_id = 'ex_standing_calf_raise', "

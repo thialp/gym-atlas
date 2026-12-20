@@ -17,7 +17,7 @@
 --      at the gym, or the primary type is at the gym and another type is used
 --   5. a strength row comes before a row of its gym and group that sorts ahead
 --      of it: guided first; in a major group, prime_mover_groups of 2 or more
---      first; then equipment_rank, involvement from high to low,
+--      and tied_groups of 1 first; then equipment_rank, involvement from high to low,
 --      also_needed_types, exercise_id
 --   6. candidate_rank is used twice within the gym, kind and group or cardio
 --      family (every copy), or candidates is not the number of those rows
@@ -137,9 +137,11 @@ from strength c
 where exists (select 1 from strength x
               where x.gym_id = c.gym_id and x.muscle_group_id = c.muscle_group_id
                 and x.candidate_rank > c.candidate_rank
-                and row(not x.guided, x.group_tier = 'major' and x.prime_mover_groups < 2,
+                and row(not x.guided, not (x.group_tier = 'major' and x.prime_mover_groups >= 2
+                                           and x.tied_groups = 1),
                         x.equipment_rank, -x.involvement, x.also_needed_types, x.exercise_id)
-                  < row(not c.guided, c.group_tier = 'major' and c.prime_mover_groups < 2,
+                  < row(not c.guided, not (c.group_tier = 'major' and c.prime_mover_groups >= 2
+                                           and c.tied_groups = 1),
                         c.equipment_rank, -c.involvement, c.also_needed_types, c.exercise_id))
 union all
 select c.gym_id, coalesce(c.exercise_id, c.equipment_type_id), 'rank used twice or candidates is wrong'

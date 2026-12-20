@@ -500,14 +500,16 @@ TABLES = [
         "involvement": ("Involvement of the exercise's top prime movers", "1 to 3; empty on cardio rows"),
         "prime_mover_groups": ("Number of muscle groups with a prime mover of the exercise. Two or more "
                                "stands for a multi-joint exercise (rule_015, multi-joint before "
-                               "single-joint)", "1 or more; empty on cardio rows"),
+                               "single-joint), except for a tied exercise, which ranks with the "
+                               "single-group ones", "1 or more; empty on cardio rows"),
         "also_needed_types": ("Number of also-needed types of the exercise", "0 or more; empty on cardio rows"),
         "equipment_rank": ("Rank of the category of equipment_type_id", "1 selectorized, 2 plate-loaded, "
                            "3 cable, 4 bodyweight station, 5 bench or rack, 6 free weight; empty on cardio rows"),
         "guided": ("dim_equipment_type.guided of equipment_type_id", "true, false"),
         "candidate_rank": ("Strength: order within the gym and muscle group: guided equipment first (a Gym "
                            "Atlas choice; rule_017 states no preference between machines and free weights); in "
-                           "a major group, prime_mover_groups of 2 or more next; then equipment_rank, "
+                           "a major group, untied exercises (tied_groups of 1) with prime_mover_groups of 2 or "
+                           "more next; then equipment_rank, "
                            "involvement from high to low, also_needed_types, exercise_id. "
                            "Cardio: order within the gym and cardio family by equipment_type_id",
                            "1 to candidates, each once"),

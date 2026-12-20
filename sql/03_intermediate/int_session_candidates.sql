@@ -33,13 +33,16 @@
 --     the lowest id.
 --     prime_mover_groups: the number of muscle groups with a prime mover of
 --     the exercise. Two or more stands for a multi-joint exercise
---     (rule_015, multi-joint before single-joint).
+--     (rule_015, multi-joint before single-joint), except for a tied
+--     exercise: its second group is the tie itself, so it ranks with the
+--     single-group exercises.
 --     equipment_rank: 1 selectorized, 2 plate-loaded, 3 cable, 4 bodyweight
 --     station, 5 bench or rack, 6 free weight (the category of
 --     equipment_type_id).
 --     candidate_rank: order within the gym and muscle group: guided
 --     equipment first (a Gym Atlas choice; rule_017 states no preference);
---     in a major group, exercises with prime_mover_groups of 2 or more next;
+--     in a major group, untied exercises with prime_mover_groups of 2 or
+--     more next;
 --     then equipment_rank, involvement from high to low, the number of
 --     also-needed types, exercise_id.
 --     rotation_pool: the candidates a plan rotates through, ranks 1 to
@@ -187,16 +190,17 @@ ranked as (
     select *,
         row_number() over (partition by gym_id, muscle_group_id
                            order by case when guided then 0 else 1 end,
-                                    case when group_tier = 'major' and prime_mover_groups < 2
-                                         then 1 else 0 end,
+                                    case when group_tier = 'major' and prime_mover_groups >= 2
+                                              and tied_groups = 1
+                                         then 0 else 1 end,
                                     equipment_rank, involvement desc, also_needed_types,
                                     exercise_id) as candidate_rank,
         count(*) over (partition by gym_id, muscle_group_id) as candidates,
         count(*) filter (guided) over (partition by gym_id, muscle_group_id) as guided_candidates
-    from strength
+    from (select *, count(*) over (partition by gym_id, exercise_id) as tied_groups from strength)
 ),
 ranked_tie as (
-    select r.*, t.tied_groups,
+    select r.*,
            ((t.tie_place - 1 - u.turn) % t.tied_groups + t.tied_groups) % t.tied_groups + 1 as tie_day
     from ranked r
     join tie t on t.gym_id = r.gym_id and t.exercise_id = r.exercise_id
