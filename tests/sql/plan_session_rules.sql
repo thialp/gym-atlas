@@ -1,0 +1,152 @@
+-- mart_plan_session rules, checked against the request, the schedule and the
+-- gym's equipment rather than the model's own steps. A type is at a gym when
+-- one of the gym's equipment names matched it and that name has a quantity
+-- above 0. One failing row per row or day and rule.
+--   1. plan_id is not gym_id__schedule_id__split_id, or the gym, schedule and
+--      split are not a request
+--   2. kind is not strength, cardio or none
+--   3. a strength row whose exercise the gym's equipment does not allow
+--      (int_gym_exercise_available), is a cardio exercise, or whose
+--      equipment_type_id is not among the types the gym does it with
+--   4. a day whose strength minutes pass the schedule's strength minutes
+--   5. a cardio row in a plan with no cardio minutes, on a type that is not a
+--      cardio type at the gym, with minutes other than the schedule's cardio
+--      minutes, or with an empty met and no flag "no MET"
+--   6. a cardio row that is not the day's last slot, or a second cardio row
+--      in a day
+--   7. a day whose slots are not 1 to the number of its rows
+--   8. a day of a plan the request and the schedule call for has no row
+--   9. two strength rows in a row with the same top prime mover (highest
+--      involvement, then muscle_id) in a day of three or more strength rows,
+--      or in a day of two with no flag "same prime mover in a row"
+--  10. a day with cardio minutes, no cardio row and no flag "no cardio
+--      machine"
+--  11. a day with room for one more exercise and no flag "strength minutes
+--      not filled"
+--  12. a row carries the flag "no sourced split for this many days" when the
+--      split and the schedule have the same days per week, or lacks it when
+--      they differ
+with
+at_gym as (
+    select distinct m.gym_id, m.equipment_type_id
+    from int_gym_equipment_match m
+    where m.equipment_type_id is not null
+      and exists (select 1 from input_gym_equipment e
+                  where e.gym_id = m.gym_id and e.raw_name = m.raw_name and e.quantity > 0)
+),
+day as (
+    select
+        s.plan_id, s.gym_id, s.schedule_id, s.day_number,
+        count(*) as row_count,
+        count(distinct s.slot) as slots,
+        min(s.slot) as first_slot,
+        max(s.slot) as last_slot,
+        count(*) filter (s.kind = 'strength') as strength_rows,
+        count(*) filter (s.kind = 'cardio') as cardio_rows,
+        coalesce(sum(s.minutes) filter (s.kind = 'strength'), 0) as strength_total,
+        max(s.minutes) filter (s.kind = 'strength') as exercise_minutes,
+        coalesce(string_agg(s.flag, '; '), '') as flags
+    from mart_plan_session s
+    group by s.plan_id, s.gym_id, s.schedule_id, s.day_number
+),
+strength_muscle as (
+    -- each strength row with its top prime mover and the one of the strength row before it
+    select
+        s.plan_id, s.day_number, s.slot, s.flag,
+        (select min(f.muscle_id) from fact_exercise_muscle f
+         where f.exercise_id = s.exercise_id and f.role = 'prime mover'
+           and not exists (select 1 from fact_exercise_muscle x
+                           where x.exercise_id = f.exercise_id and x.role = 'prime mover'
+                             and (x.involvement > f.involvement
+                                  or (x.involvement = f.involvement and x.muscle_id < f.muscle_id)))
+        ) as top_muscle_id
+    from mart_plan_session s
+    where s.kind = 'strength'
+)
+select s.plan_id, s.day_number, s.slot, 'plan_id is not a requested gym, schedule and split' as problem
+from mart_plan_session s
+where s.plan_id is distinct from s.gym_id || '__' || s.schedule_id || '__' || s.split_id
+   or not exists (select 1 from input_plan_request r
+                  where r.gym_id = s.gym_id and r.schedule_id = s.schedule_id
+                    and r.split_id = s.split_id)
+union all
+select s.plan_id, s.day_number, s.slot, 'kind is not strength, cardio or none'
+from mart_plan_session s
+where s.kind is null or s.kind not in ('strength', 'cardio', 'none')
+union all
+select s.plan_id, s.day_number, s.slot, 'strength exercise is not available at the gym'
+from mart_plan_session s
+where s.kind = 'strength'
+  and (not exists (select 1 from int_gym_exercise_available a
+                   where a.gym_id = s.gym_id and a.exercise_id = s.exercise_id
+                     and list_contains(string_split(a.used_equipment_type_ids, '; '),
+                                       s.equipment_type_id))
+       or exists (select 1 from dim_exercise e
+                  where e.exercise_id = s.exercise_id and e.tier = 'cardio'))
+union all
+select d.plan_id, d.day_number, null, 'strength minutes pass the schedule'
+from day d
+join dim_schedule c on c.schedule_id = d.schedule_id
+where d.strength_total > c.strength_minutes
+union all
+select s.plan_id, s.day_number, s.slot, 'cardio row breaks a cardio rule'
+from mart_plan_session s
+where s.kind = 'cardio'
+  and (not exists (select 1 from dim_schedule c
+                   where c.schedule_id = s.schedule_id and c.cardio_minutes > 0
+                     and c.cardio_minutes = s.minutes)
+       or not exists (select 1 from at_gym g
+                      join dim_equipment_type q on q.equipment_type_id = g.equipment_type_id
+                      where g.gym_id = s.gym_id and g.equipment_type_id = s.equipment_type_id
+                        and q.category = 'cardio')
+       or (s.met is null and coalesce(s.flag, '') not like '%no MET%'))
+union all
+select s.plan_id, s.day_number, s.slot, 'cardio row is not the last slot of the day'
+from mart_plan_session s
+join day d on d.plan_id = s.plan_id and d.day_number = s.day_number
+where s.kind = 'cardio' and (s.slot <> d.last_slot or d.cardio_rows > 1)
+union all
+select d.plan_id, d.day_number, null, 'slots are not 1 to the number of rows'
+from day d
+where d.first_slot <> 1 or d.last_slot <> d.row_count or d.slots <> d.row_count
+union all
+select r.gym_id || '__' || r.schedule_id || '__' || r.split_id, t.day_number, null,
+       'requested day has no row'
+from input_plan_request r
+join dim_schedule c on c.schedule_id = r.schedule_id
+join (select distinct days_per_week as day_number from dim_schedule) t
+  on t.day_number <= c.days_per_week
+where exists (select 1 from input_gym g where g.gym_id = r.gym_id)
+  and exists (select 1 from dim_split_template x where x.split_id = r.split_id)
+  and not exists (select 1 from dim_split_template x
+                  where x.split_id = r.split_id and x.focus <> 'full body')
+  and not exists (select 1 from mart_plan_session s
+                  where s.gym_id = r.gym_id and s.schedule_id = r.schedule_id
+                    and s.split_id = r.split_id and s.day_number = t.day_number)
+union all
+select m.plan_id, m.day_number, m.slot, 'same top prime mover as the exercise before'
+from strength_muscle m
+join day d on d.plan_id = m.plan_id and d.day_number = m.day_number
+where m.top_muscle_id in (select p.top_muscle_id from strength_muscle p
+                         where p.plan_id = m.plan_id and p.day_number = m.day_number
+                           and p.slot = (select max(x.slot) from strength_muscle x
+                                         where x.plan_id = m.plan_id and x.day_number = m.day_number
+                                           and x.slot < m.slot))
+  and (d.strength_rows >= 3 or coalesce(m.flag, '') not like '%same prime mover in a row%')
+union all
+select d.plan_id, d.day_number, null, 'cardio minutes, no cardio row and no flag'
+from day d
+join dim_schedule c on c.schedule_id = d.schedule_id
+where c.cardio_minutes > 0 and d.cardio_rows = 0 and d.flags not like '%no cardio machine%'
+union all
+select d.plan_id, d.day_number, null, 'room for one more exercise and no flag'
+from day d
+join dim_schedule c on c.schedule_id = d.schedule_id
+where d.flags not like '%strength minutes not filled%'
+  and (d.strength_rows = 0 or c.strength_minutes - d.strength_total >= d.exercise_minutes)
+union all
+select s.plan_id, s.day_number, s.slot, 'split flag does not match the split and the schedule'
+from mart_plan_session s
+join dim_schedule c on c.schedule_id = s.schedule_id
+where (coalesce(s.flag, '') like '%no sourced split for this many days%')
+      <> (c.days_per_week <> (select count(*) from dim_split_template x where x.split_id = s.split_id));

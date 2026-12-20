@@ -407,6 +407,16 @@ TABLES = [
         "raw_name": ("Equipment name as the gym lists it", "for sample real gyms, exactly a dim_equipment_type.name; (gym_id, raw_name) unique"),
         "quantity": ("Number of units", "integer"),
     }),
+    ("input_plan_request", "staging", "sql/02_staging/input_plan_request.sql",
+     "One row per plan to build, read from plan_requests.csv in the samples directory. A directory "
+     "with no such file gives an empty table.", {
+        "gym_id": ("Gym the plan is for", "an input_gym.gym_id"),
+        "schedule_id": ("Days per week, strength minutes and cardio minutes of the plan",
+                        "a dim_schedule.schedule_id"),
+        "split_id": ("Split of the plan; the builder plans full body days only",
+                     "a dim_split_template.split_id whose days are all full body; "
+                     "(gym_id, schedule_id, split_id) unique"),
+    }),
     ("int_gym_equipment_match", "intermediate", "sql/03_intermediate/int_gym_equipment_match.sql",
      "One row per distinct gym and raw_name in input_gym_equipment; no name is dropped.", {
         "gym_id": ("Gym key", "an input_gym.gym_id"),
@@ -455,6 +465,38 @@ TABLES = [
         "via": ("How the gym has the exercise: primary when the primary type is at the gym, else "
                 "alternative; \" and substitute\" is added when a substitute filled an also-needed type",
                 "primary, alternative, primary and substitute, alternative and substitute"),
+    }),
+    ("int_session_candidates", "intermediate", "sql/03_intermediate/int_session_candidates.sql",
+     "What a plan can pick from at each gym: one row per gym and available strength exercise (the rows "
+     "of int_gym_exercise_available outside the cardio tier), and one row per gym and cardio equipment "
+     "type at the gym. A type is at a gym when one of the gym's equipment names matched it and that "
+     "name has a quantity above 0.", {
+        "gym_id": ("The gym", "an input_gym.gym_id"),
+        "kind": ("What the row is", "strength, cardio"),
+        "exercise_id": ("The exercise", "an in-scope dim_exercise.exercise_id outside the cardio tier, "
+                        "unique per gym; empty on cardio rows"),
+        "equipment_type_id": ("Strength: the type the gym does the exercise on, the primary type when it "
+                              "is at the gym, else the alternative type at the gym with the lowest id. "
+                              "Cardio: the cardio type", "a dim_equipment_type.equipment_type_id at the gym"),
+        "muscle_group_id": ("Group of the top prime mover", "a dim_muscle_group.muscle_group_id; empty on "
+                            "cardio rows"),
+        "top_muscle_id": ("The exercise's top prime mover: the prime mover row of fact_exercise_muscle "
+                          "with the highest involvement, then the lowest muscle_id",
+                          "a dim_muscle.muscle_id; empty on cardio rows"),
+        "involvement": ("Involvement of the top prime mover", "1 to 3; empty on cardio rows"),
+        "also_needed_types": ("Number of also-needed types of the exercise", "0 or more; empty on cardio rows"),
+        "equipment_rank": ("Rank of the category of equipment_type_id", "1 selectorized, 2 plate-loaded, "
+                           "3 cable, 4 bodyweight station, 5 bench or rack, 6 free weight; empty on cardio rows"),
+        "guided": ("dim_equipment_type.guided of equipment_type_id", "true, false"),
+        "candidate_rank": ("Strength: order within the gym and muscle group, by equipment_rank, then "
+                           "involvement from high to low, then also_needed_types, then exercise_id. "
+                           "Cardio: order within the gym by equipment_type_id",
+                           "1 to candidates, each once"),
+        "candidates": ("Strength: rows of the gym and muscle group. Cardio: cardio rows of the gym", "1 or more"),
+        "met": ("Cardio: the ref_cardio_met value of the type's moderate row, the row whose description "
+                "says \"moderate effort\" or \"moderate pace\" and names neither light nor vigorous; the "
+                "lowest compendium_code when there are several", "empty on strength rows and for a type "
+                "with no such row"),
     }),
     ("mart_match_report", "mart", "sql/04_marts/mart_match_report.sql",
      "One row per gym and match method; exported to marts/mart_match_report.csv.", {
@@ -543,6 +585,73 @@ TABLES = [
                  "prime mover, synergist, stabilizer"),
         "contributing_muscle_ids": ("The fact muscles that light the region, sorted, joined by \"; \"", "never empty"),
         "contributing_count": ("Number of contributing muscles", "1 or more"),
+    }),
+    ("mart_plan_session", "mart", "sql/04_marts/mart_plan_session.sql",
+     "The repeating week of each requested plan: one row per plan, day and slot; exported to "
+     "marts/mart_plan_session.csv. The plan has the schedule's days per week, each a full body day. A "
+     "day holds as many exercises as its strength minutes allow. It takes one exercise per muscle group "
+     "that has a candidate at the gym, in display order, then a second exercise for the groups with two "
+     "or more candidates while exercises still fit. Day d takes a group's candidate at rank "
+     "((d - 1) mod candidates) + 1, and the next rank as second exercise. When a day holds fewer "
+     "exercises than the gym has groups, each day starts at the group after the last one of the day "
+     "before. Within a day, guided equipment comes first, then first exercises before second ones, "
+     "then group display order; an exercise whose top prime mover is the one of the exercise before it "
+     "trades places with the exercise after it. When the schedule has cardio minutes, one cardio row "
+     "closes each day, on the gym's cardio types in turn by equipment_type_id.", {
+        "gym_id": ("The gym", "an input_gym.gym_id"),
+        "schedule_id": ("The schedule", "a dim_schedule.schedule_id"),
+        "split_id": ("The split", "a dim_split_template.split_id whose days are all full body"),
+        "plan_id": ("Plan key", "gym_id__schedule_id__split_id, one per input_plan_request row"),
+        "day_number": ("Day of the plan's week", "1 to the schedule's days per week"),
+        "slot": ("Order within the day", "1 to the number of rows of the day; (plan_id, day_number, slot) unique"),
+        "kind": ("What the row is", "strength, cardio, or none for a day with nothing to do, kept so "
+                 "its flags are not lost"),
+        "exercise_id": ("Strength: the exercise", "an exercise in int_gym_exercise_available for the gym; "
+                        "empty on cardio and none rows"),
+        "equipment_type_id": ("Strength: the type the gym does the exercise on. Cardio: the cardio machine",
+                              "a dim_equipment_type.equipment_type_id at the gym; empty on none rows"),
+        "sets": ("Sets, the default_sets value of ref_program_rule", "integer; empty on cardio and none rows"),
+        "reps_low": ("Low end of the repetition range, from repetitions_per_set for novices",
+                     "integer; empty on cardio and none rows"),
+        "reps_high": ("High end of the repetition range", "integer; empty on cardio and none rows"),
+        "rest_seconds": ("Rest after a set, the default_rest_seconds value", "integer; empty on cardio and none rows"),
+        "minutes": ("Strength: sets x (default_reps x seconds_per_rep + rest) + changeover_seconds, in "
+                    "minutes. Cardio: the schedule's cardio minutes",
+                    "the strength minutes of a day never pass the schedule's strength minutes; 0 on none rows"),
+        "met": ("Cardio: the met of the machine in int_session_candidates", "empty on strength and none "
+                "rows, and on a cardio row with the flag \"no MET\""),
+        "flag": ("What the rules could not give, joined by \"; \". Row flags: same prime mover in a row "
+                 "(a day of two exercises with one top prime mover), no MET. Day flags, on the day's "
+                 "first row: no exercise available, strength minutes not filled (the gym has fewer "
+                 "exercises to give than the day holds), groups left out by strength minutes, no cardio "
+                 "machine. On every row of a plan whose split and schedule differ in days per week "
+                 "(dim_split_template has full body splits of 2 and 3 days): no sourced split for this "
+                 "many days", "empty, or one or more of those flags"),
+    }),
+    ("mart_plan_muscle_week", "mart", "sql/04_marts/mart_plan_session.sql",
+     "The sets each muscle group gets in one week of a plan: one row per plan and muscle group, also "
+     "for a group the gym has no exercise for; exported to marts/mart_plan_muscle_week.csv. Counted "
+     "from mart_plan_session and fact_exercise_muscle.", {
+        "gym_id": ("The gym", "an input_gym.gym_id"),
+        "schedule_id": ("The schedule", "a dim_schedule.schedule_id"),
+        "split_id": ("The split", "a dim_split_template.split_id whose days are all full body"),
+        "plan_id": ("Plan key", "gym_id__schedule_id__split_id, one per input_plan_request row"),
+        "muscle_group_id": ("The muscle group", "a dim_muscle_group.muscle_group_id; every group once per plan"),
+        "weekly_sets": ("Sets of the plan's exercises whose top prime mover is in the group", "0 or more"),
+        "prime_mover_sets": ("Sets of the plan's exercises with any prime mover in the group; a set "
+                             "counts once per group", "weekly_sets or more"),
+        "sessions_with_group": ("Days with an exercise that has a prime mover in the group",
+                                "0 to the schedule's days per week"),
+        "rule_low": ("Weekly minimum of sets per muscle group, the "
+                     "weekly_sets_per_muscle_group_minimum value of ref_program_rule", "integer"),
+        "rule_high": ("Weekly sets per muscle group a source names for muscle growth, the "
+                      "weekly_sets_per_muscle_group_hypertrophy value; shown for context, no flag uses it",
+                      "integer"),
+        "flag": ("Joined by \"; \": no exercise available (no exercise the gym's equipment allows has its "
+                 "top prime mover in the group), below weekly minimum (prime_mover_sets under rule_low), "
+                 "under 2 sessions (sessions_with_group under the low value of "
+                 "sessions_per_week_per_muscle_group), no sourced split for this many days (as in "
+                 "mart_plan_session)", "empty, or one or more of those flags"),
     }),
 ]
 

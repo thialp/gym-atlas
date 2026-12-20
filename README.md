@@ -25,7 +25,7 @@ It states facts and does not coach. There are no tips, no motivation lines and n
 - 49 cardio MET values from the 2024 Compendium of Physical Activities (ref_cardio_met) for 10 of the 15 cardio machine types, by speed, watts or effort, with each value exactly as published. The other 5 (recumbent bike, recumbent stepper, vertical climber, rope trainer, pedal stepper) have no Compendium row that names them.
 - 897 catalog exercises from free-exercise-db, as published.
 - 2 sample gyms, with their equipment types and counts.
-- 65 program rules (ref_program_rule) for the coming plan generator: sets, repetitions, rest, sessions per week and aerobic minutes, each with the range its source gives and where in the source it was read. 63 rows cite 6 sources (ACSM position stands, the US physical activity guidelines, a meta-analysis and a review), and 2 are stated Gym Atlas assumptions for values no source gives: the seconds a repetition takes and the changeover time between exercises. The table holds parameters, not advice.
+- 65 program rules (ref_program_rule) for the plan builder: sets, repetitions, rest, sessions per week and aerobic minutes, each with the range its source gives and where in the source it was read. 63 rows cite 6 sources (ACSM position stands, the US physical activity guidelines, a meta-analysis and a review), and 2 are stated Gym Atlas assumptions for values no source gives: the seconds a repetition takes and the changeover time between exercises. The table holds parameters, not advice.
 - 3 split templates that a source names (dim_split_template) and 112 schedules a person can pick (dim_schedule): days per week, strength minutes and cardio minutes per day.
 - The exercises each sample gym's equipment allows (int_gym_exercise_available): 77 at Sample club A and 52 at Sample club B. A gym with no bench gets no exercise that needs one.
 - A hex body map (dim_body_hex) in 4 views of 7174 hexes each, with 27 drawn muscles in front, 24 in back, 35 in deep_front and 32 in deep_back. mart_library_exercise_region has 2392 rows, one per exercise, view and drawn region it lights.
@@ -93,11 +93,25 @@ These steps are written from the Tableau documentation; the coming Tableau How-T
 
 The outlines are our own drawing, with Gray's Anatomy (1918, public domain in the US) as the anatomical reference; no copyrighted figure was traced. tools/make_body_hex.py fills the grid from data/reference/sources/body_outlines.json, and tools/body/outline_format.md describes the outline format. The counts in the library section above are tested, and so is the drawing: every hex has one owner, each drawn muscle has at least 12 hexes per side (8 for deep and forearm muscles), each view holds 3,000 to 15,000 hexes, every deep muscle has hexes in its deep view, and every exercise-to-muscle row lights a drawn region in each view of its side.
 
+## Weekly plans for the sample gyms
+
+The plan builder turns the exercises a gym's equipment allows and a schedule into a week that repeats. The plans to build are listed in data/samples/plan_requests.csv, one row per gym, schedule and split. It holds 4 requests, 2 for each sample gym: 3 days a week with 45 strength minutes and 30 cardio minutes a day, and 2 days a week with 60 strength minutes and no cardio. The tables hold what the rules give, not advice.
+
+- Rule values come from ref_program_rule. A strength row has 2 sets of 8 to 12 repetitions with 90 seconds of rest. One exercise takes 5.0 minutes: 2 sets of 10 repetitions at 3 seconds each, the rest after each set, and 60 seconds to change over. A day never holds more exercises than its strength minutes allow, so a 45-minute day has 9 and a 60-minute day has 12.
+- int_session_candidates has 129 rows: 125 strength exercises and 4 cardio machines. An exercise belongs to the muscle group of its top prime mover, the prime mover with the highest involvement. Within a group the order is guided machines first (selectorized, plate-loaded, cable), then bodyweight stations, benches and free weights, then the higher involvement, then fewer also-needed items, then the exercise id.
+- Every day is a full body day: one exercise per muscle group in display order, then a second exercise per group while minutes are left. Day 1 takes each group's first candidate, day 2 the second, and so on, so a group gets a different exercise each day when the gym has more than one. Each sample gym has exercises for 11 of the 13 groups. A day of 9 exercises cannot hold them all, so each day starts at the group after the last one of the day before and carries the flag "groups left out by strength minutes".
+- Within a day, guided equipment comes before benches and free weights, and two exercises in a row never share their top prime mover when the day has three or more exercises.
+- A cardio row closes each day of a schedule with cardio minutes. The gym's cardio machines take turns by day. The MET is the Compendium row for the machine that says moderate effort or moderate pace; a machine with no such row has the flag "no MET". A gym with no cardio machine gets no cardio row and the flag "no cardio machine".
+- mart_plan_session has 108 rows: 102 strength rows and 6 cardio rows. 4 of the cardio rows have no MET.
+- mart_plan_muscle_week has 52 rows, one per plan and muscle group, with the weekly sets counted from fact_exercise_muscle. A group the gym has no exercise for keeps its row with the flag "no exercise available": 8 rows, the lower back and the forearms in each plan. The other flags are "below weekly minimum" (under 4 sets a week) and "under 2 sessions".
+- dim_split_template has full body splits of 2 and 3 days. A schedule with another number of days is built as full body days too, and every row of that plan carries the flag "no sourced split for this many days".
+- A gym with no bench gets no exercise that needs one, a day the gym cannot fill carries "strength minutes not filled", and two builds give the same files byte for byte. Tests cover each of these.
+
 ## What is coming
 
 - You write your gym's equipment in your own words, and the library tells you what each machine is and which exercises it does.
 - The hex body map drawn in Tableau and in the artifact, colored by muscle group and by how hard each exercise works each muscle. The data for it is in the library today (see Hex body map).
-- A plan generator: pick days per week and session length, and get a weekly plan from the machines your gym has.
+- The plan generator for your own gym: pick days per week and session length, and get a weekly plan from the machines your gym has. It runs on the sample gyms today (see Weekly plans for the sample gyms).
 - A Tableau Public How-To that teaches the hex body map.
 - A Claude artifact where anyone can build their own plan.
 
@@ -109,9 +123,9 @@ The library is a small data warehouse in DuckDB. Hand-authored CSVs and one pinn
 |---|---|---|
 | macros | sql/00_macros.sql | normalize_name and singular_name, used by staging and matching |
 | raw | sql/01_raw/ | free-exercise-db exercises.json as loaded, at a pinned commit |
-| staging | sql/02_staging/ | reference tables from data/reference/, the cleaned catalog, the sample gyms from data/samples/ |
-| intermediate | sql/03_intermediate/ | int_gym_equipment_match: each sample gym name matched to an equipment type; int_muscle_region: the drawn regions each muscle lights in each body map view; int_gym_exercise_available: the exercises each sample gym's equipment allows |
-| marts | sql/04_marts/ | mart_library_exercise_muscle, mart_library_coverage, mart_library_exercise_region and mart_match_report, exported to marts/ |
+| staging | sql/02_staging/ | reference tables from data/reference/, the cleaned catalog, the sample gyms and the plan requests from data/samples/ |
+| intermediate | sql/03_intermediate/ | int_gym_equipment_match: each sample gym name matched to an equipment type; int_muscle_region: the drawn regions each muscle lights in each body map view; int_gym_exercise_available: the exercises each sample gym's equipment allows; int_session_candidates: those exercises ranked within each muscle group, and the gym's cardio machines |
+| marts | sql/04_marts/ | mart_library_exercise_muscle, mart_library_coverage, mart_library_exercise_region, mart_match_report, mart_plan_session and mart_plan_muscle_week, exported to marts/ |
 | tests | tests/sql/ | one SELECT per data rule; it returns the rows that break the rule, and zero rows is a pass |
 
 Every table and column is described in [docs/data_dictionary.md](docs/data_dictionary.md). The reference tables in data/reference/ are:

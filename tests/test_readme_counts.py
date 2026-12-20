@@ -19,6 +19,14 @@ EMG = "evidence in ('emg review', 'emg study')"
 MUSCLE = "select count(*) from dim_muscle where layer = '{}' and part_of_muscle_id is {} null"
 GYM = "select {} from input_gym_equipment where gym_id = '{}'"
 DRAWN = "select count(distinct muscle_id) from dim_body_hex where view = '{}'"
+RULE = "select value_low::integer from ref_program_rule where parameter = '{}'"
+# the two sample schedules: with cardio minutes (> 0) and without (= 0)
+SCHEDULE = ("select distinct d.{} from input_plan_request r join dim_schedule d using (schedule_id) "
+            "where d.cardio_minutes {}")
+STRENGTH = "select distinct {} from mart_plan_session where kind = 'strength'"
+DAY_SIZE = ("select distinct n from (select count(*) as n from mart_plan_session s "
+            "join dim_schedule d using (schedule_id) where s.kind = 'strength' and d.cardio_minutes {} "
+            "group by s.plan_id, s.day_number)")
 
 CLAIMS = [
     (r"(\d+) muscle groups", ["select count(*) from dim_muscle_group"]),
@@ -122,6 +130,50 @@ CLAIMS = [
      r"and (\d+) units", [
         GYM.format("count(*)", "gym_sample_a"), GYM.format("sum(quantity)", "gym_sample_a"),
         GYM.format("count(*)", "gym_sample_b"), GYM.format("sum(quantity)", "gym_sample_b")]),
+    (r"It holds (\d+) requests, (\d+) for each sample gym: (\d+) days a week with (\d+) strength minutes "
+     r"and (\d+) cardio minutes a day, and (\d+) days a week with (\d+) strength minutes and no cardio", [
+        "select count(*) from input_plan_request",
+        "select case when min(n) = max(n) then min(n) end from "
+        "(select count(*) as n from input_plan_request group by gym_id)",
+        SCHEDULE.format("days_per_week", "> 0"), SCHEDULE.format("strength_minutes", "> 0"),
+        SCHEDULE.format("cardio_minutes", "> 0"),
+        SCHEDULE.format("days_per_week", "= 0"), SCHEDULE.format("strength_minutes", "= 0")]),
+    (r"A strength row has (\d+) sets of (\d+) to (\d+) repetitions with (\d+) seconds of rest", [
+        STRENGTH.format("sets"), STRENGTH.format("reps_low"), STRENGTH.format("reps_high"),
+        STRENGTH.format("rest_seconds")]),
+    (r"One exercise takes (\d+)\.0 minutes: (\d+) sets of (\d+) repetitions at (\d+) seconds each, "
+     r"the rest after each set, and (\d+) seconds to change over", [
+        STRENGTH.format("minutes::integer"),
+        RULE.format("default_sets"), RULE.format("default_reps"), RULE.format("seconds_per_rep"),
+        RULE.format("changeover_seconds")]),
+    (r"so a (\d+)-minute day has (\d+) and a (\d+)-minute day has (\d+)", [
+        SCHEDULE.format("strength_minutes", "> 0"), DAY_SIZE.format("> 0"),
+        SCHEDULE.format("strength_minutes", "= 0"), DAY_SIZE.format("= 0")]),
+    (r"int_session_candidates has (\d+) rows: (\d+) strength exercises and (\d+) cardio machines", [
+        "select count(*) from int_session_candidates",
+        "select count(*) from int_session_candidates where kind = 'strength'",
+        "select count(*) from int_session_candidates where kind = 'cardio'"]),
+    (r"Each sample gym has exercises for (\d+) of the (\d+) groups\. A day of (\d+) exercises", [
+        "select case when min(n) = max(n) then min(n) end from (select count(distinct muscle_group_id) "
+        "as n from int_session_candidates where kind = 'strength' group by gym_id)",
+        "select count(*) from dim_muscle_group", DAY_SIZE.format("> 0")]),
+    (r"mart_plan_session has (\d+) rows: (\d+) strength rows and (\d+) cardio rows\. (\d+) of the "
+     r"cardio rows have no MET", [
+        "select count(*) from mart_plan_session",
+        "select count(*) from mart_plan_session where kind = 'strength'",
+        "select count(*) from mart_plan_session where kind = 'cardio'",
+        "select count(*) from mart_plan_session where kind = 'cardio' and met is null "
+        "and flag like '%no MET%'"]),
+    (r"mart_plan_muscle_week has (\d+) rows", ["select count(*) from mart_plan_muscle_week"]),
+    (r"\"no exercise available\": (\d+) rows, the lower back and the forearms in each plan", [
+        "select count(*) from mart_plan_muscle_week where flag like '%no exercise available%' "
+        "and muscle_group_id in ('grp_lower_back', 'grp_forearms')"]),
+    (r"\(under (\d+) sets a week\) and \"under (\d+) sessions\"", [
+        "select value_low::integer from ref_program_rule where rule_id = 'rule_081'",
+        "select value_low::integer from ref_program_rule where rule_id = 'rule_055'"]),
+    (r"full body splits of (\d+) and (\d+) days", [
+        "select min(days_per_week) from dim_split_template where focus = 'full body'",
+        "select max(days_per_week) from dim_split_template where focus = 'full body'"]),
 ]
 
 # Numbers in the "## What is in the library today" section that are not counts (years).
