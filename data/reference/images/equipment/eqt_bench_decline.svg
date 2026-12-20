@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Decline bench</title>
+<ellipse cx="256" cy="446" rx="205" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M78,442L114,422M412,442L448,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M96,432H430"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M150,432V372M300,432V300"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M410,432V300L372,206"/></g>
+<g fill="none" stroke="#D8DEE8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 13"><path d="M410,414V316"/></g>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M372,206H352M410,292H388"/></g>
+<g fill="none" stroke="#465268" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M320,284L96,378"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M316,272L92,366"/></g>
+<g fill="none" stroke="#465268" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><path d="M346,206H380"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M348,195H378"/></g>
+<g fill="none" stroke="#465268" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><path d="M382,292H416"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M384,281H414"/></g>
+<circle cx="410" cy="352" r="7" fill="#F06A1F"/>
+</svg>

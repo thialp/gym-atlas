@@ -1,0 +1,5 @@
+gym_id,schedule_id,split_id
+gym_sample_a,sch_3d_45s_30c,split_full_body_3
+gym_sample_a,sch_2d_60s_0c,split_full_body_2
+gym_sample_b,sch_3d_45s_30c,split_full_body_3
+gym_sample_b,sch_2d_60s_0c,split_full_body_2

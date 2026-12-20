@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Air bike</title>
+<ellipse cx="256" cy="446" rx="195" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M92,442L128,422M412,442L448,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M110,432H430"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M150,428L240,392L350,330M240,392L208,236"/></g>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M360,372L376,160"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M376,160L336,140"/></g>
+<circle cx="350" cy="330" r="79" fill="#667187"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M372,337L413,349M355,353L365,394M333,346L302,375M328,323L287,311M345,307L335,266M367,314L398,285"/></g>
+<circle cx="350" cy="330" r="79" fill="none" stroke="#8792A5" stroke-width="10"/>
+<circle cx="350" cy="330" r="13" fill="#D8DEE8"/>
+<g fill="none" stroke="#F06A1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M244,362H272"/></g>
+<circle cx="240" cy="392" r="18" fill="#667187"/>
+<g fill="none" stroke="#4D586C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M240,392L224,416"/></g>
+<circle cx="240" cy="392" r="5" fill="#D8DEE8"/>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M208,416H240"/></g>
+<g fill="none" stroke="#465268" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M176,222L232,226"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M178,215L230,219"/></g>
+<circle cx="218" cy="286" r="7" fill="#F06A1F"/>
+<g fill="none" stroke="#8792A5" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M318,388L296,190"/></g>
+<circle cx="318" cy="388" r="9" fill="#667187"/>
+<g fill="none" stroke="#F06A1F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M296,190L250,168"/></g>
+</svg>

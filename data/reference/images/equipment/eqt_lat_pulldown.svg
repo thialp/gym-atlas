@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Lat pulldown</title>
+<ellipse cx="256" cy="446" rx="190" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M96,442L132,422M408,442L444,422"/></g>
+<g fill="none" stroke="#667187" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M368,64V424M400,64V424"/></g>
+<rect x="352" y="264" width="64" height="160" rx="5" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M357,278H411M357,292H411M357,306H411M357,320H411M357,334H411M357,348H411M357,362H411M357,376H411M357,390H411M357,404H411M357,418H411"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M343,313H366"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M114,432H426M330,432V84Q330,64 310,64H190M330,64H410"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M214,346V432"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M330,288H262"/></g>
+<g fill="none" stroke="#667187" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M196,84V172"/></g>
+<circle cx="196" cy="72" r="13" fill="#667187"/><circle cx="196" cy="72" r="4.5" fill="#D8DEE8"/>
+<circle cx="316" cy="72" r="10" fill="#667187"/><circle cx="316" cy="72" r="3.5" fill="#D8DEE8"/>
+<g fill="none" stroke="#465268" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M230,290H258"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M232,280H256"/></g>
+<g fill="none" stroke="#465268" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M178,338H250"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M182,329H246"/></g>
+<circle cx="306" cy="288" r="7" fill="#F06A1F"/>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M104,198L134,176H258L288,198"/></g>
+</svg>

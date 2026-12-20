@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Hip abduction machine</title>
+<ellipse cx="256" cy="446" rx="200" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M196,442L232,422M420,442L456,422"/></g>
+<g fill="none" stroke="#667187" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M408,150V424M440,150V424"/></g>
+<rect x="392" y="264" width="64" height="160" rx="5" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M397,278H451M397,292H451M397,306H451M397,320H451M397,334H451M397,348H451M397,362H451M397,376H451M397,390H451M397,404H451M397,418H451"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M383,313H406"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M384,150H464"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M214,432H438"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M262,366H372V432M300,366V432M372,366L364,240M268,366V380"/></g>
+<g fill="none" stroke="#667187" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M268,380L120,354"/></g>
+<path d="M208,358Q207,362 203,361L136,350Q132,349 133,345L135,331Q136,327 140,328L207,340Q211,341 210,344Z" fill="#465268"/>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M205,343L140,332"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M268,380L120,406"/></g>
+<path d="M210,416Q211,419 207,420L140,432Q136,433 135,429L133,415Q132,411 136,410L203,399Q207,398 208,402Z" fill="#465268"/>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M203,402L137,414"/></g>
+<g fill="none" stroke="#465268" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M350,330L360,218"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M342,326L351,220"/></g>
+<g fill="none" stroke="#465268" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M262,342L334,342"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M265,334L331,334"/></g>
+<circle cx="268" cy="380" r="15" fill="#667187"/>
+<circle cx="268" cy="380" r="7" fill="#F06A1F"/>
+<g fill="none" stroke="#F06A1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M123,339L117,369"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M123,421L117,391"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M300,326V298"/></g>
+</svg>

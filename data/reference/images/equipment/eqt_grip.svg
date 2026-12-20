@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Grip machine</title>
+<ellipse cx="256" cy="446" rx="180" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M100,442L136,422M412,442L448,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M118,432H430M300,432V280M392,432V290"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M148,362V432"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M300,264L318,256"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M344,258L392,296"/></g>
+<circle cx="392" cy="296" r="10" fill="#667187"/>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M400,296H448"/></g>
+<rect x="414" y="258" width="14" height="76" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M418,266V326"/></g>
+<g fill="none" stroke="#465268" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M110,350H186"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M114,341H182"/></g>
+<g fill="none" stroke="#465268" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M216,268L300,256"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M216,258L298,247"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M318,232V278"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M344,232V278"/></g>
+</svg>

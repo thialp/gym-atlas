@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Chest press and row machine</title>
+<ellipse cx="256" cy="446" rx="185" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M102,442L138,422M422,442L458,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M120,432H440M350,432V110H310"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M270,356V432"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M176,300V432"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M350,230H334M350,296H334"/></g>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M358,150H420"/></g>
+<rect x="372" y="106" width="14" height="88" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M376,114V186"/></g>
+<rect x="389" y="106" width="14" height="88" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M393,114V186"/></g>
+<g fill="none" stroke="#465268" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M326,200V316"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M316,204V312"/></g>
+<g fill="none" stroke="#465268" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M226,344H306"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M230,335H302"/></g>
+<g fill="none" stroke="#465268" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M176,232V296"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M167,236V292"/></g>
+<circle cx="270" cy="394" r="7" fill="#F06A1F"/>
+<circle cx="176" cy="366" r="7" fill="#F06A1F"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M310,110L236,134V236"/></g>
+<circle cx="310" cy="110" r="10" fill="#667187"/>
+<g fill="none" stroke="#F06A1F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M236,212V262M236,236H214"/></g>
+</svg>

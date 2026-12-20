@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Curved treadmill</title>
+<ellipse cx="256" cy="446" rx="215" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#667187" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M448,330L430,170"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M432,206L326,220"/></g>
+<path d="M56,362Q216,444 384,350L420,326Q258,414 100,332Z" fill="#465268"/>
+<g fill="none" stroke="#7482A0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M92,368L118,350M119,378L145,360M146,386L172,368M173,391L199,373M200,394L226,376M227,394L253,376M254,392L280,374M282,387L308,369M310,380L336,362M337,370L363,352M365,358L391,340"/></g>
+<path d="M46,358Q46,350 56,356Q216,440 384,346Q396,340 396,352V424Q396,434 386,434H56Q46,434 46,424Z" fill="#8792A5"/>
+<g fill="none" stroke="#667187" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M70,438H100M340,438H370"/></g>
+<path d="M396,350L442,318V398L396,430Z" fill="#667187"/>
+<g fill="none" stroke="#8792A5" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M406,372L378,180"/></g>
+<g transform="translate(346,196) scale(0.6)"><path d="M-5,-60L111,-78Q119,-79 120,-71L125,-28Q126,-20 118,-19L9,0Q1,1 0,-7Z" fill="#667187"/><path d="M17,-46L97,-59L101,-34L21,-20Z" fill="#D8DEE8"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M384,236L262,252"/></g>
+</svg>

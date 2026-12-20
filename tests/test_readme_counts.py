@@ -10,6 +10,7 @@ import pytest
 from gym_atlas.build import REPO_ROOT
 
 README = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+DRAWINGS = (REPO_ROOT / "data" / "reference" / "images" / "equipment" / "*.svg").as_posix()
 EVIDENCE = (REPO_ROOT / "data" / "reference" / "sources" / "exercise_muscle_evidence.csv").as_posix()
 STUDY = "(url like '%doi.org%' or url like '%pmc.ncbi.nlm.nih.gov%')"
 IN_SCOPE = "select count(*) from dim_exercise where in_scope and tier = '{}'"
@@ -19,6 +20,14 @@ EMG = "evidence in ('emg review', 'emg study')"
 MUSCLE = "select count(*) from dim_muscle where layer = '{}' and part_of_muscle_id is {} null"
 GYM = "select {} from input_gym_equipment where gym_id = '{}'"
 DRAWN = "select count(distinct muscle_id) from dim_body_hex where view = '{}'"
+RULE = "select value_low::integer from ref_program_rule where parameter = '{}'"
+# the two sample schedules: with cardio minutes (> 0) and without (= 0)
+SCHEDULE = ("select distinct d.{} from input_plan_request r join dim_schedule d using (schedule_id) "
+            "where d.cardio_minutes {}")
+STRENGTH = "select distinct {} from mart_plan_session where kind = 'strength'"
+DAY_SIZE = ("select distinct n from (select count(*) as n from mart_plan_session s "
+            "join dim_schedule d using (schedule_id) where s.kind = 'strength' and d.cardio_minutes {} "
+            "group by s.plan_id, s.day_number)")
 
 CLAIMS = [
     (r"(\d+) muscle groups", ["select count(*) from dim_muscle_group"]),
@@ -69,16 +78,34 @@ CLAIMS = [
         "select count(*) from dim_exercise where in_scope"]),
     (r"(\d+) readings", [f"select count(*) from read_csv('{EVIDENCE}')"]),
     (r"(\d+) cited papers", [f"select count(*) from ref_source where {STUDY}"]),
-    (r"(\d+) of them have EMG readings in the evidence file; the other (\d+) \(", [
+    (r"(\d+) of them have EMG readings in the evidence file, (\d+) \(Macintosh 1986, Neumann 2010\) are "
+     r"the source of muscle actions, and (\d+) are the source of program rules", [
         f"select count(distinct source_id) from read_csv('{EVIDENCE}') where source_id in "
         f"(select source_id from ref_source where {STUDY})",
         f"select count(*) from ref_source where {STUDY} and source_id not in "
-        f"(select source_id from read_csv('{EVIDENCE}') where source_id is not null)"]),
-    (r"(\d+) of them are the source of at least one exercise-to-muscle row; the readings of the other (\d+)", [
+        f"(select source_id from read_csv('{EVIDENCE}') where source_id is not null) "
+        f"and source_id not in (select source_id from ref_program_rule)",
+        f"select count(*) from ref_source where {STUDY} and source_id in "
+        f"(select source_id from ref_program_rule)"]),
+    (r"(\d+) of the papers with readings are the source of at least one exercise-to-muscle row; "
+     r"the readings of the other (\d+)", [
         f"select count(distinct source_id) from fact_exercise_muscle where source_id in "
         f"(select source_id from ref_source where {STUDY})",
-        f"select count(*) from ref_source where {STUDY} and source_id not in "
-        f"(select source_id from fact_exercise_muscle)"]),
+        f"select count(distinct source_id) from read_csv('{EVIDENCE}') where source_id in "
+        f"(select source_id from ref_source where {STUDY}) and source_id not in "
+        f"(select source_id from fact_exercise_muscle where source_id is not null)"]),
+    (r"(\d+) program rules \(ref_program_rule\)", ["select count(*) from ref_program_rule"]),
+    (r"(\d+) rows cite (\d+) sources \(ACSM position stands, the US physical activity guidelines, "
+     r"a meta-analysis and a review\), and (\d+) are stated Gym Atlas assumptions", [
+        "select count(*) from ref_program_rule where source_id <> 'src_gym_atlas'",
+        "select count(distinct source_id) from ref_program_rule where source_id <> 'src_gym_atlas'",
+        "select count(*) from ref_program_rule where source_id = 'src_gym_atlas'"]),
+    (r"(\d+) split templates that a source names \(dim_split_template\) and (\d+) schedules", [
+        "select count(distinct split_id) from dim_split_template",
+        "select count(*) from dim_schedule"]),
+    (r"\(int_gym_exercise_available\): (\d+) at Sample club A and (\d+) at Sample club B", [
+        "select count(*) from int_gym_exercise_available where gym_id = 'gym_sample_a'",
+        "select count(*) from int_gym_exercise_available where gym_id = 'gym_sample_b'"]),
     (r"(\d+) cardio MET values", ["select count(*) from ref_cardio_met"]),
     (r"for (\d+) of the (\d+) cardio machine types", [
         "select count(distinct equipment_type_id) from ref_cardio_met",
@@ -104,6 +131,63 @@ CLAIMS = [
      r"and (\d+) units", [
         GYM.format("count(*)", "gym_sample_a"), GYM.format("sum(quantity)", "gym_sample_a"),
         GYM.format("count(*)", "gym_sample_b"), GYM.format("sum(quantity)", "gym_sample_b")]),
+    (r"It holds (\d+) requests, (\d+) for each sample gym: (\d+) days a week with (\d+) strength minutes "
+     r"and (\d+) cardio minutes a day, and (\d+) days a week with (\d+) strength minutes and no cardio", [
+        "select count(*) from input_plan_request",
+        "select case when min(n) = max(n) then min(n) end from "
+        "(select count(*) as n from input_plan_request group by gym_id)",
+        SCHEDULE.format("days_per_week", "> 0"), SCHEDULE.format("strength_minutes", "> 0"),
+        SCHEDULE.format("cardio_minutes", "> 0"),
+        SCHEDULE.format("days_per_week", "= 0"), SCHEDULE.format("strength_minutes", "= 0")]),
+    (r"A strength row has (\d+) sets of (\d+) to (\d+) repetitions with (\d+) seconds of rest", [
+        STRENGTH.format("sets"), STRENGTH.format("reps_low"), STRENGTH.format("reps_high"),
+        STRENGTH.format("rest_seconds")]),
+    (r"One exercise takes (\d+)\.0 minutes: (\d+) sets of (\d+) repetitions at (\d+) seconds each, "
+     r"the rest after each set, and (\d+) seconds to change over", [
+        STRENGTH.format("minutes::integer"),
+        RULE.format("default_sets"), RULE.format("default_reps"), RULE.format("seconds_per_rep"),
+        RULE.format("changeover_seconds")]),
+    (r"so a (\d+)-minute day has (\d+) and a (\d+)-minute day has (\d+)", [
+        SCHEDULE.format("strength_minutes", "> 0"), DAY_SIZE.format("> 0"),
+        SCHEDULE.format("strength_minutes", "= 0"), DAY_SIZE.format("= 0")]),
+    (r"int_session_candidates has (\d+) rows: (\d+) strength rows and (\d+) cardio machines", [
+        "select count(*) from int_session_candidates",
+        "select count(*) from int_session_candidates where kind = 'strength'",
+        "select count(*) from int_session_candidates where kind = 'cardio'"]),
+    (r"The (\d+) major groups go in every day", [
+        "select count(distinct muscle_group_id) from int_session_candidates where group_tier = 'major'"]),
+    (r"The (\d+) minor groups \(", [
+        "select (select count(*) from dim_muscle_group) - count(distinct muscle_group_id) "
+        "from int_session_candidates where group_tier = 'major'"]),
+    (r"mart_plan_session has (\d+) rows: (\d+) strength rows and (\d+) cardio rows", [
+        "select count(*) from mart_plan_session",
+        "select count(*) from mart_plan_session where kind = 'strength'",
+        "select count(*) from mart_plan_session where kind = 'cardio'"]),
+    (r"All (\d+) cardio rows are on machines with no MET in the moderate range", [
+        "select count(*) from mart_plan_session where kind = 'cardio' and met is null "
+        "and flag like '%no MET in the moderate range%' "
+        "and (select count(*) from mart_plan_session where kind = 'cardio' and met is not null) = 0"]),
+    (r"\(rule_074, (\d+)\.0 to (\d+)\.(\d+) METs\)", [
+        "select floor(value_low)::integer from ref_program_rule where rule_id = 'rule_074'",
+        "select floor(value_high)::integer from ref_program_rule where rule_id = 'rule_074'",
+        "select ((value_high - floor(value_high)) * 10)::integer from ref_program_rule "
+        "where rule_id = 'rule_074'"]),
+    (r"(\d+) equipment drawings, one per equipment type, at data/reference/images/equipment/"
+     r"<equipment_type_id>\.svg\..*?DATA_LICENSE covers them: CC BY 4\.0", [
+        f"select case when count(*) = (select count(*) from dim_equipment_type) then count(*) end "
+        f"from glob('{DRAWINGS}')"]),
+    (r"mart_plan_muscle_week has (\d+) rows", ["select count(*) from mart_plan_muscle_week"]),
+    (r"\"no exercise available\": (\d+) rows, the forearms in each plan", [
+        "select count(*) from mart_plan_muscle_week where flag like '%no exercise available%' "
+        "and muscle_group_id = 'grp_forearms' and (select count(*) from mart_plan_muscle_week "
+        "where flag like '%no exercise available%') = (select count(distinct plan_id) "
+        "from mart_plan_muscle_week)"]),
+    (r"\(under (\d+) sets a week\) and \"under (\d+) sessions\"", [
+        "select value_low::integer from ref_program_rule where rule_id = 'rule_081'",
+        "select value_low::integer from ref_program_rule where rule_id = 'rule_055'"]),
+    (r"full body splits of (\d+) and (\d+) days", [
+        "select min(days_per_week) from dim_split_template where focus = 'full body'",
+        "select max(days_per_week) from dim_split_template where focus = 'full body'"]),
 ]
 
 # Numbers in the "## What is in the library today" section that are not counts (years).

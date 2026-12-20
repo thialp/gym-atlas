@@ -2,11 +2,11 @@
 
 Written by tools/make_data_dictionary.py from the built database (`python -m gym_atlas.build`); do not edit by hand. Column names, order, types and row counts come from DuckDB's information_schema and the tables themselves. Empty means NULL.
 
-Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_body_hex](#dim_body_hex), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_cardio_met](#ref_cardio_met), [ref_equipment_substitute](#ref_equipment_substitute), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [int_muscle_region](#int_muscle_region), [mart_match_report](#mart_match_report), [mart_library_exercise_muscle](#mart_library_exercise_muscle), [mart_library_coverage](#mart_library_coverage), [mart_library_exercise_region](#mart_library_exercise_region).
+Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_body_hex](#dim_body_hex), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_model](#ref_equipment_model), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [dim_exercise](#dim_exercise), [bridge_exercise_equipment](#bridge_exercise_equipment), [ref_exercise_variant](#ref_exercise_variant), [fact_exercise_muscle](#fact_exercise_muscle), [ref_cardio_met](#ref_cardio_met), [ref_equipment_substitute](#ref_equipment_substitute), [ref_program_rule](#ref_program_rule), [dim_split_template](#dim_split_template), [dim_schedule](#dim_schedule), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [input_plan_request](#input_plan_request), [int_gym_equipment_match](#int_gym_equipment_match), [int_muscle_region](#int_muscle_region), [int_gym_exercise_available](#int_gym_exercise_available), [int_session_candidates](#int_session_candidates), [mart_match_report](#mart_match_report), [mart_library_exercise_muscle](#mart_library_exercise_muscle), [mart_library_coverage](#mart_library_coverage), [mart_library_exercise_region](#mart_library_exercise_region), [mart_plan_session](#mart_plan_session), [mart_plan_muscle_week](#mart_plan_muscle_week).
 
 ## ref_source
 
-Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 81.
+Layer: staging (sql/02_staging/ref_source.sql). Rows in this build: 86.
 
 Grain: One row per source of data, facts or study.
 
@@ -105,7 +105,7 @@ Grain: One row per joint movement and muscle that produces it, for each joint mo
 
 Layer: staging (sql/02_staging/dim_equipment_type.sql). Rows in this build: 90.
 
-Grain: One row per generic, functional equipment type (not a brand model).
+Grain: One row per generic, functional equipment type (not a brand model). Each type has one drawing, data/reference/images/equipment/<equipment_type_id>.svg (see the section on that folder).
 
 | column | type | meaning | allowed values |
 |---|---|---|---|
@@ -258,6 +258,54 @@ Grain: One row per equipment type and a type that can stand in for it when an ex
 | substitute_type_id | VARCHAR | Type that can stand in for it | a dim_equipment_type.equipment_type_id, different from equipment_type_id; the pair unique |
 | source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
 
+## ref_program_rule
+
+Layer: staging (sql/02_staging/ref_program_rule.sql). Rows in this build: 65.
+
+Grain: One row per program parameter and source: sets per exercise, repetitions, rest, sessions per week and aerobic minutes, with the value range as the source states it and where in the source it was read. It holds parameters only, never advice text. Two rows are stated Gym Atlas assumptions (source src_gym_atlas, note starting "Assumption, no source found.") for values no source gives: changeover_seconds and seconds_per_rep. The three default_ rows are the one value the plan generator uses, picked inside a cited range. What was looked for and not found is listed in tools/make_program_rules.py (NO_SOURCE) and has no row. Written by tools/make_program_rules.py.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| rule_id | VARCHAR | Rule key | unique; rule_ and three digits |
+| parameter | VARCHAR | What the row gives, in snake case (sets_per_exercise, rest_between_sets). Several sources may give the same parameter; the parameters the generator reads by name (changeover_seconds, seconds_per_rep, default_sets, default_reps, default_rest_seconds) have one row each | never empty |
+| value_low | DECIMAL(6,1) | Lower end of the range, or the value when the source gives one number or a minimum | empty on rows with unit rule and on rows where the source gives no value; not above value_high |
+| value_high | DECIMAL(6,1) | Upper end of the range | empty when the source gives a minimum only or no value; equal to value_low on assumption and default rows |
+| unit | VARCHAR | Unit of the values | never empty; sets, repetitions, seconds, minutes, days per week, percent of 1RM and others; rule for an order or equipment rule with no number |
+| applies_to | VARCHAR | Who the source gives the value for: novice for novice or untrained people, all for adults in general. The default_ rows are novice | novice, all |
+| source_id | VARCHAR | Source of the row; src_gym_atlas marks a stated assumption | a ref_source.source_id |
+| location | VARCHAR | Where in the source the value was read (abstract, page, table or section) | never empty; "Gym Atlas assumption" on assumption rows |
+| note | VARCHAR | Context for the value in our own words. Weekly sets per muscle group rows say "Not beginner-specific." |  |
+
+## dim_split_template
+
+Layer: staging (sql/02_staging/ref_program_rule.sql). Rows in this build: 9.
+
+Grain: One row per split template and day of its week, with the body focus of that day. Only splits a source names: whole-body sessions on 2 or 3 days and an upper and lower body split on 4 days. Push, pull and legs has no source and is left out. Written by tools/make_program_rules.py.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| split_id | VARCHAR | Split key | starts with split_; (split_id, day_number) unique |
+| days_per_week | INTEGER | Training days in the split's week | integer |
+| day_number | INTEGER | Day of the split's week, in order; not a weekday | 1 to days_per_week |
+| focus | VARCHAR | Body focus of the day | full body, upper body, lower body |
+| applies_to | VARCHAR | Who the source gives the split for | novice, intermediate |
+| source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
+| location | VARCHAR | Where in the source the split was read |  |
+| note | VARCHAR | Context in our own words |  |
+
+## dim_schedule
+
+Layer: staging (sql/02_staging/ref_program_rule.sql). Rows in this build: 112.
+
+Grain: One row per schedule a person can pick for a plan: days per week, strength minutes per day and cardio minutes per day. The rows are choices, not facts, so the table has no source column. Written by tools/make_program_rules.py.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| schedule_id | VARCHAR | Schedule key that spells its values: sch_3d_45s_30c is 3 days, 45 strength minutes and 30 cardio minutes | unique; sch_<days>d_<strength>s_<cardio>c |
+| days_per_week | INTEGER | Training days per week | 1 to 7 |
+| strength_minutes | INTEGER | Minutes of strength work per day | 30, 45, 60, 90 |
+| cardio_minutes | INTEGER | Minutes of cardio per day; 0 is a day with no cardio | 0, 15, 30, 45 |
+
 ## raw_free_exercise_db
 
 Layer: raw (sql/01_raw/free_exercise_db.sql). Rows in this build: 897.
@@ -321,6 +369,18 @@ Grain: One row per sample gym and equipment name.
 | raw_name | VARCHAR | Equipment name as the gym lists it | for sample real gyms, exactly a dim_equipment_type.name; (gym_id, raw_name) unique |
 | quantity | INTEGER | Number of units | integer |
 
+## input_plan_request
+
+Layer: staging (sql/02_staging/input_plan_request.sql). Rows in this build: 4.
+
+Grain: One row per plan to build, read from plan_requests.csv in the samples directory. A directory with no such file gives an empty table.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| gym_id | VARCHAR | Gym the plan is for | an input_gym.gym_id |
+| schedule_id | VARCHAR | Days per week, strength minutes and cardio minutes of the plan | a dim_schedule.schedule_id |
+| split_id | VARCHAR | Split of the plan; the builder plans full body days only | a dim_split_template.split_id whose days are all full body; (gym_id, schedule_id, split_id) unique |
+
 ## int_gym_equipment_match
 
 Layer: intermediate (sql/03_intermediate/int_gym_equipment_match.sql). Rows in this build: 36.
@@ -348,6 +408,51 @@ Grain: One row per muscle, body map view and drawn region the muscle lights in t
 | view | VARCHAR | Body map view | front, back, deep_front, deep_back |
 | region_muscle_id | VARCHAR | Drawn region the muscle lights | a leaf dim_muscle.muscle_id drawn in the view; a deep muscle only in a deep view; (muscle_id, view, region_muscle_id) unique |
 | rule | VARCHAR | Why the muscle lights the region. self: a surface leaf drawn in the view, as itself. deep_self: a deep leaf in its deep view, as itself. shown_as: a deep muscle in a surface view, as its shown_as_muscle_id, or that muscle's drawn parts when it has parts. covered: a surface leaf with no hexes in a deep view, because a deep muscle is drawn over all of it there, as the deep leaves whose shown_as_muscle_id is that leaf or its parent (rectus femoris as vastus intermedius in deep_front). part: a parent, as every region its parts light in the view | self, deep_self, shown_as, covered, part |
+
+## int_gym_exercise_available
+
+Layer: intermediate (sql/03_intermediate/int_gym_exercise_available.sql). Rows in this build: 129.
+
+Grain: One row per gym and in-scope exercise that the gym's equipment allows. A type is at a gym when one of the gym's equipment names matched it (int_gym_equipment_match) and that name has a quantity above 0. An exercise is available when its primary type or one of its alternative types is at the gym, and every also-needed type is at the gym itself or through one of its substitutes in ref_equipment_substitute. A gym with no bench has no row for an exercise that needs one.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| gym_id | VARCHAR | The gym | an input_gym.gym_id; (gym_id, exercise_id) unique |
+| exercise_id | VARCHAR | The exercise | an in-scope dim_exercise.exercise_id |
+| primary_equipment_type_id | VARCHAR | The exercise's primary equipment type, whether or not the gym has it | the primary bridge_exercise_equipment type of the exercise |
+| used_equipment_type_ids | VARCHAR | The types the gym does the exercise with, sorted, joined by "; ": the primary and alternative types at the gym, plus each also-needed type, or its substitutes at the gym when the type itself is missing | never empty; each a dim_equipment_type.equipment_type_id at the gym |
+| via | VARCHAR | How the gym has the exercise: primary when the primary type is at the gym, else alternative; " and substitute" is added when a substitute filled an also-needed type | primary, alternative, primary and substitute, alternative and substitute |
+
+## int_session_candidates
+
+Layer: intermediate (sql/03_intermediate/int_session_candidates.sql). Rows in this build: 139.
+
+Grain: What a plan can pick from at each gym: one row per gym, candidate strength exercise and muscle group it can fill (the exercises of int_gym_exercise_available outside the cardio tier), and one row per gym and cardio equipment type at the gym. A type is at a gym when one of the gym's equipment names matched it and that name has a quantity above 0. An exercise's top prime movers are its prime mover rows in fact_exercise_muscle with the highest involvement; it has one row for each muscle group that holds one of them, so an exercise whose top prime movers sit in two groups (the seated leg press) is a candidate in both. An exercise with a top prime mover in the front thigh group that is not the quadriceps or one of its heads (the iliopsoas, the sartorius: a leg raise, a reverse crunch) stays in int_gym_exercise_available and has no row here.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| gym_id | VARCHAR | The gym | an input_gym.gym_id |
+| kind | VARCHAR | What the row is | strength, cardio |
+| exercise_id | VARCHAR | The exercise | an in-scope dim_exercise.exercise_id outside the cardio tier; (gym_id, exercise_id, muscle_group_id) unique; empty on cardio rows |
+| equipment_type_id | VARCHAR | Strength: the type the gym does the exercise on, the primary type when it is at the gym, else the alternative type at the gym with the lowest id. Cardio: the cardio type | a dim_equipment_type.equipment_type_id at the gym |
+| muscle_group_id | VARCHAR | A group that holds a top prime mover of the exercise: the group the row can fill | a dim_muscle_group.muscle_group_id; empty on cardio rows |
+| group_tier | VARCHAR | Whether the group goes in every day of a plan (major) or takes the slots left (minor). Large muscle groups before small ones is ref_program_rule rule_014; the order inside a tier is ours | major: chest, upper back, shoulders, front thigh, back thigh, glutes, core; minor: biceps and front arm, triceps, lower back, calves, inner thigh, forearms; empty on cardio rows |
+| group_position | INTEGER | Place of the group in the plan order | 1 to 7 for the major groups and 8 to 13 for the minor groups, in the order of group_tier; empty on cardio rows |
+| top_muscle_id | VARCHAR | The top prime mover of the exercise in the row's group, the one with the lowest muscle_id; for a front thigh row, the quadriceps or one of its heads | a dim_muscle.muscle_id; empty on cardio rows |
+| involvement | INTEGER | Involvement of the exercise's top prime movers | 1 to 3; empty on cardio rows |
+| prime_mover_groups | INTEGER | Number of muscle groups with a prime mover of the exercise. Two or more stands for a multi-joint exercise (rule_015, multi-joint before single-joint), except for a tied exercise, which ranks with the single-group ones | 1 or more; empty on cardio rows |
+| also_needed_types | INTEGER | Number of also-needed types of the exercise | 0 or more; empty on cardio rows |
+| equipment_rank | INTEGER | Rank of the category of equipment_type_id | 1 selectorized, 2 plate-loaded, 3 cable, 4 bodyweight station, 5 bench or rack, 6 free weight; empty on cardio rows |
+| guided | BOOLEAN | dim_equipment_type.guided of equipment_type_id | true, false |
+| candidate_rank | INTEGER | Strength: order within the gym and muscle group: guided equipment first (a Gym Atlas choice; rule_017 states no preference between machines and free weights); in a major group, untied exercises (tied_groups of 1) with prime_mover_groups of 2 or more next; then equipment_rank, involvement from high to low, also_needed_types, exercise_id. Cardio: order within the gym and cardio family by equipment_type_id | 1 to candidates, each once |
+| candidates | INTEGER | Strength: rows of the gym and muscle group. Cardio: rows of the gym and cardio family | 1 or more |
+| rotation_pool | INTEGER | Strength: the candidates a plan rotates through, ranks 1 to rotation_pool: the guided candidates when the group has two or more, else all candidates. Cardio: equal to candidates | 1 to candidates |
+| cardio_family | VARCHAR | Cardio: family of the type; a plan gives every family its turn before one comes back | treadmill (also curved), elliptical, bike (upright, recumbent, indoor cycle, air), rower, climber (stair climber, vertical climber), ski erg, other; empty on strength rows |
+| family_position | INTEGER | Cardio: order of the family among the gym's families, in the order of cardio_family | 1 to families; empty on strength rows |
+| families | INTEGER | Cardio: number of families at the gym | 1 or more; empty on strength rows |
+| met | DECIMAL(4,1) | Cardio: a ref_cardio_met value of the type inside the moderate range of ref_program_rule (aerobic_intensity_moderate_met, rule_074: 3.0 to 5.9 METs). Among the type's rows in the range, a row whose description says "moderate effort" or "moderate pace" and names no range comes first, then the lowest compendium_code | empty on strength rows and for a type with no row in the range |
+| tied_groups | INTEGER | Strength: number of muscle groups that hold a top prime mover of the exercise, which is the number of its rows at the gym | 1 or more; empty on cardio rows |
+| tie_day | INTEGER | Strength: settles which group has a tied exercise when two groups want it on one day of a plan: on day d the row with tie_day = ((d - 1) mod tied_groups) + 1. The tied groups take the days in group order; exercises tied between the same groups at a gym start one day apart, in exercise_id order | 1 to tied_groups, each once per gym and exercise; 1 for an exercise that is not tied; empty on cardio rows |
 
 ## mart_match_report
 
@@ -400,7 +505,7 @@ Grain: One row per fact_exercise_muscle row (an in-scope exercise and a muscle i
 
 ## mart_library_coverage
 
-Layer: mart (sql/04_marts/mart_library_coverage.sql). Rows in this build: 537.
+Layer: mart (sql/04_marts/mart_library_coverage.sql). Rows in this build: 547.
 
 Grain: One row per subject and measure: every equipment type, every muscle (surface and deep) and every source, each with all of its measures, zero included; exported to marts/mart_library_coverage.csv.
 
@@ -431,6 +536,55 @@ Grain: One row per exercise, body map view and drawn region it lights: fact_exer
 | contributing_muscle_ids | VARCHAR | The fact muscles that light the region, sorted, joined by "; " | never empty |
 | contributing_count | INTEGER | Number of contributing muscles | 1 or more |
 
+## mart_plan_session
+
+Layer: mart (sql/04_marts/mart_plan_session.sql). Rows in this build: 108.
+
+Grain: The repeating week of each requested plan: one row per plan, day and slot; exported to marts/mart_plan_session.csv. The plan has the schedule's days per week, each a full body day. A day holds as many exercises as its strength minutes allow. It takes one exercise per major group that has a candidate at the gym, in group order (int_session_candidates.group_position), then one per minor group in the slots left; when those do not hold every minor group, each day starts at the minor group after the last one of the day before. When exercises still fit, groups get a second exercise, in group order. A group's target on day d is the rank ((d - 1 + (group_position - 1) mod 3) mod rotation_pool) + 1, so its first exercise moves one candidate on each day, round its rotation pool, and a pool with fewer candidates than the group has days repeats an exercise. When two groups point at one tied exercise on a day, the group with fewer candidates keeps it, then the group whose tie_day it is; the other takes its next candidate that no group points at that day and that is not tied, or is tied with this as its tie_day. No exercise is twice in a day. The target of a second exercise is days per week ranks further on when the pool is larger than that, else the next rank. Within a day, guided equipment comes first, then first exercises before second ones, then group order; an exercise whose top prime mover is the one of the exercise before it trades places with the exercise after it, and this rule wins over the guided-first order. When the schedule has cardio minutes, one cardio row closes each day: day d takes the gym's cardio family at position ((d - 1) mod families) + 1, and the types of a family take turns by equipment_type_id.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| gym_id | VARCHAR | The gym | an input_gym.gym_id |
+| schedule_id | VARCHAR | The schedule | a dim_schedule.schedule_id |
+| split_id | VARCHAR | The split | a dim_split_template.split_id whose days are all full body |
+| plan_id | VARCHAR | Plan key | gym_id__schedule_id__split_id, one per input_plan_request row |
+| day_number | INTEGER | Day of the plan's week | 1 to the schedule's days per week |
+| slot | INTEGER | Order within the day | 1 to the number of rows of the day; (plan_id, day_number, slot) unique |
+| kind | VARCHAR | What the row is | strength, cardio, or none for a day with nothing to do, kept so its flags are not lost |
+| exercise_id | VARCHAR | Strength: the exercise | an exercise in int_gym_exercise_available for the gym; empty on cardio and none rows |
+| equipment_type_id | VARCHAR | Strength: the type the gym does the exercise on. Cardio: the cardio machine | a dim_equipment_type.equipment_type_id at the gym; empty on none rows |
+| sets | INTEGER | Sets, the default_sets value of ref_program_rule | integer; empty on cardio and none rows |
+| reps_low | INTEGER | Low end of the repetition range, from repetitions_per_set for novices | integer; empty on cardio and none rows |
+| reps_high | INTEGER | High end of the repetition range | integer; empty on cardio and none rows |
+| rest_seconds | INTEGER | Rest after a set, the default_rest_seconds value | integer; empty on cardio and none rows |
+| minutes | DECIMAL(5,1) | Strength: sets x (default_reps x seconds_per_rep + rest) + changeover_seconds, in minutes, rounded down to 0.1. Cardio: the schedule's cardio minutes | the strength minutes of a day never pass the schedule's strength minutes; 0 on none rows |
+| met | DECIMAL(4,1) | Cardio: the met of the machine in int_session_candidates | empty on strength and none rows, and on a cardio row with the flag "no MET in the moderate range" |
+| flag | VARCHAR | What the rules could not give, joined by "; ". Row flags: same prime mover in a row (a day of two exercises with one top prime mover), no MET in the moderate range. Day flags, on the day's first row: no exercise available, strength minutes not filled (the gym has fewer exercises to give than the day holds), groups left out by strength minutes (a group with a candidate at the gym is not among the day's groups), groups left out by a shared exercise (a group of the day has no exercise, because its candidates are with other groups that day), no cardio machine. On every row of a plan whose split and schedule differ in days per week: split does not match the schedule when dim_split_template has a full body split with the schedule's days (2 or 3), else no sourced split for this many days | empty, or one or more of those flags |
+| muscle_group_id | VARCHAR | Strength: the muscle group the row fills; it links the row to its mart_plan_muscle_week row and its int_session_candidates row | a dim_muscle_group.muscle_group_id; empty on cardio and none rows |
+| pick | VARCHAR | Strength: whether the row is the group's first or second exercise of the day | first, second; empty on cardio and none rows |
+| exercise_name | VARCHAR | dim_exercise.name of exercise_id | empty on cardio and none rows |
+| equipment_name | VARCHAR | dim_equipment_type.name of equipment_type_id | empty on none rows |
+
+## mart_plan_muscle_week
+
+Layer: mart (sql/04_marts/mart_plan_session.sql). Rows in this build: 52.
+
+Grain: The sets each muscle group gets in one week of a plan: one row per plan and muscle group, also for a group the gym has no exercise for; exported to marts/mart_plan_muscle_week.csv. Counted from mart_plan_session and fact_exercise_muscle.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| gym_id | VARCHAR | The gym | an input_gym.gym_id |
+| schedule_id | VARCHAR | The schedule | a dim_schedule.schedule_id |
+| split_id | VARCHAR | The split | a dim_split_template.split_id whose days are all full body |
+| plan_id | VARCHAR | Plan key | gym_id__schedule_id__split_id, one per input_plan_request row |
+| muscle_group_id | VARCHAR | The muscle group | a dim_muscle_group.muscle_group_id; every group once per plan |
+| weekly_sets | INTEGER | Sets of the plan's rows that fill the group (mart_plan_session.muscle_group_id); an exercise tied between two groups counts to the one it fills | 0 or more |
+| prime_mover_sets | INTEGER | Sets of the plan's exercises with any prime mover in the group; a set counts once per group | 0 or more |
+| sessions_with_group | INTEGER | Days with an exercise that has a prime mover in the group | 0 to the schedule's days per week |
+| rule_low | INTEGER | Weekly minimum of sets per muscle group, the weekly_sets_per_muscle_group_minimum value of ref_program_rule | integer |
+| rule_high | INTEGER | Weekly sets per muscle group a source names for muscle growth, the weekly_sets_per_muscle_group_hypertrophy value; shown for context, no flag uses it | integer |
+| flag | VARCHAR | Joined by "; ": no exercise available (the gym has no candidate in the group in int_session_candidates), below weekly minimum (prime_mover_sets under rule_low), under 2 sessions (sessions_with_group under the low value of sessions_per_week_per_muscle_group), split does not match the schedule or no sourced split for this many days (as in mart_plan_session) | empty, or one or more of those flags |
+
 ## exercise_muscle_evidence.csv
 
 Source file: data/reference/sources/exercise_muscle_evidence.csv, curated by hand and read by tools/make_exercise_muscle.py. Not loaded into the database.
@@ -452,3 +606,15 @@ Grain: One row per exercise, muscle and source: what the source reports, never a
 | muscles_recorded | How many muscles the source recorded in the exercise | a whole number of 2 or more, given only with top_at_heavy_load |
 | twin_of | For a muscle the study did not record, the measured muscle of the same exercise whose level it may not exceed | a muscle_id with an emg row in the same exercise, with basis twin only |
 | finding | Our one-line summary of what the source reports | 1 to 24 words on emg rows; empty on anatomy rows |
+
+## data/reference/images/equipment
+
+Folder of drawings, written by the build scripts in tools/equipment_art/ (style guide: tools/equipment_art/style.md). Not loaded into the database. Files in this build: 90.
+
+Grain: One SVG file per dim_equipment_type row, named <equipment_type_id>.svg, so a table that carries equipment_type_id (dim_equipment_type, mart_plan_session, the library marts) finds its drawing by that path rule.
+
+| item | meaning | allowed values |
+|---|---|---|
+| file name | The equipment type the drawing shows | <equipment_type_id>.svg, one for every dim_equipment_type.equipment_type_id and no other file |
+| content | Our own drawing of a generic machine of the type, side view, one shared palette | SVG with a title equal to the type name; no brand, no text, no embedded image or link |
+| license | The files are under data/, so DATA_LICENSE covers them | CC BY 4.0 |

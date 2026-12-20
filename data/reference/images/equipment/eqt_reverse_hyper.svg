@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Reverse hyperextension machine</title>
+<ellipse cx="256" cy="446" rx="200" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M82,442L118,422M422,442L458,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M100,432H440M250,432V224M400,432V224"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M196,224H400"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M204,228L176,394M400,254H414"/></g>
+<circle cx="204" cy="228" r="10" fill="#667187"/>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M180,396H236"/></g>
+<rect x="194" y="364" width="14" height="64" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M198,372V420"/></g>
+<rect x="211" y="364" width="14" height="64" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M215,372V420"/></g>
+<g fill="none" stroke="#465268" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><path d="M190,204H370"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M194,193H366"/></g>
+<g fill="none" stroke="#465268" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M118,394H164"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M120,385H162"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M414,254H444"/></g>
+</svg>

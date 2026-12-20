@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Elliptical</title>
+<ellipse cx="256" cy="446" rx="215" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M52,442L88,422M422,442L458,422"/></g>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M176,380L398,332M412,236L426,332"/></g>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M412,236L444,150"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M436,172L452,128"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M204,360L272,346"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M70,432H440"/></g>
+<path d="M324,432V348Q324,286 386,286Q448,286 448,348V432Z" fill="#8792A5"/>
+<circle cx="386" cy="352" r="44" fill="#667187"/>
+<circle cx="386" cy="352" r="32" fill="none" stroke="#D8DEE8" stroke-width="3" opacity=".75"/>
+<circle cx="386" cy="352" r="7" fill="#D8DEE8"/>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M406,300L392,116"/></g>
+<g transform="translate(340,116) scale(0.6)"><path d="M-5,-60L111,-78Q119,-79 120,-71L125,-28Q126,-20 118,-19L9,0Q1,1 0,-7Z" fill="#667187"/><path d="M17,-46L97,-59L101,-34L21,-20Z" fill="#D8DEE8"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M128,410L372,374M398,238L352,376M398,238L338,150"/></g>
+<circle cx="128" cy="412" r="10" fill="#667187"/>
+<circle cx="398" cy="238" r="9" fill="#667187"/>
+<g fill="none" stroke="#F06A1F" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M166,392L244,380"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M350,168L322,126"/></g>
+</svg>

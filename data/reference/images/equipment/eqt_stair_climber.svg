@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Stair climber</title>
+<ellipse cx="256" cy="446" rx="195" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M96,442L132,422M408,442L444,422"/></g>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M394,150L244,216"/></g>
+<path d="M132,424V380H186V334H236V288H286V242H352V424Z" fill="#465268"/>
+<g fill="none" stroke="#7482A0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M140,400H178M194,354H228M244,308H278M294,262H328"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M138,380H182M192,334H232M242,288H282M292,242H334"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M118,420H424"/></g>
+<path d="M340,432V150Q340,136 354,136H404Q418,136 418,150V432Z" fill="#8792A5"/>
+<path d="M340,150Q340,136 354,136H372V408H340Z" fill="#667187"/>
+<g transform="translate(306,128) scale(0.7)"><path d="M-5,-60L111,-78Q119,-79 120,-71L125,-28Q126,-20 118,-19L9,0Q1,1 0,-7Z" fill="#667187"/><path d="M17,-46L97,-59L101,-34L21,-20Z" fill="#D8DEE8"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M172,268V408"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M350,172L172,260"/></g>
+</svg>

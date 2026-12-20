@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Standing hip abductor</title>
+<ellipse cx="256" cy="446" rx="190" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M80,442L116,422M412,442L448,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M98,432H430M390,432V120"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M390,170H330"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M390,256H252"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M252,256L222,338"/></g>
+<circle cx="252" cy="256" r="10" fill="#667187"/>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M398,256H458"/></g>
+<rect x="412" y="214" width="14" height="84" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M416,222V290"/></g>
+<rect x="429" y="214" width="14" height="84" rx="6" fill="#4D586C"/>
+<g fill="none" stroke="#D8DEE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"><path d="M433,222V290"/></g>
+<g fill="none" stroke="#465268" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M212,324V368"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M203,326V366"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M330,170H280"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M160,422H250"/></g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Recumbent stepper</title>
+<ellipse cx="256" cy="446" rx="215" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M52,442L88,422M422,442L458,422"/></g>
+<g fill="none" stroke="#667187" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M330,372L296,340M350,344L306,206"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M292,366L302,314"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M306,206L298,174"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M70,432H440"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M150,336V432M104,318H194M404,334L394,196"/></g>
+<g fill="none" stroke="#D8DEE8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 13"><path d="M120,412H250"/></g>
+<path d="M300,432V356Q300,332 324,332H412Q436,332 436,356V432Z" fill="#8792A5"/>
+<g transform="translate(346,188) scale(0.6)"><path d="M-5,-60L111,-78Q119,-79 120,-71L125,-28Q126,-20 118,-19L9,0Q1,1 0,-7Z" fill="#667187"/><path d="M17,-46L97,-59L101,-34L21,-20Z" fill="#D8DEE8"/></g>
+<g fill="none" stroke="#465268" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M114,316H190"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M118,306H186"/></g>
+<g fill="none" stroke="#465268" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M98,290L78,180"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M88,290L70,186"/></g>
+<circle cx="150" cy="392" r="7" fill="#F06A1F"/>
+<g fill="none" stroke="#8792A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M312,392L262,376M324,356L240,246"/></g>
+<circle cx="324" cy="356" r="9" fill="#667187"/>
+<g fill="none" stroke="#F06A1F" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M254,404L266,344"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M240,246L228,212"/></g>
+</svg>

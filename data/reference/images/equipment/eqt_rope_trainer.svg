@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Rope trainer</title>
+<ellipse cx="256" cy="446" rx="190" ry="20" fill="#7A8496" opacity=".28"/>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M82,442L118,422M412,442L448,422"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M100,432H430"/></g>
+<g fill="none" stroke="#8792A5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M160,346V432"/></g>
+<g fill="none" stroke="#F06A1F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M322,96V348"/></g>
+<rect x="340" y="62" width="76" height="370" rx="10" fill="#8792A5"/>
+<rect x="340" y="62" width="26" height="370" rx="10" fill="#667187"/>
+<g fill="none" stroke="#8792A5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M352,96H300M352,348H300"/></g>
+<circle cx="304" cy="92" r="15" fill="#667187"/><circle cx="304" cy="92" r="5.2" fill="#D8DEE8"/>
+<circle cx="304" cy="352" r="15" fill="#667187"/><circle cx="304" cy="352" r="5.2" fill="#D8DEE8"/>
+<rect x="376" y="150" width="30" height="44" rx="4" fill="#D8DEE8"/>
+<g fill="none" stroke="#465268" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M122,330H198"/></g>
+<g fill="none" stroke="#7482A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M126,321H194"/></g>
+<circle cx="160" cy="390" r="7" fill="#F06A1F"/>
+<g fill="none" stroke="#F06A1F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M290,98V346"/></g>
+<g fill="none" stroke="#D8DEE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14" opacity=".7"><path d="M290,106V340"/></g>
+</svg>
