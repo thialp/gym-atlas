@@ -326,7 +326,6 @@ def test_readme_has_a_hex_body_map_section():
         "Edit Colors",
         ".tps",
         'IF ISNULL([lit level]) THEN "none" ELSE ATTR([muscle_group_id]) END',
-        "plan 05",
     ]:
         assert " ".join(text.split()) in " ".join(section.split()), text
 
@@ -344,8 +343,34 @@ def test_dictionary_documents_the_body_tables_and_the_five_rules():
         assert f"## {table}" in DICTIONARY, table
     rollup = DICTIONARY[DICTIONARY.index("## int_muscle_region"):]
     rollup = rollup[:rollup.index("\n## ", 5)]
-    for rule in ["self", "deep_self", "shown_as", "part", "covered"]:
-        assert f"{rule}:" in rollup, rule
+    for sentence in [
+        "self: a surface leaf drawn in the view, as itself.",
+        "deep_self: a deep leaf in its deep view, as itself.",
+        "shown_as: a deep muscle in a surface view, as its shown_as_muscle_id, or that muscle's drawn "
+        "parts when it has parts.",
+        "covered: a surface leaf with no hexes in a deep view, because a deep muscle is drawn over all of "
+        "it there, as the deep leaves whose shown_as_muscle_id is that leaf or its parent (rectus femoris "
+        "as vastus intermedius in deep_front).",
+        "part: a parent, as every region its parts light in the view",
+    ]:
+        assert sentence in rollup, sentence
+    assert rollup.count("part: a") == 1
+    mart = DICTIONARY[DICTIONARY.index("## mart_library_exercise_region"):]
+    group_row = next(l for l in mart.splitlines() if l.startswith("| muscle_group_id |"))
+    assert "the region's group" in group_row and "supraspinatus" in group_row
+
+
+def test_readme_names_no_internal_plan_and_no_opacity_shelf():
+    assert not re.search(r"\b(plan|Plan) 0\d\b|\bTask \d\b|\bruling\b", README)
+    assert "Opacity" not in README
+    section = _section("## Hex body map")
+    assert "the coming Tableau How-To" in section
+    assert "three shades" in section and "sequential palette" in section
+
+
+def test_readme_intro_lists_the_body_map():
+    intro = _section("## What it is")
+    assert "Today it is five things" in intro and "hex body map" in intro
 
 
 def test_outline_format_example_has_no_empty_view():

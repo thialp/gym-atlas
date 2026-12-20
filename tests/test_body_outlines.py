@@ -28,6 +28,8 @@ PIECES_ALLOWED = {
     # neck and upper middle, the shoulder, and the lower tip.
     ("deep_back", "mus_trapezius"): 3,
 }
+# What is left of a surface muscle in a deep view (the deep muscles drawn over part of it).
+MIN_REMNANT_HEXES_PER_SIDE = 8
 MIN_PATCH_HEXES = 3
 # Muscles too thin to hold a hex with six neighbors of the same owner. None so far.
 NO_INTERIOR_HEX = set()
@@ -188,9 +190,18 @@ def test_each_view_has_3000_to_15000_hexes(hexes):
         assert 3000 <= n <= 15000, (view, n)
 
 
+def test_surface_remnants_in_deep_views_meet_a_floor(hexes, muscles):
+    """A surface muscle that still shows in a deep view keeps at least 8 hexes per side."""
+    per_side = Counter((h["view"], h["muscle_id"], h["side"]) for h in hexes if h["muscle_id"])
+    small = {k: n for k, n in per_side.items()
+             if k[0] in BASE_VIEW and k[2] != "center" and muscles[k[1]]["layer"] == "surface"
+             and n < MIN_REMNANT_HEXES_PER_SIDE}
+    assert not small
+
+
 def test_muscles_meet_the_minimum_size(hexes, muscles):
     """Surface muscles in their own view and deep muscles in theirs. What is left of a surface
-    muscle in a deep view has no minimum beyond the patch rule."""
+    muscle in a deep view has its own floor (test_surface_remnants_in_deep_views_meet_a_floor)."""
     per_side = Counter((h["view"], h["muscle_id"], h["side"]) for h in hexes if h["muscle_id"])
     too_small = {}
     for view, mid in {(h["view"], h["muscle_id"]) for h in hexes if h["muscle_id"]}:

@@ -359,12 +359,9 @@ def test_csv_is_byte_for_byte_reproducible(mk, tmp_path, tiny):
 
 
 def test_committed_hex_csv_matches_the_outlines(mk, tmp_path):
-    """Once data/reference/sources/body_outlines.json exists, dim_body_hex.csv is its output."""
+    """dim_body_hex.csv is the output of data/reference/sources/body_outlines.json."""
     src = REPO_ROOT / "data" / "reference" / "sources" / "body_outlines.json"
     committed = REPO_ROOT / "data" / "reference" / "dim_body_hex.csv"
-    if not src.exists():
-        assert not committed.exists()
-        pytest.skip("no outlines drawn yet")
     out = tmp_path / "dim_body_hex.csv"
     mk.main(src, out, mk.HEX_SIZE)
     assert out.read_bytes() == committed.read_bytes()

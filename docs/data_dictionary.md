@@ -346,7 +346,7 @@ Grain: One row per muscle, body map view and drawn region the muscle lights in t
 | muscle_id | VARCHAR | Muscle or named part | a dim_muscle.muscle_id |
 | view | VARCHAR | Body map view | front, back, deep_front, deep_back |
 | region_muscle_id | VARCHAR | Drawn region the muscle lights | a leaf dim_muscle.muscle_id drawn in the view; a deep muscle only in a deep view; (muscle_id, view, region_muscle_id) unique |
-| rule | VARCHAR | Why the muscle lights the region. self: a surface leaf drawn in the view, as itself. deep_self: a deep leaf in its deep view, as itself. shown_as: a deep muscle in a surface view, as its shown_as_muscle_id, or that muscle's drawn parts when it has parts. part: a covered: a surface leaf with no hexes in a deep view, because a deep muscle is drawn over all of it there, as the deep leaves whose shown_as_muscle_id is that leaf or its parent (rectus femoris as vastus intermedius in deep_front). part: a parent, as every region its parts light in the view | self, deep_self, shown_as, covered, part |
+| rule | VARCHAR | Why the muscle lights the region. self: a surface leaf drawn in the view, as itself. deep_self: a deep leaf in its deep view, as itself. shown_as: a deep muscle in a surface view, as its shown_as_muscle_id, or that muscle's drawn parts when it has parts. covered: a surface leaf with no hexes in a deep view, because a deep muscle is drawn over all of it there, as the deep leaves whose shown_as_muscle_id is that leaf or its parent (rectus femoris as vastus intermedius in deep_front). part: a parent, as every region its parts light in the view | self, deep_self, shown_as, covered, part |
 
 ## mart_match_report
 
@@ -424,7 +424,7 @@ Grain: One row per exercise, body map view and drawn region it lights: fact_exer
 | view | VARCHAR | Body map view | front, back, deep_front, deep_back |
 | region_muscle_id | VARCHAR | Drawn region; join to dim_body_hex on view and muscle_id = region_muscle_id to color its hexes | an int_muscle_region.region_muscle_id of the view |
 | region_name | VARCHAR | dim_muscle.name of the region |  |
-| muscle_group_id | VARCHAR | dim_muscle.muscle_group_id of the region | a dim_muscle_group.muscle_group_id |
+| muscle_group_id | VARCHAR | dim_muscle.muscle_group_id of the region, which is the region's group and not always the group of the contributing muscles: in a surface view supraspinatus lights the trapezius area and subscapularis the serratus anterior area | a dim_muscle_group.muscle_group_id |
 | level | INTEGER | Highest fact_exercise_muscle.involvement of the contributing rows | 1, 2, 3 |
 | role | VARCHAR | Strongest fact_exercise_muscle.role of the contributing rows: prime mover, then synergist, then stabilizer. Taken apart from level, so the two may come from different rows | prime mover, synergist, stabilizer |
 | contributing_muscle_ids | VARCHAR | The fact muscles that light the region, sorted, joined by "; " | never empty |

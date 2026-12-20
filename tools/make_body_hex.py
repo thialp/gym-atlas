@@ -2,7 +2,6 @@
 
     python tools/make_body_hex.py
         reads data/reference/sources/body_outlines.json and writes data/reference/dim_body_hex.csv
-        (does nothing while the outline file does not exist)
     python tools/make_body_hex.py --outlines PATH --out PATH [--hex-size N]
 
 The outline format, the grid and the rules a drawer needs are in tools/body/outline_format.md.
@@ -280,12 +279,7 @@ def cli(argv=None):
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--hex-size", type=float, default=HEX_SIZE)
     args = ap.parse_args(argv)
-    src = args.outlines
-    if src is None:
-        if not DEFAULT_OUTLINES.exists():
-            print(f"{DEFAULT_OUTLINES.relative_to(REPO_ROOT)} does not exist yet; nothing written")
-            return 0
-        src = DEFAULT_OUTLINES
+    src = args.outlines if args.outlines is not None else DEFAULT_OUTLINES
     hex_size = int(args.hex_size) if float(args.hex_size).is_integer() else args.hex_size
     stats = main(src, args.out, hex_size)
     _, views = load_outlines(src)
