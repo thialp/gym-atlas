@@ -23,7 +23,9 @@ jobs:
         run: python tools/make_data_dictionary.py
       - name: Regenerate the body GeoJSON
         run: python tools/make_body_geojson.py
+      - name: Regenerate the tick-list scaffold
+        run: python tools/make_body_list.py
       - name: Committed outputs match the build
-        run: git diff --exit-code marts docs data/reference/body_layers.geojson
+        run: git diff --exit-code marts docs data/reference/body_layers.geojson data/reference/body_list_slots.csv
       - name: Unit tests
         run: pytest -q
