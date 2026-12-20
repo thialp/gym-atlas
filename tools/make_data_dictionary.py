@@ -49,12 +49,35 @@ TABLES = [
         "muscle_group_id": ("Group the muscle belongs to", "a dim_muscle_group.muscle_group_id"),
         "part_of_muscle_id": ("Parent muscle when the row is a named part", "a dim_muscle.muscle_id, or empty for a whole muscle"),
         "layer": ("Drawing layer", "surface, deep"),
-        "shown_as_muscle_id": ("For a deep muscle, the surface muscle it is drawn under", "empty for surface rows; a surface dim_muscle.muscle_id for deep rows"),
-        "view": ("Body view the muscle is seen from", "front, back, both"),
+        "shown_as_muscle_id": ("For a deep muscle, the surface muscle directly over it, which a body map lights up in its place", "empty for surface rows; a surface dim_muscle.muscle_id for deep rows"),
+        "view": ("Body view the muscle is seen from; for a deep muscle, with the surface muscle over it removed", "front, back, both"),
         "uberon_id": ("Uberon anatomy ontology id (see docs/sources/uberon_matches.md)", "UBERON:nnnnnnn, or empty when Uberon has no class"),
         "origin": ("Where the muscle starts, in our words from Gray's Anatomy 1918", ""),
         "insertion": ("Where the muscle attaches at its moving end, in our words from Gray's Anatomy 1918", ""),
         "action": ("What the muscle does, in our words from Gray's Anatomy 1918", ""),
+        "source_id": SOURCE_ID,
+    }),
+    ("dim_movement", "staging", "sql/02_staging/dim_movement.sql",
+     "One row per joint movement (shoulder flexion, knee extension).", {
+        "movement_id": ("Movement key, built as mov_<joint>_<action>",
+                        "unique; starts with mov_; lowercase words joined by single underscores"),
+        "joint": ("Joint or body part that moves", "shoulder, shoulder blade, elbow, forearm, wrist, fingers, "
+                  "trunk, hip, knee, ankle, foot"),
+        "action": ("Standard name of the movement at that joint", "(joint, action) unique"),
+        "plane": ("Plane the movement happens in, from the standing position: sagittal is forward and back, "
+                  "frontal is out to the side and back in, transverse is turning, or across the body at "
+                  "shoulder height", "sagittal, frontal, transverse"),
+        "source_id": SOURCE_ID,
+    }),
+    ("bridge_movement_muscle", "staging", "sql/02_staging/dim_movement.sql",
+     "One row per joint movement and muscle that produces it, for each joint movement the muscle's "
+     "dim_muscle.action states. A named part has rows only where its action differs from its parent's; "
+     "actions that are not joint movements (compressing the abdomen, steadying a joint) have no row.", {
+        "movement_id": ("Movement", "a dim_movement.movement_id; every movement has at least one prime mover"),
+        "muscle_id": ("Muscle that produces it", "a dim_muscle.muscle_id; (movement_id, muscle_id) unique"),
+        "role": ("Prime mover when Gray's Anatomy 1918 gives the movement to the muscle outright; synergist "
+                 "when it says the muscle helps, acts slightly, or joins in a movement led by another muscle",
+                 "prime mover, synergist"),
         "source_id": SOURCE_ID,
     }),
     ("dim_equipment_type", "staging", "sql/02_staging/dim_equipment_type.sql",

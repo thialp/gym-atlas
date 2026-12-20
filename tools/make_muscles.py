@@ -1,10 +1,13 @@
-"""Write data/reference/dim_muscle_group.csv, data/reference/dim_muscle.csv and
-docs/sources/uberon_matches.md in one pass.
+"""Write the muscle and movement reference files in one pass:
+data/reference/dim_muscle_group.csv, dim_muscle.csv, dim_movement.csv,
+bridge_movement_muscle.csv and docs/sources/uberon_matches.md.
 
-This file is where the muscle rows are authored: edit the lists below, then run
+This file is where the rows are authored: edit the lists below, then run
     python tools/make_muscles.py            (writes into the repo)
     python tools/make_muscles.py <root>     (writes under another root)
 Origin, insertion and action are our own words from Gray's Anatomy 1918.
+The movement rows live here too, because every bridge row is read off the
+action text of a muscle row in this file and must change with it.
 """
 import csv
 import sys
@@ -13,7 +16,7 @@ from pathlib import Path
 root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
 (root / "data" / "reference").mkdir(parents=True, exist_ok=True)
 (root / "docs" / "sources").mkdir(parents=True, exist_ok=True)
-# The 42 ids were first matched by hand; on 2026-12-19 every id, label and EXACT
+# The ids were first matched by hand; on 2026-12-19 every id, label and EXACT
 # synonym below was re-checked by script against uberon-basic.obo downloaded from
 # github.com/obophenotype/uberon releases/latest, whose data-version line reads
 # uberon/releases/2026-11-05. Re-check against the latest release before each
@@ -22,7 +25,8 @@ UBERON_RELEASE = "2026-11-05"
 UBERON_CHECKED_ON = "2026-12-19"
 # Uberon label for each id used below, and how our name matched it:
 # "label" = our name is the Uberon label (a trailing "muscle" / "muscle group" dropped);
-# "EXACT synonym" = our name is an EXACT synonym of that class in Uberon.
+# "EXACT synonym" = our name is an EXACT synonym of that class in Uberon;
+# "label, plural" = our name is the plural of the label (the class covers both muscles).
 UBERON = {
  "UBERON:0002381": ("pectoralis major", "label"),
  "UBERON:0001125": ("serratus ventralis", "EXACT synonym"),
@@ -66,6 +70,24 @@ UBERON = {
  "UBERON:0001389": ("soleus muscle", "label"),
  "UBERON:0001385": ("tibialis anterior", "label"),
  "UBERON:0001387": ("fibularis longus", "label"),
+ # deep muscles
+ "UBERON:0005621": ("rhomboid", "label, plural"),
+ "UBERON:0001100": ("pectoralis minor", "label"),
+ "UBERON:0005461": ("levator scapulae muscle", "label"),
+ "UBERON:0002383": ("supraspinatus muscle", "label"),
+ "UBERON:0001129": ("subscapularis muscle", "label"),
+ "UBERON:0001505": ("coracobrachialis muscle", "label"),
+ "UBERON:0005454": ("abdominal internal oblique muscle", "EXACT synonym"),
+ "UBERON:0001221": ("transversus abdominis muscle", "label"),
+ "UBERON:0001220": ("quadratus lumborum", "label"),
+ "UBERON:0014847": ("vastus intermedius", "label"),
+ "UBERON:0008521": ("gluteus minimus", "label"),
+ "UBERON:0008529": ("piriformis muscle", "label"),
+ "UBERON:0001999": ("iliopsoas", "label"),
+ "UBERON:0001298": ("psoas major muscle", "label"),
+ "UBERON:0001369": ("iliacus muscle", "label"),
+ "UBERON:0000368": ("adductor brevis", "label"),
+ "UBERON:0001667": ("tibialis posterior", "label"),
 }
 G = "src_grays_anatomy_1918"
 groups = [
@@ -268,6 +290,202 @@ M = [
   "Outer side of the base of the first metatarsal and of the first cuneiform bone, reached by crossing under the sole",
   "Points the foot down and turns the sole outward; helps hold up the arch across the foot"),
 ]
+# Deep muscles: not seen on the surface, so each names in shown_as the surface
+# muscle that lies directly over it, which is what a body map lights up for it.
+# view is the side it would be seen from with that surface muscle removed.
+# A deep muscle sits in its surface muscle's group unless its job says otherwise
+# (the two rotator cuff muscles go with the shoulders, like infraspinatus and
+# teres minor; coracobrachialis with the front arm). Multifidus has no Uberon class.
+# id, name, common, group, part_of, view, uberon, origin, insertion, action, shown_as
+D = [
+ ("mus_rhomboids","rhomboids","rhomboids","grp_upper_back","","back","UBERON:0005621",
+  "Rhomboid minor from the lower part of the ligament at the back of the neck and the spines of the seventh neck and first thoracic vertebrae; rhomboid major from the spines of the second to fifth thoracic vertebrae",
+  "Inner (spine-side) border of the shoulder blade, from the root of its spine down to the lower angle",
+  "Pull the shoulder blade back toward the spine, working with the middle and lower trapezius; they also help lift it, and by drawing its lower angle up and back turn the shoulder socket downward",
+  "mus_trapezius"),
+ ("mus_levator_scapulae","levator scapulae","levator scapulae","grp_upper_back","","back","UBERON:0005461",
+  "Transverse processes of the upper four neck vertebrae",
+  "Inner border of the shoulder blade, between its upper inner angle and the root of its spine",
+  "Raises the upper inner angle of the shoulder blade",
+  "mus_trapezius"),
+ ("mus_pectoralis_minor","pectoralis minor","pec minor","grp_chest","","front","UBERON:0001100",
+  "Upper edges and outer surfaces of the third, fourth and fifth ribs, near their cartilages",
+  "Inner border and upper surface of the coracoid process of the shoulder blade",
+  "Pulls the point of the shoulder down, drawing the shoulder blade down and in against the ribs; helps tip its lower angle backward",
+  "mus_pectoralis_major"),
+ ("mus_supraspinatus","supraspinatus","rotator cuff (supraspinatus)","grp_shoulders","","back","UBERON:0002383",
+  "Inner two-thirds of the supraspinous fossa, the hollow above the spine of the shoulder blade",
+  "Highest impression on the greater tubercle of the humerus",
+  "Helps the deltoid lift the arm away from the side and holds the head of the humerus in its socket",
+  "mus_trapezius"),
+ ("mus_subscapularis","subscapularis","rotator cuff (subscapularis)","grp_shoulders","","front","UBERON:0001129",
+  "Inner two-thirds of the subscapular fossa, the front (rib-side) surface of the shoulder blade",
+  "Lesser tubercle of the humerus and the front of the shoulder joint capsule",
+  "Rotates the arm inward and guards the front of the shoulder joint",
+  "mus_serratus_anterior"),
+ ("mus_coracobrachialis","coracobrachialis","coracobrachialis","grp_biceps_front_arm","","front","UBERON:0001505",
+  "Tip of the coracoid process of the shoulder blade, together with the short head of the biceps",
+  "Middle of the inner surface of the shaft of the humerus",
+  "Helps draw the arm forward and in toward the body, and helps hold the head of the humerus in its socket",
+  "mus_biceps_brachii"),
+ ("mus_internal_oblique","internal oblique","deep obliques","grp_core","","front","UBERON:0005454",
+  "Outer half of the inguinal ligament, front two-thirds of the iliac crest and the lower-back (lumbodorsal) fascia",
+  "Cartilages of the lower three ribs, and a broad aponeurosis to the midline (linea alba) and the crest of the pubis",
+  "With the other abdominal muscles compresses the abdomen and bends the trunk forward; one side alone bends it sideways and rotates it",
+  "mus_external_oblique"),
+ ("mus_transversus_abdominis","transversus abdominis","deep abs (TVA)","grp_core","","front","UBERON:0001221",
+  "Outer third of the inguinal ligament, front three-quarters of the inner lip of the iliac crest, inner surfaces of the cartilages of the lower six ribs and the lower-back (lumbodorsal) fascia",
+  "Midline of the abdomen (linea alba) by a broad aponeurosis, its lowest fibers reaching the crest of the pubis",
+  "With the other abdominal muscles compresses the abdomen",
+  "mus_external_oblique"),
+ ("mus_quadratus_lumborum","quadratus lumborum","QL","grp_lower_back","","back","UBERON:0001220",
+  "Iliolumbar ligament and the part of the iliac crest next to it",
+  "Lower border of the last rib and the tips of the transverse processes of the upper four lumbar vertebrae",
+  "Draws down and steadies the last rib in breathing; one side alone lifts the pelvis toward its own side, bending the trunk sideways",
+  "mus_erector_spinae"),
+ ("mus_multifidus","multifidus","multifidus","grp_lower_back","","back","",
+  "Back of the sacrum and the erector spinae tendon; higher up, the mamillary processes of the lumbar vertebrae, the transverse processes of the thoracic vertebrae and the articular processes of the lower four neck vertebrae",
+  "Spinous process of a vertebra one to four levels above each origin, as far up as the second neck vertebra",
+  "Rotates the spine, one vertebra on the next, so the front of the trunk turns to the opposite side",
+  "mus_erector_spinae"),
+ ("mus_gluteus_minimus","gluteus minimus","deep side glutes","grp_glutes","","back","UBERON:0008521",
+  "Outer surface of the ilium between the anterior and inferior gluteal lines",
+  "Front border of the greater trochanter of the femur",
+  "Moves the thigh out to the side (abduction) and, with gluteus medius, steadies the pelvis when standing on one leg; front fibers rotate the thigh inward",
+  "mus_gluteus_medius"),
+ ("mus_piriformis","piriformis","piriformis","grp_glutes","","back","UBERON:0008529",
+  "Front of the sacrum, by three fleshy slips, and the edge of the greater sciatic opening",
+  "Upper border of the greater trochanter of the femur",
+  "Rotates the thigh outward; in sitting, with the hip bent, helps move the thigh out to the side instead",
+  "mus_gluteus_maximus"),
+ ("mus_vastus_intermedius","vastus intermedius","deep quad","grp_front_thigh","mus_quadriceps_femoris","front","UBERON:0014847",
+  "Front and outer surfaces of the upper two-thirds of the shaft of the femur",
+  "Base of the kneecap, as the deep part of the quadriceps tendon",
+  "Straightens the knee with the rest of the quadriceps",
+  "mus_rectus_femoris"),
+ ("mus_iliopsoas","iliopsoas","hip flexors","grp_front_thigh","","front","UBERON:0001999",
+  "Two parts: psoas major from the lumbar spine, iliacus from the inner surface of the hip bone",
+  "Lesser trochanter of the femur, by a shared tendon that passes under the inguinal ligament and in front of the hip joint",
+  "Flexes the hip, bringing the thigh up toward the trunk",
+  "mus_sartorius"),
+ ("mus_psoas_major","psoas major","hip flexors (psoas)","grp_front_thigh","mus_iliopsoas","front","UBERON:0001298",
+  "Transverse processes, bodies and discs of the lumbar vertebrae, and the body of the last thoracic vertebra",
+  "Lesser trochanter of the femur",
+  "Flexes the hip together with the iliacus; with the thigh fixed, helps bend the lower spine forward and to its own side, as in sitting up from lying down",
+  "mus_sartorius"),
+ ("mus_iliacus","iliacus","hip flexors (iliacus)","grp_front_thigh","mus_iliopsoas","front","UBERON:0001369",
+  "Upper two-thirds of the iliac fossa, the hollow inner surface of the hip bone, and the inner lip of the iliac crest",
+  "Outer side of the psoas major tendon, and the femur just below the lesser trochanter",
+  "Flexes the hip together with psoas major",
+  "mus_sartorius"),
+ ("mus_adductor_brevis","adductor brevis","adductors (short)","grp_inner_thigh","","front","UBERON:0000368",
+  "Outer surfaces of the upper and lower rami of the pubis",
+  "Line running from the lesser trochanter to the linea aspera, and the upper part of the linea aspera, behind pectineus and adductor longus",
+  "Pulls the thigh inward (adduction), helps flex the hip and rotates the thigh outward",
+  "mus_adductor_longus"),
+ ("mus_tibialis_posterior","tibialis posterior","deep calf (tibialis posterior)","grp_calves","","back","UBERON:0001667",
+  "Back of the interosseous membrane and the neighboring back surfaces of the tibia and fibula",
+  "Tuberosity of the navicular bone, with slips to the other tarsal bones and the bases of the second, third and fourth metatarsals",
+  "Turns the sole inward, with tibialis anterior, and helps point the foot down; its tendon helps hold up the arch of the foot",
+  "mus_soleus"),
+]
+
+# Joint movements. Names of joint actions are standard terms, so the rows are ours.
+# movement_id is mov_<joint>_<action>. plane is the plane the limb moves in from
+# the standing position: sagittal (forward and back), frontal (out to the side
+# and back in), transverse (turning, or across the body at shoulder height).
+# joint, action, plane
+MOVEMENTS = [
+ ("shoulder","flexion","sagittal"),("shoulder","extension","sagittal"),
+ ("shoulder","abduction","frontal"),("shoulder","adduction","frontal"),
+ ("shoulder","horizontal adduction","transverse"),("shoulder","horizontal abduction","transverse"),
+ ("shoulder","internal rotation","transverse"),("shoulder","external rotation","transverse"),
+ ("shoulder blade","retraction","transverse"),("shoulder blade","protraction","transverse"),
+ ("shoulder blade","elevation","frontal"),("shoulder blade","depression","frontal"),
+ ("shoulder blade","upward rotation","frontal"),("shoulder blade","downward rotation","frontal"),
+ ("elbow","flexion","sagittal"),("elbow","extension","sagittal"),
+ ("forearm","supination","transverse"),("forearm","pronation","transverse"),
+ ("wrist","flexion","sagittal"),("wrist","extension","sagittal"),
+ ("wrist","radial deviation","frontal"),("wrist","ulnar deviation","frontal"),
+ ("fingers","extension","sagittal"),
+ ("trunk","flexion","sagittal"),("trunk","extension","sagittal"),
+ ("trunk","lateral flexion","frontal"),("trunk","rotation","transverse"),
+ ("hip","flexion","sagittal"),("hip","extension","sagittal"),
+ ("hip","abduction","frontal"),("hip","adduction","frontal"),
+ ("hip","internal rotation","transverse"),("hip","external rotation","transverse"),
+ ("knee","flexion","sagittal"),("knee","extension","sagittal"),
+ ("knee","internal rotation","transverse"),("knee","external rotation","transverse"),
+ ("ankle","plantarflexion","sagittal"),("ankle","dorsiflexion","sagittal"),
+ ("foot","inversion","frontal"),("foot","eversion","frontal"),
+]
+
+# Movement to muscle bridge: one row for each joint movement that a muscle's
+# action text above states. A named part has its own rows only where its action
+# differs from the rest of the muscle (deltoid parts, rectus femoris at the hip,
+# psoas major on the spine); otherwise the parent row stands for all its parts.
+# Actions that are not joint movements (compressing the abdomen, steadying a
+# joint, tightening a fascia, holding up an arch) have no row.
+# Role: P = prime mover, the muscle Gray's 1918 gives the movement to outright;
+# S = synergist, where Gray's says the muscle helps, assists, acts slightly or to a
+# lesser extent, acts only once another muscle has begun or by continuing its own
+# action, or where the movement accompanies the muscle's main pull and Gray's
+# names another muscle as its chief agent.
+P, S = "prime mover", "synergist"
+BRIDGE = {
+ ("shoulder","flexion"): [("mus_deltoid_anterior",P),("mus_pectoralis_major",S),("mus_biceps_brachii",S),("mus_coracobrachialis",S)],
+ ("shoulder","extension"): [("mus_latissimus_dorsi",P),("mus_deltoid_posterior",P),("mus_teres_major",S),("mus_triceps_brachii",S),("mus_infraspinatus",S),("mus_teres_minor",S)],
+ ("shoulder","abduction"): [("mus_deltoid",P),("mus_supraspinatus",S)],
+ ("shoulder","adduction"): [("mus_latissimus_dorsi",P),("mus_pectoralis_major",P),("mus_teres_major",S),("mus_triceps_brachii",S),("mus_coracobrachialis",S)],
+ ("shoulder","horizontal adduction"): [("mus_pectoralis_major",P),("mus_deltoid_anterior",S)],
+ ("shoulder","horizontal abduction"): [("mus_deltoid_posterior",P),("mus_infraspinatus",S),("mus_teres_minor",S)],
+ ("shoulder","internal rotation"): [("mus_subscapularis",P),("mus_latissimus_dorsi",S),("mus_pectoralis_major",S),("mus_teres_major",S)],
+ ("shoulder","external rotation"): [("mus_infraspinatus",P),("mus_teres_minor",P)],
+ ("shoulder blade","retraction"): [("mus_trapezius",P),("mus_rhomboids",P)],
+ ("shoulder blade","protraction"): [("mus_serratus_anterior",P)],
+ ("shoulder blade","elevation"): [("mus_trapezius",P),("mus_levator_scapulae",P),("mus_rhomboids",S)],
+ ("shoulder blade","depression"): [("mus_trapezius",P),("mus_pectoralis_minor",P)],
+ ("shoulder blade","upward rotation"): [("mus_trapezius",P),("mus_serratus_anterior",S)],
+ ("shoulder blade","downward rotation"): [("mus_rhomboids",P),("mus_pectoralis_minor",S)],
+ ("elbow","flexion"): [("mus_biceps_brachii",P),("mus_brachialis",P),("mus_brachioradialis",S),("mus_pronator_teres",S),("mus_flexor_carpi_radialis",S),("mus_palmaris_longus",S),("mus_flexor_carpi_ulnaris",S)],
+ ("elbow","extension"): [("mus_triceps_brachii",P)],
+ ("forearm","supination"): [("mus_biceps_brachii",P)],
+ ("forearm","pronation"): [("mus_pronator_teres",P),("mus_flexor_carpi_radialis",S)],
+ ("wrist","flexion"): [("mus_flexor_carpi_radialis",P),("mus_palmaris_longus",P),("mus_flexor_carpi_ulnaris",P)],
+ ("wrist","extension"): [("mus_extensor_carpi_radialis_longus",P),("mus_extensor_carpi_radialis_brevis",P),("mus_extensor_carpi_ulnaris",P),("mus_extensor_digitorum",S)],
+ ("wrist","radial deviation"): [("mus_flexor_carpi_radialis",P),("mus_extensor_carpi_radialis_longus",P),("mus_extensor_carpi_radialis_brevis",S)],
+ ("wrist","ulnar deviation"): [("mus_flexor_carpi_ulnaris",P),("mus_extensor_carpi_ulnaris",P)],
+ ("fingers","extension"): [("mus_extensor_digitorum",P)],
+ ("trunk","flexion"): [("mus_rectus_abdominis",P),("mus_external_oblique",S),("mus_internal_oblique",S),("mus_psoas_major",S)],
+ ("trunk","extension"): [("mus_erector_spinae",P)],
+ ("trunk","lateral flexion"): [("mus_external_oblique",P),("mus_internal_oblique",P),("mus_quadratus_lumborum",P),("mus_psoas_major",S)],
+ ("trunk","rotation"): [("mus_external_oblique",P),("mus_internal_oblique",P),("mus_multifidus",P)],
+ ("hip","flexion"): [("mus_iliopsoas",P),("mus_rectus_femoris",S),("mus_sartorius",S),("mus_pectineus",S),("mus_adductor_longus",S),("mus_adductor_brevis",S)],
+ ("hip","extension"): [("mus_gluteus_maximus",P),("mus_biceps_femoris",P),("mus_semitendinosus",P),("mus_semimembranosus",P)],
+ ("hip","abduction"): [("mus_gluteus_medius",P),("mus_gluteus_minimus",P),("mus_tensor_fasciae_latae",S),("mus_sartorius",S),("mus_piriformis",S)],
+ ("hip","adduction"): [("mus_adductor_longus",P),("mus_adductor_magnus",P),("mus_adductor_brevis",P),("mus_pectineus",P),("mus_gracilis",P)],
+ ("hip","internal rotation"): [("mus_gluteus_medius",P),("mus_gluteus_minimus",P),("mus_tensor_fasciae_latae",S)],
+ ("hip","external rotation"): [("mus_piriformis",P),("mus_gluteus_maximus",S),("mus_sartorius",S),("mus_pectineus",S),("mus_adductor_longus",S),("mus_adductor_magnus",S),("mus_adductor_brevis",S)],
+ ("knee","flexion"): [("mus_biceps_femoris",P),("mus_semitendinosus",P),("mus_semimembranosus",P),("mus_sartorius",S),("mus_gracilis",S),("mus_gastrocnemius",S)],
+ ("knee","extension"): [("mus_quadriceps_femoris",P)],
+ ("knee","internal rotation"): [("mus_semitendinosus",P),("mus_semimembranosus",S),("mus_gracilis",S)],
+ ("knee","external rotation"): [("mus_biceps_femoris",P)],
+ ("ankle","plantarflexion"): [("mus_gastrocnemius",P),("mus_soleus",P),("mus_tibialis_posterior",S),("mus_fibularis_longus",S)],
+ ("ankle","dorsiflexion"): [("mus_tibialis_anterior",P)],
+ ("foot","inversion"): [("mus_tibialis_anterior",P),("mus_tibialis_posterior",P)],
+ ("foot","eversion"): [("mus_fibularis_longus",P)],
+}
+
+
+def movement_id(joint, action):
+    return "mov_" + f"{joint} {action}".replace(" ", "_")
+
+
+muscle_ids = [m[0] for m in M] + [d[0] for d in D]
+assert len(set(muscle_ids)) == len(muscle_ids), "duplicate muscle_id"
+assert set(BRIDGE) == set((j, a) for j, a, _ in MOVEMENTS), "BRIDGE and MOVEMENTS differ"
+for pairs in BRIDGE.values():
+    assert all(mid in muscle_ids for mid, _ in pairs), pairs
+
 with open(root / "data" / "reference" / "dim_muscle_group.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\r\n")
     w.writerow(["muscle_group_id", "name", "region", "display_order", "color"])
@@ -279,6 +497,19 @@ with open(root / "data" / "reference" / "dim_muscle.csv", "w", newline="", encod
                 "shown_as_muscle_id", "view", "uberon_id", "origin", "insertion", "action", "source_id"])
     for (mid, n, c, g, p, v, u, o, i, a) in M:
         w.writerow([mid, n, c, g, p, "surface", "", v, u, o, i, a, G])
+    for (mid, n, c, g, p, v, u, o, i, a, shown) in D:
+        w.writerow([mid, n, c, g, p, "deep", shown, v, u, o, i, a, G])
+with open(root / "data" / "reference" / "dim_movement.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f, lineterminator="\r\n")
+    w.writerow(["movement_id", "joint", "action", "plane", "source_id"])
+    for (joint, action, plane) in MOVEMENTS:
+        w.writerow([movement_id(joint, action), joint, action, plane, "src_gym_atlas"])
+with open(root / "data" / "reference" / "bridge_movement_muscle.csv", "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f, lineterminator="\r\n")
+    w.writerow(["movement_id", "muscle_id", "role", "source_id"])
+    for (joint, action, plane) in MOVEMENTS:
+        for (mid, role) in BRIDGE[(joint, action)]:
+            w.writerow([movement_id(joint, action), mid, role, G])
 
 lines = [
     "# Uberon matches for dim_muscle",
@@ -286,17 +517,19 @@ lines = [
     f"Every id, Uberon label and EXACT synonym below was re-checked on {UBERON_CHECKED_ON} "
     "against uberon-basic.obo from the latest Uberon release on GitHub "
     f"(github.com/obophenotype/uberon, data-version uberon/releases/{UBERON_RELEASE}, CC BY 3.0): "
-    "all 42 ids exist, none is obsolete, and every label and synonym is as listed. "
+    f"all {len(UBERON)} ids exist, none is obsolete, and every label and synonym is as listed. "
     "Re-check before each data release.",
     "",
     "Match type: label = our name is the Uberon label, with a trailing \"muscle\" or "
     "\"muscle group\" dropped; EXACT synonym = our name is an EXACT synonym of that "
-    "class in Uberon. Rows with no id are named parts that have no Uberon class.",
+    "class in Uberon; label, plural = our name is the plural of the label, for a class "
+    "that covers both muscles of a pair. Rows with no id are named parts, or a muscle "
+    "(multifidus), that have no Uberon class.",
     "",
     "| muscle_id | name | uberon_id | Uberon label | match type |",
     "|---|---|---|---|---|",
 ]
-for (mid, n, c, g, p, v, u, o, i, a) in M:
+for (mid, n, c, g, p, v, u, o, i, a, *_) in M + D:
     if u:
         label, kind = UBERON[u]
         lines.append(f"| {mid} | {n} | {u} | {label} | {kind} |")

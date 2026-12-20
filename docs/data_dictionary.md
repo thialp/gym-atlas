@@ -2,7 +2,7 @@
 
 Written by tools/make_data_dictionary.py from the built database (`python -m gym_atlas.build`); do not edit by hand. Column names, order, types and row counts come from DuckDB's information_schema and the tables themselves. Empty means NULL.
 
-Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
+Tables: [ref_source](#ref_source), [dim_muscle_group](#dim_muscle_group), [dim_muscle](#dim_muscle), [dim_movement](#dim_movement), [bridge_movement_muscle](#bridge_movement_muscle), [dim_equipment_type](#dim_equipment_type), [ref_equipment_alias](#ref_equipment_alias), [ref_equipment_ambiguous](#ref_equipment_ambiguous), [ref_match_contrast](#ref_match_contrast), [raw_free_exercise_db](#raw_free_exercise_db), [stg_free_exercise_db](#stg_free_exercise_db), [input_gym](#input_gym), [input_gym_equipment](#input_gym_equipment), [int_gym_equipment_match](#int_gym_equipment_match), [mart_match_report](#mart_match_report).
 
 ## ref_source
 
@@ -36,7 +36,7 @@ Grain: One row per gym-facing muscle group.
 
 ## dim_muscle
 
-Layer: staging (sql/02_staging/dim_muscle.sql). Rows in this build: 47.
+Layer: staging (sql/02_staging/dim_muscle.sql). Rows in this build: 65.
 
 Grain: One row per muscle or named part of a muscle (a head, a fiber group).
 
@@ -48,12 +48,39 @@ Grain: One row per muscle or named part of a muscle (a head, a fiber group).
 | muscle_group_id | VARCHAR | Group the muscle belongs to | a dim_muscle_group.muscle_group_id |
 | part_of_muscle_id | VARCHAR | Parent muscle when the row is a named part | a dim_muscle.muscle_id, or empty for a whole muscle |
 | layer | VARCHAR | Drawing layer | surface, deep |
-| shown_as_muscle_id | VARCHAR | For a deep muscle, the surface muscle it is drawn under | empty for surface rows; a surface dim_muscle.muscle_id for deep rows |
-| view | VARCHAR | Body view the muscle is seen from | front, back, both |
+| shown_as_muscle_id | VARCHAR | For a deep muscle, the surface muscle directly over it, which a body map lights up in its place | empty for surface rows; a surface dim_muscle.muscle_id for deep rows |
+| view | VARCHAR | Body view the muscle is seen from; for a deep muscle, with the surface muscle over it removed | front, back, both |
 | uberon_id | VARCHAR | Uberon anatomy ontology id (see docs/sources/uberon_matches.md) | UBERON:nnnnnnn, or empty when Uberon has no class |
 | origin | VARCHAR | Where the muscle starts, in our words from Gray's Anatomy 1918 |  |
 | insertion | VARCHAR | Where the muscle attaches at its moving end, in our words from Gray's Anatomy 1918 |  |
 | action | VARCHAR | What the muscle does, in our words from Gray's Anatomy 1918 |  |
+| source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
+
+## dim_movement
+
+Layer: staging (sql/02_staging/dim_movement.sql). Rows in this build: 41.
+
+Grain: One row per joint movement (shoulder flexion, knee extension).
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| movement_id | VARCHAR | Movement key, built as mov_<joint>_<action> | unique; starts with mov_; lowercase words joined by single underscores |
+| joint | VARCHAR | Joint or body part that moves | shoulder, shoulder blade, elbow, forearm, wrist, fingers, trunk, hip, knee, ankle, foot |
+| action | VARCHAR | Standard name of the movement at that joint | (joint, action) unique |
+| plane | VARCHAR | Plane the movement happens in, from the standing position: sagittal is forward and back, frontal is out to the side and back in, transverse is turning, or across the body at shoulder height | sagittal, frontal, transverse |
+| source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
+
+## bridge_movement_muscle
+
+Layer: staging (sql/02_staging/dim_movement.sql). Rows in this build: 125.
+
+Grain: One row per joint movement and muscle that produces it, for each joint movement the muscle's dim_muscle.action states. A named part has rows only where its action differs from its parent's; actions that are not joint movements (compressing the abdomen, steadying a joint) have no row.
+
+| column | type | meaning | allowed values |
+|---|---|---|---|
+| movement_id | VARCHAR | Movement | a dim_movement.movement_id; every movement has at least one prime mover |
+| muscle_id | VARCHAR | Muscle that produces it | a dim_muscle.muscle_id; (movement_id, muscle_id) unique |
+| role | VARCHAR | Prime mover when Gray's Anatomy 1918 gives the movement to the muscle outright; synergist when it says the muscle helps, acts slightly, or joins in a movement led by another muscle | prime mover, synergist |
 | source_id | VARCHAR | Source of the row; must be a source_id in ref_source | a ref_source.source_id |
 
 ## dim_equipment_type
