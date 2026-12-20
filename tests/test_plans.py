@@ -283,7 +283,8 @@ def _pools(con, gym):
 
 
 def test_exercise_choice_rotates_across_days(con):
-    """Day d takes the group's candidate at rank ((d - 1 + group position - 1) mod pool) + 1.
+    """Day d takes the group's candidate at rank
+    ((d - 1 + (group position - 1) mod 3) mod pool) + 1.
     The pool is the group's guided candidates when it has two or more, else all of them."""
     for plan, gym in ((A3, "gym_sample_a"), (B3, "gym_sample_b")):
         pools = _pools(con, gym)
@@ -298,7 +299,7 @@ def test_exercise_choice_rotates_across_days(con):
             assert len({e for _, e, _ in picks}) == min(len(picks), pool), group
             checked += pool > 1 and len(picks) > 1
             for day, exercise, guided in picks:
-                rank = (day - 1 + position - 1) % pool + 1
+                rank = (day - 1 + (position - 1) % 3) % pool + 1
                 want = con.execute(f"""select exercise_id from int_session_candidates
                     where gym_id = '{gym}' and muscle_group_id = '{group}'
                       and candidate_rank = {rank}""").fetchone()[0]
@@ -309,6 +310,19 @@ def test_exercise_choice_rotates_across_days(con):
             join int_session_candidates c using (gym_id, exercise_id)
             where s.plan_id = '{plan}' and s.day_number = 1 and c.rotation_pool > 2""").fetchall()}
         assert len(first_day) > 1
+
+
+def test_day_one_pick_is_within_the_top_three_candidates_of_its_group(con):
+    for plan in (A2, A3, B2, B3):
+        rows = con.execute(f"""select c.muscle_group_id, c.candidate_rank, c.rotation_pool
+            from mart_plan_session s join int_session_candidates c using (gym_id, exercise_id)
+            where s.plan_id = '{plan}' and s.day_number = 1""").fetchall()
+        firsts = {}
+        for group, rank, pool in rows:
+            firsts[group] = min(rank, firsts.get(group, 99))
+        assert len(firsts) >= 9 and all(rank <= 3 for rank in firsts.values()), (plan, firsts)
+        # the stagger is kept: the groups do not all take their first candidate
+        assert len({rank for group, rank, pool in rows if pool > 2}) > 1
 
 
 def test_a_group_with_two_guided_candidates_rotates_among_guided_only(con):
@@ -337,7 +351,7 @@ def test_second_exercise_is_days_per_week_ranks_on(tmp_path):
     days = {}
     for day, rank in rows:
         days.setdefault(day, set()).add(rank)
-    assert days == {1: {1, 3}, 2: {2, 4}}  # chest is position 1: first d, second d + 2
+    assert days == {1: {1, 3}, 2: {2, 4}}  # chest is position 1, offset 0: first d, second d + 2
 
 
 def test_second_exercise_is_the_next_rank_in_a_small_pool(tmp_path):

@@ -26,8 +26,9 @@
 --     3. when exercises still fit, a second exercise for the groups with a
 --        rotation pool of two or more, in group order.
 --     Day d takes a group's candidate at rank
---       ((d - 1 + group_position - 1) mod rotation_pool) + 1
---     so the groups do not all change exercise on the same day. The second
+--       ((d - 1 + (group_position - 1) mod 3) mod rotation_pool) + 1
+--     so the groups do not all change exercise on the same day and each one
+--     starts the week within its first three candidates. The second
 --     exercise is days_per_week ranks further on when the pool is larger than
 --     days_per_week, else the next rank.
 --     4. order within the day: guided equipment first, then first exercises
@@ -111,7 +112,7 @@ gym_group as (
 first_pick as (
     -- minor_room: the slots the major groups leave
     select plan_id, day_number, 1 as pass, muscle_group_id, group_position,
-           ((day_number - 1 + group_position - 1) % rotation_pool) + 1 as candidate_rank
+           ((day_number - 1 + (group_position - 1) % 3) % rotation_pool) + 1 as candidate_rank
     from (
         select d.plan_id, d.day_number, d.capacity, g.*,
                d.capacity - least(g.majors_at_gym, d.capacity) as minor_room
@@ -129,7 +130,7 @@ second_pick as (
     from (
         select
             d.plan_id, d.day_number, g.muscle_group_id, g.group_position,
-            ((d.day_number - 1 + g.group_position - 1
+            ((d.day_number - 1 + (g.group_position - 1) % 3
               + case when g.rotation_pool > d.days_per_week then d.days_per_week else 1 end)
              % g.rotation_pool) + 1 as candidate_rank,
             d.capacity - g.groups_at_gym as room,

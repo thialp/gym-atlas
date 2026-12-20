@@ -619,7 +619,7 @@ TABLES = [
      "per minor group in the slots left; when those do not hold every minor group, each day starts at "
      "the minor group after the last one of the day before. When exercises still fit, the groups with "
      "a rotation pool of two or more get a second exercise. Day d takes a group's candidate at rank "
-     "((d - 1 + group_position - 1) mod rotation_pool) + 1; the second exercise is days per week ranks "
+     "((d - 1 + (group_position - 1) mod 3) mod rotation_pool) + 1; the second exercise is days per week ranks "
      "further on when the pool is larger than that, else the next rank. Within a day, guided equipment "
      "comes first, then first exercises before second ones, then group order; an exercise whose top "
      "prime mover is the one of the exercise before it trades places with the exercise after it, and "

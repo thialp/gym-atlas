@@ -1,15 +1,15 @@
 gym_id,schedule_id,split_id,plan_id,muscle_group_id,weekly_sets,prime_mover_sets,sessions_with_group,rule_low,rule_high,flag
 gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_chest,8,8,2,4,10,
 gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_upper_back,4,4,2,4,10,
-gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_lower_back,0,0,0,4,10,no exercise available; below weekly minimum; under 2 sessions
+gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_lower_back,0,2,1,4,10,no exercise available; below weekly minimum; under 2 sessions
 gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_shoulders,4,8,2,4,10,
 gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_biceps_front_arm,4,4,2,4,10,
 gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_triceps,4,4,2,4,10,
 gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_forearms,0,0,0,4,10,no exercise available; below weekly minimum; under 2 sessions
 gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_core,4,4,2,4,10,
 gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_glutes,4,8,2,4,10,
-gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_front_thigh,4,8,2,4,10,
-gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_back_thigh,4,4,2,4,10,
+gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_front_thigh,4,6,2,4,10,
+gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_back_thigh,4,8,2,4,10,
 gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_inner_thigh,4,4,2,4,10,
 gym_sample_a,sch_2d_60s_0c,split_full_body_2,gym_sample_a__sch_2d_60s_0c__split_full_body_2,grp_calves,4,4,2,4,10,
 gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__split_full_body_3,grp_chest,6,6,3,4,10,
@@ -21,21 +21,21 @@ gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__spli
 gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__split_full_body_3,grp_forearms,0,0,0,4,10,no exercise available; below weekly minimum; under 2 sessions
 gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__split_full_body_3,grp_core,6,6,3,4,10,
 gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__split_full_body_3,grp_glutes,6,14,3,4,10,
-gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__split_full_body_3,grp_front_thigh,6,12,3,4,10,
-gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__split_full_body_3,grp_back_thigh,6,8,3,4,10,
+gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__split_full_body_3,grp_front_thigh,6,8,3,4,10,
+gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__split_full_body_3,grp_back_thigh,6,10,3,4,10,
 gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__split_full_body_3,grp_inner_thigh,2,2,1,4,10,below weekly minimum; under 2 sessions
 gym_sample_a,sch_3d_45s_30c,split_full_body_3,gym_sample_a__sch_3d_45s_30c__split_full_body_3,grp_calves,2,2,1,4,10,below weekly minimum; under 2 sessions
 gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_chest,8,10,2,4,10,
 gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_upper_back,4,4,2,4,10,
-gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_lower_back,0,0,0,4,10,no exercise available; below weekly minimum; under 2 sessions
+gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_lower_back,0,2,1,4,10,no exercise available; below weekly minimum; under 2 sessions
 gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_shoulders,4,6,2,4,10,
 gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_biceps_front_arm,4,4,2,4,10,
 gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_triceps,4,4,2,4,10,
 gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_forearms,0,0,0,4,10,no exercise available; below weekly minimum; under 2 sessions
 gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_core,4,4,2,4,10,
 gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_glutes,4,6,2,4,10,
-gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_front_thigh,4,6,2,4,10,
-gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_back_thigh,4,8,2,4,10,
+gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_front_thigh,4,4,2,4,10,
+gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_back_thigh,4,6,2,4,10,
 gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_inner_thigh,4,4,2,4,10,
 gym_sample_b,sch_2d_60s_0c,split_full_body_2,gym_sample_b__sch_2d_60s_0c__split_full_body_2,grp_calves,4,4,2,4,10,
 gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_chest,6,8,3,4,10,
@@ -46,8 +46,8 @@ gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__spli
 gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_triceps,4,4,2,4,10,
 gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_forearms,0,0,0,4,10,no exercise available; below weekly minimum; under 2 sessions
 gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_core,6,6,3,4,10,
-gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_glutes,6,10,3,4,10,
+gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_glutes,6,8,3,4,10,
 gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_front_thigh,6,8,3,4,10,
-gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_back_thigh,6,10,3,4,10,
+gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_back_thigh,6,8,3,4,10,
 gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_inner_thigh,2,2,1,4,10,below weekly minimum; under 2 sessions
 gym_sample_b,sch_3d_45s_30c,split_full_body_3,gym_sample_b__sch_3d_45s_30c__split_full_body_3,grp_calves,2,2,1,4,10,below weekly minimum; under 2 sessions
