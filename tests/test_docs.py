@@ -45,12 +45,14 @@ def test_readme_follows_the_writing_rules():
     import re
     text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     prose = re.sub(r"```.*?```", "", text, flags=re.S)
+    # Prose only: table rows (the sources table holds product and paper titles) are left out.
+    prose = "\n".join(ln for ln in prose.splitlines() if not ln.startswith("|"))
     assert "**" not in prose
     assert not re.search("[\u2018\u2019\u201c\u201d]", prose)
     assert not re.search("[\U0001F300-\U0001FAFF\u2600-\u27BF]", prose)
     banned = ["delve", "tapestry", "testament", "pivotal", "vibrant", "crucial", "foster", "leverage",
               "enhance", "showcase", "underscore", "multifaceted", "robust", "landscape",
-              "serves as", "boasts"]
+              "serves as", "boasts", "stands as", "features"]
     found = [w for w in banned if re.search(rf"\b{w}", prose)]  # lowercase: product line names stay
     assert found == []
     headings = [ln.lstrip("#").strip() for ln in text.splitlines() if ln.startswith("#")]

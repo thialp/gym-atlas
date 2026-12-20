@@ -67,7 +67,12 @@ CLAIMS = [
         f"select count(distinct exercise_id) from fact_exercise_muscle where {EMG}",
         "select count(*) from dim_exercise where in_scope"]),
     (r"(\d+) readings", [f"select count(*) from read_csv('{EVIDENCE}')"]),
-    (r"(\d+) cited studies", [f"select count(*) from ref_source where {STUDY}"]),
+    (r"(\d+) cited papers", [f"select count(*) from ref_source where {STUDY}"]),
+    (r"(\d+) of them have EMG readings in the evidence file; the other (\d+) \(", [
+        f"select count(distinct source_id) from read_csv('{EVIDENCE}') where source_id in "
+        f"(select source_id from ref_source where {STUDY})",
+        f"select count(*) from ref_source where {STUDY} and source_id not in "
+        f"(select source_id from read_csv('{EVIDENCE}') where source_id is not null)"]),
     (r"(\d+) of them are the source of at least one exercise-to-muscle row; the readings of the other (\d+)", [
         f"select count(distinct source_id) from fact_exercise_muscle where source_id in "
         f"(select source_id from ref_source where {STUDY})",
@@ -93,8 +98,8 @@ CLAIMS = [
         GYM.format("count(*)", "gym_sample_b"), GYM.format("sum(quantity)", "gym_sample_b")]),
 ]
 
-# Numbers in the "## What is in the library today" section that are not counts.
-NOT_COUNTS = {"1918", "2024"}
+# Numbers in the "## What is in the library today" section that are not counts (years).
+NOT_COUNTS = {"1918", "2024", "1986", "2010"}  # years
 
 
 def _section(heading):
