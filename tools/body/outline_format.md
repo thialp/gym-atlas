@@ -1,0 +1,65 @@
+# Body outline format
+
+The hex body map starts from hand-drawn outlines in data/reference/sources/body_outlines.json. Each muscle and each non-muscle body part is a region made of one or more polygons. The script tools/make_body_hex.py fills a hex grid from those polygons and writes data/reference/dim_body_hex.csv, the table that Tableau and the artifact draw. The outlines are our own drawing, from Gray's Anatomy 1918 and general anatomy knowledge.
+
+## File layout
+
+```json
+{
+  "frame": {"width": 500, "height": 2000},
+  "base_views": {"deep_front": "front", "deep_back": "back"},
+  "views": {
+    "front": [
+      {"id": "silhouette", "muscle_id": null, "body_part": "body", "z": 0,
+       "polygons": [[[0, 0], [120, 0], [140, 300], [0, 300]]]},
+      {"id": "rectus_abdominis", "muscle_id": "mus_rectus_abdominis", "body_part": null, "z": 10,
+       "polygons": [[[0, 620], [70, 620], [75, 980], [0, 980]]]}
+    ],
+    "back": [],
+    "deep_front": [],
+    "deep_back": []
+  }
+}
+```
+
+- frame is the drawing area for one half of the body, in frame units. The real file uses 500 by 2000.
+- views holds up to four views: front, back, deep_front and deep_back. Each view is a list of regions.
+- A region has an id (unique within its view, used only for labels and error messages), exactly one of muscle_id or body_part, an integer z, and polygons.
+- muscle_id is a dim_muscle id such as mus_vastus_lateralis. Draw leaf muscles only: a muscle that has parts in dim_muscle is drawn as its parts.
+- polygons is a list of rings. A ring is a list of [x, y] points, at least three, and it closes by itself (do not repeat the first point). Every point lies inside the frame.
+- base_views is optional. A view listed there starts with every region of its base view, then adds its own. This lets a deep view keep the surface muscles where no deep muscle is drawn, and the surface regions are written once. A base view cannot have a base of its own.
+
+## How a hex gets its owner
+
+- The grid has offset rows: odd rows are shifted half a hex to the right, and hexes are pointy-top. A hex at column col and row row sits at x = col + 0.5 * (row % 2), y = -row * 0.866 in Tableau.
+- The default hex size is 10 frame units per column (HEX_SIZE in make_body_hex.py). Rows are 0.866 columns apart, so with the 500 by 2000 frame each view has 103 columns and 231 rows. A full-body silhouette that covers 25 to 45 percent of the full 1000 by 2000 frame fills about 5,800 to 10,400 hexes, inside the bound of 3,000 to 15,000 per view.
+- Each hex is tested at its center. Among the regions whose polygons cover the center, the one with the highest z owns the hex. When two regions with the same z cover a center, the region listed later in the view wins; give overlapping regions different z values so the result does not depend on the order.
+- A polygon covers a point by the even-odd rule: a ray from the point to the right crosses the ring an odd number of times. A region covers a point when any one of its rings does. Holes are not supported; draw the inner shape as its own region with a higher z.
+- A hex center on the midline is tested 0.000001 frame units to the right of x 0, so a region drawn up to x 0 covers the middle column.
+- Hexes that no region covers are outside the body and are not written.
+- is_outline is true when one of the six neighbors of a hex has another owner or is outside the body.
+
+## Mirroring and sides
+
+- Draw the person's right half only. x runs from 0 at the midline to the frame width at the outer edge; y runs from 0 at the top of the head to the frame height at the sole.
+- The script copies every hex of the drawn half to the other side, so the left and right counts of each region are equal.
+- side is right for the drawn half, left for the copy, and center for the middle column. Only even rows have a hex on the middle column; odd rows have a pair of hexes half a column either side of it.
+- In front and deep_front the person's right is on the viewer's left (the low columns). In back and deep_back the person's right is on the viewer's right (the high columns). The outline is drawn the same way in every view, with x 0 at the midline.
+
+## How to draw a region
+
+1. Start each view with a silhouette: one region with body_part "body" at z 0 that covers the whole half body. No hex inside it is left without an owner.
+2. Add the body parts at z 1 or higher. The allowed body_part names are `head`, `neck`, `hand`, `foot`, `knee`, `elbow`, `wrist`, `ankle`, `spine` and `body`.
+3. Add each muscle as a region with its muscle_id, at a z above the silhouette. A muscle that lies over another one in the view gets the higher z. Shapes may overlap; the higher z keeps the shared hexes.
+4. In a deep view, list the matching surface view in base_views and add the deep muscles with a z above every surface region.
+5. Keep each shape at least two or three hexes wide (20 to 30 frame units at the default size), or it reads as noise on the map.
+6. A region may use several rings, for example a muscle that shows in two separate places.
+
+## Build and render
+
+```
+python tools/make_body_hex.py
+python tools/render_body.py data/reference/dim_body_hex.csv /tmp/body.svg --outlines data/reference/sources/body_outlines.json --png /tmp/body.png
+```
+
+The first command writes data/reference/dim_body_hex.csv and prints the hex count per view. The second writes an SVG with one panel per view, hexes colored by muscle group, and the raw polygons drawn on top with their region ids. Without --outlines it draws the hexes only. --png converts the SVG with rsvg-convert, and --views front,back limits the panels. Previews are for review and are never committed.
