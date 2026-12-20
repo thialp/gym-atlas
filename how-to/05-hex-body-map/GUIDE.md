@@ -1479,16 +1479,16 @@ New worksheet **Page · Back**: mark type **Shape**, `Back Shape` on **Shape** (
 
     | Sheet | x | y | w | h |
     |---|---|---|---|---|
-    | Page · Body | 28 | 112 | 720 | 676 |
-    | Page · Back | 28 | 124 | 92 | 32 |
-    | Page · Layer | 838 | 141 | 155 | 32 |
-    | Page · Side | 1005 | 141 | 230 | 32 |
-    | Page · Reset | 1280 | 141 | 71 | 32 |
-    | Page · List | 785 | 228 | 582 | 548 |
+    | Page · Body | 28 | 76 | 720 | 712 |
+    | Page · Back | 28 | 88 | 92 | 32 |
+    | Page · Layer | 838 | 105 | 155 | 32 |
+    | Page · Side | 1005 | 105 | 230 | 32 |
+    | Page · Reset | 1280 | 105 | 71 | 32 |
+    | Page · List | 785 | 192 | 582 | 548 |
 
     **Page · Body** keeps the default fit. Add **Page · Back** after **Page · Body**, so it sits on top of the map. Remove the legends Tableau adds (click each one, then its ×).
 7. The map card. A washed-out map is white, and the page is #f2f3ef, so the map gets a card of its own. Click the **Page · Body** zone and, in the **Layout** tab, set **Background** to #ffffff, **Border** to a thin solid line in #c9cdc6 and the corner radius to 12.
-8. Text objects (drag **Text** from **Objects**, make each one floating): the title "The hex body map" at x 28, y 16; under it, at x 28, y 58 and 720 wide so its lines end where the panel starts, the intro; and at x 28, y 796 the footnote, word for word:
+8. Text objects (drag **Text** from **Objects**, make each one floating): the title "The hex body map" at x 28, y 16, 720 wide; right of it, at x 764, y 21 and 608 wide, the intro in a small font, so it sits over the panel and leaves the height to the bodies and the list; and at x 28, y 796 the footnote, word for word:
 
     ```text
     Muscle outlines drawn by Gym Atlas from Gray's Anatomy (1918, public domain); muscle ids from Uberon (CC BY 3.0). Built by a data analyst, not a physician or anatomist. This is a Tableau map-layers exercise; do not use it for medical, clinical or research work. Found a wrong name or shape? Open an issue on GitHub.
@@ -1526,7 +1526,7 @@ New worksheet **Page · Back**: mark type **Shape**, `Back Shape` on **Shape** (
 
 Click Reset before you save. Level 2 is done, and so is the page.
 
-The finished workbook dresses the page further: a rounded card behind the list (x 764, y 122, 608 × 664), a title line and a hint line above it (`Preselect Title`, `Preselect Hint`), the words FRONT and BACK under the bodies, and two credit icons at the bottom right that open GitHub and LinkedIn through URL actions. Its sheets named **Page · …** and **Credit · …** show how each is made.
+The finished workbook dresses the page further: a rounded card behind the list (x 764, y 86, 608 × 700), a title line and a hint line above it (`Preselect Title`, `Preselect Hint`), the words FRONT and BACK under the bodies, and two credit icons at the bottom right that open GitHub and LinkedIn through URL actions. Its sheets named **Page · …** and **Credit · …** show how each is made.
 
 ---
 

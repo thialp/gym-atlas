@@ -114,6 +114,14 @@ def test_synced_to_the_final_workbook():
         assert needed in GUIDE, needed
 
 
+def test_page_zone_positions():
+    """the final layout: intro right of the title, map card and list at their stage 2h positions"""
+    for row in ("| Page · Body | 28 | 76 | 720 | 712 |", "| Page · Back | 28 | 88 | 92 | 32 |", "| Page · Layer | 838 | 105 | 155 | 32 |",
+                "| Page · Side | 1005 | 105 | 230 | 32 |", "| Page · Reset | 1280 | 105 | 71 | 32 |",
+                "| Page · List | 785 | 192 | 582 | 548 |", "at x 764, y 21 and 608 wide", "(x 764, y 86, 608 × 700)"):
+        assert row in GUIDE, row
+
+
 def test_footnote_verbatim():
     assert FOOTNOTE in GUIDE
     assert FOOTNOTE.replace("Open an issue on GitHub.", "[Open an issue on GitHub](https://github.com/thialp/gym-atlas/issues).") in GUIDE
