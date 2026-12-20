@@ -206,7 +206,7 @@ def test_only_body_columns(features):
             assert "body_part" not in p
         else:
             assert p["body_part"]
-        carries = p["kind"] == "ghost" or (
+        carries = p["kind"] in ("ghost", "hex", "callout") or (
             p["kind"] in ("muscle", "popout", "shadow") and p["layer"] == "surface")
         if carries:
             assert isinstance(p["deep_pattern"], str)
@@ -227,7 +227,8 @@ def test_body_parts_named(features, hex_rows):
 def test_deep_patterns(features, muscles):
     import re
     deep = {k for k, m in muscles.items() if m["layer"] == "deep"}
-    carriers = [f["properties"] for f in features if "deep_pattern" in f["properties"]]
+    carriers = [f["properties"] for f in features
+                if "deep_pattern" in f["properties"] and f["properties"]["kind"] not in ("hex", "callout")]
     by_muscle = defaultdict(set)
     for p in carriers:
         by_muscle[p["muscle_id"]].add(p["deep_pattern"])
@@ -270,3 +271,23 @@ def test_shadow_pattern_matches_popout(features):
         }
     assert patterns("shadow") == patterns("popout")
     assert len(patterns("shadow")) == 104
+
+
+def test_hex_and_callout_carry_surface_pattern(features):
+    surface = {
+        (p["body"], p["muscle_id"]): p["deep_pattern"]
+        for p in (f["properties"] for f in _kind(features, "muscle"))
+        if p["layer"] == "surface"
+    }
+    assert any(v for v in surface.values())
+    seen = Counter()
+    for kind in ("hex", "callout"):
+        for f in _kind(features, kind):
+            p = f["properties"]
+            assert isinstance(p["deep_pattern"], str), (kind, p)
+            if p["layer"] == "surface" and p["muscle_id"]:
+                assert p["deep_pattern"] == surface[(p["body"], p["muscle_id"])], (kind, p)
+                seen[kind] += 1
+            else:
+                assert p["deep_pattern"] == "", (kind, p)
+    assert seen["hex"] and seen["callout"]

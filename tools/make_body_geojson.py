@@ -25,11 +25,11 @@ Feature kinds (property kind):
   (back). Labels start at the anchor's height; per body, sorted top to bottom, each label is
   pushed down until it sits at least LABEL_GAP Mercator degrees below the one above.
 
-Surface muscle, popout, shadow and ghost features carry deep_pattern: a regular expression such as
+Surface muscle, popout, shadow, ghost, hex and callout features carry deep_pattern: a regular expression such as
 \\|(mus_a|mus_b)\\| that matches the pick-string tokens of the deep muscles shown as this
 muscle (dim_muscle.shown_as_muscle_id; a shown_as parent without hexes resolves to its drawn
 parts, and a deep parent such as iliopsoas joins the pattern wherever its parts land). Empty
-string when no deep muscle lies under it.
+string when no deep muscle lies under it (hexes with no surface muscle: empty string).
 """
 import argparse
 import csv
@@ -165,6 +165,7 @@ def build_features(hex_rows, muscles, shrink=0.9, pop=1.10):
         features.append(_feature("Polygon", [to_geo(ring)], {
             "kind": "hex", "body": body, "layer": layer, **owner,
             "side": row["side"], "hex_id": row["hex_id"], "depth": float(row["depth"]),
+            "deep_pattern": patterns[muscle_id] if layer == "surface" and muscle_id else "",
         }))
         if muscle_id:
             pieces[(body, layer, muscle_id, row["side"])].append((cx, cy, ring))
@@ -212,6 +213,7 @@ def build_features(hex_rows, muscles, shrink=0.9, pop=1.10):
                 "kind": "callout", "body": body, "layer": "surface",
                 **_muscle_props(muscle_id, muscles), "side": side,
                 "label_lon": label[0], "label_lat": label[1],
+                "deep_pattern": patterns[muscle_id],
             }))
 
     for (body, muscle_id, side), rings in ghosts.items():
