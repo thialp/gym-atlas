@@ -105,7 +105,7 @@ Grain: One row per joint movement and muscle that produces it, for each joint mo
 
 Layer: staging (sql/02_staging/dim_equipment_type.sql). Rows in this build: 90.
 
-Grain: One row per generic, functional equipment type (not a brand model).
+Grain: One row per generic, functional equipment type (not a brand model). Each type has one drawing, data/reference/images/equipment/<equipment_type_id>.svg (see the section on that folder).
 
 | column | type | meaning | allowed values |
 |---|---|---|---|
@@ -425,32 +425,34 @@ Grain: One row per gym and in-scope exercise that the gym's equipment allows. A 
 
 ## int_session_candidates
 
-Layer: intermediate (sql/03_intermediate/int_session_candidates.sql). Rows in this build: 126.
+Layer: intermediate (sql/03_intermediate/int_session_candidates.sql). Rows in this build: 139.
 
-Grain: What a plan can pick from at each gym: one row per gym and candidate strength exercise (the rows of int_gym_exercise_available outside the cardio tier), and one row per gym and cardio equipment type at the gym. A type is at a gym when one of the gym's equipment names matched it and that name has a quantity above 0. A front thigh exercise is a candidate only when its top prime mover is the quadriceps or one of its heads; an exercise led by the iliopsoas or the sartorius (a leg raise) stays in int_gym_exercise_available and has no row here.
+Grain: What a plan can pick from at each gym: one row per gym, candidate strength exercise and muscle group it can fill (the exercises of int_gym_exercise_available outside the cardio tier), and one row per gym and cardio equipment type at the gym. A type is at a gym when one of the gym's equipment names matched it and that name has a quantity above 0. An exercise's top prime movers are its prime mover rows in fact_exercise_muscle with the highest involvement; it has one row for each muscle group that holds one of them, so an exercise whose top prime movers sit in two groups (the seated leg press) is a candidate in both. An exercise with a top prime mover in the front thigh group that is not the quadriceps or one of its heads (the iliopsoas, the sartorius: a leg raise, a reverse crunch) stays in int_gym_exercise_available and has no row here.
 
 | column | type | meaning | allowed values |
 |---|---|---|---|
 | gym_id | VARCHAR | The gym | an input_gym.gym_id |
 | kind | VARCHAR | What the row is | strength, cardio |
-| exercise_id | VARCHAR | The exercise | an in-scope dim_exercise.exercise_id outside the cardio tier, unique per gym; empty on cardio rows |
+| exercise_id | VARCHAR | The exercise | an in-scope dim_exercise.exercise_id outside the cardio tier; (gym_id, exercise_id, muscle_group_id) unique; empty on cardio rows |
 | equipment_type_id | VARCHAR | Strength: the type the gym does the exercise on, the primary type when it is at the gym, else the alternative type at the gym with the lowest id. Cardio: the cardio type | a dim_equipment_type.equipment_type_id at the gym |
-| muscle_group_id | VARCHAR | Group of the top prime mover | a dim_muscle_group.muscle_group_id; empty on cardio rows |
-| group_tier | VARCHAR | Whether the group goes in every day of a plan (major) or takes the slots left (minor). Large muscle groups before small ones is ref_program_rule rule_014 | major: chest, upper back, shoulders, front thigh, back thigh, glutes, core; minor: biceps and front arm, triceps, lower back, calves, inner thigh, forearms; empty on cardio rows |
+| muscle_group_id | VARCHAR | A group that holds a top prime mover of the exercise: the group the row can fill | a dim_muscle_group.muscle_group_id; empty on cardio rows |
+| group_tier | VARCHAR | Whether the group goes in every day of a plan (major) or takes the slots left (minor). Large muscle groups before small ones is ref_program_rule rule_014; the order inside a tier is ours | major: chest, upper back, shoulders, front thigh, back thigh, glutes, core; minor: biceps and front arm, triceps, lower back, calves, inner thigh, forearms; empty on cardio rows |
 | group_position | INTEGER | Place of the group in the plan order | 1 to 7 for the major groups and 8 to 13 for the minor groups, in the order of group_tier; empty on cardio rows |
-| top_muscle_id | VARCHAR | The exercise's top prime mover: the prime mover row of fact_exercise_muscle with the highest involvement, then the lowest muscle_id | a dim_muscle.muscle_id; empty on cardio rows |
-| involvement | INTEGER | Involvement of the top prime mover | 1 to 3; empty on cardio rows |
+| top_muscle_id | VARCHAR | The top prime mover of the exercise in the row's group, the one with the lowest muscle_id; for a front thigh row, the quadriceps or one of its heads | a dim_muscle.muscle_id; empty on cardio rows |
+| involvement | INTEGER | Involvement of the exercise's top prime movers | 1 to 3; empty on cardio rows |
 | prime_mover_groups | INTEGER | Number of muscle groups with a prime mover of the exercise. Two or more stands for a multi-joint exercise (rule_015, multi-joint before single-joint) | 1 or more; empty on cardio rows |
 | also_needed_types | INTEGER | Number of also-needed types of the exercise | 0 or more; empty on cardio rows |
 | equipment_rank | INTEGER | Rank of the category of equipment_type_id | 1 selectorized, 2 plate-loaded, 3 cable, 4 bodyweight station, 5 bench or rack, 6 free weight; empty on cardio rows |
 | guided | BOOLEAN | dim_equipment_type.guided of equipment_type_id | true, false |
-| candidate_rank | INTEGER | Strength: order within the gym and muscle group: guided equipment first; in a major group, prime_mover_groups of 2 or more next; then equipment_rank, involvement from high to low, also_needed_types, exercise_id. Cardio: order within the gym and cardio family by equipment_type_id | 1 to candidates, each once |
+| candidate_rank | INTEGER | Strength: order within the gym and muscle group: guided equipment first (a Gym Atlas choice; rule_017 states no preference between machines and free weights); in a major group, prime_mover_groups of 2 or more next; then equipment_rank, involvement from high to low, also_needed_types, exercise_id. Cardio: order within the gym and cardio family by equipment_type_id | 1 to candidates, each once |
 | candidates | INTEGER | Strength: rows of the gym and muscle group. Cardio: rows of the gym and cardio family | 1 or more |
 | rotation_pool | INTEGER | Strength: the candidates a plan rotates through, ranks 1 to rotation_pool: the guided candidates when the group has two or more, else all candidates. Cardio: equal to candidates | 1 to candidates |
 | cardio_family | VARCHAR | Cardio: family of the type; a plan gives every family its turn before one comes back | treadmill (also curved), elliptical, bike (upright, recumbent, indoor cycle, air), rower, climber (stair climber, vertical climber), ski erg, other; empty on strength rows |
 | family_position | INTEGER | Cardio: order of the family among the gym's families, in the order of cardio_family | 1 to families; empty on strength rows |
 | families | INTEGER | Cardio: number of families at the gym | 1 or more; empty on strength rows |
-| met | DECIMAL(4,1) | Cardio: the ref_cardio_met value of the type's moderate row. An exact row comes first, one whose description says "moderate effort" or "moderate pace" and names no range; else a range row that includes moderate ("light to moderate", "slow to moderate"); the lowest compendium_code when there are several | empty on strength rows and for a type with neither row |
+| met | DECIMAL(4,1) | Cardio: a ref_cardio_met value of the type inside the moderate range of ref_program_rule (aerobic_intensity_moderate_met, rule_074: 3.0 to 5.9 METs). Among the type's rows in the range, a row whose description says "moderate effort" or "moderate pace" and names no range comes first, then the lowest compendium_code | empty on strength rows and for a type with no row in the range |
+| tied_groups | INTEGER | Strength: number of muscle groups that hold a top prime mover of the exercise, which is the number of its rows at the gym | 1 or more; empty on cardio rows |
+| tie_day | INTEGER | Strength: settles which group has a tied exercise when two groups want it on one day of a plan: on day d the row with tie_day = ((d - 1) mod tied_groups) + 1. The tied groups take the days in group order; exercises tied between the same groups at a gym start one day apart, in exercise_id order | 1 to tied_groups, each once per gym and exercise; 1 for an exercise that is not tied; empty on cardio rows |
 
 ## mart_match_report
 
@@ -538,7 +540,7 @@ Grain: One row per exercise, body map view and drawn region it lights: fact_exer
 
 Layer: mart (sql/04_marts/mart_plan_session.sql). Rows in this build: 108.
 
-Grain: The repeating week of each requested plan: one row per plan, day and slot; exported to marts/mart_plan_session.csv. The plan has the schedule's days per week, each a full body day. A day holds as many exercises as its strength minutes allow. It takes one exercise per major group that has a candidate at the gym, in group order (int_session_candidates.group_position), then one per minor group in the slots left; when those do not hold every minor group, each day starts at the minor group after the last one of the day before. When exercises still fit, the groups with a rotation pool of two or more get a second exercise. Day d takes a group's candidate at rank ((d - 1 + (group_position - 1) mod 3) mod rotation_pool) + 1; the second exercise is days per week ranks further on when the pool is larger than that, else the next rank. Within a day, guided equipment comes first, then first exercises before second ones, then group order; an exercise whose top prime mover is the one of the exercise before it trades places with the exercise after it, and this rule wins over the guided-first order. When the schedule has cardio minutes, one cardio row closes each day: day d takes the gym's cardio family at position ((d - 1) mod families) + 1, and the types of a family take turns by equipment_type_id.
+Grain: The repeating week of each requested plan: one row per plan, day and slot; exported to marts/mart_plan_session.csv. The plan has the schedule's days per week, each a full body day. A day holds as many exercises as its strength minutes allow. It takes one exercise per major group that has a candidate at the gym, in group order (int_session_candidates.group_position), then one per minor group in the slots left; when those do not hold every minor group, each day starts at the minor group after the last one of the day before. When exercises still fit, groups get a second exercise, in group order. A group's target on day d is the rank ((d - 1 + (group_position - 1) mod 3) mod rotation_pool) + 1, so its first exercise moves one candidate on each day, round its rotation pool, and a pool with fewer candidates than the group has days repeats an exercise. When two groups point at one tied exercise on a day, the group with fewer candidates keeps it, then the group whose tie_day it is; the other takes its next candidate that no group points at that day and that is not tied, or is tied with this as its tie_day. No exercise is twice in a day. The target of a second exercise is days per week ranks further on when the pool is larger than that, else the next rank. Within a day, guided equipment comes first, then first exercises before second ones, then group order; an exercise whose top prime mover is the one of the exercise before it trades places with the exercise after it, and this rule wins over the guided-first order. When the schedule has cardio minutes, one cardio row closes each day: day d takes the gym's cardio family at position ((d - 1) mod families) + 1, and the types of a family take turns by equipment_type_id.
 
 | column | type | meaning | allowed values |
 |---|---|---|---|
@@ -556,8 +558,12 @@ Grain: The repeating week of each requested plan: one row per plan, day and slot
 | reps_high | INTEGER | High end of the repetition range | integer; empty on cardio and none rows |
 | rest_seconds | INTEGER | Rest after a set, the default_rest_seconds value | integer; empty on cardio and none rows |
 | minutes | DECIMAL(5,1) | Strength: sets x (default_reps x seconds_per_rep + rest) + changeover_seconds, in minutes, rounded down to 0.1. Cardio: the schedule's cardio minutes | the strength minutes of a day never pass the schedule's strength minutes; 0 on none rows |
-| met | DECIMAL(4,1) | Cardio: the met of the machine in int_session_candidates | empty on strength and none rows, and on a cardio row with the flag "no moderate MET row" |
-| flag | VARCHAR | What the rules could not give, joined by "; ". Row flags: same prime mover in a row (a day of two exercises with one top prime mover), no moderate MET row. Day flags, on the day's first row: no exercise available, strength minutes not filled (the gym has fewer exercises to give than the day holds), groups left out by strength minutes (a group with a candidate at the gym has no exercise that day), no cardio machine. On every row of a plan whose split and schedule differ in days per week: split does not match the schedule when dim_split_template has a split with the schedule's days (2, 3 or 4), else no sourced split for this many days | empty, or one or more of those flags |
+| met | DECIMAL(4,1) | Cardio: the met of the machine in int_session_candidates | empty on strength and none rows, and on a cardio row with the flag "no MET in the moderate range" |
+| flag | VARCHAR | What the rules could not give, joined by "; ". Row flags: same prime mover in a row (a day of two exercises with one top prime mover), no MET in the moderate range. Day flags, on the day's first row: no exercise available, strength minutes not filled (the gym has fewer exercises to give than the day holds), groups left out by strength minutes (a group with a candidate at the gym is not among the day's groups), groups left out by a shared exercise (a group of the day has no exercise, because its candidates are with other groups that day), no cardio machine. On every row of a plan whose split and schedule differ in days per week: split does not match the schedule when dim_split_template has a full body split with the schedule's days (2 or 3), else no sourced split for this many days | empty, or one or more of those flags |
+| muscle_group_id | VARCHAR | Strength: the muscle group the row fills; it links the row to its mart_plan_muscle_week row and its int_session_candidates row | a dim_muscle_group.muscle_group_id; empty on cardio and none rows |
+| pick | VARCHAR | Strength: whether the row is the group's first or second exercise of the day | first, second; empty on cardio and none rows |
+| exercise_name | VARCHAR | dim_exercise.name of exercise_id | empty on cardio and none rows |
+| equipment_name | VARCHAR | dim_equipment_type.name of equipment_type_id | empty on none rows |
 
 ## mart_plan_muscle_week
 
@@ -572,8 +578,8 @@ Grain: The sets each muscle group gets in one week of a plan: one row per plan a
 | split_id | VARCHAR | The split | a dim_split_template.split_id whose days are all full body |
 | plan_id | VARCHAR | Plan key | gym_id__schedule_id__split_id, one per input_plan_request row |
 | muscle_group_id | VARCHAR | The muscle group | a dim_muscle_group.muscle_group_id; every group once per plan |
-| weekly_sets | INTEGER | Sets of the plan's exercises whose top prime mover is in the group | 0 or more |
-| prime_mover_sets | INTEGER | Sets of the plan's exercises with any prime mover in the group; a set counts once per group | weekly_sets or more |
+| weekly_sets | INTEGER | Sets of the plan's rows that fill the group (mart_plan_session.muscle_group_id); an exercise tied between two groups counts to the one it fills | 0 or more |
+| prime_mover_sets | INTEGER | Sets of the plan's exercises with any prime mover in the group; a set counts once per group | 0 or more |
 | sessions_with_group | INTEGER | Days with an exercise that has a prime mover in the group | 0 to the schedule's days per week |
 | rule_low | INTEGER | Weekly minimum of sets per muscle group, the weekly_sets_per_muscle_group_minimum value of ref_program_rule | integer |
 | rule_high | INTEGER | Weekly sets per muscle group a source names for muscle growth, the weekly_sets_per_muscle_group_hypertrophy value; shown for context, no flag uses it | integer |
@@ -600,3 +606,15 @@ Grain: One row per exercise, muscle and source: what the source reports, never a
 | muscles_recorded | How many muscles the source recorded in the exercise | a whole number of 2 or more, given only with top_at_heavy_load |
 | twin_of | For a muscle the study did not record, the measured muscle of the same exercise whose level it may not exceed | a muscle_id with an emg row in the same exercise, with basis twin only |
 | finding | Our one-line summary of what the source reports | 1 to 24 words on emg rows; empty on anatomy rows |
+
+## data/reference/images/equipment
+
+Folder of drawings, written by the build scripts in tools/equipment_art/ (style guide: tools/equipment_art/style.md). Not loaded into the database. Files in this build: 90.
+
+Grain: One SVG file per dim_equipment_type row, named <equipment_type_id>.svg, so a table that carries equipment_type_id (dim_equipment_type, mart_plan_session, the library marts) finds its drawing by that path rule.
+
+| item | meaning | allowed values |
+|---|---|---|
+| file name | The equipment type the drawing shows | <equipment_type_id>.svg, one for every dim_equipment_type.equipment_type_id and no other file |
+| content | Our own drawing of a generic machine of the type, side view, one shared palette | SVG with a title equal to the type name; no brand, no text, no embedded image or link |
+| license | The files are under data/, so DATA_LICENSE covers them | CC BY 4.0 |

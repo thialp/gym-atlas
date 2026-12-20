@@ -391,7 +391,9 @@ def test_readme_names_no_internal_plan_and_no_opacity_shelf():
 
 def test_readme_intro_lists_the_body_map():
     intro = _section("## What it is")
-    assert "Today it is five things" in intro and "hex body map" in intro
+    assert "Today it holds" in intro and "hex body map" in intro
+    assert "a drawing of every equipment type" in intro and "plan builder" in intro
+    assert "five things" not in intro
 
 
 def test_outline_format_example_has_no_empty_view():

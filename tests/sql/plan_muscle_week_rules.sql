@@ -4,8 +4,8 @@
 --      with no exercise at the gym is a flagged row, not a missing one)
 --   2. a row whose plan is not in mart_plan_session, or the same plan and
 --      group twice (every copy)
---   3. weekly_sets is not the sets of the plan's exercises whose top prime
---      mover (highest involvement, then muscle_id) is in the group
+--   3. weekly_sets is not the sets of the plan's rows that fill the group
+--      (mart_plan_session.muscle_group_id)
 --   4. prime_mover_sets is not the sets of the plan's exercises with a prime
 --      mover in the group, or sessions_with_group is not the number of days
 --      with such an exercise
@@ -16,34 +16,23 @@
 --      "below weekly minimum" when prime_mover_sets is under rule_081;
 --      "under 2 sessions" when sessions_with_group is under the low value of
 --      rule_055; when the split and the schedule differ in days per week, "split
---      does not match the schedule" if dim_split_template has a split with
---      the schedule's days, else "no sourced split for this many days"
+--      does not match the schedule" if dim_split_template has a full body
+--      split with the schedule's days, else "no sourced split for this many days"
 with
 plan as (
     select distinct gym_id, plan_id from mart_plan_session
 ),
 strength as (
-    select s.plan_id, s.day_number, s.slot, s.exercise_id, s.sets from mart_plan_session s
+    select s.plan_id, s.day_number, s.slot, s.exercise_id, s.sets, s.muscle_group_id
+    from mart_plan_session s
     where s.kind = 'strength'
-),
-top_group as (
-    -- the group of each exercise's top prime mover
-    select f.exercise_id, m.muscle_group_id
-    from fact_exercise_muscle f
-    join dim_muscle m on m.muscle_id = f.muscle_id
-    where f.role = 'prime mover'
-      and not exists (select 1 from fact_exercise_muscle x
-                      where x.exercise_id = f.exercise_id and x.role = 'prime mover'
-                        and (x.involvement > f.involvement
-                             or (x.involvement = f.involvement and x.muscle_id < f.muscle_id)))
 ),
 expected as (
     select
         w.plan_id, w.schedule_id, w.split_id, w.muscle_group_id, w.weekly_sets, w.prime_mover_sets, w.sessions_with_group,
         w.rule_low, w.rule_high, w.flag,
         (select coalesce(sum(s.sets), 0) from strength s
-         join top_group t on t.exercise_id = s.exercise_id
-         where s.plan_id = w.plan_id and t.muscle_group_id = w.muscle_group_id) as want_weekly,
+         where s.plan_id = w.plan_id and s.muscle_group_id = w.muscle_group_id) as want_weekly,
         (select coalesce(sum(s.sets), 0) from strength s
          where s.plan_id = w.plan_id
            and exists (select 1 from fact_exercise_muscle f
@@ -99,6 +88,8 @@ where coalesce(flag, '') <> concat_ws('; ',
                  = (select count(*) from dim_split_template x where x.split_id = expected.split_id) then null
             when exists (select 1 from dim_split_template x
                          join dim_schedule c on c.days_per_week = x.days_per_week
-                         where c.schedule_id = expected.schedule_id)
+                         where c.schedule_id = expected.schedule_id
+                           and not exists (select 1 from dim_split_template y
+                                           where y.split_id = x.split_id and y.focus <> 'full body'))
                 then 'split does not match the schedule'
             else 'no sourced split for this many days' end);

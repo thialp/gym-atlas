@@ -5,7 +5,8 @@ from gym_atlas.build import build_database, export_marts, run_data_tests
 CANDIDATE_COLUMNS = ["gym_id", "kind", "exercise_id", "equipment_type_id", "muscle_group_id",
                      "group_tier", "group_position", "top_muscle_id", "involvement", "prime_mover_groups",
                      "also_needed_types", "equipment_rank", "guided", "candidate_rank", "candidates",
-                     "rotation_pool", "cardio_family", "family_position", "families", "met"]
+                     "rotation_pool", "cardio_family", "family_position", "families", "met",
+                     "tied_groups", "tie_day"]
 MAJOR = ["grp_chest", "grp_upper_back", "grp_shoulders", "grp_front_thigh", "grp_back_thigh",
          "grp_glutes", "grp_core"]
 MINOR = ["grp_biceps_front_arm", "grp_triceps", "grp_lower_back", "grp_calves", "grp_inner_thigh",
@@ -14,7 +15,7 @@ QUADS = {"mus_quadriceps_femoris", "mus_rectus_femoris", "mus_vastus_lateralis",
          "mus_vastus_intermedius"}
 SESSION_COLUMNS = ["gym_id", "schedule_id", "split_id", "plan_id", "day_number", "slot", "kind",
                    "exercise_id", "equipment_type_id", "sets", "reps_low", "reps_high", "rest_seconds",
-                   "minutes", "met", "flag"]
+                   "minutes", "met", "flag", "muscle_group_id", "pick", "exercise_name", "equipment_name"]
 WEEK_COLUMNS = ["gym_id", "schedule_id", "split_id", "plan_id", "muscle_group_id", "weekly_sets",
                 "prime_mover_sets", "sessions_with_group", "rule_low", "rule_high", "flag"]
 A3 = "gym_sample_a__sch_3d_45s_30c__split_full_body_3"
@@ -24,10 +25,9 @@ B2 = "gym_sample_b__sch_2d_60s_0c__split_full_body_2"
 X3 = "gym_sample_x__sch_3d_45s_30c__split_full_body_3"
 DATA_TESTS = ("plan_request_rules", "plan_session_rules", "plan_muscle_week_rules",
               "session_candidates_rules")
-TOP = """(select exercise_id, muscle_id as top_muscle_id from (
-    select exercise_id, muscle_id,
-           row_number() over (partition by exercise_id order by involvement desc, muscle_id) as rn
-    from fact_exercise_muscle where role = 'prime mover') where rn = 1)"""
+# the candidate row a strength row fills: its gym, exercise and group
+FILLS = ("int_session_candidates c on c.gym_id = s.gym_id and c.kind = 'strength' "
+         "and c.exercise_id = s.exercise_id and c.muscle_group_id = s.muscle_group_id")
 
 
 def _columns(con, table):
@@ -59,13 +59,12 @@ def _gym(tmp_path, equipment, requests=(("sch_3d_45s_30c", "split_full_body_3"),
 
 
 def _strength(con, plan_id):
-    """(day, slot, exercise_id, top muscle, group, guided) of the strength rows, in order."""
+    """(day, slot, exercise_id, top muscle in the group it fills, group, guided) of the
+    strength rows, in order."""
     return con.execute(f"""
-        select s.day_number, s.slot, s.exercise_id, t.top_muscle_id, m.muscle_group_id, q.guided
+        select s.day_number, s.slot, s.exercise_id, c.top_muscle_id, s.muscle_group_id, c.guided
         from mart_plan_session s
-        join {TOP} t using (exercise_id)
-        join dim_muscle m on m.muscle_id = t.top_muscle_id
-        join dim_equipment_type q using (equipment_type_id)
+        join {FILLS}
         where s.plan_id = '{plan_id}' and s.kind = 'strength'
         order by s.day_number, s.slot""").fetchall()
 
@@ -255,6 +254,9 @@ def test_front_thigh_candidates_are_led_by_the_quadriceps(con):
     assert con.execute("select count(*) from int_session_candidates where top_muscle_id in "
                        "('mus_iliopsoas', 'mus_iliacus', 'mus_psoas_major', 'mus_sartorius')"
                        ).fetchone()[0] == 0
+    # the reverse crunches tie the iliopsoas with the rectus abdominis: no core row either
+    assert con.execute("select count(*) from int_session_candidates where exercise_id in "
+                       "('ex_decline_reverse_crunch', 'ex_cable_reverse_crunch')").fetchone()[0] == 0
     assert con.execute("select count(*) from int_gym_exercise_available where gym_id = 'gym_sample_a' "
                        "and exercise_id = 'ex_decline_reverse_crunch'").fetchone()[0] == 1
     assert con.execute("select count(*) from mart_plan_session "
@@ -276,58 +278,201 @@ def test_gym_with_only_a_leg_raise_station_has_a_front_thigh_gap(tmp_path):
     assert all(n == 0 for n in _failing(con).values())
 
 
-def _pools(con, gym):
-    return {r[0]: r[1:] for r in con.execute(f"""select distinct muscle_group_id, group_position,
-        rotation_pool from int_session_candidates
-        where gym_id = '{gym}' and kind = 'strength'""").fetchall()}
+def _expected_picks(con, plan, gym, days_per_week, groups_of_day):
+    """The picks worked out again in Python, step by step.
+    A group's target on day d is rank ((d - 1 + (group position - 1) mod 3) mod pool) + 1.
+    When two groups point at one exercise, the group with fewer candidates keeps it, then
+    the row with tie_day ((d - 1) mod tied groups) + 1; the other takes its nearest candidate
+    from the target on, round the pool, that no group points at and that it owns that day.
+    The second exercise starts days per week ranks further on when the pool is larger than
+    that, else at the next rank; it is the nearest candidate that is not a first exercise
+    of the day and that the group owns that day."""
+    rows = con.execute(f"""select muscle_group_id, group_position, candidate_rank, rotation_pool,
+            exercise_id, tied_groups, tie_day, candidates
+        from int_session_candidates where gym_id = '{gym}' and kind = 'strength'
+        order by group_position, candidate_rank""").fetchall()
+    groups = {}
+    for r in rows:
+        groups.setdefault(r[0], []).append(r)
+
+    def distance(c, target, pool):
+        return (c[2] - target) % pool if c[2] <= pool else 1000 + c[2]
+
+    out = {}
+    for day in range(1, days_per_week + 1):
+        todays = [g for g in groups if g in groups_of_day[day]]
+
+        def own(c):
+            return c[6] == (day - 1) % c[5] + 1
+
+        target, target2 = {}, {}
+        for g in todays:
+            position, pool = groups[g][0][1], groups[g][0][3]
+            base = day - 1 + (position - 1) % 3
+            target[g] = base % pool + 1
+            target2[g] = (base + (days_per_week if pool > days_per_week else 1)) % pool + 1
+        wanted = {g: next(c for c in groups[g] if c[2] == target[g]) for g in todays}
+        first = {}
+        for g in todays:
+            rivals = [h for h in todays if wanted[h][4] == wanted[g][4]]
+            rivals.sort(key=lambda h: (wanted[h][7], not own(wanted[h]), groups[h][0][1]))
+            if rivals[0] == g:
+                first[g] = wanted[g][4]
+        pointed = {c[4] for c in wanted.values()}
+        for g in todays:
+            if g not in first:
+                pool = groups[g][0][3]
+                free = sorted((c for c in groups[g] if own(c) and c[4] not in pointed),
+                              key=lambda c: distance(c, target[g], pool))
+                if free:
+                    first[g] = free[0][4]
+        for g in todays:
+            second = None
+            if g in first:
+                pool = groups[g][0][3]
+                free = sorted((c for c in groups[g] if own(c) and c[4] not in first.values()),
+                              key=lambda c: distance(c, target2[g], pool))
+                second = free[0][4] if free else None
+            out[(day, g)] = (first.get(g), second)
+    return out
 
 
 def test_exercise_choice_rotates_across_days(con):
-    """Day d takes the group's candidate at rank
-    ((d - 1 + (group position - 1) mod 3) mod pool) + 1.
-    The pool is the group's guided candidates when it has two or more, else all of them."""
-    for plan, gym in ((A3, "gym_sample_a"), (B3, "gym_sample_b")):
-        pools = _pools(con, gym)
-        by_group = {}
-        for day, _, exercise, _, group, guided in _strength(con, plan):
-            by_group.setdefault(group, []).append((day, exercise, guided))
-        assert len(by_group) == 11
-        checked = 0
-        for group, picks in by_group.items():
-            position, pool = pools[group]
-            assert len({d for d, _, _ in picks}) == len(picks)  # 9 slots, 11 groups: no second exercises
-            assert len({e for _, e, _ in picks}) == min(len(picks), pool), group
-            checked += pool > 1 and len(picks) > 1
-            for day, exercise, guided in picks:
-                rank = (day - 1 + (position - 1) % 3) % pool + 1
-                want = con.execute(f"""select exercise_id from int_session_candidates
-                    where gym_id = '{gym}' and muscle_group_id = '{group}'
-                      and candidate_rank = {rank}""").fetchone()[0]
-                assert exercise == want, (group, day)
-        assert checked >= 5
-        # groups do not all start the week on their first candidate
-        first_day = {r[0] for r in con.execute(f"""select c.candidate_rank from mart_plan_session s
-            join int_session_candidates c using (gym_id, exercise_id)
-            where s.plan_id = '{plan}' and s.day_number = 1 and c.rotation_pool > 2""").fetchall()}
-        assert len(first_day) > 1
+    for plan, gym, days in ((A3, "gym_sample_a", 3), (B3, "gym_sample_b", 3),
+                            (A2, "gym_sample_a", 2), (B2, "gym_sample_b", 2)):
+        got = con.execute(f"select day_number, muscle_group_id, pick, exercise_id "
+                          f"from mart_plan_session where plan_id = '{plan}' and kind = 'strength'").fetchall()
+        groups_of_day = {d: {g for dd, g, _, _ in got if dd == d} for d in range(1, days + 1)}
+        want = _expected_picks(con, plan, gym, days, groups_of_day)
+        assert len(got) in (27, 24)
+        for day, group, pick, exercise in got:
+            assert pick in ("first", "second")
+            assert exercise == want[(day, group)][0 if pick == "first" else 1], (plan, day, group, pick)
+        # a first pick per group and day at most, and a second only beside a first
+        firsts = [(d, g) for d, g, pk, _ in got if pk == "first"]
+        assert len(firsts) == len(set(firsts))
+        assert all((d, g) in set(firsts) for d, g, pk, _ in got if pk == "second")
+
+
+def test_first_exercise_moves_one_candidate_on_each_day_and_a_small_pool_repeats(tmp_path, con):
+    """What the README states: a group's first exercise moves one candidate on each day,
+    round its rotation, so a rotation of 2 candidates over 3 days repeats the first one."""
+    small = _gym(tmp_path, [("chest press machine", 1), ("pec fly and rear delt machine", 1)])
+    chest = small.execute("""select s.day_number, c.candidate_rank, c.rotation_pool
+        from mart_plan_session s join int_session_candidates c using (gym_id, exercise_id, muscle_group_id)
+        where s.muscle_group_id = 'grp_chest' and s.pick = 'first' order by 1""").fetchall()
+    assert chest == [(1, 1, 2), (2, 2, 2), (3, 1, 2)]
+    # a rotation with as many candidates as days and no tied exercise repeats nothing:
+    # the upper back at Sample club A moves 2, 3, 4 of 11
+    rows = con.execute(f"""select c.candidate_rank, c.tied_groups
+        from mart_plan_session s join {FILLS}
+        where s.plan_id = '{A3}' and s.muscle_group_id = 'grp_upper_back'
+        order by s.day_number""").fetchall()
+    assert [r[0] for r in rows] == [2, 3, 4]
+
+
+def test_tied_top_prime_movers_make_a_candidate_in_each_group(con):
+    """The seated leg press has the gluteus maximus and two vastus muscles at level 3: it
+    is a front thigh candidate and a glutes candidate."""
+    rows = con.execute("""select gym_id, exercise_id, muscle_group_id, top_muscle_id, tied_groups,
+               tie_day
+        from int_session_candidates
+        where exercise_id in ('ex_seated_leg_press', 'ex_belt_squat', 'ex_cable_deadlift')
+        order by 1, 2, 3""").fetchall()
+    # tied between the same two groups at Sample club A, in id order: belt squat, cable
+    # deadlift, seated leg press; each starts one day after the one before
+    assert rows == [
+        ("gym_sample_a", "ex_belt_squat", "grp_front_thigh", "mus_vastus_lateralis", 2, 1),
+        ("gym_sample_a", "ex_belt_squat", "grp_glutes", "mus_gluteus_maximus", 2, 2),
+        ("gym_sample_a", "ex_cable_deadlift", "grp_front_thigh", "mus_quadriceps_femoris", 2, 2),
+        ("gym_sample_a", "ex_cable_deadlift", "grp_glutes", "mus_gluteus_maximus", 2, 1),
+        ("gym_sample_a", "ex_seated_leg_press", "grp_front_thigh", "mus_vastus_lateralis", 2, 1),
+        ("gym_sample_a", "ex_seated_leg_press", "grp_glutes", "mus_gluteus_maximus", 2, 2),
+        ("gym_sample_b", "ex_cable_deadlift", "grp_front_thigh", "mus_quadriceps_femoris", 2, 1),
+        ("gym_sample_b", "ex_cable_deadlift", "grp_glutes", "mus_gluteus_maximus", 2, 2),
+        ("gym_sample_b", "ex_seated_leg_press", "grp_front_thigh", "mus_vastus_lateralis", 2, 2),
+        ("gym_sample_b", "ex_seated_leg_press", "grp_glutes", "mus_gluteus_maximus", 2, 1)]
+    assert con.execute("select count(*) from int_session_candidates where kind = 'strength' "
+                       "and (tie_day < 1 or tie_day > tied_groups)").fetchone()[0] == 0
+    # an exercise with one top group has one row
+    assert con.execute("select count(*), max(tied_groups) from int_session_candidates "
+                       "where gym_id = 'gym_sample_a' and exercise_id = 'ex_machine_chest_press'"
+                       ).fetchone() == (1, 1)
+    # (gym, exercise, group) is the key
+    assert con.execute("select count(*) from (select gym_id, exercise_id, muscle_group_id "
+                       "from int_session_candidates where kind = 'strength' group by all "
+                       "having count(*) > 1)").fetchone()[0] == 0
+    front = {g: n for g, n in con.execute("select gym_id, count(*) from int_session_candidates "
+                                          "where muscle_group_id = 'grp_front_thigh' group by 1").fetchall()}
+    assert front["gym_sample_a"] >= 3 and front["gym_sample_b"] >= 2
+
+
+def test_no_exercise_is_twice_in_a_day(con, tmp_path):
+    assert con.execute("select count(*) from (select plan_id, day_number, exercise_id "
+                       "from mart_plan_session where kind = 'strength' group by all "
+                       "having count(*) > 1)").fetchone()[0] == 0
+    # a gym whose front thigh and glutes candidates are the same two tied exercises
+    con2 = _gym(tmp_path, [("seated leg press", 1), ("belt squat machine", 1)],
+                requests=[("sch_3d_45s_0c", "split_full_body_3")])
+    every = con2.execute("select day_number, exercise_id from mart_plan_session "
+                         "where kind = 'strength'").fetchall()
+    assert len(every) == len(set(every)) > 0
+    rows = con2.execute("select day_number, muscle_group_id, exercise_id from mart_plan_session "
+                        "where muscle_group_id in ('grp_front_thigh', 'grp_glutes') and pick = 'first' "
+                        "order by 1, 2").fetchall()
+    # both groups are filled every day, and each has the other exercise the day after
+    assert [(d, g) for d, g, _ in rows] == [(d, g) for d in (1, 2, 3)
+                                            for g in ("grp_front_thigh", "grp_glutes")]
+    by = {(d, g): e for d, g, e in rows}
+    assert by[(1, "grp_front_thigh")] == by[(2, "grp_glutes")] == by[(3, "grp_front_thigh")]
+    assert by[(1, "grp_glutes")] == by[(2, "grp_front_thigh")] != by[(1, "grp_front_thigh")]
+    assert all(n == 0 for n in _failing(con2).values())
+
+
+def test_tied_exercise_sets_count_to_the_group_it_fills(con):
+    rows = con.execute(f"""select s.plan_id, s.muscle_group_id, sum(s.sets)
+        from mart_plan_session s where s.kind = 'strength' group by all""").fetchall()
+    week = {(p, g): n for p, g, n in con.execute(
+        "select plan_id, muscle_group_id, weekly_sets from mart_plan_muscle_week").fetchall()}
+    assert rows and all(week[(p, g)] == n for p, g, n in rows)
+    assert con.execute("select count(*) from mart_plan_session s where kind = 'strength' and "
+                       "muscle_group_id = 'grp_front_thigh' and exercise_id in "
+                       "('ex_seated_leg_press', 'ex_belt_squat')").fetchone()[0] > 0
+
+
+def test_session_rows_carry_names_group_and_pick(con):
+    rows = con.execute("""select s.kind, s.muscle_group_id, s.pick, s.exercise_name, s.equipment_name,
+               e.name, t.name
+        from mart_plan_session s
+        left join dim_exercise e using (exercise_id)
+        left join dim_equipment_type t using (equipment_type_id)""").fetchall()
+    for kind, group, pick, exercise_name, equipment_name, want_exercise, want_type in rows:
+        assert equipment_name == want_type and equipment_name
+        if kind == "strength":
+            assert group and pick in ("first", "second") and exercise_name == want_exercise
+        else:
+            assert (group, pick, exercise_name) == (None, None, None)
 
 
 def test_day_one_pick_is_within_the_top_three_candidates_of_its_group(con):
+    """The target rank on day 1 is 1, 2 or 3. A group moves further only past a candidate
+    that is with its other group that day."""
     for plan in (A2, A3, B2, B3):
-        rows = con.execute(f"""select c.muscle_group_id, c.candidate_rank, c.rotation_pool
-            from mart_plan_session s join int_session_candidates c using (gym_id, exercise_id)
-            where s.plan_id = '{plan}' and s.day_number = 1""").fetchall()
-        firsts = {}
-        for group, rank, pool in rows:
-            firsts[group] = min(rank, firsts.get(group, 99))
-        assert len(firsts) >= 9 and all(rank <= 3 for rank in firsts.values()), (plan, firsts)
+        rows = con.execute(f"""select c.muscle_group_id, c.candidate_rank, c.rotation_pool,
+                (select count(*) from int_session_candidates x
+                 where x.gym_id = c.gym_id and x.muscle_group_id = c.muscle_group_id
+                   and x.tied_groups > 1 and x.tie_day <> 1 and x.candidate_rank < c.candidate_rank)
+            from mart_plan_session s join {FILLS}
+            where s.plan_id = '{plan}' and s.day_number = 1 and s.pick = 'first'""").fetchall()
+        assert len(rows) >= 9
+        assert all(rank - skipped <= 3 for _, rank, _, skipped in rows), (plan, rows)
         # the stagger is kept: the groups do not all take their first candidate
-        assert len({rank for group, rank, pool in rows if pool > 2}) > 1
+        assert len({rank for _, rank, pool, _ in rows if pool > 2}) > 1
 
 
 def test_a_group_with_two_guided_candidates_rotates_among_guided_only(con):
-    rows = con.execute("""select s.plan_id, c.muscle_group_id, c.guided
-        from mart_plan_session s join int_session_candidates c using (gym_id, exercise_id)
+    rows = con.execute(f"""select s.plan_id, c.muscle_group_id, c.guided
+        from mart_plan_session s join {FILLS}
         where s.kind = 'strength' and exists (
             select 1 from int_session_candidates x
             where x.gym_id = c.gym_id and x.muscle_group_id = c.muscle_group_id and x.guided
@@ -346,7 +491,7 @@ def test_second_exercise_is_days_per_week_ranks_on(tmp_path):
                        "where muscle_group_id = 'grp_chest'").fetchone()[0]
     assert pool == 4
     rows = con.execute("""select s.day_number, c.candidate_rank
-        from mart_plan_session s join int_session_candidates c using (gym_id, exercise_id)
+        from mart_plan_session s join int_session_candidates c using (gym_id, exercise_id, muscle_group_id)
         where c.muscle_group_id = 'grp_chest' order by 1, 2""").fetchall()
     days = {}
     for day, rank in rows:
@@ -357,35 +502,35 @@ def test_second_exercise_is_days_per_week_ranks_on(tmp_path):
 def test_second_exercise_is_the_next_rank_in_a_small_pool(tmp_path):
     con = _gym(tmp_path, [("chest press machine", 1), ("pec fly and rear delt machine", 1)])
     chest = con.execute("""select s.day_number, c.candidate_rank, c.rotation_pool
-        from mart_plan_session s join int_session_candidates c using (gym_id, exercise_id)
+        from mart_plan_session s join int_session_candidates c using (gym_id, exercise_id, muscle_group_id)
         where c.muscle_group_id = 'grp_chest' order by 1, 2""").fetchall()
     assert chest == [(1, 1, 2), (1, 2, 2), (2, 1, 2), (2, 2, 2), (3, 1, 2), (3, 2, 2)]
 
 
 def test_major_groups_are_in_every_day_and_minor_groups_take_turns(con):
     """7 major groups go in every day; the minor groups fill the slots left, and each day
-    starts at the minor group after the last one of the day before. Sample club A has 4
-    minor groups with an exercise and a 45-minute day has 2 slots left for them."""
+    starts at the minor group after the last one of the day before. Each sample gym has 5
+    minor groups with a candidate and a 45-minute day has 2 slots left for them."""
     for plan, gym in ((A3, "gym_sample_a"), (B3, "gym_sample_b")):
         have = {r[0] for r in con.execute(f"select distinct muscle_group_id from int_session_candidates "
                                           f"where gym_id = '{gym}' and kind = 'strength'").fetchall()}
         assert set(MAJOR) <= have
         minors = [g for g in MINOR if g in have]
-        assert len(minors) == 4
+        assert minors == MINOR[:5]
         seen = {}
         for day, rows in _days(_strength(con, plan)).items():
             groups = [r[4] for r in rows]
             assert len(groups) == 9 and len(set(groups)) == 9
             assert set(MAJOR) <= set(groups), (plan, day)
-            start = ((day - 1) * 2) % 4
-            assert set(groups) - set(MAJOR) == {minors[start], minors[(start + 1) % 4]}, (plan, day)
+            start = ((day - 1) * 2) % 5
+            assert set(groups) - set(MAJOR) == {minors[start], minors[(start + 1) % 5]}, (plan, day)
             # guided rows run in the fixed group order, large groups first
             order = [(MAJOR + MINOR).index(r[4]) for r in rows if r[5]]
             assert order == sorted(order), (plan, day)
             for g in groups:
                 seen[g] = seen.get(g, 0) + 1
         assert all(seen[g] == 3 for g in MAJOR)
-        assert [seen[g] for g in minors] == [2, 2, 1, 1]
+        assert [seen[g] for g in minors] == [2, 1, 1, 1, 1]
         flags = _day_flags(con, plan)
         assert all("groups left out by strength minutes" in flags[d] for d in (1, 2, 3))
 
@@ -408,17 +553,24 @@ def test_a_short_day_keeps_the_first_major_groups(tmp_path, con):
     short.close()
 
 
-def test_one_exercise_per_group_before_any_second(con):
-    for plan, gym in ((A2, "gym_sample_a"), (B2, "gym_sample_b")):
-        have = {r[0] for r in con.execute(f"select distinct muscle_group_id from int_session_candidates "
-                                          f"where gym_id = '{gym}' and kind = 'strength'").fetchall()}
-        for day, rows in _days(_strength(con, plan)).items():
-            groups = [r[4] for r in rows]
-            assert set(groups) == have  # 12 slots, 11 groups
-            assert len(groups) == 12 and max(groups.count(g) for g in have) == 2
-            twice = [g for g in have if groups.count(g) == 2]
-            assert twice == ["grp_chest"]  # the first group in display order with two candidates
-            assert len({r[2] for r in rows}) == 12
+def test_one_exercise_per_group_before_any_second(tmp_path):
+    """4 machines, 3 muscle groups, 9 slots a day: every group has its first exercise, and
+    a group with another candidate has a second one; no group has three."""
+    con = _gym(tmp_path, [("chest press machine", 1), ("pec fly and rear delt machine", 1),
+                          ("lat pulldown", 1), ("seated row machine", 1)])
+    have = dict(con.execute("select muscle_group_id, count(*) from int_session_candidates "
+                            "where kind = 'strength' group by 1").fetchall())
+    assert len(have) >= 3
+    rows = con.execute("select day_number, muscle_group_id, pick, exercise_id from mart_plan_session "
+                       "where kind = 'strength'").fetchall()
+    for day in (1, 2, 3):
+        firsts = [g for d, g, pk, _ in rows if d == day and pk == "first"]
+        seconds = [g for d, g, pk, _ in rows if d == day and pk == "second"]
+        assert sorted(firsts) == sorted(have)
+        assert sorted(seconds) == sorted(g for g, n in have.items() if n >= 2)
+        used = [e for d, _, _, e in rows if d == day]
+        assert len(used) == len(set(used))
+    assert sum(1 for r in rows if r[2] == "second") >= 3
 
 
 def test_no_two_exercises_in_a_row_share_their_top_prime_mover(con):
@@ -467,8 +619,8 @@ def test_same_prime_mover_twice_moves_apart_when_it_can(tmp_path):
 
 def test_a_day_of_two_exercises_with_one_prime_mover_is_flagged(tmp_path):
     con = _gym(tmp_path, [("chest press machine", 1), ("pec fly and rear delt machine", 1)])
-    rows = con.execute(f"""select s.day_number, s.slot, t.top_muscle_id, s.flag
-        from mart_plan_session s join {TOP} t using (exercise_id)
+    rows = con.execute(f"""select s.day_number, s.slot, c.top_muscle_id, s.flag
+        from mart_plan_session s join {FILLS}
         where s.kind = 'strength' order by 1, 2""").fetchall()
     chest_only = con.execute("select count(distinct muscle_group_id), count(distinct top_muscle_id) "
                              "from int_session_candidates where kind = 'strength'").fetchone()
@@ -535,34 +687,52 @@ def test_cardio_row_closes_each_day_and_rotates_the_gym_machines(con):
         assert all(r[3:8] == (None, None, None, None, None) and float(r[8]) == 30.0 for r in rows)
 
 
-def test_cardio_met_is_the_moderate_row_or_a_flag(con):
-    rows = dict(con.execute(f"select equipment_type_id, (met, flag) from mart_plan_session "
-                            f"where kind = 'cardio' and day_number in (1, 2)").fetchall())
-    assert float(rows["eqt_ski_erg"][0]) == 10.5 and rows["eqt_ski_erg"][1] is None
-    for t in ("eqt_vertical_climber", "eqt_recumbent_stepper", "eqt_rope_trainer"):
-        assert rows[t][0] is None and "no moderate MET row" in rows[t][1]
+def test_cardio_met_is_in_the_moderate_range_or_a_flag(con):
+    """rule_074: moderate is 3.0 to 5.9 METs. The sample gyms' machines have no row in it
+    (the ski erg rows are 10.5 and 18.0; the other three have no Compendium row)."""
+    low, high = con.execute("select value_low, value_high from ref_program_rule "
+                            "where rule_id = 'rule_074'").fetchone()
+    assert (float(low), float(high)) == (3.0, 5.9)
+    rows = con.execute("select equipment_type_id, met, flag from mart_plan_session "
+                       "where kind = 'cardio'").fetchall()
+    assert len(rows) == 6
+    assert all(met is None and "no MET in the moderate range" in flag for _, met, flag in rows)
 
 
 @pytest.mark.parametrize("name, met", [
-    ("elliptical", 5.0),        # "Elliptical, moderate effort"; the vigorous row is left
+    ("elliptical", 5.0),        # "Elliptical, moderate effort"
     ("rowing machine", 5.0),    # "below 100 watts, moderate effort"
     ("air bike", 4.3),          # "moderate effort"
-    ("upright bike", 5.0),      # no exact row: "60 watts, light to moderate effort", the lowest code
-    ("ski erg", 10.5),          # no exact row: "slow to moderate pace"
-    ("treadmill", None),        # rows by speed, none says moderate
-    ("stair climber", None),    # "general"
+    ("upright bike", 3.5),      # no row says moderate alone: the lowest code in range, 01210
+    ("treadmill", 3.0),         # 17349, 2.0 to 2.4 mph; the slower rows are under 3.0
+    ("curved treadmill", 5.3),  # 12405
+    ("arm ergometer", 3.5),     # 02118; the other rows are under 3.0
+    ("ski erg", None),          # 10.5 and 18.0
+    ("stair climber", None),    # 9.3
+    ("indoor cycle", None),     # 9.0 and 8.8
+    ("vertical climber", None), # no Compendium row
 ])
 def test_met_pick_rule(tmp_path, name, met):
     con = _gym(tmp_path, [(name, 1), ("chest press machine", 1)])
     got = con.execute("select distinct met, flag from mart_plan_session where kind = 'cardio'").fetchall()
     assert len(got) == 1
     if met is None:
-        assert got[0][0] is None and "no moderate MET row" in got[0][1]
+        assert got[0][0] is None and "no MET in the moderate range" in got[0][1]
     else:
         assert float(got[0][0]) == met and "MET" not in (got[0][1] or "")
 
 
-def test_exact_moderate_row_wins_over_a_range_row(con):
+def test_met_range_is_read_from_the_rule_table(con):
+    con.execute("update ref_program_rule set value_low = 9.0, value_high = 11.0 where rule_id = 'rule_074'")
+    sql = (__import__("gym_atlas.build", fromlist=["SQL_DIR"]).SQL_DIR / "03_intermediate" /
+           "int_session_candidates.sql").read_text(encoding="utf-8")
+    con.execute(sql)
+    met = con.execute("select met from int_session_candidates where gym_id = 'gym_sample_a' "
+                      "and equipment_type_id = 'eqt_ski_erg'").fetchone()[0]
+    assert float(met) == 10.5
+
+
+def test_explicit_moderate_row_wins_over_a_lower_code_in_range(con):
     con.execute("""insert into ref_cardio_met values
         ('eqt_elliptical', '02001', 'Elliptical, light to moderate effort', 3.3, false, 'ex_elliptical',
          'src_compendium_2024')""")
@@ -640,13 +810,13 @@ def test_every_plan_has_a_row_for_every_muscle_group(con):
 def test_group_with_no_exercise_is_a_flagged_gap(con):
     rows = con.execute(f"""select muscle_group_id, weekly_sets, sessions_with_group, flag
         from mart_plan_muscle_week where plan_id = '{A3}'
-          and muscle_group_id in ('grp_lower_back', 'grp_forearms')""").fetchall()
-    assert len(rows) == 2
+          and muscle_group_id = 'grp_forearms'""").fetchall()
+    assert len(rows) == 1
     for group, weekly, sessions, flag in rows:
         assert weekly == 0 and "no exercise available" in flag, group
     gaps = con.execute("select count(*) from mart_plan_muscle_week "
                        "where flag like '%no exercise available%'").fetchone()[0]
-    assert gaps == 8  # 2 groups in each of the 4 plans
+    assert gaps == 4  # the forearms in each of the 4 plans
     assert con.execute("""select count(*) from mart_plan_muscle_week w
         where (flag like '%no exercise available%') = exists (
             select 1 from int_session_candidates c
@@ -654,14 +824,12 @@ def test_group_with_no_exercise_is_a_flagged_gap(con):
 
 
 def test_weekly_sets_come_from_the_exercise_muscle_table(con):
-    """weekly_sets: sets of exercises whose top prime mover is in the group;
+    """weekly_sets: sets of the exercises that fill the group's slot;
     prime_mover_sets: sets of exercises with any prime mover in the group;
     sessions_with_group: days with such an exercise."""
     want = con.execute(f"""
         with rows as (select * from mart_plan_session where kind = 'strength'),
-        top as (select r.plan_id, m.muscle_group_id, sum(r.sets) as n
-                from rows r join {TOP} t using (exercise_id)
-                join dim_muscle m on m.muscle_id = t.top_muscle_id group by all),
+        top as (select r.plan_id, r.muscle_group_id, sum(r.sets) as n from rows r group by all),
         anyp as (select plan_id, muscle_group_id, sum(sets) as n, count(distinct day_number) as d
                  from (select distinct r.plan_id, r.day_number, r.slot, r.sets, m.muscle_group_id
                        from rows r join fact_exercise_muscle f using (exercise_id)
@@ -703,10 +871,11 @@ def test_weekly_flags_follow_the_rule_rows(con):
     ("sch_1d_30s_0c", "split_full_body_2", 1, "no sourced split for this many days"),
     ("sch_5d_30s_0c", "split_full_body_3", 5, "no sourced split for this many days"),
     ("sch_7d_30s_15c", "split_full_body_2", 7, "no sourced split for this many days"),
-    # dim_split_template has a split of 2, 3 and 4 days: the request names another one
+    # dim_split_template has a full body split of 2 and of 3 days: the request names the other one
     ("sch_3d_45s_30c", "split_full_body_2", 3, "split does not match the schedule"),
     ("sch_2d_60s_0c", "split_full_body_3", 2, "split does not match the schedule"),
-    ("sch_4d_45s_15c", "split_full_body_3", 4, "split does not match the schedule"),
+    # 4 days: the only 4-day split is upper/lower, which is not built
+    ("sch_4d_45s_15c", "split_full_body_3", 4, "no sourced split for this many days"),
 ])
 def test_split_of_other_days_builds_full_body_days_and_flags_every_row(
         tmp_path, schedule, split, days, flag):
@@ -717,9 +886,8 @@ def test_split_of_other_days_builds_full_body_days_and_flags_every_row(
     rows = con.execute("select day_number, kind, flag from mart_plan_session").fetchall()
     assert {r[0] for r in rows} == set(range(1, days + 1))
     assert all(flag in r[2] and other not in r[2] for r in rows)
-    per_day = con.execute("select count(distinct muscle_group_id) from (select s.day_number, "
-                          "c.muscle_group_id from mart_plan_session s join int_session_candidates c "
-                          "using (gym_id, exercise_id)) group by day_number").fetchall()
+    per_day = con.execute("select count(distinct muscle_group_id) from mart_plan_session "
+                          "where kind = 'strength' group by day_number").fetchall()
     assert len(per_day) == days and len({n for (n,) in per_day}) == 1  # every day is full body
     week = con.execute("select sessions_with_group, flag from mart_plan_muscle_week").fetchall()
     assert len(week) == 13
@@ -780,16 +948,27 @@ def test_data_tests_pass_on_samples(con):
     # sessions: an exercise the gym cannot do, in the chest slot (so chest is also left out)
     (f"update mart_plan_session set exercise_id = 'ex_dumbbell_bench_press' "
      f"where plan_id = '{B3}' and day_number = 1 and slot = 1", "plan_session_rules", 2),
-    # a day over its strength minutes
+    # a day over its strength minutes: also a cardio row that is not last, the same exercise
+    # twice in the day and two first rows for one group
     (f"insert into mart_plan_session select * replace (11 as slot) from mart_plan_session "
-     f"where plan_id = '{A3}' and day_number = 1 and slot = 1", "plan_session_rules", 2),
+     f"where plan_id = '{A3}' and day_number = 1 and slot = 1", "plan_session_rules", 4),
     # a cardio row in a plan with no cardio minutes
     (f"insert into mart_plan_session select * replace ('{A2}' as plan_id, 'sch_2d_60s_0c' as schedule_id, "
      f"'split_full_body_2' as split_id, 13 as slot) from mart_plan_session "
      f"where plan_id = '{A3}' and day_number = 1 and kind = 'cardio'", "plan_session_rules", 1),
-    # a cardio machine the gym does not have
+    # a cardio machine the gym does not have (and the name on the row is now another machine's)
     (f"update mart_plan_session set equipment_type_id = 'eqt_treadmill' "
+     f"where plan_id = '{A3}' and day_number = 1 and kind = 'cardio'", "plan_session_rules", 2),
+    # a wrong name, a wrong pick, a group on a cardio row
+    (f"update mart_plan_session set exercise_name = 'Chest press' "
+     f"where plan_id = '{A3}' and day_number = 1 and slot = 1", "plan_session_rules", 1),
+    (f"update mart_plan_session set pick = 'third' "
+     f"where plan_id = '{A3}' and day_number = 1 and slot = 1", "plan_session_rules", 1),
+    (f"update mart_plan_session set muscle_group_id = 'grp_core' "
      f"where plan_id = '{A3}' and day_number = 1 and kind = 'cardio'", "plan_session_rules", 1),
+    # a tied exercise whose two rows have the same tie_day
+    ("update int_session_candidates set tie_day = 1 where gym_id = 'gym_sample_a' "
+     "and exercise_id = 'ex_seated_leg_press'", "session_candidates_rules", 2),
     # a missing day; a gap in the slots (also room for one more exercise, unflagged, and a major
     # group left out); a wrong plan id
     (f"delete from mart_plan_session where plan_id = '{A3}' and day_number = 2", "plan_session_rules", 1),
@@ -800,10 +979,10 @@ def test_data_tests_pass_on_samples(con):
     (f"update mart_plan_session set exercise_id = 'ex_machine_chest_press', "
      f"equipment_type_id = 'eqt_chest_press' "
      f"where plan_id = '{A3}' and day_number = 1 and slot = 2", "plan_session_rules", 2),
-    # a minor group in the place of a major one
+    # a minor group in the place of a major one (and the names on the row are the old ones)
     (f"update mart_plan_session set exercise_id = 'ex_standing_calf_raise', "
-     f"equipment_type_id = 'eqt_calf_raise_standing' "
-     f"where plan_id = '{A3}' and day_number = 1 and slot = 1", "plan_session_rules", 1),
+     f"equipment_type_id = 'eqt_calf_raise_standing', muscle_group_id = 'grp_calves' "
+     f"where plan_id = '{A3}' and day_number = 1 and slot = 1", "plan_session_rules", 2),
     # candidates: a leg raise as a front thigh candidate, a wrong pool, a wrong family
     ("update int_session_candidates set rotation_pool = rotation_pool + 1 where gym_id = 'gym_sample_b' "
      "and muscle_group_id = 'grp_calves'", "session_candidates_rules", 1),

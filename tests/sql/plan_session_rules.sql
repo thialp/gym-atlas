@@ -7,18 +7,19 @@
 --   2. kind is not strength, cardio or none
 --   3. a strength row whose exercise the gym's equipment does not allow
 --      (int_gym_exercise_available), is a cardio exercise, is not a candidate
---      (int_session_candidates), or whose equipment_type_id is not among the
---      types the gym does it with
+--      for the group it fills (int_session_candidates), or whose
+--      equipment_type_id is not among the types the gym does it with
 --   4. a day whose strength minutes pass the schedule's strength minutes
 --   5. a cardio row in a plan with no cardio minutes, on a type that is not a
 --      cardio type at the gym, with minutes other than the schedule's cardio
---      minutes, or with an empty met and no flag "no moderate MET row"
+--      minutes, or with an empty met and no flag "no MET in the moderate range"
 --   6. a cardio row that is not the day's last slot, or a second cardio row
 --      in a day
 --   7. a day whose slots are not 1 to the number of its rows
 --   8. a day of a plan the request and the schedule call for has no row
---   9. two strength rows in a row with the same top prime mover (highest
---      involvement, then muscle_id) in a day of three or more strength rows,
+--   9. two strength rows in a row with the same top prime mover (in the group
+--      the row fills: highest involvement of the exercise, then muscle_id) in
+--      a day of three or more strength rows,
 --      or in a day of two with no flag "same prime mover in a row"
 --  10. a day with cardio minutes, no cardio row and no flag "no cardio
 --      machine"
@@ -26,14 +27,24 @@
 --      not filled"
 --  12. the split flag of a row is not what the split and the schedule give:
 --      none when they have the same days per week; "split does not match the
---      schedule" when they differ and dim_split_template has a split with the
---      schedule's days; else "no sourced split for this many days"
+--      schedule" when they differ and dim_split_template has a full body
+--      split with the schedule's days; else "no sourced split for this many
+--      days"
 --  13. a day holds an exercise of a minor group, or two of one group, while a
 --      major group with a candidate at the gym has none (major: chest, upper
---      back, shoulders, front thigh, back thigh, glutes, core)
---  14. the flag "groups left out by strength minutes" is on a day that holds
---      every group with a candidate at the gym, or is missing on a day that
---      leaves one out
+--      back, shoulders, front thigh, back thigh, glutes, core) and the day
+--      has no flag "groups left out by a shared exercise"
+--  14. a flag for groups left out ("groups left out by strength minutes" or
+--      "groups left out by a shared exercise") is on a day that holds every
+--      group with a candidate at the gym, or none is on a day that leaves
+--      one out; or the shared-exercise flag is on a day where every group
+--      left out has a candidate that is not tied and whose exercise is not in
+--      the day
+--  15. the same exercise twice in a day
+--  16. muscle_group_id or pick is empty on a strength row or set on another
+--      row; pick is not first or second; a group has two first or two second
+--      rows in a day, or a second with no first; exercise_name or
+--      equipment_name is not the name in dim_exercise or dim_equipment_type
 with
 at_gym as (
     select distinct m.gym_id, m.equipment_type_id
@@ -65,13 +76,13 @@ gym_group as (
     where kind = 'strength'
 ),
 day_group as (
-    -- the group of each strength row, from the candidate row of its gym and exercise
-    select s.plan_id, s.gym_id, s.day_number, c.muscle_group_id, count(*) as exercises
+    -- the group each strength row fills
+    select s.plan_id, s.gym_id, s.day_number, s.muscle_group_id, count(*) as exercises,
+           count(*) filter (s.pick = 'first') as firsts,
+           count(*) filter (s.pick = 'second') as seconds
     from mart_plan_session s
-    join int_session_candidates c
-      on c.gym_id = s.gym_id and c.kind = 'strength' and c.exercise_id = s.exercise_id
     where s.kind = 'strength'
-    group by s.plan_id, s.gym_id, s.day_number, c.muscle_group_id
+    group by s.plan_id, s.gym_id, s.day_number, s.muscle_group_id
 ),
 missing_group as (
     select d.plan_id, d.day_number, g.muscle_group_id, g.is_major
@@ -86,11 +97,12 @@ strength_muscle as (
     select
         s.plan_id, s.day_number, s.slot, s.flag,
         (select min(f.muscle_id) from fact_exercise_muscle f
+         join dim_muscle g on g.muscle_id = f.muscle_id
          where f.exercise_id = s.exercise_id and f.role = 'prime mover'
+           and g.muscle_group_id = s.muscle_group_id
            and not exists (select 1 from fact_exercise_muscle x
                            where x.exercise_id = f.exercise_id and x.role = 'prime mover'
-                             and (x.involvement > f.involvement
-                                  or (x.involvement = f.involvement and x.muscle_id < f.muscle_id)))
+                             and x.involvement > f.involvement)
         ) as top_muscle_id
     from mart_plan_session s
     where s.kind = 'strength'
@@ -115,7 +127,8 @@ where s.kind = 'strength'
                                        s.equipment_type_id))
        or not exists (select 1 from int_session_candidates k
                       where k.gym_id = s.gym_id and k.kind = 'strength'
-                        and k.exercise_id = s.exercise_id)
+                        and k.exercise_id = s.exercise_id
+                        and k.muscle_group_id = s.muscle_group_id)
        or exists (select 1 from dim_exercise e
                   where e.exercise_id = s.exercise_id and e.tier = 'cardio'))
 union all
@@ -134,7 +147,7 @@ where s.kind = 'cardio'
                       join dim_equipment_type q on q.equipment_type_id = g.equipment_type_id
                       where g.gym_id = s.gym_id and g.equipment_type_id = s.equipment_type_id
                         and q.category = 'cardio')
-       or (s.met is null and coalesce(s.flag, '') not like '%no moderate MET row%'))
+       or (s.met is null and coalesce(s.flag, '') not like '%no MET in the moderate range%'))
 union all
 select s.plan_id, s.day_number, s.slot, 'cardio row is not the last slot of the day'
 from mart_plan_session s
@@ -190,7 +203,10 @@ where exists (select 1 from dim_schedule c where c.schedule_id = s.schedule_id)
                 = (select count(*) from dim_split_template x where x.split_id = s.split_id) then ''
            when exists (select 1 from dim_split_template x
                         join dim_schedule c on c.days_per_week = x.days_per_week
-                        where c.schedule_id = s.schedule_id) then 'other split'
+                        where c.schedule_id = s.schedule_id
+                          and not exists (select 1 from dim_split_template y
+                                          where y.split_id = x.split_id and y.focus <> 'full body'))
+               then 'other split'
            else 'no split' end
 union all
 select m.plan_id, m.day_number, null, 'major group left out while a minor group or a second exercise is in'
@@ -200,9 +216,46 @@ where m.is_major
               join gym_group g on g.gym_id = x.gym_id and g.muscle_group_id = x.muscle_group_id
               where x.plan_id = m.plan_id and x.day_number = m.day_number
                 and (not g.is_major or x.exercises > 1))
+  and not exists (select 1 from day d
+                  where d.plan_id = m.plan_id and d.day_number = m.day_number
+                    and d.flags like '%groups left out by a shared exercise%')
 union all
 select d.plan_id, d.day_number, null, 'flag for groups left out does not match the day'
 from day d
-where (d.flags like '%groups left out by strength minutes%')
+where (d.flags like '%groups left out by strength minutes%'
+       or d.flags like '%groups left out by a shared exercise%')
       <> exists (select 1 from missing_group m
-                 where m.plan_id = d.plan_id and m.day_number = d.day_number);
+                 where m.plan_id = d.plan_id and m.day_number = d.day_number)
+   or (d.flags like '%groups left out by a shared exercise%'
+       and not exists (
+           -- a group left out with no free candidate: each is in the day or tied
+           select 1 from missing_group m
+           where m.plan_id = d.plan_id and m.day_number = d.day_number
+             and not exists (select 1 from int_session_candidates c
+                             where c.gym_id = d.gym_id and c.kind = 'strength'
+                               and c.muscle_group_id = m.muscle_group_id
+                               and c.tied_groups = 1
+                               and not exists (select 1 from mart_plan_session s
+                                               where s.plan_id = d.plan_id
+                                                 and s.day_number = d.day_number
+                                                 and s.exercise_id = c.exercise_id))))
+union all
+select s.plan_id, s.day_number, null, 'same exercise twice in a day'
+from mart_plan_session s
+where s.kind = 'strength'
+group by s.plan_id, s.day_number, s.exercise_id
+having count(*) > 1
+union all
+select s.plan_id, s.day_number, s.slot, 'group, pick or a name is wrong'
+from mart_plan_session s
+where (s.kind = 'strength') <> (s.muscle_group_id is not null)
+   or (s.kind = 'strength') <> (s.pick is not null)
+   or s.pick not in ('first', 'second')
+   or s.exercise_name is distinct from (select min(e.name) from dim_exercise e
+                                        where e.exercise_id = s.exercise_id)
+   or s.equipment_name is distinct from (select min(q.name) from dim_equipment_type q
+                                         where q.equipment_type_id = s.equipment_type_id)
+union all
+select d.plan_id, d.day_number, null, 'group has two first or two second rows, or a second with no first'
+from day_group d
+where d.firsts > 1 or d.seconds > 1 or (d.seconds = 1 and d.firsts = 0);

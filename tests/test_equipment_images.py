@@ -37,3 +37,14 @@ def test_build_scripts_reproduce_the_drawings(tmp_path):
         subprocess.run([sys.executable, s], cwd=TOOLS, check=True, capture_output=True)
     cmp = filecmp.dircmp(copy, IMG)
     assert not cmp.diff_files and not cmp.left_only and not cmp.right_only
+
+
+def test_style_guide_and_readme_name_the_data_license():
+    style = (TOOLS / "style.md").read_text(encoding="utf-8")
+    assert "DATA_LICENSE" in style and "CC BY 4.0" in style
+    assert "repository license" not in style
+    assert "CC BY 4.0" in (ROOT / "DATA_LICENSE").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "data/reference/images/equipment/<equipment_type_id>.svg" in readme
+    dictionary = (ROOT / "docs" / "data_dictionary.md").read_text(encoding="utf-8")
+    assert "## data/reference/images/equipment" in dictionary

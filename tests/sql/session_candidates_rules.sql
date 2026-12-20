@@ -4,12 +4,15 @@
 -- above 0.
 --   1. a strength row whose exercise is not in int_gym_exercise_available for
 --      the gym, or is a cardio exercise
---   2. an available exercise outside the cardio tier has no strength row,
---      unless its top prime mover is in the front thigh group and is not the
---      quadriceps or one of its heads
---   3. top_muscle_id is not a prime mover of the exercise, another prime mover
---      of the exercise comes before it (higher involvement, or the same and a
---      lower muscle_id), or muscle_group_id is not that muscle's group
+--   2. an available exercise outside the cardio tier has no strength row in
+--      a muscle group that holds one of its top prime movers (the prime
+--      movers with its highest involvement), unless one of its top prime
+--      movers is in the front thigh group and is not the quadriceps or one of
+--      its heads
+--   3. top_muscle_id is not a prime mover of the exercise in the row's group,
+--      involvement is not its level, another prime mover of the exercise has
+--      a higher level, or one in the row's group has the same level and a
+--      lower muscle_id
 --   4. equipment_type_id is not a primary or alternative type of the exercise
 --      at the gym, or the primary type is at the gym and another type is used
 --   5. a strength row comes before a row of its gym and group that sorts ahead
@@ -21,8 +24,8 @@
 --   7. a cardio row whose type is not a cardio type at the gym
 --   8. a cardio type at the gym has no cardio row
 --   9. kind is not strength or cardio
---  10. a front thigh row whose top prime mover is not the quadriceps or one of
---      its heads
+--  10. a row of an exercise with a top prime mover in the front thigh group
+--      that is not the quadriceps or one of its heads
 --  11. group_tier and group_position are not the fixed plan order: major
 --      chest 1, upper back 2, shoulders 3, front thigh 4, back thigh 5,
 --      glutes 6, core 7; minor biceps and front arm 8, triceps 9, lower back
@@ -31,6 +34,10 @@
 --      mover of the exercise, or guided is not the type's guided value
 --  13. rotation_pool is not the guided rows of the gym and group when there
 --      are two or more, else all its rows
+--  15. the same gym, exercise and group twice; tied_groups is not the number
+--      of the exercise's rows at the gym; tie_day is outside 1 to tied_groups;
+--      or two rows of one exercise at a gym share a tie_day (so the exercise
+--      could be in a day twice)
 --  14. cardio_family is not the family of the type, family_position is not
 --      its order among the gym's families (treadmill, elliptical, bike,
 --      rower, climber, ski erg, other), or families is not their number
@@ -71,18 +78,23 @@ cardio_family as (
     from cardio c
     left join family f on f.equipment_type_id = c.equipment_type_id
 ),
-not_quad_led as (
-    -- exercises whose top prime mover is in the front thigh group and is not a quadriceps head
-    select f.exercise_id
+top_level as (
+    -- each exercise's prime mover rows at its highest prime mover level
+    select f.exercise_id, f.muscle_id, f.involvement, m.muscle_group_id, m.part_of_muscle_id
     from fact_exercise_muscle f
     join dim_muscle m on m.muscle_id = f.muscle_id
-    where f.role = 'prime mover' and m.muscle_group_id = 'grp_front_thigh'
-      and m.muscle_id <> 'mus_quadriceps_femoris'
-      and m.part_of_muscle_id is distinct from 'mus_quadriceps_femoris'
+    where f.role = 'prime mover'
       and not exists (select 1 from fact_exercise_muscle x
                       where x.exercise_id = f.exercise_id and x.role = 'prime mover'
-                        and (x.involvement > f.involvement
-                             or (x.involvement = f.involvement and x.muscle_id < f.muscle_id)))
+                        and x.involvement > f.involvement)
+),
+not_quad_led as (
+    -- exercises with a top prime mover in the front thigh group that is not a quadriceps head
+    select distinct exercise_id
+    from top_level
+    where muscle_group_id = 'grp_front_thigh'
+      and muscle_id <> 'mus_quadriceps_femoris'
+      and part_of_muscle_id is distinct from 'mus_quadriceps_femoris'
 )
 select c.gym_id, c.exercise_id as subject, 'exercise is not available at the gym' as problem
 from strength c
@@ -90,24 +102,23 @@ where not exists (select 1 from int_gym_exercise_available a
                   where a.gym_id = c.gym_id and a.exercise_id = c.exercise_id)
    or exists (select 1 from dim_exercise e where e.exercise_id = c.exercise_id and e.tier = 'cardio')
 union all
-select a.gym_id, a.exercise_id, 'available exercise has no row'
+select distinct a.gym_id, a.exercise_id, 'available exercise has no row in a group of its top prime movers'
 from int_gym_exercise_available a
+join top_level t on t.exercise_id = a.exercise_id
 where exists (select 1 from dim_exercise e where e.exercise_id = a.exercise_id and e.tier <> 'cardio')
   and not exists (select 1 from not_quad_led n where n.exercise_id = a.exercise_id)
   and not exists (select 1 from strength c
-                  where c.gym_id = a.gym_id and c.exercise_id = a.exercise_id)
+                  where c.gym_id = a.gym_id and c.exercise_id = a.exercise_id
+                    and c.muscle_group_id = t.muscle_group_id)
 union all
 select c.gym_id, c.exercise_id, 'top prime mover or its group is wrong'
 from strength c
-where not exists (select 1 from fact_exercise_muscle f
-                  where f.exercise_id = c.exercise_id and f.muscle_id = c.top_muscle_id
-                    and f.role = 'prime mover' and f.involvement = c.involvement)
-   or exists (select 1 from fact_exercise_muscle f
-              where f.exercise_id = c.exercise_id and f.role = 'prime mover'
-                and (f.involvement > c.involvement
-                     or (f.involvement = c.involvement and f.muscle_id < c.top_muscle_id)))
-   or not exists (select 1 from dim_muscle m
-                  where m.muscle_id = c.top_muscle_id and m.muscle_group_id = c.muscle_group_id)
+where not exists (select 1 from top_level t
+                  where t.exercise_id = c.exercise_id and t.muscle_id = c.top_muscle_id
+                    and t.muscle_group_id = c.muscle_group_id and t.involvement = c.involvement)
+   or exists (select 1 from top_level t
+              where t.exercise_id = c.exercise_id and t.muscle_group_id = c.muscle_group_id
+                and t.muscle_id < c.top_muscle_id)
 union all
 select c.gym_id, c.exercise_id, 'equipment type is not the one the gym does the exercise on'
 from strength c
@@ -161,7 +172,7 @@ select c.gym_id, coalesce(c.exercise_id, c.equipment_type_id), 'kind is not stre
 from int_session_candidates c
 where c.kind is null or c.kind not in ('strength', 'cardio')
 union all
-select c.gym_id, c.exercise_id, 'front thigh row is not led by the quadriceps'
+select c.gym_id, c.exercise_id, 'exercise has a top prime mover in the front thigh that is not the quadriceps'
 from strength c
 where exists (select 1 from not_quad_led n where n.exercise_id = c.exercise_id)
 union all
@@ -195,4 +206,15 @@ where c.cardio_family is distinct from c.want_family
           select count(distinct x.family_order) from cardio_family x
           where x.gym_id = c.gym_id and x.family_order <= c.family_order)
    or c.families is distinct from (
-          select count(distinct x.family_order) from cardio_family x where x.gym_id = c.gym_id);
+          select count(distinct x.family_order) from cardio_family x where x.gym_id = c.gym_id)
+union all
+select c.gym_id, c.exercise_id, 'tie columns are wrong'
+from strength c
+where (select count(*) from strength x
+       where x.gym_id = c.gym_id and x.exercise_id = c.exercise_id
+         and x.muscle_group_id = c.muscle_group_id) > 1
+   or c.tied_groups is distinct from (select count(*) from strength x
+                                      where x.gym_id = c.gym_id and x.exercise_id = c.exercise_id)
+   or c.tie_day is null or c.tie_day < 1 or c.tie_day > c.tied_groups
+   or (select count(*) from strength x
+       where x.gym_id = c.gym_id and x.exercise_id = c.exercise_id and x.tie_day = c.tie_day) > 1;

@@ -1,6 +1,6 @@
 # Equipment illustration style guide
 
-This guide covers the drawings Gym Atlas shows when someone taps "see the machine". There is one drawing per equipment type in data/reference/dim_equipment_type.csv. Every drawing is our own work, generic and brandless, and is released under the repository license.
+This guide covers the drawings Gym Atlas shows when someone taps "see the machine". There is one drawing per equipment type in data/reference/dim_equipment_type.csv. Every drawing is our own work, generic and brandless. The files are in data/reference/images/equipment/, so the data license of this repository covers them: CC BY 4.0, see DATA_LICENSE.
 
 ## What a drawing is for
 

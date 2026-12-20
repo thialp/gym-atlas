@@ -10,6 +10,7 @@ import pytest
 from gym_atlas.build import REPO_ROOT
 
 README = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+DRAWINGS = (REPO_ROOT / "data" / "reference" / "images" / "equipment" / "*.svg").as_posix()
 EVIDENCE = (REPO_ROOT / "data" / "reference" / "sources" / "exercise_muscle_evidence.csv").as_posix()
 STUDY = "(url like '%doi.org%' or url like '%pmc.ncbi.nlm.nih.gov%')"
 IN_SCOPE = "select count(*) from dim_exercise where in_scope and tier = '{}'"
@@ -149,7 +150,7 @@ CLAIMS = [
     (r"so a (\d+)-minute day has (\d+) and a (\d+)-minute day has (\d+)", [
         SCHEDULE.format("strength_minutes", "> 0"), DAY_SIZE.format("> 0"),
         SCHEDULE.format("strength_minutes", "= 0"), DAY_SIZE.format("= 0")]),
-    (r"int_session_candidates has (\d+) rows: (\d+) strength exercises and (\d+) cardio machines", [
+    (r"int_session_candidates has (\d+) rows: (\d+) strength rows and (\d+) cardio machines", [
         "select count(*) from int_session_candidates",
         "select count(*) from int_session_candidates where kind = 'strength'",
         "select count(*) from int_session_candidates where kind = 'cardio'"]),
@@ -158,17 +159,29 @@ CLAIMS = [
     (r"The (\d+) minor groups \(", [
         "select (select count(*) from dim_muscle_group) - count(distinct muscle_group_id) "
         "from int_session_candidates where group_tier = 'major'"]),
-    (r"mart_plan_session has (\d+) rows: (\d+) strength rows and (\d+) cardio rows\. (\d+) of the "
-     r"cardio rows have no MET", [
+    (r"mart_plan_session has (\d+) rows: (\d+) strength rows and (\d+) cardio rows", [
         "select count(*) from mart_plan_session",
         "select count(*) from mart_plan_session where kind = 'strength'",
-        "select count(*) from mart_plan_session where kind = 'cardio'",
+        "select count(*) from mart_plan_session where kind = 'cardio'"]),
+    (r"All (\d+) cardio rows are on machines with no MET in the moderate range", [
         "select count(*) from mart_plan_session where kind = 'cardio' and met is null "
-        "and flag like '%no moderate MET row%'"]),
+        "and flag like '%no MET in the moderate range%' "
+        "and (select count(*) from mart_plan_session where kind = 'cardio' and met is not null) = 0"]),
+    (r"\(rule_074, (\d+)\.0 to (\d+)\.(\d+) METs\)", [
+        "select floor(value_low)::integer from ref_program_rule where rule_id = 'rule_074'",
+        "select floor(value_high)::integer from ref_program_rule where rule_id = 'rule_074'",
+        "select ((value_high - floor(value_high)) * 10)::integer from ref_program_rule "
+        "where rule_id = 'rule_074'"]),
+    (r"(\d+) equipment drawings, one per equipment type, at data/reference/images/equipment/"
+     r"<equipment_type_id>\.svg\..*?DATA_LICENSE covers them: CC BY 4\.0", [
+        f"select case when count(*) = (select count(*) from dim_equipment_type) then count(*) end "
+        f"from glob('{DRAWINGS}')"]),
     (r"mart_plan_muscle_week has (\d+) rows", ["select count(*) from mart_plan_muscle_week"]),
-    (r"\"no exercise available\": (\d+) rows, the lower back and the forearms in each plan", [
+    (r"\"no exercise available\": (\d+) rows, the forearms in each plan", [
         "select count(*) from mart_plan_muscle_week where flag like '%no exercise available%' "
-        "and muscle_group_id in ('grp_lower_back', 'grp_forearms')"]),
+        "and muscle_group_id = 'grp_forearms' and (select count(*) from mart_plan_muscle_week "
+        "where flag like '%no exercise available%') = (select count(distinct plan_id) "
+        "from mart_plan_muscle_week)"]),
     (r"\(under (\d+) sets a week\) and \"under (\d+) sessions\"", [
         "select value_low::integer from ref_program_rule where rule_id = 'rule_081'",
         "select value_low::integer from ref_program_rule where rule_id = 'rule_055'"]),

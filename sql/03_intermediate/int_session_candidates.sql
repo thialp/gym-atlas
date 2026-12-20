@@ -1,20 +1,33 @@
 -- int_session_candidates: what a plan can pick from at each gym. One row per
--- gym and candidate strength exercise (kind strength), and one row per gym and
--- cardio equipment type at the gym (kind cardio).
+-- gym, candidate strength exercise and muscle group it can fill (kind
+-- strength), and one row per gym and cardio equipment type at the gym (kind
+-- cardio).
 --   Strength rows: the exercises of int_gym_exercise_available outside the
 --   cardio tier.
---     top_muscle_id: the exercise's top prime mover, the prime mover row of
---     fact_exercise_muscle with the highest involvement, then the lowest
---     muscle_id. muscle_group_id is that muscle's group.
---     Front thigh: only an exercise whose top prime mover is the quadriceps
---     or one of its heads is a candidate. An exercise led by the iliopsoas or
---     the sartorius (a leg raise) is not a candidate; it stays in
---     int_gym_exercise_available.
+--     An exercise's top prime movers are its prime mover rows in
+--     fact_exercise_muscle with the highest involvement. It has one row for
+--     each muscle group that holds one of them. When they sit in two groups
+--     (the seated leg press: gluteus maximus and two vastus muscles at 3),
+--     the exercise is a candidate in both. tied_groups is the number of such
+--     groups.
+--     top_muscle_id: the top prime mover in the row's group with the lowest
+--     muscle_id. involvement: the level of the top prime movers.
+--     Front thigh: the row's top prime mover is the quadriceps or one of its
+--     heads. An exercise with the iliopsoas or the sartorius among its top
+--     prime movers (a leg raise, a reverse crunch) is not a candidate in any
+--     group; it stays in int_gym_exercise_available.
+--     tie_day: settles which group has a tied exercise when two groups
+--     want it on one day (mart_plan_session), so no plan holds it twice in a
+--     day: on day d the row with tie_day = ((d - 1) mod tied_groups) + 1.
+--     The tied groups take the days in group order; exercises tied between
+--     the same groups at a gym start one day apart, in exercise_id order.
+--     1 for an exercise that is not tied.
 --     group_tier, group_position: major groups first, in the order chest,
 --     upper back, shoulders, front thigh, back thigh, glutes, core
 --     (positions 1 to 7), then the minor groups biceps and front arm,
 --     triceps, lower back, calves, inner thigh, forearms (8 to 13). Large
---     muscle groups before small ones is ref_program_rule rule_014.
+--     muscle groups before small ones is ref_program_rule rule_014; the order
+--     inside a tier is ours.
 --     equipment_type_id: the type the gym does the exercise on, the primary
 --     type when it is at the gym, else the alternative type at the gym with
 --     the lowest id.
@@ -25,9 +38,10 @@
 --     station, 5 bench or rack, 6 free weight (the category of
 --     equipment_type_id).
 --     candidate_rank: order within the gym and muscle group: guided
---     equipment first; in a major group, exercises with prime_mover_groups of
---     2 or more next; then equipment_rank, involvement from high to low, the
---     number of also-needed types, exercise_id.
+--     equipment first (a Gym Atlas choice; rule_017 states no preference);
+--     in a major group, exercises with prime_mover_groups of 2 or more next;
+--     then equipment_rank, involvement from high to low, the number of
+--     also-needed types, exercise_id.
 --     rotation_pool: the candidates a plan rotates through, ranks 1 to
 --     rotation_pool: the guided candidates when the group has two or more of
 --     them, else all candidates.
@@ -39,13 +53,12 @@
 --     the gym's families, in that order; families: their number.
 --     candidate_rank: order within the gym and family by equipment_type_id;
 --     candidates: types of the family at the gym.
---     met: the ref_cardio_met value of the type's moderate row. An exact row
---     comes first, one whose description says "moderate effort" or "moderate
---     pace" and names no range (no "light", "slow", "vigorous" or "to
---     moderate"); else a range row that includes moderate (any other row with
---     the word, such as "light to moderate" or "slow to moderate"); the
---     lowest compendium_code when there are several; empty when the type has
---     neither.
+--     met: a ref_cardio_met value of the type inside the moderate range of
+--     ref_program_rule (aerobic_intensity_moderate_met, rule_074: 3.0 to 5.9
+--     METs). Among the type's rows in the range, a row whose description
+--     says "moderate effort" or "moderate pace" and names no range (no
+--     "light", "slow", "vigorous" or "to moderate") comes first, then the
+--     lowest compendium_code. Empty when the type has no row in the range.
 -- Core SQL only; rows sorted by gym_id, kind, group_position, family_position,
 -- candidate_rank.
 create or replace table int_session_candidates as
@@ -72,16 +85,30 @@ at_gym as (
     join input_gym_equipment e on e.gym_id = m.gym_id and e.raw_name = m.raw_name
     where m.equipment_type_id is not null and e.quantity > 0
 ),
+prime as (
+    -- prime mover rows with the exercise's highest prime mover level
+    select f.exercise_id, f.muscle_id, f.involvement, m.muscle_group_id,
+           m.muscle_id = 'mus_quadriceps_femoris'
+               or coalesce(m.part_of_muscle_id, '') = 'mus_quadriceps_femoris' as is_quad,
+           max(f.involvement) over (partition by f.exercise_id) as top_involvement
+    from fact_exercise_muscle f
+    join dim_muscle m on m.muscle_id = f.muscle_id
+    where f.role = 'prime mover'
+),
+not_led_by_quads as (
+    -- a top prime mover in the front thigh group that is not a quadriceps head
+    select distinct exercise_id
+    from prime
+    where involvement = top_involvement and muscle_group_id = 'grp_front_thigh' and not is_quad
+),
 top_mover as (
-    select exercise_id, muscle_id, involvement
-    from (
-        select exercise_id, muscle_id, involvement,
-               row_number() over (partition by exercise_id
-                                  order by involvement desc, muscle_id) as rn
-        from fact_exercise_muscle
-        where role = 'prime mover'
-    )
-    where rn = 1
+    -- one row per exercise and group that holds a top prime mover
+    select
+        exercise_id, muscle_group_id, min(muscle_id) as muscle_id, min(involvement) as involvement
+    from prime
+    where involvement = top_involvement
+      and exercise_id not in (select exercise_id from not_led_by_quads)
+    group by exercise_id, muscle_group_id
 ),
 mover_groups as (
     select f.exercise_id, count(distinct m.muscle_group_id) as n
@@ -115,7 +142,7 @@ strength as (
         a.gym_id,
         a.exercise_id,
         u.equipment_type_id,
-        m.muscle_group_id,
+        t.muscle_group_id,
         p.group_tier,
         p.group_position,
         t.muscle_id as top_muscle_id,
@@ -135,14 +162,26 @@ strength as (
     join dim_exercise e on e.exercise_id = a.exercise_id and e.tier <> 'cardio'
     join top_mover t on t.exercise_id = a.exercise_id
     join mover_groups k on k.exercise_id = a.exercise_id
-    join dim_muscle m on m.muscle_id = t.muscle_id
-    join plan_group p on p.muscle_group_id = m.muscle_group_id
+    join plan_group p on p.muscle_group_id = t.muscle_group_id
     join used_type u on u.gym_id = a.gym_id and u.exercise_id = a.exercise_id
     join dim_equipment_type q on q.equipment_type_id = u.equipment_type_id
     left join also_needed n on n.exercise_id = a.exercise_id
-    where m.muscle_group_id <> 'grp_front_thigh'
-       or m.muscle_id = 'mus_quadriceps_femoris'
-       or m.part_of_muscle_id = 'mus_quadriceps_femoris'
+),
+tie as (
+    -- tied_groups, each row's place among the tied groups, and the groups as one key
+    select gym_id, exercise_id, muscle_group_id,
+           count(*) over (partition by gym_id, exercise_id) as tied_groups,
+           row_number() over (partition by gym_id, exercise_id order by group_position) as tie_place,
+           string_agg(muscle_group_id, ' ') over (
+               partition by gym_id, exercise_id order by group_position
+               rows between unbounded preceding and unbounded following) as tie_key
+    from strength
+),
+tie_turn as (
+    -- exercises tied between the same groups at a gym, numbered from 0 in exercise_id order
+    select gym_id, exercise_id,
+           row_number() over (partition by gym_id, tie_key order by exercise_id) - 1 as turn
+    from (select distinct gym_id, exercise_id, tie_key from tie)
 ),
 ranked as (
     select *,
@@ -156,22 +195,36 @@ ranked as (
         count(*) filter (guided) over (partition by gym_id, muscle_group_id) as guided_candidates
     from strength
 ),
+ranked_tie as (
+    select r.*, t.tied_groups,
+           ((t.tie_place - 1 - u.turn) % t.tied_groups + t.tied_groups) % t.tied_groups + 1 as tie_day
+    from ranked r
+    join tie t on t.gym_id = r.gym_id and t.exercise_id = r.exercise_id
+              and t.muscle_group_id = r.muscle_group_id
+    join tie_turn u on u.gym_id = r.gym_id and u.exercise_id = r.exercise_id
+),
+moderate_range as (
+    select value_low as met_low, value_high as met_high
+    from ref_program_rule
+    where parameter = 'aerobic_intensity_moderate_met'
+),
 moderate_met as (
     select equipment_type_id, met
     from (
-        select equipment_type_id, met,
+        select c.equipment_type_id, c.met,
                row_number() over (
-                   partition by equipment_type_id
-                   order by case when (lower(activity_description) like '%moderate effort%'
-                                       or lower(activity_description) like '%moderate pace%')
-                                      and lower(activity_description) not like '%light%'
-                                      and lower(activity_description) not like '%slow%'
-                                      and lower(activity_description) not like '%vigorous%'
-                                      and lower(activity_description) not like '%to moderate%'
+                   partition by c.equipment_type_id
+                   order by case when (lower(c.activity_description) like '%moderate effort%'
+                                       or lower(c.activity_description) like '%moderate pace%')
+                                      and lower(c.activity_description) not like '%light%'
+                                      and lower(c.activity_description) not like '%slow%'
+                                      and lower(c.activity_description) not like '%vigorous%'
+                                      and lower(c.activity_description) not like '%to moderate%'
                                  then 0 else 1 end,
-                            compendium_code) as rn
-        from ref_cardio_met
-        where lower(activity_description) like '%moderate%'
+                            c.compendium_code) as rn
+        from ref_cardio_met c
+        cross join moderate_range r
+        where c.met between r.met_low and r.met_high
     )
     where rn = 1
 ),
@@ -209,8 +262,8 @@ both_kinds as (
         equipment_rank, guided, candidate_rank, candidates,
         case when guided_candidates >= 2 then guided_candidates else candidates end as rotation_pool,
         null as cardio_family, null as family_position, null as families,
-        null as met
-    from ranked
+        null as met, tied_groups, tie_day
+    from ranked_tie
     union all
     select
         gym_id, 'cardio', null, equipment_type_id, null, null,
@@ -219,7 +272,7 @@ both_kinds as (
         candidates,
         cardio_family, family_position,
         max(family_position) over (partition by gym_id),
-        met
+        met, null, null
     from cardio_ranked
 )
 select
@@ -237,6 +290,8 @@ select
     cardio_family::varchar as cardio_family,
     family_position::integer as family_position,
     families::integer as families,
-    met::decimal(4,1) as met
+    met::decimal(4,1) as met,
+    tied_groups::integer as tied_groups,
+    tie_day::integer as tie_day
 from both_kinds
 order by gym_id, kind, group_position, family_position, candidate_rank;
