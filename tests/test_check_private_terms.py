@@ -148,12 +148,23 @@ def test_twbx_scans_tds_member_and_member_names(tmp_path):
     assert r.returncode == 1
     assert f"1 hit(s): {book}:Data/source.tds" in r.stdout
     assert "1 binary members not scanned" in r.stdout
-    assert f"1 hit(s): {book}:Data/zorblatt names.dat" in r.stdout
+    assert f"1 hit(s): {book}: member #2 name" in r.stdout
+    assert "zorblatt" not in r.stdout.lower().replace("zorblatt names", "").replace(str(book).lower(), "")
+    assert "names.dat" not in r.stdout
 
 
 def test_twbx_with_no_text_members_fails(tmp_path):
     repo = _repo(tmp_path, {"a.txt": "hello"})
     book = _twbx(tmp_path, {"Image/pic.png": b"x"})
     r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(book))
+    assert r.returncode == 1
+    assert "no text members" in r.stdout
+
+
+def test_each_twbx_needs_text_members(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    good = _twbx(tmp_path, {"book.twb": "<workbook/>"}, "good.twbx")
+    empty = _twbx(tmp_path, {"Image/pic.png": b"x"}, "empty.twbx")
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(good), "--twbx", str(empty))
     assert r.returncode == 1
     assert "no text members" in r.stdout

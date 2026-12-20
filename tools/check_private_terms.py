@@ -101,19 +101,21 @@ def scan_twbx(path: Path, patterns: list[re.Pattern]) -> tuple[dict[str, int], i
             hits[str(path)] = n
         return hits, scanned, skipped
     with zipfile.ZipFile(path) as z:
-        for info in z.infolist():
+        for idx, info in enumerate(z.infolist()):
             if info.is_dir():
                 continue
             name_hits = count_hits(info.filename, patterns)
+            # never print a member name that holds a term
+            label = f"{path}:{info.filename}" if not name_hits else f"{path}: member #{idx}"
+            if name_hits:
+                hits[f"{path}: member #{idx} name"] = name_hits
             if info.filename.lower().endswith(BINARY_SUFFIXES):
                 skipped += 1
-                if name_hits:
-                    hits[f"{path}:{info.filename}"] = name_hits
                 continue
             scanned += 1
-            n = name_hits + count_hits(z.read(info).decode("utf-8", "replace"), patterns)
+            n = count_hits(z.read(info).decode("utf-8", "replace"), patterns)
             if n:
-                hits[f"{path}:{info.filename}"] = n
+                hits[label] = n
     return hits, scanned, skipped
 
 
@@ -150,6 +152,7 @@ def main(argv: list[str] | None = None) -> int:
               f"{msg_hits} hits in {commits_hit} commit messages; {len(args.exclude)} files excluded")
     pkg_hits: dict[str, int] = {}
     members = binary = 0
+    empty = False
     for item in args.twbx:
         path = Path(item)
         if not path.is_file():
@@ -159,13 +162,15 @@ def main(argv: list[str] | None = None) -> int:
         pkg_hits.update(h)
         members += m
         binary += b
+        if m == 0:
+            empty = True
     if args.twbx:
         for key, n in sorted(pkg_hits.items()):
             print(f"{n} hit(s): {key}")
         print(f"{sum(pkg_hits.values())} hits in {len(pkg_hits)} packaged members "
               f"({members} text members scanned); {binary} binary members not scanned")
-        if members == 0:
-            print("private-term check failed: no text members found in the workbook(s)")
+        if empty:
+            print("private-term check failed: a workbook has no text members")
             return 1
     return 1 if file_hits or msg_hits or pkg_hits else 0
 
