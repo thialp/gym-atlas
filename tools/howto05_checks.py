@@ -65,7 +65,7 @@ def generated_formulas():
                        if f["properties"]["kind"] == "callout"),
                       key=lambda f: (f["properties"]["body"], f["properties"]["muscle_id"]))
     anchor = lambda f: "MAKEPOINT({1}, {0})".format(*f["geometry"]["coordinates"][0])       # latitude first
-    wrapped = lambda t: " + CHAR(10) + ".join(_q(line) for line in textwrap.wrap(t, WRAP))
+    wrapped = lambda t: " + CHAR(10) + ".join(_q(line) for line in textwrap.wrap(t, WRAP, break_long_words=False))
     case = lambda field, rows: "CASE " + field + "\n" + "\n".join(f"WHEN {_q(k)} THEN {v}" for k, v in rows) + "\nEND"
     return {
         "Common Name": case("[muscle_id]", [(m["muscle_id"], _q(_cap(m["common_name"]))) for m in muscles]),
@@ -292,19 +292,25 @@ def checks():
     dashes = sum(1 for r in slots if r["layer"] == "surface" and r["kind"] == "group"
                  and box_state(parts["surface", r["select_id"]], one_each) == 1)
     add("groups that show a dash for it", f"{dashes} groups show a dash")
-    # the tick boxes are assigned in two passes (nothing picked, then one muscle per group): together the two
-    # states must show every Box Shape value that any pick can produce
-    surface_rows = [r for r in slots if r["layer"] == "surface"]
-    shape = lambda r, pick: f"{r['muscle_group_id']}_{box_state(parts['surface', r['select_id']], pick)}"
+    # the tick boxes are assigned in three passes (nothing picked, one muscle per group, then one deep pick): together
+    # they must show every Box Shape value that any pick in either layer can produce
+    group_rows = [r for r in slots if r["kind"] != "foot"]
+    surface_rows = [r for r in group_rows if r["layer"] == "surface"]
+    shape = lambda r, pick: f"{r['muscle_group_id']}_{box_state(parts[r['layer'], r['select_id']], pick)}"
     first_pass = {shape(r, EMPTY) for r in surface_rows}
     second_pass = {shape(r, one_each) for r in surface_rows} - first_pass
-    possible = {f"{r['muscle_group_id']}_0" for r in surface_rows} | {f"{r['muscle_group_id']}_2" for r in surface_rows}
-    possible |= {f"{r['muscle_group_id']}_1" for r in surface_rows if r["kind"] != "part" and selected_count(parts["surface", r["select_id"]]) > 1}
-    assert first_pass | second_pass == possible, sorted(possible - first_pass - second_pass)
+    possible = {f"{r['muscle_group_id']}_{st}" for r in group_rows for st in (0, 2)}
+    possible |= {f"{r['muscle_group_id']}_1" for r in group_rows if r["kind"] != "part" and selected_count(parts[r["layer"], r["select_id"]]) > 1}
+    deep_only = sorted(possible - first_pass - second_pass)
+    deep_rows = [r for r in group_rows if r["layer"] == "deep"]
+    third_pick = tick(parts["deep", "mus_quadratus_lumborum"], EMPTY)
+    third_pass = {shape(r, third_pick) for r in deep_rows}
+    assert set(deep_only) <= third_pass, deep_only
     add("tick boxes, first pass", f"the {len(first_pass)} values that end in `_0`")
     add("tick boxes, second pass", f"the {sum(v.endswith('_2') for v in second_pass)} values that end in `_2` (the check) and the "
                                    f"{sum(v.endswith('_1') for v in second_pass)} that end in `_1` (the dash)")
-    add("tick boxes, both passes", f"{len(possible)} values in all over the two passes")
+    add("tick boxes, deep-only values", " and ".join(f"`{v}`" for v in deep_only) + " only shows in Deep")
+    add("tick boxes, all passes", f"{len(possible)} values in all over the three passes")
     with_parts = sum(1 for (lay, sid), v in parts.items() if v != f"|{sid}|")
     add("Row Parts lines", f"{with_parts} rows with parts under them")
     hip = tick(parts["deep", "mus_iliopsoas"], EMPTY)
@@ -370,7 +376,7 @@ def checks():
     label_x = {b: sorted({p["label_lon"] for p in feats if p["kind"] == "callout" and p["body"] == b}) for b in ("front", "back")}
     assert all(len(v) == 1 for v in label_x.values())
     add("label longitudes", f"longitude {label_x['front'][0]} for the front body and {label_x['back'][0]} for the back")
-    longest = max(len(line) for m in muscles.values() for t in (_cap(m["common_name"]), m["name"]) for line in textwrap.wrap(t, WRAP))
+    longest = max(len(line) for m in muscles.values() for t in (_cap(m["common_name"]), m["name"]) for line in textwrap.wrap(t, WRAP, break_long_words=False))
     add("callout line length", f"{WRAP} characters")
     assert longest <= WRAP + 3, longest      # a single long word may run past the wrap width
     joints = Counter(p["body"] for p in feats if p["kind"] == "body" and p["body_part"] in ("knee", "elbow", "wrist", "ankle", "spine"))

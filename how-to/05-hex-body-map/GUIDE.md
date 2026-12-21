@@ -5,7 +5,7 @@ In 2021, Thiago Alpoin's first public Tableau dashboard drew the United States a
 The lesson has two parts and ends on one finished page. In **Level 1** you connect one GeoJSON file and build a body you can read and pick from: a front and a back view, muscles colored by group, a switch between the surface muscles and the deep ones under them, a click or a tick that adds a muscle to a selection, and a picked muscle that pops out with a shadow. In **Level 2** every hex gets its own shade, each picked muscle gets a label at the edge of the page, and a switch lights one side of the body or both; its last step puts everything on the page. Every step is a calculated field, a map layer or a click in Tableau. There is no SQL, no Tableau Prep and no extension.
 
 <!-- live link: add the Tableau Public address and images/finished.jpg here after the publish -->
-The live page link goes here once the workbook is on Tableau Public. Downloads will be on, so the download button gives you the finished workbook with every step sheet.
+The live page link goes here once the workbook is on Tableau Public. Until then, the finished workbook is in this folder: [Hex body map.twbx](Hex%20body%20map.twbx).
 
 > Muscle outlines drawn by Gym Atlas from Gray's Anatomy (1918, public domain); muscle ids from Uberon (CC BY 3.0). Built by a data analyst, not a physician or anatomist. This is a Tableau map-layers exercise; do not use it for medical, clinical or research work. Found a wrong name or shape? Open an issue on GitHub.
 
@@ -113,7 +113,7 @@ Restart Tableau after installing shapes, since Tableau loads shapes at launch. U
 
 1. Open Tableau. On the start page, under **Connect > To a File**, click **Spatial file**, and pick `body_layers.geojson`.
 2. Tableau shows the Data Source page. Above the preview of the rows it says **14 fields 17469 rows**: 13 properties plus `Geometry`, and one row per feature.
-3. At the bottom left, click **Sheet 1**, then **File > Save As**, and name it `Hex body map.twbx` (Tableau Public saves to your profile instead; that's fine).
+3. At the bottom left, click **Sheet 1**, then **File > Save As**, and name it `My hex body map.twbx` (Tableau Public saves to your profile instead; that's fine).
 
 **You should see** the **Data pane** on the left of Sheet 1, with fields such as `Kind`, `Layer`, `Muscle Id` and `Side`, and `Geometry` with a small globe icon.
 
@@ -180,7 +180,7 @@ The file holds every shape of the lesson in one column, `Geometry`. The idea tha
 
 ### Step 1: two bodies from one file
 
-**Why.** Start with the parts of the body that are not muscles. They sit at the bottom of the stack and never take a click. This step also settles the background: Tableau only draws polygons on a map, so the map stays on and gets washed out to white.
+**Why.** Start with the parts of the body that are not muscles. They sit at the bottom of the stack and never take a click. This step also settles the background: Tableau draws the shapes of a spatial file only on a map, so the map stays on and gets washed out to white.
 
 **Do.**
 
@@ -915,7 +915,7 @@ How to read them:
     |mus_pectoralis_major_clavicular|mus_trapezius|mus_erector_spinae|mus_deltoid_anterior|mus_biceps_brachii|mus_triceps_brachii|mus_brachioradialis|mus_rectus_abdominis|mus_gluteus_maximus|mus_rectus_femoris|mus_biceps_femoris|mus_adductor_longus|mus_gastrocnemius|
     ```
 
-    Open **Shape** again and assign the 13 values that end in `_2` (the check) and the 11 that end in `_1` (the dash): 37 values in all over the two passes. The palette shows the images in file-name order: the blank first, then three per group (empty, dash, check), with the groups in the same alphabetical order as the values on the left. Click a value, then its image: `grp_back_thigh_0` gets the empty olive box, `grp_back_thigh_1` the dash, `grp_back_thigh_2` the check, and so on down the list. With this pick, 11 groups show a dash; Lower back and Triceps hold one muscle each, so their dash images never appear and need no value. Switch `p_Layer` to Deep once and give the value `blank` (the foot line) the image `blank.png`, or Tableau draws a circle there. Set `p_Pick` back to `|`.
+    Open **Shape** again and assign the 13 values that end in `_2` (the check) and the 11 that end in `_1` (the dash). The palette shows the images in file-name order: the blank first, then three per group (empty, dash, check), with the groups in the same alphabetical order as the values on the left. Click a value, then its image: `grp_back_thigh_0` gets the empty olive box, `grp_back_thigh_1` the dash, `grp_back_thigh_2` the check, and so on down the list. With this pick, 11 groups show a dash; Lower back and Triceps hold one muscle each in Surface, so their dash images don't appear yet. Third pass, in Deep: switch `p_Layer` to Deep and type `|mus_quadratus_lumborum|` into `p_Pick` (it ticks QL). Lower back has two deep muscles, QL and multifidus, so its box shows a dash: give `grp_lower_back_1` its dash image. `grp_lower_back_1` only shows in Deep, and Triceps has no deep muscle, so its dash never appears. That makes 38 values in all over the three passes. While in Deep, give the value `blank` (the foot line) the image `blank.png`, or Tableau draws a circle there. Set `p_Pick` back to `|` and `p_Layer` to Surface.
 10. If a small gray pill at the bottom right says some values are null (the rows with no second line), right-click it > **Hide Indicator**. Top menu **Format > Lines**, set **Grid Lines** and **Zero Lines** to **None** on the **Sheet** tab.
 11. **Worksheet > Actions**: a **Change Parameter** action named `Tick (Step 8 · Tick list)`, source this sheet, **Select**, target `p_Pick`, source field `Pick Toggle`, **Keep current value**; and the deselect trick, `Deselect Step 8 · Tick list`.
 
@@ -933,7 +933,7 @@ How to read them:
 
 Go to **Step 7 · Pop-out** after any of these: the body shows the same pick, because both sheets read one parameter. Tick every surface group: 44 ids, every drawn surface muscle. Do the same in Deep mode: 17 ids in Deep.
 
-Four deep rows have a different second line: 4 rows say "shown as", for example "shown as sartorius on this map". Those four are not under a muscle of the surface view: the subscapularis sits on the front of the shoulder blade, behind the ribs, and the hip flexors sit against the spine and inside the pelvis. The map still has to light something in Surface mode, so it lights the nearest drawn muscle and says so: the hip flexors light the sartorius.
+Four deep rows have a different second line: 4 rows say "shown as", for example "shown as sartorius on this map". Those four are not under a muscle of the surface view: the subscapularis sits on the front of the shoulder blade, behind the ribs seen from the front, and the hip flexors sit against the spine and inside the pelvis. The map still has to light something in Surface mode, so it lights the nearest drawn muscle and says so: the hip flexors light the sartorius.
 
 ---
 
@@ -1239,7 +1239,7 @@ WHEN "mus_levator_scapulae" THEN "Levator" + CHAR(10) + "scapulae"
 WHEN "mus_pectoralis_minor" THEN "Pec minor"
 WHEN "mus_supraspinatus" THEN "Rotator cuff" + CHAR(10) + "(supraspinatus)"
 WHEN "mus_subscapularis" THEN "Rotator cuff" + CHAR(10) + "(subscapularis)"
-WHEN "mus_coracobrachialis" THEN "Coracobrachiali" + CHAR(10) + "s"
+WHEN "mus_coracobrachialis" THEN "Coracobrachialis"
 WHEN "mus_internal_oblique" THEN "Deep obliques"
 WHEN "mus_transversus_abdominis" THEN "Deep abs (TVA)"
 WHEN "mus_quadratus_lumborum" THEN "QL"
@@ -1315,7 +1315,7 @@ WHEN "mus_levator_scapulae" THEN "levator" + CHAR(10) + "scapulae"
 WHEN "mus_pectoralis_minor" THEN "pectoralis" + CHAR(10) + "minor"
 WHEN "mus_supraspinatus" THEN "supraspinatus"
 WHEN "mus_subscapularis" THEN "subscapularis"
-WHEN "mus_coracobrachialis" THEN "coracobrachiali" + CHAR(10) + "s"
+WHEN "mus_coracobrachialis" THEN "coracobrachialis"
 WHEN "mus_internal_oblique" THEN "internal" + CHAR(10) + "oblique"
 WHEN "mus_transversus_abdominis" THEN "transversus" + CHAR(10) + "abdominis"
 WHEN "mus_quadratus_lumborum" THEN "quadratus" + CHAR(10) + "lumborum"
@@ -1352,7 +1352,7 @@ How to read them: the first four geometry fields keep the callouts of picked mus
 
 **You should see** the bodies a little smaller than in Step 11, with room on both sides, and nothing else new until you pick. Click the front delt, the abs, the lats and a calf: 5 labels (3 beside the front body and 2 beside the back), each with the common name in bold and the anatomical name under it, a line to its muscle and a white dot on the muscle. The calf has two, because it is drawn on both bodies: 7 muscles have a callout on each body.
 
-**Try it.** Switch to Deep: the lines and the labels are gone, since the callouts belong to the surface layer. Now pick the supraspinatus (click it on the back body in Deep mode, above the shoulder blade, or tick **Rotator cuff (supraspinatus)** on **Step 8 · Tick list**) and switch back to Surface: the traps pop out through the shown-as rule, and the label reads Traps. A callout carries the `deep_pattern` of its muscle (14 of the 51 callouts carry a pattern), so it answers a deep pick the same way the muscle does, and the label names what is drawn.
+**Try it.** Switch to Deep: the lines and the labels are gone, since the callouts belong to the surface layer. Now pick the supraspinatus (click it on the back body in Deep mode, at the top of the shoulder blade, or tick **Rotator cuff (supraspinatus)** on **Step 8 · Tick list**) and switch back to Surface: the traps pop out through the shown-as rule, and the label reads Traps. A callout carries the `deep_pattern` of its muscle (14 of the 51 callouts carry a pattern), so it answers a deep pick the same way the muscle does, and the label names what is drawn.
 
 ---
 
@@ -1490,7 +1490,7 @@ New worksheet **Page · Back**: mark type **Shape**, `Back Shape` on **Shape** (
 
     **Page · Body** keeps the default fit. Add **Page · Back** after **Page · Body**, so it sits on top of the map. Remove the legends Tableau adds (click each one, then its ×).
 7. The map card. A washed-out map is white, and the page is #f2f3ef, so the map gets a card of its own. Click the **Page · Body** zone and, in the **Layout** tab, set **Background** to #ffffff, **Border** to a thin solid line in #c9cdc6 and the corner radius to 12.
-8. Text objects (drag **Text** from **Objects**, make each one floating): the title "The hex body map" at x 28, y 16, 720 wide; right of it, at x 764, y 21 and 608 wide, the intro in a small font, so it sits over the panel and leaves the height to the bodies and the list: "How-To session. This is the finished page: hex shapes placed on Tableau map layers, colored by group and picked with a click or a tick. Build it one step sheet at a time, then join your own data on muscle_id." At x 28, y 796 goes the footnote, word for word:
+8. Text objects (drag **Text** from **Objects**, make each one floating): the title "The hex body map" at x 28, y 8, 720 wide and 36 high; under it, at x 28, y 44, 1344 wide and 20 high, the intro on one line in a small gray font: "How-To session: hex shapes on Tableau map layers. Click a muscle or tick a name to pick it." Both fit above the map card, which starts at y 76. At x 28, y 796 goes the footnote, word for word:
 
     ```text
     Muscle outlines drawn by Gym Atlas from Gray's Anatomy (1918, public domain); muscle ids from Uberon (CC BY 3.0). Built by a data analyst, not a physician or anatomist. This is a Tableau map-layers exercise; do not use it for medical, clinical or research work. Found a wrong name or shape? Open an issue on GitHub.
@@ -1617,12 +1617,12 @@ Reset from any state gives the Surface layer, both sides and `|` in `p_Pick`. Th
 |---|---|
 | `hex-body-map-files.zip` | Everything you need: a folder `data` with the GeoJSON and the three CSVs, and the folder `Hex body map` with the images |
 | `Hex body map.twbx` | The finished workbook, with every step sheet and the page |
-| `data/` | The four data files on their own, to preview on GitHub |
+| `data/` | The three CSV files on their own, to read on GitHub; the GeoJSON is [data/reference/body_layers.geojson](../../data/reference/body_layers.geojson) in this repository (14.9 MB, also in the zip) |
 | `images/finished.jpg` | The finished page, The hex body map |
 | `GUIDE.md` | This guide |
 | `README.md` | The short version, with the download |
 
-The four data files are copies of the ones in `data/reference/` of this repository. `tools/make_body_geojson.py` writes the GeoJSON from `dim_body_hex.csv`, and `tools/make_body_list.py` writes the list from `dim_muscle.csv` and `dim_muscle_group.csv`; you don't need either for the lesson.
+The three CSVs in `data/`, the zip's `data/` folder and the workbook's data are copies of the files in `data/reference/` of this repository, and a test keeps them byte for byte equal. `tools/make_body_geojson.py` writes the GeoJSON from `dim_body_hex.csv`, and `tools/make_body_list.py` writes the list from `dim_muscle.csv` and `dim_muscle_group.csv`; you don't need either for the lesson.
 
 ### The data, column by column
 

@@ -11,7 +11,7 @@ The live page link goes here once the workbook is on Tableau Public.
 
 **[Download everything (hex-body-map-files.zip)](https://github.com/thialp/gym-atlas/raw/main/how-to/05-hex-body-map/hex-body-map-files.zip)**: a folder `data` with the body (`body_layers.geojson`, 17,469 features), the tick list (`body_list_slots.csv`, 89 rows) and two lookups (`dim_muscle.csv`, `dim_muscle_group.csv`), and the images (folder `Hex body map`).
 
-The finished workbook is **[Hex body map.twbx](Hex%20body%20map.twbx)**, in this folder: every step sheet and the page.
+The finished workbook is **[Hex body map.twbx](Hex%20body%20map.twbx)**, in this folder: every step sheet and the page. It opens in Tableau 2026.2 or later and carries its own images.
 
 ## Get started
 
@@ -21,7 +21,7 @@ The finished workbook is **[Hex body map.twbx](Hex%20body%20map.twbx)**, in this
 
 ## The steps
 
-- **In Tableau:** open `Hex body map.twbx`, or download the workbook from Tableau Public (the download icon under the viz), and open its tabs **Step 1** to **Step 14**. Each sheet's caption, on its left, has that step's instructions and every formula to paste.
+- **In Tableau:** open `Hex body map.twbx` (the workbook is in this folder), and open its tabs **Step 1** to **Step 14**. Each sheet's caption, on its left, has that step's instructions and every formula to paste.
 - **On this page:** the same 14 steps, with the reasons behind them, are in the **[step-by-step guide](GUIDE.md)**.
 - **Level 1** (Steps 1–10, about 90 minutes) is for everyone, and ends on a checkpoint sheet with a working body map. **Level 2** (Steps 11–14, about an hour) is advanced: do Level 1 first.
 

@@ -116,10 +116,11 @@ def test_synced_to_the_final_workbook():
 
 
 def test_page_zone_positions():
-    """the final layout: intro right of the title, map card and list at their final positions"""
+    """the final layout: title and a one-line intro above the map card, map card and list at their final positions"""
     for row in ("| Page · Body | 28 | 76 | 720 | 712 |", "| Page · Back | 28 | 88 | 92 | 32 |", "| Page · Layer | 838 | 105 | 155 | 32 |",
                 "| Page · Side | 1003 | 105 | 268 | 32 |", "pill_on_wide.png", "47 files", "| Page · Reset | 1280 | 105 | 71 | 32 |",
-                "| Page · List | 785 | 192 | 582 | 548 |", "at x 764, y 21 and 608 wide", "(x 764, y 86, 608 × 700)"):
+                "| Page · List | 785 | 192 | 582 | 548 |", "at x 28, y 8, 720 wide and 36 high", "at x 28, y 44, 1344 wide and 20 high",
+                "How-To session: hex shapes on Tableau map layers. Click a muscle or tick a name to pick it.", "(x 764, y 86, 608 × 700)"):
         assert row in GUIDE, row
 
 
@@ -166,3 +167,53 @@ def test_writing_rules(name):
             words = [w for w in re.sub(r"`[^`]*`", "", heading.group(1)).split() if w[:1].isalpha()][1:]
             shouting = [w for w in words if w[:1].isupper() and w.strip(":,") not in ("Tableau", "Level", "Step", "Part", "GitHub")]
             assert not shouting, f"{name}: heading not in sentence case: {line}"
+
+
+DATA_FILES = ("body_layers.geojson", "body_list_slots.csv", "dim_muscle.csv", "dim_muscle_group.csv")
+REF = REPO_ROOT / "data" / "reference"
+
+
+def test_data_copies_equal_the_reference():
+    """review I5: the lesson's CSVs, the zip's data/ and the workbook's Data/data/ are data/reference, byte for byte"""
+    import zipfile
+    assert not (LESSON / "data" / "body_layers.geojson").exists(), "the GeoJSON lives in data/reference only"
+    for f in DATA_FILES[1:]:
+        assert (LESSON / "data" / f).read_bytes() == (REF / f).read_bytes(), f"how-to data/{f}"
+    with zipfile.ZipFile(LESSON / "hex-body-map-files.zip") as z:
+        for f in DATA_FILES:
+            assert z.read(f"data/{f}") == (REF / f).read_bytes(), f"zip data/{f}"
+    with zipfile.ZipFile(LESSON / "Hex body map.twbx") as z:
+        for f in DATA_FILES:
+            assert z.read(f"Data/data/{f}") == (REF / f).read_bytes(), f"twbx Data/data/{f}"
+
+
+def _workbook_formulas():
+    """caption -> formulas of every calculation in the packaged .twb, internal names turned back into captions"""
+    import html
+    import zipfile
+    with zipfile.ZipFile(LESSON / "Hex body map.twbx") as z:
+        twb = z.read("Hex body map.twb").decode("utf-8")
+    cols = re.findall(r"<column caption='([^']*)' datatype='[^']*'(?: default-format='[^']*')? name='\[([^\]]+)\]'[^>]*>\s*"
+                      r"<calculation class='tableau' formula='([^']*)'", twb)
+    names = {internal: html.unescape(cap) for cap, internal, _ in cols}
+    out = {}
+    for cap, internal, formula in cols:
+        f = html.unescape(formula)
+        f = re.sub(r"\[Parameters\]\.\[([^\]]+)\]", lambda m: "[" + names.get(m.group(1), m.group(1)) + "]", f)
+        f = re.sub(r"\[(Calculation_\d+)\]", lambda m: "[" + names[m.group(1)] + "]", f)
+        if internal.startswith("Calculation_"):
+            out.setdefault(html.unescape(cap), set()).add(f.split("\n", 1)[1] if f.startswith("// ") else f)   # a name can sit in both data sources
+    return out
+
+
+def test_guide_formulas_equal_the_packaged_workbook():
+    """review M9: every // Name block of GUIDE.md is the calculation of that name in Hex body map.twbx"""
+    book = _workbook_formulas()
+    blocks = re.findall(r"```\n// ([^\n]+)\n(.*?)\n```", GUIDE, flags=re.S)
+    assert len(blocks) >= 60
+    guide_only = {"Join Id", "Picked In My Data"}
+    for name, formula in blocks:
+        if name in guide_only:
+            continue
+        assert name in book, f"{name} is in the guide, not in the workbook"
+        assert formula in book[name], f"{name}: the guide and the workbook differ"
