@@ -88,3 +88,99 @@ def test_missing_terms_file_fails(tmp_path):
     repo = _repo(tmp_path, {"a.txt": "hello"})
     r = _run(repo, "--terms", str(tmp_path / "nope.txt"))
     assert r.returncode == 1
+
+
+def _twbx(tmp_path, members, name="book.twbx"):
+    import zipfile
+    p = tmp_path / name
+    with zipfile.ZipFile(p, "w") as z:
+        for member, data in members.items():
+            z.writestr(member, data)
+    return p
+
+
+def test_twbx_scan_counts_hits(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    book = _twbx(tmp_path, {"book.twb": "<workbook>fine</workbook>",
+                            "Data/notes.csv": "id,name\n1,Zorblatt\n",
+                            "Image/pic.png": b"zorblatt"})
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(book))
+    assert r.returncode == 1
+    assert f"1 hit(s): {book}:Data/notes.csv" in r.stdout
+    assert "pic.png" not in r.stdout
+    assert "zorblatt" not in r.stdout.lower().replace("book.twbx", "")
+
+
+def test_twbx_clean_passes(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    book = _twbx(tmp_path, {"book.twb": "<workbook>fine</workbook>"})
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(book))
+    assert r.returncode == 0
+    assert "0 hits in 0 packaged members" in r.stdout
+
+
+def test_plain_twb_scanned_as_one_file(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    twb = tmp_path / "plain.twb"
+    twb.write_text("<workbook>zorblatt zorblatt</workbook>", encoding="utf-8")
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(twb))
+    assert r.returncode == 1
+    assert f"2 hit(s): {twb}" in r.stdout
+
+
+def test_twbx_only_skips_repo_scan(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "zorblatt"})
+    book = _twbx(tmp_path, {"book.twb": "<workbook>fine</workbook>"})
+    terms = str(_terms(tmp_path, ["zorblatt"]))
+    assert _run(repo, "--terms", terms, "--twbx", str(book)).returncode == 1
+    r = _run(repo, "--terms", terms, "--twbx", str(book), "--twbx-only")
+    assert r.returncode == 0
+    assert "tracked files" not in r.stdout
+
+
+def test_twbx_scans_tds_member_and_member_names(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    book = _twbx(tmp_path, {"book.twb": "<workbook/>",
+                            "Data/source.tds": "<datasource>zorblatt</datasource>",
+                            "Data/zorblatt names.dat": "fine",
+                            "Image/pic.png": b"zorblatt"})
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(book))
+    assert r.returncode == 1
+    assert f"1 hit(s): {book}:Data/source.tds" in r.stdout
+    assert "1 binary members not scanned" in r.stdout
+    assert f"1 hit(s): {book}: member #2 name" in r.stdout
+    assert "zorblatt" not in r.stdout.lower().replace("zorblatt names", "").replace(str(book).lower(), "")
+    assert "names.dat" not in r.stdout
+
+
+def test_twbx_with_no_text_members_fails(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    book = _twbx(tmp_path, {"Image/pic.png": b"x"})
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(book))
+    assert r.returncode == 1
+    assert "no text members" in r.stdout
+
+
+def test_each_twbx_needs_text_members(tmp_path):
+    repo = _repo(tmp_path, {"a.txt": "hello"})
+    good = _twbx(tmp_path, {"book.twb": "<workbook/>"}, "good.twbx")
+    empty = _twbx(tmp_path, {"Image/pic.png": b"x"}, "empty.twbx")
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(good), "--twbx", str(empty))
+    assert r.returncode == 1
+    assert "no text members" in r.stdout
+
+
+def test_repo_scan_opens_tracked_archives(tmp_path):
+    """a tracked .twbx or .zip is scanned member by member, without --twbx (review M8)"""
+    import zipfile
+    repo = _repo(tmp_path, {"README.md": "clean\n"})
+    for name in ("book.twbx", "files.zip"):
+        with zipfile.ZipFile(repo / name, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("Book.twb", "<workbook>plantedword</workbook>")
+    git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com"]
+    subprocess.run(git + ["add", "-A"], check=True)
+    subprocess.run(git + ["commit", "-q", "-m", "archives"], check=True)
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["plantedword"])))
+    assert r.returncode == 1
+    assert "book.twbx:Book.twb" in r.stdout and "files.zip:Book.twb" in r.stdout
+    assert "plantedword" not in r.stdout

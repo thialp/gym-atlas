@@ -223,7 +223,7 @@ def test_every_number_in_the_library_section_is_a_checked_claim():
 
 def test_roadmap_lists_the_four_items_without_dates():
     roadmap = _section("## What is coming")
-    for item in ["hex body map", "plan generator", "Tableau Public How-To", "Claude artifact"]:
+    for item in ["hex body map", "plan generator", "How-To's live page on Tableau Public", "Claude artifact"]:
         assert item in roadmap, item
     assert not re.search(r"\b(19|20)\d\d\b", roadmap)
     months = r"\b(January|February|March|April|May|June|July|August|September|October|November|December|Q[1-4])\b"

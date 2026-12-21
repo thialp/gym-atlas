@@ -1,0 +1,14 @@
+muscle_group_id,name,region,display_order,color
+grp_chest,chest,upper body,1,#b33d6e
+grp_upper_back,upper back,upper body,2,#1f6ec9
+grp_lower_back,lower back,core,3,#ad5109
+grp_shoulders,shoulders,upper body,4,#7c3301
+grp_biceps_front_arm,biceps and front arm,upper body,5,#4a3d8e
+grp_triceps,triceps,upper body,6,#01546e
+grp_forearms,forearms,upper body,7,#028544
+grp_core,core,core,8,#524f09
+grp_glutes,glutes,lower body,9,#7b275a
+grp_front_thigh,front thigh,lower body,10,#8750b6
+grp_back_thigh,back thigh,lower body,11,#7d7009
+grp_inner_thigh,inner thigh,lower body,12,#0b7e87
+grp_calves,calves,lower body,13,#025b42
