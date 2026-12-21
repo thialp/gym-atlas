@@ -385,7 +385,7 @@ def test_readme_names_no_internal_plan_and_no_opacity_shelf():
     assert not re.search(r"\b(plan|Plan) 0\d\b|\bTask \d\b|\bruling\b", README)
     assert "Opacity" not in README
     section = _section("## Hex body map")
-    assert "the coming Tableau How-To" in section
+    assert "how-to/05-hex-body-map/README.md" in section and "the coming Tableau How-To" not in section
     assert "three shades" in section and "sequential palette" in section
 
 

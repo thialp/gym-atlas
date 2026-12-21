@@ -90,7 +90,9 @@ Colors: dim_muscle_group.color holds one color per group, 13 in all. Draw every 
 6. Tableau does not read hex codes from the data, so the gray needs a calculated field and the colors are set by hand. Make a field color key = IF ISNULL([lit level]) THEN "none" ELSE ATTR([muscle_group_id]) END (lit level is an aggregate, so the group needs ATTR), put it on Color, and in Edit Colors give each group its dim_muscle_group.color and "none" the body gray #d4d4d4 (or load the colors as a .tps palette in Preferences.tps).
 7. Show the level through the color key too: color key = IF ISNULL([lit level]) THEN "none" ELSE ATTR([muscle_group_id]) + " " + STR([lit level]) END gives each group three keys, one per level. In Edit Colors give each group three shades of its color, light for 1 and the full dim_muscle_group.color for 3. When the map shows one muscle or one group, a sequential palette on lit level works as well.
 
-These steps are written from the Tableau documentation; the coming Tableau How-To checks them in a workbook.
+These steps are written from the Tableau documentation. The How-To below draws the body another way, from a GeoJSON file on Tableau map layers.
+
+How-To #5 builds this body on Tableau map layers: [how-to/05-hex-body-map/README.md](how-to/05-hex-body-map/README.md).
 
 data/reference/body_layers.geojson holds the same body as shapes for Tableau map layers, in longitude and latitude: every hex, each muscle piece per side, the body parts, a pop-out and a shadow of each piece, the outline of each surface muscle for the deep view and a callout line per side, built by tools/make_body_geojson.py from dim_body_hex.
 
@@ -118,7 +120,7 @@ The plan builder turns the exercises a gym's equipment allows and a schedule int
 - You write your gym's equipment in your own words, and the library tells you what each machine is and which exercises it does.
 - The hex body map drawn in Tableau and in the artifact, colored by muscle group and by how hard each exercise works each muscle. The data for it is in the library today (see Hex body map).
 - The plan generator for your own gym: pick days per week and session length, and get a weekly plan from the machines your gym has. It runs on the sample gyms today (see Weekly plans for the sample gyms).
-- A Tableau Public How-To that teaches the hex body map.
+- The How-To's live page on Tableau Public.
 - A Claude artifact where anyone can build their own plan.
 
 ## How it is built
