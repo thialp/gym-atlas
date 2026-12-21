@@ -9,7 +9,8 @@ case-insensitive). Blank lines and lines starting with "#" are skipped.
     python tools/check_private_terms.py --terms /path/terms.txt [--exclude PATH ...]
 
 It scans every git-tracked file (as UTF-8, undecodable bytes replaced) and the
-message of every commit reachable from HEAD. It prints only counts and file
+message of every commit reachable from HEAD. A tracked .twbx or .zip is opened and its
+text members are scanned, as with --twbx, so the pre-push command covers the packaged files. It prints only counts and file
 paths, never the matched text or the terms, so its output is safe to share.
 Exit code 1 when anything matches, 0 otherwise. With no terms file it prints
 "private-term check skipped: no terms file" and exits 0.
@@ -69,6 +70,11 @@ def scan(repo: Path, patterns: list[re.Pattern], exclude: set[str]) -> tuple[dic
         path = repo / rel
         if not path.is_file():
             continue
+        if rel.lower().endswith(ARCHIVE_SUFFIXES) and zipfile.is_zipfile(path):
+            # a tracked packaged workbook or zip: scan its members, reported as "<rel>:<member>"
+            for key, n in scan_twbx(path, patterns)[0].items():
+                file_hits[rel + key[len(str(path)):]] = n
+            continue
         n = count_hits(path.read_bytes().decode("utf-8", "replace"), patterns)
         if n:
             file_hits[rel] = n
@@ -84,6 +90,7 @@ def scan(repo: Path, patterns: list[re.Pattern], exclude: set[str]) -> tuple[dic
     return file_hits, msg_hits, commits_hit
 
 
+ARCHIVE_SUFFIXES = (".twbx", ".zip")
 BINARY_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".bmp", ".hyper", ".tde", ".zip", ".pdf",
                    ".woff", ".woff2", ".ttf", ".otf")
 

@@ -168,3 +168,19 @@ def test_each_twbx_needs_text_members(tmp_path):
     r = _run(repo, "--terms", str(_terms(tmp_path, ["zorblatt"])), "--twbx", str(good), "--twbx", str(empty))
     assert r.returncode == 1
     assert "no text members" in r.stdout
+
+
+def test_repo_scan_opens_tracked_archives(tmp_path):
+    """a tracked .twbx or .zip is scanned member by member, without --twbx (review M8)"""
+    import zipfile
+    repo = _repo(tmp_path, {"README.md": "clean\n"})
+    for name in ("book.twbx", "files.zip"):
+        with zipfile.ZipFile(repo / name, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("Book.twb", "<workbook>plantedword</workbook>")
+    git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com"]
+    subprocess.run(git + ["add", "-A"], check=True)
+    subprocess.run(git + ["commit", "-q", "-m", "archives"], check=True)
+    r = _run(repo, "--terms", str(_terms(tmp_path, ["plantedword"])))
+    assert r.returncode == 1
+    assert "book.twbx:Book.twb" in r.stdout and "files.zip:Book.twb" in r.stdout
+    assert "plantedword" not in r.stdout
