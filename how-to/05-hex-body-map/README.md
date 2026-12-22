@@ -4,8 +4,9 @@ Draw a human body in Tableau from 16,878 hexes placed on map layers, then make i
 
 In 2021, Thiago Alpoin's first public Tableau dashboard drew the United States as a tile map: one square per state, placed by a row and a column. This lesson does the same with hexes, and an AI agent (Claude) computed the geometry that once took GIS software.
 
-<!-- live link: add the Tableau Public address and images/finished.jpg here after the publish -->
-The live page link goes here once the workbook is on Tableau Public.
+[![The finished page on Tableau Public](images/finished.jpg)](https://public.tableau.com/app/profile/thialp/viz/HowTohexshapesplacedonTableaumaplayers/Thehexbodymap)
+
+**[▶ Try it live on Tableau Public](https://public.tableau.com/app/profile/thialp/viz/HowTohexshapesplacedonTableaumaplayers/Thehexbodymap)**
 
 ## ⬇️ Download
 

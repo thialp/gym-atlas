@@ -18,7 +18,7 @@ HEX_COLUMNS = [
 VIEWS = ["back", "deep_back", "deep_front", "front"]
 # The neutral gray that Tableau and the artifact draw every body_part hex in.
 BODY_GRAY = "#d4d4d4"
-README = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+HOW_IT_WORKS = (REPO_ROOT / "docs" / "how-it-works.md").read_text(encoding="utf-8")
 DICTIONARY = (REPO_ROOT / "docs" / "data_dictionary.md").read_text(encoding="utf-8")
 
 
@@ -317,12 +317,12 @@ def test_renderer_draws_every_body_part_in_the_readme_body_gray(tmp_path):
 # ---- docs ----------------------------------------------------------------------
 
 def _section(heading):
-    start = README.index(heading)
-    end = README.find("\n## ", start + len(heading))
-    return README[start:end if end != -1 else len(README)]
+    start = HOW_IT_WORKS.index(heading)
+    end = HOW_IT_WORKS.find("\n## ", start + len(heading))
+    return HOW_IT_WORKS[start:end if end != -1 else len(HOW_IT_WORKS)]
 
 
-def test_readme_has_a_hex_body_map_section():
+def test_how_it_works_has_a_hex_body_map_section():
     section = _section("## Hex body map")
     for text in ["dim_body_hex", "front", "back", "deep_front", "deep_back",
                  "x = col + 0.5 * (row % 2)", "y = -row * 0.866", "mart_library_exercise_region",
@@ -348,8 +348,8 @@ def test_readme_has_a_hex_body_map_section():
         assert " ".join(text.split()) in " ".join(section.split()), text
 
 
-def test_readme_names_every_library_mart_and_the_body_table():
-    line = next(l for l in README.splitlines() if "library marts" in l)
+def test_how_it_works_names_every_library_mart_and_the_body_table():
+    line = next(l for l in HOW_IT_WORKS.splitlines() if "library marts" in l)
     assert "Three library marts" in line
     for name in ["mart_library_exercise_muscle", "mart_library_coverage", "mart_library_exercise_region",
                  "dim_body_hex"]:
@@ -381,15 +381,17 @@ def test_dictionary_documents_the_body_tables_and_the_five_rules():
     assert "the region's group" in group_row and "supraspinatus" in group_row
 
 
-def test_readme_names_no_internal_plan_and_no_opacity_shelf():
-    assert not re.search(r"\b(plan|Plan) 0\d\b|\bTask \d\b|\bruling\b", README)
-    assert "Opacity" not in README
+def test_how_it_works_names_no_internal_plan_and_no_opacity_shelf():
+    for page in ("README.md", "docs/how-it-works.md", "docs/sources.md", "docs/add-equipment.md"):
+        text = (REPO_ROOT / page).read_text(encoding="utf-8")
+        assert not re.search(r"\b(plan|Plan) 0\d\b|\bTask \d\b|\bruling\b", text), page
+        assert "Opacity" not in text, page
     section = _section("## Hex body map")
     assert "how-to/05-hex-body-map/README.md" in section and "the coming Tableau How-To" not in section
     assert "three shades" in section and "sequential palette" in section
 
 
-def test_readme_intro_lists_the_body_map():
+def test_how_it_works_intro_lists_the_body_map():
     intro = _section("## What it is")
     assert "Today it holds" in intro and "hex body map" in intro
     assert "a drawing of every equipment type" in intro and "plan builder" in intro

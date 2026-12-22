@@ -618,3 +618,62 @@ Grain: One SVG file per dim_equipment_type row, named <equipment_type_id>.svg, s
 | file name | The equipment type the drawing shows | <equipment_type_id>.svg, one for every dim_equipment_type.equipment_type_id and no other file |
 | content | Our own drawing of a generic machine of the type, side view, one shared palette | SVG with a title equal to the type name; no brand, no text, no embedded image or link |
 | license | The files are under data/, so DATA_LICENSE covers them | CC BY 4.0 |
+
+## download/gym-atlas-library
+
+The four files of the public download, written by tools/make_library_download.py. download/gym-atlas-library.zip holds the same files. Not loaded into the database.
+
+### gym-equipment.csv
+
+Rows in this build: 90.
+
+Grain: One row per equipment type.
+
+| column | meaning | allowed values |
+|---|---|---|
+| equipment_type_id | The machine | a dim_equipment_type.equipment_type_id |
+| equipment_name | Its plain name | a dim_equipment_type.name |
+| category | How it is loaded or used | a dim_equipment_type.category |
+| description | What it is, in one sentence |  |
+| muscle_id | Main muscles: the prime movers of the machine's in-scope exercises, by the rule in docs/how-it-works.md (The download) | dim_muscle.muscle_id values separated by ";"; empty for a support, such as a flat bench, and for a machine with no in-scope exercise |
+| other_muscle_id | The other muscles those exercises work | dim_muscle.muscle_id values separated by ";", none of them in muscle_id |
+| exercise_count | In-scope exercises with the machine as primary or alternative equipment | 0 or more |
+| other_names | Every alias of the machine except its own name | names separated by ";" |
+
+### gym-equipment-names.csv
+
+Rows in this build: 1758.
+
+Grain: One row per ref_equipment_alias row, the machine's own name included.
+
+| column | meaning | allowed values |
+|---|---|---|
+| name | A name gyms, brands or placards use | unique |
+| equipment_type_id | The machine | a dim_equipment_type.equipment_type_id |
+| equipment_name | Its plain name | a dim_equipment_type.name |
+| category | How it is loaded or used | a dim_equipment_type.category |
+| muscle_id | Main muscles, as in gym-equipment.csv | as in gym-equipment.csv |
+
+### muscles.csv
+
+Rows in this build: 65.
+
+Grain: One row per dim_muscle row.
+
+| column | meaning | allowed values |
+|---|---|---|
+| muscle_id | Muscle key | unique; a dim_muscle.muscle_id |
+| common_name | Name used in gyms |  |
+| name | Anatomical name |  |
+| muscle_group | Muscle group | a dim_muscle_group.name |
+| layer | Where the muscle lies | surface, deep |
+
+### my-gym-template.csv
+
+Rows in this build: 3.
+
+Grain: One row per piece of equipment, to fill in; it comes with three example rows.
+
+| column | meaning | allowed values |
+|---|---|---|
+| equipment | The name as your gym writes it |  |

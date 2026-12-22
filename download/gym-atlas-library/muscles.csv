@@ -1,0 +1,66 @@
+muscle_id,common_name,name,muscle_group,layer
+mus_pectoralis_major,pecs,pectoralis major,chest,surface
+mus_pectoralis_major_clavicular,upper chest,"pectoralis major, clavicular head",chest,surface
+mus_pectoralis_major_sternal,mid and lower chest,"pectoralis major, sternocostal head",chest,surface
+mus_serratus_anterior,serratus,serratus anterior,chest,surface
+mus_trapezius,traps,trapezius,upper back,surface
+mus_latissimus_dorsi,lats,latissimus dorsi,upper back,surface
+mus_teres_major,teres major,teres major,upper back,surface
+mus_erector_spinae,lower back muscles,erector spinae,lower back,surface
+mus_deltoid,delts,deltoid,shoulders,surface
+mus_deltoid_anterior,front delt,"deltoid, anterior (clavicular) part",shoulders,surface
+mus_deltoid_lateral,side delt,"deltoid, lateral (acromial) part",shoulders,surface
+mus_deltoid_posterior,rear delt,"deltoid, posterior (spinal) part",shoulders,surface
+mus_infraspinatus,rotator cuff (infraspinatus),infraspinatus,shoulders,surface
+mus_teres_minor,rotator cuff (teres minor),teres minor,shoulders,surface
+mus_biceps_brachii,biceps,biceps brachii,biceps and front arm,surface
+mus_brachialis,brachialis,brachialis,biceps and front arm,surface
+mus_triceps_brachii,triceps,triceps brachii,triceps,surface
+mus_brachioradialis,brachioradialis,brachioradialis,forearms,surface
+mus_pronator_teres,pronator teres,pronator teres,forearms,surface
+mus_flexor_carpi_radialis,wrist flexor (thumb side),flexor carpi radialis,forearms,surface
+mus_palmaris_longus,palmaris longus,palmaris longus,forearms,surface
+mus_flexor_carpi_ulnaris,wrist flexor (pinky side),flexor carpi ulnaris,forearms,surface
+mus_extensor_carpi_radialis_longus,"wrist extensor (long, thumb side)",extensor carpi radialis longus,forearms,surface
+mus_extensor_carpi_radialis_brevis,"wrist extensor (short, thumb side)",extensor carpi radialis brevis,forearms,surface
+mus_extensor_digitorum,finger extensor,extensor digitorum,forearms,surface
+mus_extensor_carpi_ulnaris,wrist extensor (pinky side),extensor carpi ulnaris,forearms,surface
+mus_rectus_abdominis,abs,rectus abdominis,core,surface
+mus_external_oblique,obliques,external oblique,core,surface
+mus_gluteus_maximus,glutes,gluteus maximus,glutes,surface
+mus_gluteus_medius,side glutes,gluteus medius,glutes,surface
+mus_tensor_fasciae_latae,TFL,tensor fasciae latae,glutes,surface
+mus_quadriceps_femoris,quads,quadriceps femoris,front thigh,surface
+mus_rectus_femoris,quads (rectus femoris),rectus femoris,front thigh,surface
+mus_vastus_lateralis,outer quad,vastus lateralis,front thigh,surface
+mus_vastus_medialis,inner quad (teardrop),vastus medialis,front thigh,surface
+mus_sartorius,sartorius,sartorius,front thigh,surface
+mus_biceps_femoris,hamstrings (outer),biceps femoris,back thigh,surface
+mus_semitendinosus,"hamstrings (inner, cord-like)",semitendinosus,back thigh,surface
+mus_semimembranosus,"hamstrings (inner, broad)",semimembranosus,back thigh,surface
+mus_adductor_longus,adductors (long),adductor longus,inner thigh,surface
+mus_adductor_magnus,adductors (large),adductor magnus,inner thigh,surface
+mus_gracilis,gracilis,gracilis,inner thigh,surface
+mus_pectineus,pectineus,pectineus,inner thigh,surface
+mus_gastrocnemius,calves (gastrocnemius),gastrocnemius,calves,surface
+mus_soleus,calves (soleus),soleus,calves,surface
+mus_tibialis_anterior,shin muscle,tibialis anterior,calves,surface
+mus_fibularis_longus,outer calf (peroneals),fibularis longus,calves,surface
+mus_rhomboids,rhomboids,rhomboids,upper back,deep
+mus_levator_scapulae,levator scapulae,levator scapulae,upper back,deep
+mus_pectoralis_minor,pec minor,pectoralis minor,chest,deep
+mus_supraspinatus,rotator cuff (supraspinatus),supraspinatus,shoulders,deep
+mus_subscapularis,rotator cuff (subscapularis),subscapularis,shoulders,deep
+mus_coracobrachialis,coracobrachialis,coracobrachialis,biceps and front arm,deep
+mus_internal_oblique,deep obliques,internal oblique,core,deep
+mus_transversus_abdominis,deep abs (TVA),transversus abdominis,core,deep
+mus_quadratus_lumborum,QL,quadratus lumborum,lower back,deep
+mus_multifidus,multifidus,multifidus,lower back,deep
+mus_gluteus_minimus,deep side glutes,gluteus minimus,glutes,deep
+mus_piriformis,piriformis,piriformis,glutes,deep
+mus_vastus_intermedius,deep quad,vastus intermedius,front thigh,deep
+mus_iliopsoas,hip flexors,iliopsoas,front thigh,deep
+mus_psoas_major,hip flexors (psoas),psoas major,front thigh,deep
+mus_iliacus,hip flexors (iliacus),iliacus,front thigh,deep
+mus_adductor_brevis,adductors (short),adductor brevis,inner thigh,deep
+mus_tibialis_posterior,deep calf (tibialis posterior),tibialis posterior,calves,deep

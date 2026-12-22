@@ -37,7 +37,7 @@ _spec.loader.exec_module(mbh)
 # dim_muscle_group.color is empty, and for --color-by muscle.
 STAND_IN = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948", "#b07aa1",
             "#ff9da7", "#9c755f", "#1f77b4", "#8c564b", "#17becf", "#bcbd22"]
-BODY_COLOR = "#d4d4d4"       # every body_part hex (body, head, hands, joints, spine); README body gray
+BODY_COLOR = "#d4d4d4"       # every body_part hex (body, head, hands, joints, spine); docs/how-it-works.md body gray
 UNKNOWN_COLOR = "#ff00ff"    # a muscle_id missing from dim_muscle
 OUTLINE_STROKE = "#333333"
 REGION_STROKES = ["#000000", "#d62728", "#1f3fbf", "#007a3d", "#8a2be2", "#b8860b"]
