@@ -23,7 +23,7 @@ An open library of the machines at the gym and the muscles each one works, for p
 
 ## Use it on your own gym
 
-Replace the three examples in `my-gym-template.csv` with your equipment, one name per row, and find each name in `gym-equipment-names.csv`. A page that does this for you is coming.
+Put your equipment in `my-gym-template.csv` in place of the examples, and find each name in `gym-equipment-names.csv`. A page that does this for you is coming.
 
 ## Go deeper
 
