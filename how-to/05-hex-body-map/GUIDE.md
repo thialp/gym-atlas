@@ -4,8 +4,11 @@ In 2021, Thiago Alpoin's first public Tableau dashboard drew the United States a
 
 The lesson has two parts and ends on one finished page. In **Level 1** you connect one GeoJSON file and build a body you can read and pick from: a front and a back view, muscles colored by group, a switch between the surface muscles and the deep ones under them, a click or a tick that adds a muscle to a selection, and a picked muscle that pops out with a shadow. In **Level 2** every hex gets its own shade, each picked muscle gets a label at the edge of the page, and a switch lights one side of the body or both; its last step puts everything on the page. Every step is a calculated field, a map layer or a click in Tableau. There is no SQL, no Tableau Prep and no extension.
 
-<!-- live link: add the Tableau Public address and images/finished.jpg here after the publish -->
-The live page link goes here once the workbook is on Tableau Public. Until then, the finished workbook is in this folder: [Hex body map.twbx](Hex%20body%20map.twbx).
+[![The finished page on Tableau Public](images/finished.jpg)](https://public.tableau.com/app/profile/thialp/viz/HowTohexshapesplacedonTableaumaplayers/Thehexbodymap)
+
+**[▶ Try it live on Tableau Public](https://public.tableau.com/app/profile/thialp/viz/HowTohexshapesplacedonTableaumaplayers/Thehexbodymap)**
+
+The finished workbook is also in this folder: [Hex body map.twbx](Hex%20body%20map.twbx).
 
 > Muscle outlines drawn by Gym Atlas from Gray's Anatomy (1918, public domain); muscle ids from Uberon (CC BY 3.0). Built by a data analyst, not a physician or anatomist. This is a Tableau map-layers exercise; do not use it for medical, clinical or research work. Found a wrong name or shape? Open an issue on GitHub.
 

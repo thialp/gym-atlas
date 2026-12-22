@@ -839,4 +839,68 @@ out += [
     "",
 ]
 
+# The public download, written by tools/make_library_download.py. Not database tables;
+# the files and columns are checked against it.
+TYPE_ID = ("The machine", "a dim_equipment_type.equipment_type_id")
+MAIN_MUSCLES = ("Main muscles: the prime movers of the machine's in-scope exercises, by the rule in "
+                "docs/how-it-works.md (The download)",
+                "dim_muscle.muscle_id values separated by \";\"; empty for a support, such as a flat bench, and "
+                "for a machine with no in-scope exercise")
+DOWNLOAD_DOC = {
+    "gym-equipment.csv": ("One row per equipment type.", {
+        "equipment_type_id": TYPE_ID,
+        "equipment_name": ("Its plain name", "a dim_equipment_type.name"),
+        "category": ("How it is loaded or used", "a dim_equipment_type.category"),
+        "description": ("What it is, in one sentence", ""),
+        "muscle_id": MAIN_MUSCLES,
+        "other_muscle_id": ("The other muscles those exercises work", "dim_muscle.muscle_id values separated by "
+                            "\";\", none of them in muscle_id"),
+        "exercise_count": ("In-scope exercises with the machine as primary or alternative equipment", "0 or more"),
+        "other_names": ("Every alias of the machine except its own name", "names separated by \";\""),
+    }),
+    "gym-equipment-names.csv": ("One row per ref_equipment_alias row, the machine's own name included.", {
+        "name": ("A name gyms, brands or placards use", "unique"),
+        "equipment_type_id": TYPE_ID,
+        "equipment_name": ("Its plain name", "a dim_equipment_type.name"),
+        "category": ("How it is loaded or used", "a dim_equipment_type.category"),
+        "muscle_id": ("Main muscles, as in gym-equipment.csv", "as in gym-equipment.csv"),
+    }),
+    "muscles.csv": ("One row per dim_muscle row.", {
+        "muscle_id": ("Muscle key", "unique; a dim_muscle.muscle_id"),
+        "common_name": ("Name used in gyms", ""),
+        "name": ("Anatomical name", ""),
+        "muscle_group": ("Muscle group", "a dim_muscle_group.name"),
+        "layer": ("Where the muscle lies", "surface, deep"),
+    }),
+    "my-gym-template.csv": ("One row per piece of equipment, to fill in; it comes with three example rows.", {
+        "equipment": ("The name as your gym writes it", ""),
+    }),
+}
+
+_spec = importlib.util.spec_from_file_location("make_library_download", REPO / "tools" / "make_library_download.py")
+_dl = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_dl)
+con = build_database()
+tables = _dl.library_tables(con)
+con.close()
+if {f: rows[0] for f, rows in tables.items()} != {f: list(columns) for f, (_, columns) in DOWNLOAD_DOC.items()}:
+    sys.exit("download: the files or columns tools/make_library_download.py writes differ from DOWNLOAD_DOC")
+
+
+def column_table(columns):
+    return ["| column | meaning | allowed values |", "|---|---|---|"] + [
+        f"| {column} | {meaning} | {allowed} |" for column, (meaning, allowed) in columns.items()] + [""]
+
+
+out += [
+    "## download/gym-atlas-library",
+    "",
+    "The four files of the public download, written by tools/make_library_download.py. "
+    "download/gym-atlas-library.zip holds the same files. Not loaded into the database.",
+    "",
+]
+for file_name, (grain, columns) in DOWNLOAD_DOC.items():
+    out += [f"### {file_name}", "", f"Rows in this build: {len(tables[file_name]) - 1}.", "", f"Grain: {grain}", "",
+            *column_table(columns)]
+
 (root / "docs" / "data_dictionary.md").write_text("\n".join(out), encoding="utf-8", newline="\n")

@@ -373,7 +373,7 @@ def test_exercise_choice_rotates_across_days(con):
 
 
 def test_first_exercise_moves_one_candidate_on_each_day_and_a_small_pool_repeats(tmp_path, con):
-    """What the README states: a group's first exercise moves one candidate on each day,
+    """What docs/how-it-works.md states: a group's first exercise moves one candidate on each day,
     round its rotation, so a rotation of 2 candidates over 3 days repeats the first one."""
     small = _gym(tmp_path, [("chest press machine", 1), ("pec fly and rear delt machine", 1)])
     chest = small.execute("""select s.day_number, c.candidate_rank, c.rotation_pool
